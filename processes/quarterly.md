@@ -5,6 +5,7 @@ Four reviews, each run every four months, the policy and roadmap ones together. 
 ## Jan / May / Sep — Docs review — `/docs-review`
 - **Who:** tech-writer
 - **When:** 08:30 UTC daily on the 1st–14th; each run reviews the next batch until all products are done (batched)
+- **Output:** `hq-private/reports/docs-review/YYYY-Qn/` (one file per product); docs fixes as PRs in the product repos
 - **Report:** public; snapshot
 - Readability, accessibility and fidelity to the code.
 
@@ -19,6 +20,7 @@ Four reviews, each run every four months, the policy and roadmap ones together. 
 - **Who:** pm
 - **When:** 09:00 UTC on the 10th, after the policy review
 - **Routine:** `hq: pm - quarterly`
+- **Output:** `hq-private/reports/roadmaps/YYYY-Qn.md`; one hq issue per product with the proposed edits
 - **Report:** public; snapshot
 - Roadmap items done, obsoleted, or needing reprioritising, for every product that has a roadmap.
 

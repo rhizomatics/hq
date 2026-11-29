@@ -25,7 +25,8 @@ agent: marketing
    store, awesome lists (awesome-home-assistant, awesome-mqtt, boat-tech-directory),
    Home Assistant/SignalK docs or blogs, YouTube/blog write-ups. GitHub dependents and stars trend.
 4. **Competitors and alternatives** — projects that came up in comparisons; what they claim, what
-   users prefer, gaps we could fill or should acknowledge.
+   users prefer, gaps we could fill or should acknowledge. Refresh the Alternatives column in
+   `reference/topic_terms.md` with them.
 5. **Our own presence** — last announcement per product vs last release; releases that were never announced. References to other products where relevant, or in the footer of README.md.
 6. **The org's main site** — www.rhizomatics.org.uk, built with Zensical from `docs/` in `<org>/.github`
    (`index.md`, `home-automation.md`, `sailing.md`, `zensical.toml`), served from its `gh-pages` branch.

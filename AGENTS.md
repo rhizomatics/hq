@@ -48,7 +48,7 @@ HQ is those two repos:
   projects and the repo registry. Anything here is published; never put security findings,
   alert details, traffic referrers, support triage notes or personal infrastructure in it.
 - **`hq-private`** (`../hq-private`, private): everything updated frequently or sensitive — reports,
-  data snapshots, the stats collection scripts and workflow, private reference notes, and the
+  private data snapshots and the script and workflow that collect them, private reference notes, and the
   **issues** that are the maintainer's to-do list. "hq issue" always means an issue in `<org>/hq-private`.
 
 ## Layout
@@ -132,7 +132,7 @@ HQ is those two repos:
 ## Data you can't fetch live
 
 Some data needs credentials or APIs that scheduled runs don't have. A daily GitHub Actions job
-(`hq-private/scripts/collect_github.py`, 05:00 UTC) snapshots it to `hq-private/data/github/YYYY-MM-DD.json`:
+(`hq-private/scripts/collect_github.py`) snapshots it to `hq-private/data/github/YYYY-MM-DD.json`:
 security alerts, traffic referrers and paths, the org's repo list, discussions with their last commenter.
 Read the latest snapshot and say which date you used. Download stats are in `hq/data/stats/`.
 If something you need is unavailable, say so in the report rather than guessing.

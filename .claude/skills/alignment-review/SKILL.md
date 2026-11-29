@@ -34,6 +34,9 @@ baseline file), and for the rest the lowest checks from
 that are cheap and one pattern across repos (pinning actions, workflow `permissions:`), not score-chasing, and
 skip the checks `policies/project_standards.md` lists as accepted. Scores stay internal: never put them in public reports.
 
+Read the inline zizmor ignores (`# zizmor: ignore[...] <reason>`) in the repos' workflows, and challenge a reason that
+doesn't hold (the daily security run takes them as given).
+
 Within each platform (a product's `platform`, usually its line's), compare the current versions of those files side by side: ruff/mypy/pytest
 config, Python version, hook versions, docs plugins and theme, lint/format tooling. Note who is ahead and who is behind.
 

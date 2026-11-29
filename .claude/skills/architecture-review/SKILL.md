@@ -7,25 +7,25 @@ agent: architect
 
 # Quarterly platform architecture review
 
-Rolling, like `/docs-review` but offset from it: the window is the 1st–14th of February,
-May, August and November, scheduled daily then. Each run reviews **one batch**.
+Rolling, like `/docs-review` but offset from it: the window is in `processes/quarterly.md`, and this skill is scheduled
+daily then. Each run reviews **one batch**.
 
 ## Pick today's batch
 
 1. Quarter folder: `hq-private/reports/architecture-review/YYYY-Qn/`. In scope: products in `products.toml` on
    the `homeassistant` or `signalk` platform, plus the `mqtt` line (reviewed against Home
    Assistant MQTT discovery conventions).
-2. First run of the quarter only: write `_platform-changes.md` (below) before any product.
+2. First run of the window only: write `_platform-changes.md` (below) before any product.
 3. Already reviewed = product files in the folder. Nothing left → stop.
-4. Batch size = ceil(remaining / 5), max 3. Products with the largest gap last quarter first.
+4. Batch size = ceil(remaining / 5), max 3. Products with the largest gap in the last review (the latest earlier `YYYY-Qn` folder) first.
 
-## Platform changes (first run of the quarter)
+## Platform changes (first run of the window)
 
-What changed in the platform's architecture and guidance since the last quarter's review, so the
+What changed in the platform's architecture and guidance since the last review, so the
 product reviews judge against the current rules:
 
 - **Home Assistant**: developer docs (`https://contributors.home-assistant.io/`, formerly developers.home-assistant.io) and dev blog
-  posts since last quarter; the `hq-private/reports/platform/` reports from the quarter. The release notes
+  posts since the last review; the `hq-private/reports/platform/` reports since then. The release notes
   for every HA release in the supported window
   (`https://www.home-assistant.io/blog/categories/release-notes/`): read each release's
   backward-incompatible changes, deprecations and full change list for integrations, helpers,
@@ -33,14 +33,15 @@ product reviews judge against the current rules:
   `logger`, MQTT discovery), and note which product each affects. **Quality Scale
   itself**: compare the current checklist and rules
   (`https://contributors.home-assistant.io/core/quality-scale/rules/#checklist`,
-  `.../rules/`) with last quarter's `_platform-changes.md` — rules added, removed, renamed or moved
+  `.../rules/`) with the last review's `_platform-changes.md` — rules added, removed, renamed or moved
   between tiers, and hassfest changes in `home-assistant/core` `script/hassfest/quality_scale*.py`.
 - **SignalK**: `@signalk/server-api` and `SignalK/signalk-server` plugin docs
   (`docs/` in that repo), `SignalK/specification` changes, app store metadata requirements.
 
 ## Review each product
 
-Shallow-clone into the scratchpad. Cite `file:line` for every finding.
+Shallow-clone into the scratchpad. Cite `file:line` for every finding. Compare Python products with
+`policies/python_stack.md`.
 
 **Home Assistant integrations**
 - **Quality Scale**: read `custom_components/<domain>/quality_scale.yaml` (create the proposal for
@@ -77,10 +78,10 @@ Shallow-clone into the scratchpad. Cite `file:line` for every finding.
 
 ## Output
 
-- `_platform-changes.md` once per quarter.
+- `_platform-changes.md` once per review.
 - `hq-private/reports/architecture-review/YYYY-Qn/<repo>.md` per product: **Platform conformance** findings
   (tag: breaking soon / non-conformant / improvement), for HA a **Quality Scale** table
   (`Rule | Tier | Recorded | Actual | Change needed`) and a **Level** recommendation, then the
-  proposed edit to `quality_scale.yaml`. Compare with the same product's file last quarter.
+  proposed edit to `quality_scale.yaml`. Compare with the same product's file in the last review.
   File human to-dos as hq issues and build agent-ready changes (e.g. the
   `quality_scale.yaml` update) as PRs, per "Issues and PRs" in `AGENTS.md`.
