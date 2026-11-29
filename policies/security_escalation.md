@@ -41,7 +41,7 @@ Escalate only what needs a human soon. Several reports of one finding are merged
      `fetch`/undici, child processes, file system), so the maintainer can decide whether to tell
      users or raise `engines.node`. If the floor in `policies/signalk_versions.md` now permits a
      Node line that won't get the fix, say so.
-   - The maintainer's laptop and servers, where Node is installed with mise (`mise upgrade node`).
+   - Any PCs or  servers where Node is installed with mise (`mise upgrade node`).
      Escalate under `org`.
 8. A new platform advisory that has `kev_added` set, or is critical/high and affects a release our
    users can still be running. Severity labels overstate some of these, so read the description
