@@ -46,7 +46,8 @@
 - **Output:** `hq-private/reports/security/current.md`
 - **Report:** private; rolling
 - **Escalates:** issue labelled `security-escalation` in `<org>/hq-private`
-- Excludes purely transitive vulnerabilities from Home Assistant / SignalK.
+- What is escalated, and what is the platform's to fix: [Security escalation](../policies/security_escalation.md). Excludes purely
+  transitive vulnerabilities from Home Assistant / SignalK.
 
 ## Forum watch — `/forum-watch`
 - **Who:** marketing
