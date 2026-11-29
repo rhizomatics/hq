@@ -31,7 +31,8 @@
 - **Output:** `hq-private/reports/projects/current.md`; factual updates to `projects/`
 - **Report:** public; rolling
 - First acts on the maintainer's decisions left as comments on hq issues (approvals, choices), and posts a follow-up comment on each. Ask in a session for anything more urgent than a week.
-- Progress and next steps for every project, mark work that's done.
+- Progress and next steps for every project, mark work that's done; challenges stalled and long-blocked ones ([Reviews](../projects/README.md#reviews)).
+- Chases handoffs nobody has picked up ([Handoffs](../team.md#handoffs)) and branches without a PR ([Branches](../policies/project_standards.md#branches)).
 - Check open RFCs and their status and template usage, flag up drafts open for more than 2 weeks and `ready for review` ones have a GitHub discussion open. Identify where work can be identified to move them to closed.
 - Ensure responsibility either clear or status is unscheduled.
 - On the last Monday of the month this becomes the monthly project review (see [monthly.md](monthly.md)).

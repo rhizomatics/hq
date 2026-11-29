@@ -11,7 +11,7 @@ every other Monday is the **weekly** review.
 
 Active projects are `projects/active/*.md`, background ones `projects/ongoing/`, stuck ones `projects/blocked/` (with `blocked:` and `blocked_by:` in frontmatter); drafted projects waiting to start are in `projects/ready/`, ideas not yet started in `projects/proposed/`. Project files
 are the maintainer's own documents and vary in shape, from a one-line idea to the fuller template
-in `projects/README.md`. Respect their wording; suggest structure rather than imposing it.
+in `projects/README.md`, whose "Reviews" section says how they're reviewed: read it first.
 
 ## First: pick up decisions
 
@@ -27,7 +27,7 @@ projects, since they often move one. Most weeks there are few.
    account without the footer is the maintainer's.
 3. Also act on checklist items the maintainer has ticked or edited in the body when the issue
    says ticking is the approval.
-4. Look for branches without PRs, each one should either be a known working branch, e.g. 'badges', or an experimental branch that should be challenged if not active for more than 4 weeks. Otherwise refresh the branch from main, and raise a PR if clean or raise an Issue if there's doubt about automatically removing. If the maintainer has already commented on the branch, follow their instructions. If not, ask in a comment whether to delete or keep it.
+4. Look for branches without PRs and apply "Branches" in `policies/project_standards.md`.
 
 For each decision, in the persona that owns the issue's label (see `team.md`):
 
@@ -47,23 +47,15 @@ done or handed to a PR the maintainer only has to merge.
 
 ## Then: chase stale handoffs
 
-Handoffs (**For other roles** in a report, see `team.md`) are picked up only when the persona they
-name next runs, and some personas run rarely (tech-writer's only process is quarterly). Make sure
-none just waits.
+Make sure no handoff (**For other roles** in a report, see "Handoffs" in `team.md`) just waits.
 
 1. Read the **For other roles** sections of reports in `hq-private/reports/` written in the last
    six weeks: the dated snapshots, and for rolling reports their `current.md` history
    (`git log -p --since=<6 weeks ago> -- reports/*/current.md`).
-2. An item is **picked up** when a later report (or a later version of the same `current.md`) by the named persona lists it under its handoffs
-   picked up, or the fix is evident (the file, setting or snapshot now shows it done). An item marked
-   resolved in the report itself is done.
-3. File an hq issue for an item that is not picked up, is more than 7 days old, and whose persona has
-   no scheduled run (per **Who:** and **When:** in `processes/`) in the next 14 days. One issue per
+2. File an hq issue for each item that "Handoffs" in `team.md` says needs one. One issue per
    item, labelled for the persona's area, its body linking the report section (at the commit that added it) and starting with
    `<!-- hq:handoff <report path> <persona> -->`. Search open and closed issues for that marker
    first and don't file twice. Items that are pm's own are worked here, not filed.
-4. An item carried forward as "still open" in two or more reports gets an issue regardless of the
-   persona's schedule.
 
 ## Weekly, per blocked project
 
@@ -71,8 +63,7 @@ none just waits.
   the PR merged. If so, propose moving it back to `projects/active/` (or `ready/`) in the project's hq issue.
 - Is `blocked:` still the real reason? If it waits on the maintainer, say so plainly and make sure an hq issue
   asks for exactly that.
-- Blocked for more than 6 weeks (the site shows **Blocked since**): challenge it. Is there a way round the block,
-  a smaller part that can go ahead, or is it better shelved? Put the question in the project's hq issue.
+- Blocked long enough to challenge (`projects/README.md`)? Put the question in the project's hq issue.
 
 ## Weekly, per active project
 
@@ -80,17 +71,14 @@ none just waits.
   (`gh search issues/prs --owner <org> --updated >=<date>`), relevant process reports
   (e.g. an alignment proposal that belongs to a project).
 - Status check: is its folder still true? Blocked, and on whom (propose `projects/blocked/` with the reason)?
-- Challenge progress: an active project with no dated Log entry or commit in 3+ weeks (the site's **Last
-  work**) is stalled. Say what would get it moving, or propose `ongoing/` (it's really background work),
-  `blocked/` or `shelved/`. Ongoing projects aren't expected to move weekly: check them monthly, for whether
-  they're still worth carrying.
+- Challenge progress: is it stalled (`projects/README.md`)?
 - **Next steps**: the 1–3 concrete next tasks, each tagged `@agent` / `@pair` / `@human`. For
   `@agent` tasks, say whether you could do them next run unattended.
 
 Apply clear factual updates directly (tick tasks evidenced as done, add a dated Log entry). The
 project tables are generated from each file's folder and `summary:`, so there's no index to edit:
 moving a file between folders is the whole change. Add a `summary:` to any project missing one
-(`mise run check-hq` lists them). Leave goal/scope/priority changes as proposals.
+(`mise run check-hq` lists them).
 
 ## Monthly, additionally
 
@@ -102,12 +90,11 @@ moving a file between folders is the whole change. Add a `summary:` to any proje
   short projects short.
 - Cross-project: dependencies, conflicts, and what should be next to start given capacity.
 - Ideas raised in process reports that deserve to become projects (draft them for `projects/proposed/`).
-- Is it really a policy? A standing rule with no end state (a preferred library, a docs toolchain,
-  "all HA components have no YAML") belongs in `policies/` (see `policies/README.md`), with any big
-  catch-up work kept as a project. Propose the move and a draft of the policy.
+- Is it really a policy (`projects/README.md`)? Propose the move and a draft of the policy.
 - Proposed projects: is any now drafted enough to be ready (move to `projects/ready/`), or better shelved?
 - Ready projects that should start given capacity (propose moving to `projects/active/`); active projects that look finished (propose moving to `projects/done/`) or abandoned (propose
-  `projects/shelved/` with a dated reason). Moves between folders are the maintainer's call.
+  `projects/shelved/` with a dated reason).
+- Ongoing projects: still worth carrying?
 - Shelved projects: has anything changed (platform, demand) that makes one worth reviving?
 
 ## Output

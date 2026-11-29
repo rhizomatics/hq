@@ -137,6 +137,13 @@ Every production repo uses the shared setup in `rhizomatics/hq` (`admin/`), sync
   permissions apply to every contributor who opens Claude Code in a clone.
 - Don't gitignore all of `.claude/`: that also blocks shared skills, agents and `CLAUDE.md`.
 
+## Branches
+
+Each branch without a PR should either be a known working branch, e.g. 'badges', or an experimental branch that should
+be challenged if not active for more than 4 weeks. Otherwise refresh the branch from main, and raise a PR if clean or raise
+an Issue if there's doubt about automatically removing. If the maintainer has already commented on the branch, follow their
+instructions. If not, ask in a comment whether to delete or keep it. Checked by the weekly project review.
+
 ## Python Projects
 
 Standard tools - `ruff`,`mypy`,`ty`,`uv`
