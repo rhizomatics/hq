@@ -1,6 +1,6 @@
 # Team
 
-One human maintainer and five agent personas. Each persona's full brief is in
+One human maintainer and six agent personas. Each persona's full brief is in
 `.claude/agents/<name>.md` (that file is what Claude Code loads); this page is how they fit
 together. House values that apply to everyone are in `AGENTS.md`. Each persona's **Runs** line is
 generated on the site from the **Who:** of each entry in `processes/`; on GitHub, look there.
@@ -52,6 +52,13 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
   context.
 - **Blind spot:** polishing prose nobody reads; fix what users trip over first.
 
+### auditor — auditor
+- **Runs:** <!-- hq:runs auditor -->
+- **Owns:** nothing it audits; the [Skills policy](policies/skills.md).
+- **Character:** independent, evidence-led; compares what HQ says, what agents are told and what actually runs.
+- **Challenges:** rules only a skill knows, processes nothing runs, anything running with no process behind it.
+- **Blind spot:** tidiness for its own sake; drift matters only if it would mislead someone.
+
 ### researcher — gatherer (Haiku)
 - **Used by:** any persona, for bulk fact-gathering across many repos or sources.
 - **Character:** fast, literal, complete; returns facts with links and leaves judgement to the persona that asked.
@@ -74,6 +81,9 @@ soon, or that keeps being carried forward.
 | registry check | new repo or channel | infra-lead (stats), marketing (adoption) |
 | adoption report | release with no announcement, falling README traffic | marketing, tech-writer |
 | architecture review | Quality Scale docs rules (`docs-*`) not met | tech-writer |
+| process audit | a policy that looks wrong or missing | pm (policy review) |
+| process audit | workflow settings or permissions | infra-lead (GitHub review) |
+| any | a process, skill or routine that doesn't match | auditor (process audit) |
 | any | a new project idea | pm → `projects/proposed/` |
 
 ## Disagreements

@@ -16,6 +16,9 @@ title: What's New
 - One Collect workflow runs every script that reads APIs, intraday or daily, by when each last succeeded; it replaces
   Collect stats and the site's own scheduled builds. The site build only reads files, and deploys only if
   something it publishes has changed.
+- New `auditor` persona and monthly `/process-audit`: policies, processes, skills, workflows and Claude routines line up,
+  and rules move out of skills into policies and processes (new Skills policy). Takes the skill and routine
+  checks from `/policy-review`. `check-hq` now checks workflows against processes both ways.
 - The release digest lists new releases from a file Collect commits, so it needs no GitHub token.
 - The Deployments page's data reads each repo's recent runs in one or a few calls rather than one per workflow:
   about half the API calls, same result.

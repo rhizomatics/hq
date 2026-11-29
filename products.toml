@@ -141,6 +141,10 @@ artefacts.website = { goatcounter = "anpr2mqtt" }
 line = "hq"
 artefacts.npm = "@rhizomatics/hq-stats"
 
+[hq-seed]
+line = "hq"
+lifecycle = "experimental"          # no release yet (projects/active/hq-seed.md)
+
 # --- Organisation ---------------------------------------------------------------------------------------------
 
 [homepage]

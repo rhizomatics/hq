@@ -193,5 +193,8 @@ providers = [{ kind = "hq", ref = "platform-review" }]
 [capabilities.policies]
 providers = [{ kind = "hq", ref = "policy-review" }]
 
+[capabilities.process-audit]
+providers = [{ kind = "hq", ref = "process-audit" }]
+
 [capabilities.projects]
 providers = [{ kind = "hq", ref = "project-review" }]

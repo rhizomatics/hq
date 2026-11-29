@@ -10,6 +10,12 @@
 - **Report:** public (raw data)
 - The usage snapshot must stay daily: GitHub traffic data is only kept for 14 days.
 
+## GitHub snapshot
+- **When:** 04:23 UTC (often hours late, so daily routines may read the day before's)
+- **Who:** GitHub Actions (`hq-private/.github/workflows/collect-github.yml`, running `hq-private/scripts/collect_github.py`)
+- **Output:** `hq-private/data/github/YYYY-MM-DD.json`: security alerts, traffic referrers, the org's repo list, discussions
+- **Report:** private (raw data)
+
 ## Site build
 - **When:** after each data collection, and on any push that changes docs, data or `site/`; it builds and deploys only if something it publishes has changed
 - **Who:** GitHub Actions (`.github/workflows/site.yml`)

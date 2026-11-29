@@ -37,9 +37,11 @@ Monthly and quarterly work is spread across the calendar so it doesn't all land 
 ## Scheduling
 
 Every agent process runs in a Claude Code cloud routine (manage at https://claude.ai/code/routines), with all the org's repos attached. Every routine is named `hq: <role> - <period>` (`hq: pm - weekly`), the role being its persona. Processes run by the same persona at the same time share one routine, which runs them in order, each with its own skill, report and issues; one failing doesn't stop the next. That saves each routine's start-up (cloning every repo, reading the house rules). Where a role has routines on different days of a period, they share a name and are told apart by their schedule. An entry's **Routine:** line names a shared routine.
+Some routines run on London time, which the web app doesn't show or let you change, so in summer they run an hour before the UTC time given here; nothing depends on that hour.
 Each process's cadence entry is the one place its time (**When:**, UTC) and persona (**Who:**) are set; daily agent routines read the latest stats and GitHub snapshots from Actions, which can be the day before's: GitHub starts scheduled runs late. On the site, the [list of processes](./) is generated from those entries.
 
-Models: Sonnet for daily and weekly routines, Opus for monthly and quarterly ones, Haiku for
+Models: Sonnet for daily and weekly routines, Opus for monthly and quarterly ones (a shared routine that also runs a monthly
+process, like `hq: pm - weekly`, uses Opus), Haiku for
 the `researcher` subagent they farm gathering out to. What cloud routines can and can't reach is in
 `CLAUDE.md` ("Running as a cloud routine"); the probe behind it is `reference/cloud-access-probe.md`.
 Run any process by hand with `/<skill-name>`; `hq-private/commands/collect-stats.sh` triggers the stats and GitHub snapshots.
@@ -49,6 +51,14 @@ docs and blogs, github.com pages) but isn't meant for package installs. An entry
 says so with an **Environment:** line. When changing a routine's environment through the API, send the whole `job_config`; a partial one replaces it and drops the prompt and repos.
 
 When adding a repo to the org, attach it to the routines too (the registry check will remind you).
+
+## Event-driven workflows
+
+These respond to events rather than a schedule, so they have no cadence entry. The shared admin workflows are in
+[admin/](../admin/README.md).
+
+- `hq-private/.github/workflows/notify-assignee.yml`: notifies the maintainer of hq issues ("Pinging the maintainer" in `AGENTS.md`).
+- `hq-private/.github/workflows/claude.yml`: answers `@claude` in hq issues.
 
 ## Adding a process
 

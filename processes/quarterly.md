@@ -1,6 +1,6 @@
 # Quarterly
 
-Four reviews, each run every four months in its own month, so one lands each month. The batched ones (docs and architecture) spread their runs over two weeks.
+Four reviews, each run every four months, the policy and roadmap ones together. The batched ones (docs and architecture) spread their runs over two weeks.
 
 ## Jan / May / Sep — Docs review — `/docs-review`
 - **Who:** tech-writer
@@ -15,9 +15,10 @@ Four reviews, each run every four months in its own month, so one lands each mon
 - **Report:** private by exception; snapshot
 - Conformance with the Home Assistant / SignalK architecture, HA Quality Scale (code, level, and changes to the scale), MQTT discovery for MQTT services.
 
-## Mar / Jul / Nov — Roadmap review — `/roadmap-review`
+## Apr / Aug / Dec — Roadmap review — `/roadmap-review`
 - **Who:** pm
-- **When:** 09:00 UTC on the 10th
+- **When:** 09:00 UTC on the 10th, after the policy review
+- **Routine:** `hq: pm - quarterly`
 - **Report:** public; snapshot
 - Roadmap items done, obsoleted, or needing reprioritising, for every product that has a roadmap.
 
@@ -25,8 +26,8 @@ Four reviews, each run every four months in its own month, so one lands each mon
 ## Apr / Aug / Dec — Policy review — `/policy-review`
 - **Who:** pm
 - **When:** 09:00 UTC on the 10th
+- **Routine:** `hq: pm - quarterly`
 - **Output:** a PR on `hq` with policy and process changes, review requested from the maintainer; decisions only the maintainer can make in one hq issue (`alignment`, `org`)
 - **Report:** none
 - Review HQ policies and processes for consistency, gaps and missed opportunities, and check policies against the repos where that's cheap (GitHub settings, design docs, releases).
-- Check every skill in `.claude/skills/` still matches its cadence entry here and in the other cadence files: timing, persona, output, report visibility and scope.
-- Include the Claude routines that run the processes: schedules and environments consistent with the HQ docs, and each routine's attached repos exactly the repos of the non-archived products in `products.toml` (none missing, none extra).
+- How skills, workflows and routines match the processes is the monthly [process audit](monthly.md)'s.

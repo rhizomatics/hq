@@ -1,12 +1,5 @@
 # Monthly
 
-## 1st — Alignment review — `/alignment-review`
-- **Who:** architect
-- **When:** 08:00 UTC
-- **Output:** `hq-private/reports/alignment/YYYY-MM.md`
-- **Report:** public; snapshot
-- Improvements in one repo's tooling config, docs plugins or templates to spread to others, and each product's platform rating (quality scale, registry score) against policy: met, not slipped, rules up to date, cheap moves up.
-
 ## 4th — Support review — `/support-review`
 - **Who:** pm
 - **When:** 08:00 UTC
@@ -14,9 +7,17 @@
 - **Report:** private; snapshot
 - Recurring support themes and root-cause fixes in code, tests or docs.
 
-## 10th — Platform review — `/platform-review`
+## 10th — Alignment review — `/alignment-review`
 - **Who:** architect
 - **When:** 08:00 UTC
+- **Routine:** `hq: architect - monthly`
+- **Output:** `hq-private/reports/alignment/YYYY-MM.md`
+- **Report:** public; snapshot
+- Improvements in one repo's tooling config, docs plugins or templates to spread to others, and each product's platform rating (quality scale, registry score) against policy: met, not slipped, rules up to date, cheap moves up.
+
+## 10th — Platform review — `/platform-review`
+- **Who:** architect
+- **When:** 08:00 UTC, after the alignment review
 - **Routine:** `hq: architect - monthly`
 - **Output:** `hq-private/reports/platform/YYYY-MM.md`
 - **Report:** public; snapshot
@@ -36,6 +37,15 @@
 - **Output:** `hq-private/reports/github/YYYY-MM.md`
 - **Report:** private by exception; snapshot
 - Workflow consistency per app type, settings drift, new GitHub features, root causes of recurring build failures.
+
+## 18th — Process audit — `/process-audit`
+- **Who:** auditor
+- **When:** 08:00 UTC
+- **Output:** PRs on `hq`, review requested from the maintainer; decisions and routine changes only the maintainer can make in one hq issue (`alignment`, `org`)
+- **Report:** none
+- Policies, processes, skills and personas agree, and each rule is in the right place ([Skills policy](../policies/skills.md)); content moves out of skills into policies and processes a few skills at a time.
+- Every process has a GitHub workflow or a Claude routine, and every workflow and routine has a process: none missing, disabled, duplicated or orphaned.
+- Routines match the docs: name, schedule, persona, skills, model, environment, files named in the prompt, and attached repos exactly those of the non-archived products in `products.toml`.
 
 ## 24th — Reputation review — `/reputation-review`
 - **Who:** marketing

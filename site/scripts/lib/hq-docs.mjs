@@ -328,7 +328,7 @@ function scheduleTable(list, fromDir) {
     const when = e.fields.when ? [e.day, e.fields.when].filter(Boolean).join(', ') : '_not scheduled_';
     const link = `${path.posix.relative(fromDir, e.rel)}#${e.anchor}`;
     const env = envs ? ` ${cell(e.fields.environment ?? 'default')} |` : '';
-    const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : `hq: ${e.cadence} ${e.name.toLowerCase()}`;
+    const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : routineName(e);
     return `| [${cell(e.name)}](${link}) | \`/${e.skill}\` | ${e.cadenceLabel} | ${cell(when)} | ${e.who ?? ''} | ${cell(routine)} |${env}`;
   });
   const head = envs
@@ -336,6 +336,9 @@ function scheduleTable(list, fromDir) {
     : ['| Process | Skill | Cadence | When | Who | Routine |', '|---|---|---|---|---|---|'];
   return [...head, ...rows].join('\n');
 }
+
+// Every routine is named for its persona and period (processes/README.md, "Scheduling").
+export const routineName = (e) => `hq: ${e.who} - ${e.cadence}`;
 
 function runsList(list, persona, fromDir) {
   const mine = list.filter((e) => e.who === persona);
@@ -369,6 +372,36 @@ export async function expandGenerated(body, rel, hqRoot) {
 }
 
 // ---- checks ----
+
+// Every workflow in hq and hq-private is named in processes/ and every workflow named there exists
+// (policies/skills.md). Shared admin workflows are left out: admin/ is their source. hq-private's are checked only
+// where its checkout has them (the site build's doesn't).
+async function checkWorkflows(hqRoot) {
+  const problems = [];
+  const dir = path.join(hqRoot, 'processes');
+  const docs = Object.fromEntries(
+    await Promise.all((await readdir(dir)).filter((f) => f.endsWith('.md')).map(async (f) => [f, await readFile(path.join(dir, f), 'utf8')])),
+  );
+  const privateRoot = path.resolve(process.env.HQ_PRIVATE ?? path.join(hqRoot, '..', 'hq-private'));
+  for (const [prefix, root] of [['', hqRoot], ['hq-private/', privateRoot]]) {
+    const folder = path.join(root, '.github', 'workflows');
+    if (!(await exists(folder))) continue;
+    const named = new Set();
+    for (const [f, text] of Object.entries(docs)) {
+      for (const [, repo, file] of text.matchAll(/`(hq-private\/)?\.github\/workflows\/([\w.-]+\.ya?ml)`/g)) {
+        if ((repo ?? '') !== prefix) continue;
+        named.add(file);
+        if (!(await exists(path.join(folder, file)))) problems.push(`processes/${f}: workflow ${prefix}.github/workflows/${file} doesn't exist`);
+      }
+    }
+    for (const file of (await readdir(folder)).filter((f) => /\.ya?ml$/.test(f))) {
+      const text = await readFile(path.join(folder, file), 'utf8');
+      if (named.has(file) || file.startsWith('reusable-') || /^# Managed by .*admin\/sync-admin\.sh/.test(text)) continue;
+      problems.push(`${prefix}.github/workflows/${file}: not in any process (processes/)`);
+    }
+  }
+  return problems;
+}
 
 // Mechanical consistency checks: each returns a list of problems, empty when all is well.
 export async function checkHq(hqRoot) {
@@ -408,6 +441,13 @@ export async function checkHq(hqRoot) {
       } else if (area && e.fields.output.includes('current.md')) problems.push(`${where}: a snapshot report's **Output:** names current.md`);
     }
   }
+  // A shared routine's name is its persona's, at one of the cadences.
+  for (const e of procs.filter((p) => p.fields.routine)) {
+    const names = CADENCES.map(([cadence]) => routineName({ ...e, cadence }));
+    if (!names.includes(e.fields.routine.replace(/`/g, ''))) problems.push(`${e.rel} "${e.name}": **Routine:** should be named hq: ${e.who} - <period>`);
+  }
+  problems.push(...(await checkWorkflows(hqRoot)));
+
   // Processes sharing a routine run as one persona at one time.
   const byRoutine = {};
   for (const e of procs.filter((p) => p.fields.routine)) (byRoutine[e.fields.routine] ??= []).push(e);

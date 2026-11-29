@@ -31,7 +31,8 @@ miss things a script never would. Keep agents for ranking, judging, drafting and
   `site/scripts/lib/hq-docs.mjs`.
 - `mise run check-hq` (`site/scripts/check-hq.mjs`) runs the mechanical checks and exits non-zero on a problem;
   the site build prints the same problems as warnings.
-- Stats and GitHub snapshots are collected by scripts in `hq-private/scripts/` on GitHub Actions.
+- `site/scripts/audit-routines.mjs` compares the Claude routines with the processes, for the process audit.
+- Data is collected by scripts on GitHub Actions: `site/scripts/collect.mjs`, and `hq-private/scripts/` for private data.
 
 ## Exceptions
 

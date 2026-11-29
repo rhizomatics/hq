@@ -41,7 +41,8 @@ Layout, agents and modules were decided on 2026-11-23 ([HQ Seed](../projects/act
 | Team: `architect`, `marketing`, `tech-writer` | platform names (1–3 each) → "the platforms in `hq.toml`" |
 | Skills with no platform content: `support-sweep`, `support-review`, `pr-report`, `release-digest`, `registry-check`, `project-review`, `roadmap-review`, `docs-review`, `alignment-review` | frontmatter gains `role:` (keeping `agent:` and `context: fork`); `registry-check` checks routines' attached repos (→ out of the seed) |
 | Skills with platform examples: `adoption-report` (HACS, HA analytics), `github-review`, `reputation-review` (also names the org), `agent-accessibility-review`, `forum-watch` | examples out; forum sources and platform channels read from modules |
-| `policy-review` | its "Cloud routines" section (19 mentions) → out of the seed; the rest core |
+| `policy-review` | core |
+| `process-audit`, `site/scripts/audit-routines.mjs` | the routine checks → out of the seed; the rest core |
 | `policies/README.md`, `policies/scripts_over_agents.md` | none beyond one SignalK example |
 | `hq.toml`, `products.toml`, `community.toml` | `hq.toml`'s header and `[org]`/`[lines]`/`[platforms]`/`[distributions]`/`[labels]`/`[capabilities]` shape → skeleton; `products.toml` and `community.toml` entries, `security_watch` → instance (skeleton `products.toml` empty) |
 | `admin/` (README, `labels.yml`, `sync-admin.sh`, `templates/`), `.github/workflows/reusable-*.yml` | org and pinned ref from `[org]` and the instance's own latest release; `templates/hass-github/` → `homeassistant` |
