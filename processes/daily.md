@@ -30,7 +30,8 @@
 - **Report:** private by exception; rolling
 - Merges trusted bumps (GitHub-owned, hassfest/HACS and `<org>/hq` shared admin workflows; Astral and
   oxc tooling) once CI is green, never major versions; closes bumps of dependencies inherited from Home Assistant or
-  SignalK. Standing approval from the maintainer; everything else waits for the PR report.
+  SignalK. Standing approval from the maintainer, within [Dependabot merges](../policies/dependabot_merges.md); everything
+  else waits for the PR report.
 
 ## Support sweep — `/support-sweep`
 - **Who:** pm
