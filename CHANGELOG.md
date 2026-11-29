@@ -13,7 +13,10 @@ title: What's New
 
 ## HQ
 
-- Site builds on push reuse the GitHub data the scheduled builds save, rather than reading every repo again.
+- One Collect workflow runs every script that reads APIs, intraday or daily, by when each last succeeded; it replaces
+  Collect stats and the site's own scheduled builds. The site build only reads files, and deploys only if
+  something it publishes has changed.
+- The release digest lists new releases from a file Collect commits, so it needs no GitHub token.
 - The Deployments page's data reads each repo's recent runs in one or a few calls rather than one per workflow:
   about half the API calls, same result.
 - Products: a catalogue at `/products/` and a page per product. Projects: `ongoing`, `blocked` and `ready`

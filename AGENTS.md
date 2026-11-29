@@ -65,8 +65,8 @@ HQ is those two repos:
 - `.claude/skills/` — one skill per process.
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
-- `site/` — the public HQ site (Astro Starlight), built twice daily by
-  `.github/workflows/site.yml`: the docs above, public reports, and a Usage section per component
+- `site/` — the public HQ site (Astro Starlight), built by
+  `.github/workflows/site.yml` when something it publishes has changed: the docs above, public reports, and a Usage section per component
   from the snapshots in `data/stats/` (the pages are [@rhizomatics/hq-stats](https://github.com/rhizomatics/hq-stats)'s, configured by `[stats]`). Org name, URLs and product line headings come from `hq.toml` and `products.toml` via
   `site/src/lib/hq-config.mjs`. `scripts/sync-content.mjs` publishes docs and reports and fails on
   anything that looks private;
@@ -75,10 +75,13 @@ HQ is those two repos:
   `scripts/build-security.mjs` gathers public security settings and published advisories (never alerts) for the Security page;
   `scripts/build-design.mjs` gathers RFCs, roadmaps and design principles for the Design Process and RFCs pages;
   `scripts/build-community.mjs` reads the community blogs' feeds for the Community page (its projects and their figures come from hq-stats' `stats.json`);
-  `scripts/build-releases.mjs` builds the Releases page from the last month's releases and the daily digest's summaries. Run it with
+  `scripts/build-releases.mjs` builds the Releases page from the last month's releases and the daily digest's summaries.
+  `scripts/collect.mjs` runs the ones that call APIs, from `.github/workflows/collect.yml` (add a new one to its `JOBS`), and
+  `scripts/fingerprint.mjs` decides whether there's anything to build. Run the site locally with
   `mise run preview-site`.
 - `data/stats/` — daily usage snapshots, public data only, written by `hq-stats collect` from
-  `.github/workflows/collect-stats.yml` (committed; GitHub traffic is lost after 14 days otherwise).
+  `.github/workflows/collect.yml` (committed; GitHub traffic is lost after 14 days otherwise).
+- `data/releases/recent.json` — the last month's releases, from the same workflow; what `/release-digest` works from.
 - `data/legacy/` — frozen HACS download history from before the snapshots began, used by the site.
 - `hq-private/commands/` — helper shell commands for the maintainer.
 - `hq-private/scripts/` — deterministic data collection (stdlib Python 3.11+, no deps), run by `hq-private/.github/workflows/collect-github.yml`.

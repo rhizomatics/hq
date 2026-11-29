@@ -12,7 +12,7 @@
 #                  omit for an entirely public set-up (hq issues then go in hq_repo)
 #   site_url:      where the public HQ site is served
 # [stats]:         usage stats by @rhizomatics/hq-stats (projects/done/hq-stats.md); paths relative to this file
-#   data_dir:      daily snapshots, written by .github/workflows/collect-stats.yml
+#   data_dir:      daily snapshots, written by .github/workflows/collect.yml
 #   legacy_hacs:   history from the retired hacs-downloads site
 #   out:           the aggregate the site's Usage pages are built from (not committed)
 # [lines.<slug>]:  product lines, in display order: the heading products are listed under. The slug is also the

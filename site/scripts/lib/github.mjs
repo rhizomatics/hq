@@ -18,6 +18,21 @@ export async function writeJson(file, data, indent) {
   await writeFile(file, `${JSON.stringify(data, null, indent)}\n`);
 }
 
+// When each collection job (scripts/collect.mjs) last succeeded, as { job: ISO time }.
+const collectedPath = path.join(siteRoot, 'src', 'data', 'collected.json');
+
+export async function readCollected() {
+  try {
+    return JSON.parse(await readFile(collectedPath, 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
+export async function recordCollected(job) {
+  await writeJson(collectedPath, { ...(await readCollected()), [job]: new Date().toISOString() });
+}
+
 export async function gh(route) {
   for (let attempt = 1; ; attempt += 1) {
     const res = await fetch(`https://api.github.com/${route}`, {

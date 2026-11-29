@@ -46,7 +46,7 @@ Layout, agents and modules were decided on 2026-11-23 ([HQ Seed](../projects/act
 | `hq.toml`, `products.toml`, `community.toml` | `hq.toml`'s header and `[org]`/`[lines]`/`[platforms]`/`[distributions]`/`[labels]`/`[capabilities]` shape → skeleton; `products.toml` and `community.toml` entries, `security_watch` → instance (skeleton `products.toml` empty) |
 | `admin/` (README, `labels.yml`, `sync-admin.sh`, `templates/`), `.github/workflows/reusable-*.yml` | org and pinned ref from `[org]` and the instance's own latest release; `templates/hass-github/` → `homeassistant` |
 | `site/` (config, `scripts/`, `src/`), `mise.toml`, `.pre-commit-config.yaml`, `.gitignore`, `site/.gitignore` | `hq-docs.mjs` paths and routine checks (21 mentions) → `team/` and `skills/`, routine checks dropped; home page and branding → placeholders; `design.astro` has one example of each platform. `@rhizomatics/hq-stats` and its npm cooldown exemption stay as a dependency, not an instance detail |
-| `.github/workflows/site.yml`, `collect-stats.yml` | org from config |
+| `.github/workflows/site.yml`, `collect.yml` | org from config |
 
 ### Modules
 

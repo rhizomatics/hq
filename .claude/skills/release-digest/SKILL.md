@@ -13,9 +13,11 @@ writing (`policies/scripts_over_agents.md`).
 
 ## Find what's new
 
-From `hq/site`: `GITHUB_TOKEN=$(gh auth token) node scripts/build-releases.mjs --pending` lists, as JSON,
-every release from the last 31 days of a public product that has no entry yet in
-`hq-private/data/releases/summaries.json`. Pre-releases (betas, release candidates) are left out by the script,
+From `hq/site`: `node scripts/build-releases.mjs --pending` lists, as JSON, every release from the last 31 days
+of a public product that has no entry yet in `hq-private/data/releases/summaries.json`. It needs no token: it reads
+`hq/data/releases/recent.json`, which the Collect workflow refreshes through the day, so `git pull` `hq` first. A release
+newer than the last refresh waits for tomorrow's run. If the script fails, say so in your summary; don't list releases
+by hand instead. Pre-releases (betas, release candidates) are left out by the script,
 so they never need an entry. Most days it's empty or one or two; when it's empty, go straight
 to the community blog feeds below. Read each pending release's notes (`gh api repos/<org>/<repo>/releases/tags/<tag>`).
 
@@ -56,4 +58,5 @@ can't be read either way, leave the old copy and say so in your summary.
 ## Output
 
 Commit `hq-private/data/releases/summaries.json` and `hq-private/data/community/feeds.json` and push to `main`
-with the message `release-digest: <YYYY-MM-DD>`. No report. The site picks them up at its next build.
+with the message `release-digest: <YYYY-MM-DD>`. No report. The Collect workflow's next run starts a site build,
+which picks them up.

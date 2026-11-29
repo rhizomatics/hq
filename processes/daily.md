@@ -1,14 +1,17 @@
 # Daily
 
-## Stats snapshot
-- **When:** 04:23 UTC
-- **Who:** GitHub Actions (`.github/workflows/collect-stats.yml`, running `hq-stats collect` from [@rhizomatics/hq-stats](https://github.com/rhizomatics/hq-stats))
-- **Output:** `data/stats/YYYY-MM-DD.json` (public data only); the site's Usage pages are built from it
+## Data collection
+- **When:** every 4 hours from 00:23 UTC; each run does what's due (GitHub often starts runs hours late, so the next one catches up)
+- **Who:** GitHub Actions (`.github/workflows/collect.yml`, running `site/scripts/collect.mjs`)
+- **Output:** every run: recent releases (`data/releases/recent.json`), Actions state and issue counts. Daily: design
+  documents, public security settings, and the usage snapshot `data/stats/YYYY-MM-DD.json` (after 04:00 UTC), by
+  `hq-stats collect` from [@rhizomatics/hq-stats](https://github.com/rhizomatics/hq-stats). Public data only; what isn't
+  committed is kept in the Actions cache
 - **Report:** public (raw data)
-- Must stay daily: GitHub traffic data is only kept for 14 days.
+- The usage snapshot must stay daily: GitHub traffic data is only kept for 14 days.
 
 ## Site build
-- **When:** 00:40, 08:40 (after the stats snapshot) and 16:40 UTC, to refresh the Operations pages; also on any push that changes docs, data or `site/`
+- **When:** after each data collection, and on any push that changes docs, data or `site/`; it builds and deploys only if something it publishes has changed
 - **Who:** GitHub Actions (`.github/workflows/site.yml`)
 - **Output:** the HQ site (`[org].site_url` in `hq.toml`) — docs, public reports and per-component usage
 - **Report:** public (it is the site)
@@ -56,4 +59,4 @@
   blogs' saved feeds in `hq-private/data/community/feeds.json`, for the Community page
 - **Report:** public (it is the site's Releases page)
 - Judges each new release of a product as an enhancement, a critical fix or maintenance, and summarises what's
-  significant. A script lists the releases and builds the page; most days there's nothing new.
+  significant. Scripts in the data collection list the releases and build the page; most days there's nothing new.

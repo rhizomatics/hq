@@ -1,0 +1,942 @@
+[
+ {
+  "key": "camera_autonotify@v1.2.2",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.2.2",
+  "name": "v1.2.2",
+  "date": "2026-11-28T12:41:07Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v1.2.2",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "appliance_autonotify@v1.1.1",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.1.1",
+  "name": "v1.1.1",
+  "date": "2026-11-28T12:20:12Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.1.1",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "anpr2mqtt@v1.4.2",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.4.2",
+  "name": "v1.4.2",
+  "date": "2026-11-27T17:46:28Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.4.2",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "anpr2mqtt@v1.4.1",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.4.1",
+  "name": "v1.4.1",
+  "date": "2026-11-27T17:29:18Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.4.1",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "camera_autonotify@v1.2.1",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.2.1",
+  "name": "v1.2.1",
+  "date": "2026-11-27T13:04:30Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v1.2.1",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "camera_autonotify@v1.2.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.2.0",
+  "name": "v1.2.0",
+  "date": "2026-11-27T12:30:22Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v1.2.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "anpr2mqtt@v1.4.0",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.4.0",
+  "name": "v1.4.0",
+  "date": "2026-11-27T12:01:46Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.4.0",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "homeassistant-repl@v1.0.0",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v1.0.0",
+  "name": "v1.0.0",
+  "date": "2026-11-25T16:48:45Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v1.0.0",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
+  "key": "hq-stats@v0.4.0",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.4.0",
+  "name": "v0.4.0",
+  "date": "2026-11-25T16:29:57Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.4.0",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "supernotify@v2.19.1",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.19.1",
+  "name": "v2.19.1",
+  "date": "2026-11-25T13:53:22Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.19.1",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "hq-stats@v0.3.1",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.3.1",
+  "name": "v0.3.1",
+  "date": "2026-11-25T13:33:10Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.3.1",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "hq-stats@v0.3.0",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.3.0",
+  "name": "v0.3.0",
+  "date": "2026-11-25T11:37:41Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.3.0",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "camera_autonotify@v1.1.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.1.0",
+  "name": "v1.1.0",
+  "date": "2026-11-24T20:42:27Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v1.1.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "homeassistant-repl@v0.16.0",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v0.16.0",
+  "name": "v0.16.0",
+  "date": "2026-11-24T15:52:35Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v0.16.0",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
+  "key": "appliance_autonotify@v1.1.0",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.1.0",
+  "name": "v1.1.0",
+  "date": "2026-11-24T14:32:40Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.1.0",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "hq-stats@v0.2.3",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.2.3",
+  "name": "v0.2.3",
+  "date": "2026-11-24T14:30:14Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.2.3",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "camera_autonotify@v1.0.1",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.0.1",
+  "name": "v1.0.1",
+  "date": "2026-11-23T19:05:07Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v1.0.1",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "remote_logger@v2.13.0",
+  "repo": "remote_logger",
+  "line": "homeassistant",
+  "tag": "v2.13.0",
+  "name": "v2.13.0",
+  "date": "2026-11-23T14:45:28Z",
+  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.13.0",
+  "repoUrl": "https://github.com/rhizomatics/remote_logger"
+ },
+ {
+  "key": "anpr2mqtt@v1.3.2",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.3.2",
+  "name": "v1.3.2",
+  "date": "2026-11-23T13:56:21Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.3.2",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "hq-stats@v0.2.2",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.2.2",
+  "name": "v0.2.2",
+  "date": "2026-11-22T18:03:02Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.2.2",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "camera_autonotify@v1.0.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.0.0",
+  "name": "v1.0.0",
+  "date": "2026-11-22T15:45:41Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v1.0.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "appliance_autonotify@v1.0.1",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.0.1",
+  "name": "v1.0.1",
+  "date": "2026-11-22T13:31:04Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.0.1",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "hq-stats@v0.2.1",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.2.1",
+  "name": "v0.2.1",
+  "date": "2026-11-22T13:24:30Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.2.1",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "hq-stats@v0.2.0",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.2.0",
+  "name": "v0.2.0",
+  "date": "2026-11-22T12:59:37Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.2.0",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "homeassistant-repl@v0.15.0",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v0.15.0",
+  "name": "v0.15.0",
+  "date": "2026-11-21T15:39:25Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v0.15.0",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
+  "key": "appliance_autonotify@v1.0.0",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.0.0",
+  "name": "v1.0.0",
+  "date": "2026-11-20T09:54:37Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.0.0",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "boat-tech-directory@v1.3.2",
+  "repo": "boat-tech-directory",
+  "line": "signalk",
+  "tag": "v1.3.2",
+  "name": "v1.3.2",
+  "date": "2026-11-20T00:50:40Z",
+  "url": "https://github.com/rhizomatics/boat-tech-directory/releases/tag/v1.3.2",
+  "repoUrl": "https://github.com/rhizomatics/boat-tech-directory"
+ },
+ {
+  "key": "boat-tech-directory@v1.3.1",
+  "repo": "boat-tech-directory",
+  "line": "signalk",
+  "tag": "v1.3.1",
+  "name": "v1.3.1",
+  "date": "2026-11-20T00:48:07Z",
+  "url": "https://github.com/rhizomatics/boat-tech-directory/releases/tag/v1.3.1",
+  "repoUrl": "https://github.com/rhizomatics/boat-tech-directory"
+ },
+ {
+  "key": "boat-tech-directory@v1.3.0",
+  "repo": "boat-tech-directory",
+  "line": "signalk",
+  "tag": "v1.3.0",
+  "name": "v1.3.0",
+  "date": "2026-11-20T00:39:48Z",
+  "url": "https://github.com/rhizomatics/boat-tech-directory/releases/tag/v1.3.0",
+  "repoUrl": "https://github.com/rhizomatics/boat-tech-directory"
+ },
+ {
+  "key": "hq-stats@v0.1.1",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.1.1",
+  "name": "v0.1.1",
+  "date": "2026-11-19T19:26:38Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.1.1",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "hq-stats@v0.1.0",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.1.0",
+  "name": "v0.1.0",
+  "date": "2026-11-19T19:13:30Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.1.0",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
+  "key": "appliance_autonotify@v0.14.3",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.14.3",
+  "name": "v0.14.3",
+  "date": "2026-11-19T13:18:15Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.3",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "autoarm@v2.2.0",
+  "repo": "autoarm",
+  "line": "homeassistant",
+  "tag": "v2.2.0",
+  "name": "v2.2.0",
+  "date": "2026-11-19T10:29:45Z",
+  "url": "https://github.com/rhizomatics/autoarm/releases/tag/v2.2.0",
+  "repoUrl": "https://github.com/rhizomatics/autoarm"
+ },
+ {
+  "key": "supernotify@v2.19.0",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.19.0",
+  "name": "v2.19.0",
+  "date": "2026-11-19T10:19:52Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.19.0",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "camera_autonotify@v0.11.1",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.11.1",
+  "name": "v0.11.1",
+  "date": "2026-11-17T17:19:05Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.11.1",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "camera_autonotify@v0.11.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.11.0",
+  "name": "v0.11.0",
+  "date": "2026-11-17T13:07:25Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.11.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "camera_autonotify@v0.10.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.10.0",
+  "name": "v0.10.0",
+  "date": "2026-11-17T11:39:30Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.10.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "remote_logger@v2.12.0",
+  "repo": "remote_logger",
+  "line": "homeassistant",
+  "tag": "v2.12.0",
+  "name": "v2.12.0",
+  "date": "2026-11-16T22:17:35Z",
+  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.12.0",
+  "repoUrl": "https://github.com/rhizomatics/remote_logger"
+ },
+ {
+  "key": "updates2mqtt@v1.19.0",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.19.0",
+  "name": "v1.19.0",
+  "date": "2026-11-16T22:08:31Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.19.0",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "camera_autonotify@v0.9.1",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.9.1",
+  "name": "v0.9.1",
+  "date": "2026-11-16T21:46:13Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.9.1",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "camera_autonotify@v0.9.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.9.0",
+  "name": "v0.9.0",
+  "date": "2026-11-16T20:58:44Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.9.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "supernotify@v2.18.2",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.18.2",
+  "name": "v2.18.2",
+  "date": "2026-11-16T13:46:09Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.18.2",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "appliance_autonotify@v0.14.2",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.14.2",
+  "name": "v0.14.2",
+  "date": "2026-11-15T00:13:42Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.2",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "appliance_autonotify@v0.14.1",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.14.1",
+  "name": "v0.14.1",
+  "date": "2026-11-14T22:01:13Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.1",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "updates2mqtt@v1.18.0",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.18.0",
+  "name": "v1.18.0",
+  "date": "2026-11-14T15:13:33Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.18.0",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "updates2mqtt@v1.17.6",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.17.6",
+  "name": "v1.17.6",
+  "date": "2026-11-14T12:32:11Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.6",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "appliance_autonotify@v0.14.0",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.14.0",
+  "name": "v0.14.0",
+  "date": "2026-11-13T22:13:13Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.0",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "supernotify@v2.18.1",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.18.1",
+  "name": "v2.18.1",
+  "date": "2026-11-13T22:09:33Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.18.1",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "anpr2mqtt@v1.3.1",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.3.1",
+  "name": "v1.3.1",
+  "date": "2026-11-13T16:38:54Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.3.1",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "anpr2mqtt@v1.3.0",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.3.0",
+  "name": "v1.3.0",
+  "date": "2026-11-13T15:58:55Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.3.0",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "camera_autonotify@v0.8.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.8.0",
+  "name": "v0.8.0",
+  "date": "2026-11-13T13:49:57Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.8.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "remote_logger@v2.11.1",
+  "repo": "remote_logger",
+  "line": "homeassistant",
+  "tag": "v2.11.1",
+  "name": "v2.11.1",
+  "date": "2026-11-11T23:41:20Z",
+  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.11.1",
+  "repoUrl": "https://github.com/rhizomatics/remote_logger"
+ },
+ {
+  "key": "camera_autonotify@v0.7.2",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.7.2",
+  "name": "v0.7.2",
+  "date": "2026-11-11T23:10:57Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.7.2",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "camera_autonotify@v0.7.1",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.7.1",
+  "name": "v0.7.1",
+  "date": "2026-11-11T22:27:04Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.7.1",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "camera_autonotify@v0.7.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.7.0",
+  "name": "v0.7.0",
+  "date": "2026-11-11T22:07:23Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.7.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "camera_autonotify@v0.6.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.6.0",
+  "name": "v0.6.0",
+  "date": "2026-11-11T16:28:11Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.6.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "signalk-datalab-plugin@v0.7.1",
+  "repo": "signalk-datalab-plugin",
+  "line": "signalk",
+  "tag": "v0.7.1",
+  "name": "v0.7.1",
+  "date": "2026-11-11T16:06:25Z",
+  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.7.1",
+  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
+ },
+ {
+  "key": "camera_autonotify@v0.5.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.5.0",
+  "name": "v0.5.0",
+  "date": "2026-11-11T15:53:08Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.5.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "signalk-einklabel-plugin@v1.3.3",
+  "repo": "signalk-einklabel-plugin",
+  "line": "signalk",
+  "tag": "v1.3.3",
+  "name": "v1.3.3",
+  "date": "2026-11-10T16:19:30Z",
+  "url": "https://github.com/rhizomatics/signalk-einklabel-plugin/releases/tag/v1.3.3",
+  "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-plugin"
+ },
+ {
+  "key": "anpr2mqtt@v1.2.2",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.2.2",
+  "name": "v1.2.2",
+  "date": "2026-11-10T12:49:24Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.2.2",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "updates2mqtt@v1.17.4",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.17.4",
+  "name": "v1.17.4",
+  "date": "2026-11-10T11:45:03Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.4",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "remote_logger@v2.11.0",
+  "repo": "remote_logger",
+  "line": "homeassistant",
+  "tag": "v2.11.0",
+  "name": "v2.11.0",
+  "date": "2026-11-10T00:46:01Z",
+  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.11.0",
+  "repoUrl": "https://github.com/rhizomatics/remote_logger"
+ },
+ {
+  "key": "signalk-datalab-plugin@v0.7.0",
+  "repo": "signalk-datalab-plugin",
+  "line": "signalk",
+  "tag": "v0.7.0",
+  "name": "v0.7.0",
+  "date": "2026-11-09T20:02:33Z",
+  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.7.0",
+  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
+ },
+ {
+  "key": "signalk-datalab-plugin@v0.6.0",
+  "repo": "signalk-datalab-plugin",
+  "line": "signalk",
+  "tag": "v0.6.0",
+  "name": "v0.6.0",
+  "date": "2026-11-09T16:47:56Z",
+  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.6.0",
+  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
+ },
+ {
+  "key": "signalk-teltonika-sms-plugin@v0.3.2",
+  "repo": "signalk-teltonika-sms-plugin",
+  "line": "signalk",
+  "tag": "v0.3.2",
+  "name": "v0.3.2",
+  "date": "2026-11-09T16:13:25Z",
+  "url": "https://github.com/rhizomatics/signalk-teltonika-sms-plugin/releases/tag/v0.3.2",
+  "repoUrl": "https://github.com/rhizomatics/signalk-teltonika-sms-plugin"
+ },
+ {
+  "key": "updates2mqtt@v1.17.3",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.17.3",
+  "name": "v1.17.3",
+  "date": "2026-11-09T11:16:30Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.3",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "signalk-einklabel-genai-plugin@v0.3.2",
+  "repo": "signalk-einklabel-genai-plugin",
+  "line": "signalk",
+  "tag": "v0.3.2",
+  "name": "v0.3.2",
+  "date": "2026-11-09T09:40:57Z",
+  "url": "https://github.com/rhizomatics/signalk-einklabel-genai-plugin/releases/tag/v0.3.2",
+  "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-genai-plugin"
+ },
+ {
+  "key": "signalk-einklabel-plugin@v1.3.2",
+  "repo": "signalk-einklabel-plugin",
+  "line": "signalk",
+  "tag": "v1.3.2",
+  "name": "v1.3.2",
+  "date": "2026-11-08T22:33:59Z",
+  "url": "https://github.com/rhizomatics/signalk-einklabel-plugin/releases/tag/v1.3.2",
+  "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-plugin"
+ },
+ {
+  "key": "signalk-bluetti-plugin@v2.2.3",
+  "repo": "signalk-bluetti-plugin",
+  "line": "signalk",
+  "tag": "v2.2.3",
+  "name": "v2.2.3",
+  "date": "2026-11-08T22:24:22Z",
+  "url": "https://github.com/rhizomatics/signalk-bluetti-plugin/releases/tag/v2.2.3",
+  "repoUrl": "https://github.com/rhizomatics/signalk-bluetti-plugin"
+ },
+ {
+  "key": "signalk-bluetti-plugin@v2.2.2",
+  "repo": "signalk-bluetti-plugin",
+  "line": "signalk",
+  "tag": "v2.2.2",
+  "name": "v2.2.2",
+  "date": "2026-11-08T22:08:50Z",
+  "url": "https://github.com/rhizomatics/signalk-bluetti-plugin/releases/tag/v2.2.2",
+  "repoUrl": "https://github.com/rhizomatics/signalk-bluetti-plugin"
+ },
+ {
+  "key": "signalk-delta-squelch-plugin@v0.5.0",
+  "repo": "signalk-delta-squelch-plugin",
+  "line": "signalk",
+  "tag": "v0.5.0",
+  "name": "v0.5.0",
+  "date": "2026-11-08T21:57:45Z",
+  "url": "https://github.com/rhizomatics/signalk-delta-squelch-plugin/releases/tag/v0.5.0",
+  "repoUrl": "https://github.com/rhizomatics/signalk-delta-squelch-plugin"
+ },
+ {
+  "key": "supernotify@v2.18.0",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.18.0",
+  "name": "v2.18.0",
+  "date": "2026-11-08T17:40:01Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.18.0",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "supernotify@v2.17.1",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.17.1",
+  "name": "v2.17.1",
+  "date": "2026-11-08T16:41:56Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.17.1",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "updates2mqtt@v1.17.2",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.17.2",
+  "name": "v1.17.2",
+  "date": "2026-11-08T11:13:24Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.2",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "camera_autonotify@v0.4.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v0.4.0",
+  "name": "v0.4.0",
+  "date": "2026-11-07T14:02:15Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.4.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "signalk-ble-sensors-plugin@v1.0.2",
+  "repo": "signalk-ble-sensors-plugin",
+  "line": "signalk",
+  "tag": "v1.0.2",
+  "name": "v1.0.2",
+  "date": "2026-11-07T12:33:04Z",
+  "url": "https://github.com/rhizomatics/signalk-ble-sensors-plugin/releases/tag/v1.0.2",
+  "repoUrl": "https://github.com/rhizomatics/signalk-ble-sensors-plugin"
+ },
+ {
+  "key": "updates2mqtt@v1.17.1",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.17.1",
+  "name": "v1.17.1",
+  "date": "2026-11-07T11:28:41Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.1",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "homeassistant-repl@v0.14.1",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v0.14.1",
+  "name": "v0.14.1",
+  "date": "2026-11-05T18:25:55Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v0.14.1",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
+  "key": "signalk-datalab-plugin@v0.5.5",
+  "repo": "signalk-datalab-plugin",
+  "line": "signalk",
+  "tag": "v0.5.5",
+  "name": "v0.5.5",
+  "date": "2026-11-05T16:51:04Z",
+  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.5.5",
+  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
+ },
+ {
+  "key": "signalk-ble-sensors-plugin@v1.0.0",
+  "repo": "signalk-ble-sensors-plugin",
+  "line": "signalk",
+  "tag": "v1.0.0",
+  "name": "v1.0.0",
+  "date": "2026-11-05T15:44:09Z",
+  "url": "https://github.com/rhizomatics/signalk-ble-sensors-plugin/releases/tag/v1.0.0",
+  "repoUrl": "https://github.com/rhizomatics/signalk-ble-sensors-plugin"
+ },
+ {
+  "key": "supernotify@v2.17.0",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.17.0",
+  "name": "v2.17.0",
+  "date": "2026-11-05T14:41:29Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.17.0",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "signalk-cli@v3.0.2",
+  "repo": "signalk-cli",
+  "line": "signalk",
+  "tag": "v3.0.2",
+  "name": "v3.0.2",
+  "date": "2026-11-05T12:04:32Z",
+  "url": "https://github.com/rhizomatics/signalk-cli/releases/tag/v3.0.2",
+  "repoUrl": "https://github.com/rhizomatics/signalk-cli"
+ },
+ {
+  "key": "signalk-einklabel-plugin@v1.3.1",
+  "repo": "signalk-einklabel-plugin",
+  "line": "signalk",
+  "tag": "v1.3.1",
+  "name": "v1.3.1",
+  "date": "2026-11-05T11:52:37Z",
+  "url": "https://github.com/rhizomatics/signalk-einklabel-plugin/releases/tag/v1.3.1",
+  "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-plugin"
+ },
+ {
+  "key": "anpr2mqtt@v1.2.1",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.2.1",
+  "name": "v1.2.1",
+  "date": "2026-11-05T11:03:03Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.2.1",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "updates2mqtt@v1.17.0",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.17.0",
+  "name": "v1.17.0",
+  "date": "2026-11-04T18:22:21Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.0",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "updates2mqtt@v1.16.0",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.16.0",
+  "name": "v1.16.0",
+  "date": "2026-11-04T16:15:12Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.16.0",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "anpr2mqtt@v1.2.0",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.2.0",
+  "name": "v1.2.0",
+  "date": "2026-11-04T15:43:02Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.2.0",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
+  "key": "updates2mqtt@v1.15.0",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.15.0",
+  "name": "v1.15.0",
+  "date": "2026-11-01T17:00:21Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.15.0",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "remote_logger@v2.10.0",
+  "repo": "remote_logger",
+  "line": "homeassistant",
+  "tag": "v2.10.0",
+  "name": "v2.10.0",
+  "date": "2026-11-01T12:04:43Z",
+  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.10.0",
+  "repoUrl": "https://github.com/rhizomatics/remote_logger"
+ },
+ {
+  "key": "pico-ais-reporter@v0.1.0",
+  "repo": "pico-ais-reporter",
+  "line": "picoware",
+  "tag": "v0.1.0",
+  "name": "v0.1.0",
+  "date": "2026-10-30T19:08:10Z",
+  "url": "https://github.com/rhizomatics/pico-ais-reporter/releases/tag/v0.1.0",
+  "repoUrl": "https://github.com/rhizomatics/pico-ais-reporter"
+ },
+ {
+  "key": "pico-ble-proxy@v0.2.0",
+  "repo": "pico-ble-proxy",
+  "line": "picoware",
+  "tag": "v0.2.0",
+  "name": "v0.2.0",
+  "date": "2026-10-30T16:47:47Z",
+  "url": "https://github.com/rhizomatics/pico-ble-proxy/releases/tag/v0.2.0",
+  "repoUrl": "https://github.com/rhizomatics/pico-ble-proxy"
+ },
+ {
+  "key": "supernotify@v2.16.2",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.16.2",
+  "name": "v2.16.2",
+  "date": "2026-10-30T15:44:06Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.16.2",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "supernotify@v2.16.1",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.16.1",
+  "name": "v2.16.1",
+  "date": "2026-10-29T18:43:20Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.16.1",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "homeassistant-repl@v0.14.0",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v0.14.0",
+  "name": "v0.14.0",
+  "date": "2026-10-29T16:38:34Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v0.14.0",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ }
+]

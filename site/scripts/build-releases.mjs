@@ -2,27 +2,31 @@
 // Releases page data: the last WINDOW_DAYS days of releases across the public products, with the
 // summaries the daily release digest (/release-digest) writes.
 //
+//   node scripts/build-releases.mjs --fetch    reads the releases from GitHub into hq/data/releases/recent.json
+//                                              (run by scripts/collect.mjs; needs GITHUB_TOKEN or GH_TOKEN)
 //   node scripts/build-releases.mjs            writes src/data/releases.json for the Releases page
 //                                              (same-day releases of a product rolled up into one entry)
 //   node scripts/build-releases.mjs --pending  lists releases in the window that have no summary yet, as JSON
 //                                              (what the digest works from; nothing is written)
 //
+// Only --fetch calls GitHub. The other two read files, so the digest's cloud routine needs no token.
+//
 // Sources, all read-only:
-//   - products.toml + hq-private/data/github/<latest>   which repos are public products (lib/github.mjs)
-//   - GitHub REST API                                each product's releases (drafts and pre-releases left out:
-//                                                    flagged on GitHub, or tagged like -beta4, b1, rc2)
+//   - products.toml + hq-private/data/github/<latest>   --fetch: which repos are public products (lib/github.mjs)
+//   - GitHub REST API                                --fetch: each product's releases (drafts and pre-releases left
+//                                                    out: flagged on GitHub, or tagged like -beta4, b1, rc2)
+//   - hq/data/releases/recent.json                   the releases fetched, newest first; committed when they change
 //   - hq-private/data/releases/summaries.json        the digest's judgement per release, keyed "<repo>@<tag>":
 //       { "include": bool, "kind": "enhancement" | "critical-fix" | "maintenance", "summary": "..." }
-// Needs GITHUB_TOKEN (or GH_TOKEN).
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { gh, inBatches, privateRoot, publicRepos, siteRoot, token, writeJson } from './lib/github.mjs';
+import { gh, hqRoot, inBatches, privateRoot, publicRepos, readCollected, siteRoot, token, writeJson } from './lib/github.mjs';
 
 const WINDOW_DAYS = 31;
 const outPath = path.join(siteRoot, 'src', 'data', 'releases.json');
+const recentPath = path.join(hqRoot, 'data', 'releases', 'recent.json');
 const summariesPath = path.join(privateRoot, 'data', 'releases', 'summaries.json');
-const pendingMode = process.argv.includes('--pending');
 
 async function readSummaries() {
   try {
@@ -77,26 +81,44 @@ function rollUpByDay(releases, summaries) {
   });
 }
 
-async function main() {
-  if (!token) {
-    if (pendingMode) throw new Error('needs GITHUB_TOKEN (or GH_TOKEN)');
-    console.warn('releases: no GITHUB_TOKEN; writing an empty list');
+async function readRecent() {
+  try {
+    return JSON.parse(await readFile(recentPath, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
   }
+}
+
+async function fetchReleases(since) {
+  if (!token) throw new Error('--fetch needs GITHUB_TOKEN (or GH_TOKEN)');
   const { org, repos } = await publicRepos();
+  const releases = await recentReleases(org, repos.filter((r) => r.product), since);
+  await writeJson(recentPath, releases, 1);
+  console.log(`releases: ${releases.length} in ${WINDOW_DAYS} days fetched`);
+}
+
+async function main() {
   const since = new Date(Date.now() - WINDOW_DAYS * 86_400_000).toISOString();
-  const releases = token ? await recentReleases(org, repos.filter((r) => r.product), since) : [];
+  if (process.argv.includes('--fetch')) return fetchReleases(since);
+
+  const recent = await readRecent();
+  const releases = (recent ?? []).filter((r) => r.date >= since);
   const summaries = await readSummaries();
 
-  if (pendingMode) {
+  if (process.argv.includes('--pending')) {
+    if (!recent) throw new Error(`no ${recentPath}; run the Collect workflow`);
     const pending = releases.filter((r) => !summaries[r.key]).map(({ key, repo, tag, date, url }) => ({ key, repo, tag, date, url }));
     console.log(JSON.stringify(pending, null, 1));
     return;
   }
 
+  if (!recent) console.warn('releases: no data/releases/recent.json; writing an empty list');
   const shown = rollUpByDay(releases, summaries);
   const leftOut = releases.filter((r) => summaries[r.key] && !summaries[r.key].include).length;
   const pending = releases.filter((r) => !summaries[r.key]).length;
-  await writeJson(outPath, { generatedAt: new Date().toISOString(), available: Boolean(token), windowDays: WINDOW_DAYS, total: releases.length, leftOut, pending, releases: shown });
+  const generatedAt = (await readCollected()).releases ?? new Date().toISOString();
+  await writeJson(outPath, { generatedAt, available: Boolean(recent), windowDays: WINDOW_DAYS, total: releases.length, leftOut, pending, releases: shown });
   console.log(`releases: ${releases.length} in ${WINDOW_DAYS} days, ${shown.length} shown, ${leftOut} maintenance only, ${pending} not yet summarised`);
 }
 
