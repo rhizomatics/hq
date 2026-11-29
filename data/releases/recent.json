@@ -918,25 +918,5 @@
   "date": "2026-10-30T15:44:06Z",
   "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.16.2",
   "repoUrl": "https://github.com/rhizomatics/supernotify"
- },
- {
-  "key": "supernotify@v2.16.1",
-  "repo": "supernotify",
-  "line": "homeassistant",
-  "tag": "v2.16.1",
-  "name": "v2.16.1",
-  "date": "2026-10-29T18:43:20Z",
-  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.16.1",
-  "repoUrl": "https://github.com/rhizomatics/supernotify"
- },
- {
-  "key": "homeassistant-repl@v0.14.0",
-  "repo": "homeassistant-repl",
-  "line": "homeassistant",
-  "tag": "v0.14.0",
-  "name": "v0.14.0",
-  "date": "2026-10-29T16:38:34Z",
-  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v0.14.0",
-  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
  }
 ]
