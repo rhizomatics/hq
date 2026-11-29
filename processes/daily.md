@@ -19,7 +19,7 @@
 ## Dependabot sweep — `/dependabot-sweep`
 - **Who:** infra-lead
 - **When:** 05:40 UTC
-- **Routine:** `hq: daily infra-lead`
+- **Routine:** `hq: infra-lead - daily`
 - **Output:** `hq-private/reports/dependabot/current.md`
 - **Report:** private by exception; rolling
 - Merges trusted bumps (GitHub-owned, hassfest/HACS and `<org>/hq` shared admin workflows; Astral and
@@ -36,7 +36,7 @@
 ## Security escalation — `/security-escalation`
 - **Who:** infra-lead
 - **When:** 05:40 UTC, after the Dependabot sweep
-- **Routine:** `hq: daily infra-lead`
+- **Routine:** `hq: infra-lead - daily`
 - **Output:** `hq-private/reports/security/current.md`
 - **Report:** private; rolling
 - **Escalates:** issue labelled `security-escalation` in `<org>/hq-private`
@@ -45,7 +45,7 @@
 ## Forum watch — `/forum-watch`
 - **Who:** marketing
 - **When:** 06:40 UTC
-- **Routine:** `hq: daily marketing`
+- **Routine:** `hq: marketing - daily`
 - **Output:** `hq-private/reports/forums/current.md`
 - **Report:** private; rolling
 - Runs daily but only checks sources due by their own cadence (see `reference/*_discussion.md`).
@@ -54,7 +54,7 @@
 ## Release digest — `/release-digest`
 - **Who:** marketing
 - **When:** 06:40 UTC, after forum watch
-- **Routine:** `hq: daily marketing`
+- **Routine:** `hq: marketing - daily`
 - **Output:** summaries in `hq-private/data/releases/summaries.json`, shown on the site's Releases page; the community
   blogs' saved feeds in `hq-private/data/community/feeds.json`, for the Community page
 - **Report:** public (it is the site's Releases page)

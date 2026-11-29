@@ -6,8 +6,8 @@ agent: pm
 
 # Project review
 
-Runs every Friday. The last Friday of the month is the **monthly** review (weekly + refinement);
-every other Friday is the **weekly** review.
+Runs every Monday. The last Monday of the month is the **monthly** review (weekly + refinement);
+every other Monday is the **weekly** review.
 
 Active projects are `projects/active/*.md`, background ones `projects/ongoing/`, stuck ones `projects/blocked/` (with `blocked:` and `blocked_by:` in frontmatter); drafted projects waiting to start are in `projects/ready/`, ideas not yet started in `projects/proposed/`. Project files
 are the maintainer's own documents and vary in shape, from a one-line idea to the fuller template
