@@ -7,8 +7,8 @@ agent: tech-writer
 
 # Quarterly batched docs review
 
-The review window is the 1st–14th of January, April, July and October; this skill is
-scheduled daily then. Each run reviews **one batch**, so results arrive spread over about
+The review window is in `processes/quarterly.md`; this skill is scheduled daily then.
+Each run reviews **one batch**, so results arrive spread over about
 a week instead of all at once.
 
 ## Pick today's batch
@@ -17,7 +17,7 @@ a week instead of all at once.
    user-facing docs (skip the `org` line).
 2. Already reviewed this quarter = files in that folder. Nothing left → write nothing and stop.
 3. Batch size = ceil(remaining products / 5), max 4. Order: products with the most support
-   traffic in the last quarter first (from `hq-private/reports/support-review/`), then the rest alphabetically.
+   traffic since the last review first (from `hq-private/reports/support-review/`), then the rest alphabetically.
 
 ## Review each product
 
@@ -41,7 +41,7 @@ site; the routine's environment isn't set up for it.
 
 One file per product: `hq-private/reports/docs-review/YYYY-Qn/<repo>.md`, with findings in three sections,
 each tagged severity (wrong / missing / polish) and with the concrete fix (the corrected text or
-example). Compare with the same product's file from last quarter if present.
+example). Compare with the same product's file from the last review (the latest earlier `YYYY-Qn` folder) if present.
 
 Fix `wrong` and `missing` findings as a docs PR in the product repo where an agent can, linking
 this report. File an hq issue (labels `docs` + area, one per product) only for findings that need

@@ -74,7 +74,7 @@ a `@pair` task gets the PR the agent built. See "Issues and PRs" in `AGENTS.md`.
 
 Rules for agents working a project: work the first unblocked task you're allowed to; never cross a
 `@pair` gate without recorded approval in **Decisions**; add a **Log** entry each session; if
-blocked, say on what (in frontmatter `status` if the file has it, otherwise in the Log).
+blocked, say on what (in `blocked:` if it's in `projects/blocked/`, otherwise in the Log).
 
 ## Labels
 

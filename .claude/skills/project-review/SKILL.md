@@ -57,6 +57,12 @@ Make sure no handoff (**For other roles** in a report, see "Handoffs" in `team.m
    `<!-- hq:handoff <report path> <persona> -->`. Search open and closed issues for that marker
    first and don't file twice. Items that are pm's own are worked here, not filed.
 
+## Weekly: RFCs
+
+Read the RFCs in each product's repos (`docs/developer/design/rfcs/`; the site's RFCs page lists the open ones)
+against `policies/design.md` ("RFC Process") and what this process's entry in `processes/weekly.md` says to check and
+flag. Findings are flags in the report; PRs and issues as for a project.
+
 ## Weekly, per blocked project
 
 - Has the block cleared? Check what `blocked_by:` names: the project it waits on is done, the issue closed,
@@ -68,7 +74,8 @@ Make sure no handoff (**For other roles** in a report, see "Handoffs" in `team.m
 ## Weekly, per active project
 
 - What moved this week: ticked tasks, Log entries, related commits/issues/PRs in the product repos
-  (`gh search issues/prs --owner <org> --updated >=<date>`), relevant process reports
+  (`gh api 'repos/<org>/<repo>/issues?state=all&since=<date>'` per repo, which lists PRs too; `gh search` doesn't work
+  in cloud routines), relevant process reports
   (e.g. an alignment proposal that belongs to a project).
 - Status check: is its folder still true? Blocked, and on whom (propose `projects/blocked/` with the reason)?
 - Challenge progress: is it stalled (`projects/README.md`)?

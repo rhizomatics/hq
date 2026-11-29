@@ -5,7 +5,7 @@ The platform review adds to this list and the alignment review spreads the fixes
 repo has caught up.
 
 - Support the HA change to the new Contributors site by updating URLs that point to the old developer or data sites
-- HACS moving into Home Assistant as Marketplace (project: `projects/ha_marketplace.md`)
+- HACS moving into Home Assistant as Marketplace (project: `projects/done/ha_marketplace.md`)
   - https://github.com/home-assistant/home-assistant.io/blob/7896394058b9b9576692cf990cbb36dcfbef1c8a/source/_integrations/marketplace.markdown
 - `homeassistant-stubs` is deprecated, since HA now ships its own types (still used by supernotify, autoarm and
   remote_logger in November 2026)
