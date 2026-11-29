@@ -147,6 +147,20 @@ automation without an agent.
 Not optional, whatever the set-up: the publish step refuses anything that looks private (`sync-content.mjs`),
 security alerts are never published, and an entirely public set-up doesn't collect traffic referrers or alerts.
 
+### A small private repo
+
+The private repo holds only what has a privacy or security reason to be private, and an HQ should need as little of it
+as possible (decided 2026-11-29). Today's is the default home for reports, data and scripts; it becomes the exception.
+
+- **Reports:** in `hq` unless the report holds something that must not be published. A process whose reports are
+  public has no reason to write to the private repo.
+- **Data:** public data in `hq`, beside `data/stats/` and `data/releases/`: the release summaries and saved blog
+  feeds are already published on the site. Alerts and traffic referrers stay private.
+- **An individual developer's environment** (machines, test set-ups, cloud accounts, local sandbox settings) isn't
+  HQ's at all: it belongs with that developer, outside either repo.
+- **Scripts:** none of them are private in themselves; where they live is an open decision below.
+- **Issues:** the to-do list is still the strongest reason for a private repo, since it links to private detail.
+
 ### Brand kit
 
 The product carries the structure, not Rhizomatics' images: one master logo per product feeding docs sites,
@@ -204,6 +218,15 @@ a separate domain only once there are outside users.
 - [ ] @pair Brand kit structure in core; Rhizomatics images move to wherever its products keep them
 - [ ] @pair Per-agent adapters generated from personas and skills; try one non-Claude engine end to end
 
+- [ ] @agent Inventory `hq-private` file by file: private for a reason (and which), move to `hq`, the developer's own, or
+      delete; the [seed inventory](../../reference/hq_seed_inventory.md) is the starting point. One hq issue with the list
+- [ ] @agent Move what's public to `hq`: release summaries, blog feeds, the reports processes declare public, and the
+      skills, `AGENTS.md` rules and routines that name the old paths
+- [ ] @human Move the individual developer's environment details out of `hq-private` (agree where in the inventory issue)
+- [ ] @agent `AGENTS.md`, `processes/README.md`: reports go to `hq` by default, `hq-private` by exception with the reason in the
+      process's **Report:** line; `check-hq` checks it
+- [ ] @pair Decide where scripts live (Open decisions), then move them
+
 ### Phase 3: the seed
 
 Its own project from 2026-11-23: [HQ Seed](hq-seed.md) builds `<org>/hq-seed`, the repo an HQ is seeded from and
@@ -250,9 +273,20 @@ Decided:
 - 2026-11-23 — HQ Stats has known outside users, so the project moves on to the seed, as its own project
   [HQ Seed](hq-seed.md) (Phase 3 here, and the core/pack split from Phase 2).
 
+- 2026-11-29 — `hq-private` shrinks to what has a privacy or security reason to be there: reports go there only by
+  exception, and an individual developer's environment isn't kept there at all ([A small private repo](#a-small-private-repo)).
+
 Open:
 
-_None._
+- **Where HQ's scripts live** (raised by the maintainer, 2026-11-29), for the collectors, checks, audits and site builders now in
+  `hq/site/scripts/` and `hq-private/scripts/`:
+  - *In `hq-seed`*: each HQ forks them and an agent brings updates across (a soft update, like everything else in the seed).
+    Easy to change locally; every instance carries its own copy, and fixes arrive at the pace of its seed review.
+  - *In an `hq-ops` package* (Python or Node): instances pin a version and Dependabot updates it, as with
+    `@rhizomatics/hq-stats`. One copy of each fix and proper tests; local changes need an option or a contribution, and
+    it's another release to run. This would revisit the 2026-11-23 choice of no package for the seed.
+  - If a package, the language: most scripts are Node and read config through `@rhizomatics/hq-stats`; the private
+    collectors are stdlib Python with nothing to install.
 
 ## Log
 
@@ -337,3 +371,4 @@ _None._
   platform packs; `AGENTS.md` only, no per-agent adapters (Claude Code 2.1.277 or later reads it); `team/` with a
   maintainer role; a fortnightly seed review takes updates.
 - 2026-11-27 — project-review: gh-aw trial already closed 11-23, so no 12-03 decision is pending. Phase 2 (community, brand kit, adapters) is parked behind [HQ Seed](hq-seed.md), whose repo hq-seed was created 11-25. Still to fix before 2026-12-10: rename the monthly ecosystem-review routine.
+- 2026-11-29 — Maintainer: shrink `hq-private` as far as possible, reports there only by exception, no individual developer's environment in it; whether scripts belong in the seed or an `hq-ops` package is to be decided. Design section, tasks and the open decision added. The routine rename due before 2026-12-10 is done: routines are named `hq: <role> - <period>`, and the platform review is in `hq: architect - monthly` on the 10th.

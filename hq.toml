@@ -109,6 +109,10 @@ sources = [
   "architecture", "platform", "reputation", "roadmap", "project", "adoption", "prs",
 ]
 
+# Claude routines (processes/README.md): repos attached to them besides the products' own, checked by the process audit.
+[routines]
+extra_repos = ["jeyrb/hass_mikrotik_sms"]   # may be adopted into the org; waiting on a MikroTik router to test with
+
 [[security_watch]]
 ecosystem = "npm"
 package = "signalk-server"

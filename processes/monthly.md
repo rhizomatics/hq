@@ -45,7 +45,7 @@
 - **Report:** none
 - Policies, processes, skills and personas agree, and each rule is in the right place ([Skills policy](../policies/skills.md)); content moves out of skills into policies and processes a few skills at a time.
 - Every process has a GitHub workflow or a Claude routine, and every workflow and routine has a process: none missing, disabled, duplicated or orphaned.
-- Routines match the docs: name, schedule, persona, skills, model, environment, files named in the prompt, and attached repos exactly those of the non-archived products in `products.toml`.
+- Routines match the docs: name, schedule, persona, skills, model, environment, files named in the prompt, and attached repos exactly those of the non-archived products in `products.toml`, give or take `[routines].extra_repos` in `hq.toml`.
 
 ## 24th — Reputation review — `/reputation-review`
 - **Who:** marketing

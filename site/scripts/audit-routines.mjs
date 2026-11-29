@@ -13,7 +13,7 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { ORG, REPOS } from '../src/lib/hq-config.mjs';
+import { CONFIG, ORG, REPOS } from '../src/lib/hq-config.mjs';
 import { processes, routineName } from './lib/hq-docs.mjs';
 import { hqRoot, privateRoot } from './lib/github.mjs';
 
@@ -53,6 +53,9 @@ function expectedCron(e) {
   return range && months.every(Boolean) ? `${at} ${range[2] ? `${range[1]}-${range[2]}` : range[1]} ${months.join()} *` : null;
 }
 
+// Repos that may be attached though no product's (hq.toml [routines]).
+const allowedRepos = CONFIG.settings.routines?.extra_repos ?? [];
+
 const promptOf = (r) => r.derived_state?.prompt ?? '';
 const skillsOf = (r) => [...new Set([...promptOf(r).matchAll(/\.claude\/skills\/([\w-]+)\/SKILL\.md/g)].map((m) => m[1]))];
 const reposOf = (r) => (r.job_config?.ccr?.session_context?.sources ?? []).map((s) => s.git_repository?.url.replace(/\.git$/, '').replace(/^https:\/\/github\.com\//, '')).filter(Boolean);
@@ -90,7 +93,7 @@ function checkRoutine(r, entries, expectedRepos, environment) {
 
   const repos = reposOf(r);
   const missing = expectedRepos.filter((x) => !repos.includes(x));
-  const extra = repos.filter((x) => !expectedRepos.includes(x));
+  const extra = repos.filter((x) => !expectedRepos.includes(x) && !allowedRepos.includes(x));
   if (missing.length) out.push(`repos not attached: ${missing.join(', ')}`);
   if (extra.length) out.push(`repos attached that aren't a current product's: ${extra.join(', ')}`);
 
