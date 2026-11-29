@@ -8,8 +8,9 @@ agent: infra-lead
 # Daily Dependabot sweep
 
 The maintainer has given this process standing approval to merge and close the Dependabot PRs
-described below (see "Issues and PRs" in `AGENTS.md`). Anything outside these rules is left open
-for the weekly `/pr-report`. Silence is the expected outcome.
+described in `policies/dependabot_merges.md` (see "Issues and PRs" in `AGENTS.md`). Read it first, and leave
+anything outside it open for the weekly `/pr-report`. Never merge a major version bump, trusted or not. Silence is the
+expected outcome.
 
 ## Gather, per repo in `products.toml`
 
@@ -22,46 +23,18 @@ for the weekly `/pr-report`. Silence is the expected outcome.
 
 ## Classify each dependency in the PR
 
-**Trusted** (merge):
-- GitHub-owned actions: `actions/*`.
-- Home Assistant validation actions: `home-assistant/actions/hassfest`, `hacs/action`.
-- Shared admin workflows from `<org>/hq` (`uses: <org>/hq/.github/workflows/reusable-...`); before
-  2026-11-15 they came from `<org>/.github`, so bumps of either are trusted.
-- Astral: `uv`, `uv_build`, `ruff`, `ty` and `astral-sh/*` actions.
-- oxc: `oxlint`, `oxfmt`, `oxlint-tsgolint`.
+As trusted, inherited, raising a support floor or other, by `policies/dependabot_merges.md`. WebFetch the github.com
+pages of the files it names for what Home Assistant and the test harness pin.
 
-**Inherited** (close without merging), only in repos whose product's platform in `products.toml` (usually from its line) is that platform:
-- `homeassistant`: `homeassistant`, `pytest-homeassistant-custom-component`, and any package Home
-  Assistant or the test harness pins: `homeassistant/package_constraints.txt` and `pyproject.toml`
-  `dependencies` in `home-assistant/core` at the latest release, and `requirements_test.txt` in
-  `MatthewFlamm/pytest-homeassistant-custom-component` (WebFetch the github.com pages). Examples:
-  `zeroconf`, `aiohttp`, `pytest`.
-- `signalk`: `signalk-server`, `@signalk/*`, and anything in the plugin's `peerDependencies`.
-
-**Raises a support floor** (close without merging, whatever the dependency): the PR raises
-`requires-python`, a `homeassistant` minimum (in `pyproject.toml`, `hacs.json` or `manifest.json`),
-or, in a package published to PyPI or npm, the lower bound of a runtime dependency. Floors are set
-deliberately (see "Dependency floors" in `policies/project_standards.md`). Comment why, and check
-the repo's `dependabot.yml` has `versioning-strategy: increase-if-necessary`; if not, add it in the
-same `dependabot.yml` PR as any `ignore` entries.
-
-**Other**: everything else. If any dependency in a PR is Other, or a PR mixes trusted and
-inherited, leave it open for `/pr-report`.
+For one that raises a support floor, comment why, and check the repo's `dependabot.yml` has
+`versioning-strategy: increase-if-necessary`; if not, add it in the same `dependabot.yml` PR as any `ignore` entries.
 
 ## Act
 
-**Merge** a PR when every dependency in it is trusted and:
-- it changes only dependency files (`.github/workflows/*`, `pyproject.toml`, `uv.lock`,
-  `package.json`, `package-lock.json`, `.pre-commit-config.yaml`, `requirements*.txt`);
-- every check run and status on the head commit has completed as success, skipped or neutral,
-  and there is at least one (still pending → leave for tomorrow);
-- no dependency in it is a major version bump (`1.x` → `2.x`, `v4` → `v5`, or for `0.x`
-  versions a minor bump such as `0.16` → `0.17`, which semver treats as breaking).
+**Merge** a PR when it meets every condition under "Merging" in `policies/dependabot_merges.md`
+(a check still pending → leave for tomorrow).
 
-**Never merge major version bumps**, trusted or not. They can break things CI doesn't exercise
-(workflows that only run on release or tag), and in a published library raising a dependency's
-lower bound to a new major (e.g. `polars` 1 → 2) breaks people who import it. Leave majors open
-and file an hq issue (labels `prs` + area) per dependency, e.g. `homeassistant: decide on pytest 9
+Leave majors open and file an hq issue (labels `prs` + area) per dependency, e.g. `homeassistant: decide on pytest 9
 bumps (3 repos)`, listing its PRs with a one-line summary of the breaking changes from the release
 notes, so the maintainer can decide. If one is already open for that dependency, add the new PRs and
 post a flagged comment.

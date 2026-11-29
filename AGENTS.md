@@ -48,7 +48,7 @@ HQ is those two repos:
   projects and the repo registry. Anything here is published; never put security findings,
   alert details, traffic referrers, support triage notes or personal infrastructure in it.
 - **`hq-private`** (`../hq-private`, private): everything updated frequently or sensitive — reports,
-  data snapshots, the stats collection scripts and workflow, private reference notes, and the
+  private data snapshots and the script and workflow that collect them, private reference notes, and the
   **issues** that are the maintainer's to-do list. "hq issue" always means an issue in `<org>/hq-private`.
 
 ## Layout
@@ -132,7 +132,7 @@ HQ is those two repos:
 ## Data you can't fetch live
 
 Some data needs credentials or APIs that scheduled runs don't have. A daily GitHub Actions job
-(`hq-private/scripts/collect_github.py`, 05:00 UTC) snapshots it to `hq-private/data/github/YYYY-MM-DD.json`:
+(`hq-private/scripts/collect_github.py`) snapshots it to `hq-private/data/github/YYYY-MM-DD.json`:
 security alerts, traffic referrers and paths, the org's repo list, discussions with their last commenter.
 Read the latest snapshot and say which date you used. Download stats are in `hq/data/stats/`.
 If something you need is unavailable, say so in the report rather than guessing.
@@ -153,4 +153,4 @@ If something you need is unavailable, say so in the report rather than guessing.
 
 **Waiting threads and PRs** (an unanswered support thread, a forum post worth replying to, a PR needing a decision) each get their own issue, per the rule above: `<area>: reply to <repo>#123 (<what they need>)`, `<area>: decide on <repo>#45 <feature>`. Close it, saying how, once the thread is answered or the PR merged or closed. A PR whose only step is review and merge doesn't need one: the PR is the to-do.
 
-**Never, without approval in the hq issue:** comment on, label or close items in product repos, post to forums, change GitHub/cloud/DNS settings or secrets, merge. Once the maintainer approves in the issue, an agent may carry it out and close the issue. Standing exception: `/dependabot-sweep` may merge, close, rebase and comment on Dependabot PRs within the rules in its skill.
+**Never, without approval in the hq issue:** comment on, label or close items in product repos, post to forums, change GitHub/cloud/DNS settings or secrets, merge. Once the maintainer approves in the issue, an agent may carry it out and close the issue. Standing exception: `/dependabot-sweep` may merge, close, rebase and comment on Dependabot PRs within `policies/dependabot_merges.md`.

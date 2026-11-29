@@ -37,6 +37,7 @@
 - **Output:** `hq-private/reports/github/YYYY-MM.md`
 - **Report:** private by exception; snapshot
 - Workflow consistency per app type, settings drift, new GitHub features, root causes of recurring build failures.
+- Release and build policies: release notes, immutable releases, container rescans, the HQ badge.
 
 ## 18th — Process audit — `/process-audit`
 - **Who:** auditor
@@ -62,4 +63,4 @@
 - **Routine:** `hq: pm - weekly`
 - **Output:** `hq-private/reports/projects/current.md`
 - **Report:** public; rolling
-- The weekly review plus refining each project: goal, scope, shape, whether it's still worth doing and ensuring its categorized correctly, so all proposed projects in their right directory and all in progress in main directory.
+- The weekly review plus refining each project: goal, scope, shape, whether it's still worth doing and ensuring it's in the folder for its status (`projects/README.md`).

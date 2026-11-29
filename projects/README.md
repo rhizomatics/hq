@@ -74,7 +74,7 @@ a `@pair` task gets the PR the agent built. See "Issues and PRs" in `AGENTS.md`.
 
 Rules for agents working a project: work the first unblocked task you're allowed to; never cross a
 `@pair` gate without recorded approval in **Decisions**; add a **Log** entry each session; if
-blocked, say on what (in frontmatter `status` if the file has it, otherwise in the Log).
+blocked, say on what (in `blocked:` if it's in `projects/blocked/`, otherwise in the Log).
 
 ## Labels
 
@@ -84,3 +84,20 @@ owning project carries its own name, so nobody repeats those. Each project page 
 [Labels](https://hq.rhizomatics.org.uk/projects/labels/) on the site lists every label with its projects; the
 labels are on the pages, so the site search finds them. Use a label for a theme that cuts across product lines
 and programmes (`security`, `docs`, `ci`); don't make one per project.
+
+## Reviews
+
+The weekly and monthly project review (`processes/weekly.md`, `processes/monthly.md`) keeps these files honest. Project
+files are the maintainer's own documents and vary in shape: respect their wording; suggest structure rather than
+imposing it. Factual updates are made directly; goal, scope and priority changes are proposals, and moves between folders
+are the maintainer's call.
+
+- **Stalled:** an active project with no dated Log entry or commit in 3+ weeks (the site's **Last
+  work**) is stalled. Say what would get it moving, or propose `ongoing/` (it's really background work),
+  `blocked/` or `shelved/`. Ongoing projects aren't expected to move weekly: check them monthly, for whether
+  they're still worth carrying.
+- **Blocked for more than 6 weeks** (the site shows **Blocked since**): challenge it. Is there a way round the block,
+  a smaller part that can go ahead, or is it better shelved?
+- **Really a policy?** A standing rule with no end state (a preferred library, a docs toolchain,
+  "all HA components have no YAML") belongs in `policies/` (see `policies/README.md`), with any big
+  catch-up work kept as a project.

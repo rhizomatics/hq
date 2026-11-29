@@ -30,7 +30,8 @@
 - **Report:** private by exception; rolling
 - Merges trusted bumps (GitHub-owned, hassfest/HACS and `<org>/hq` shared admin workflows; Astral and
   oxc tooling) once CI is green, never major versions; closes bumps of dependencies inherited from Home Assistant or
-  SignalK. Standing approval from the maintainer; everything else waits for the PR report.
+  SignalK. Standing approval from the maintainer, within [Dependabot merges](../policies/dependabot_merges.md); everything
+  else waits for the PR report.
 
 ## Support sweep — `/support-sweep`
 - **Who:** pm
@@ -46,7 +47,8 @@
 - **Output:** `hq-private/reports/security/current.md`
 - **Report:** private; rolling
 - **Escalates:** issue labelled `security-escalation` in `<org>/hq-private`
-- Excludes purely transitive vulnerabilities from Home Assistant / SignalK.
+- What is escalated, and what is the platform's to fix: [Security escalation](../policies/security_escalation.md). Excludes purely
+  transitive vulnerabilities from Home Assistant / SignalK.
 
 ## Forum watch — `/forum-watch`
 - **Who:** marketing

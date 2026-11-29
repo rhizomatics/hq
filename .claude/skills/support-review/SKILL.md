@@ -12,7 +12,9 @@ The daily sweep answers people; this review stops the same questions recurring.
 ## Gather (last calendar month)
 
 - Issues and discussions opened or active in the month for each repo in `products.toml`
-  (`gh issue list --state all --search "updated:>=YYYY-MM-01"`, discussions via GraphQL).
+  (`gh api 'repos/<org>/<repo>/issues?state=all&since=YYYY-MM-01T00:00:00Z&per_page=100' --paginate`, skipping items
+  with `pull_request`; in a cloud routine discussions come from the month's `hq-private/data/github/` snapshots, as
+  GraphQL doesn't work there).
 - The month's daily reports: the history of `hq-private/reports/support-sweep/current.md` and
   `hq-private/reports/forums/current.md` (`git log -p --since=<a month ago>`), plus any dated files from the month.
 - Time-to-first-response and time-to-close per repo, from the issue timelines.
