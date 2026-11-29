@@ -66,9 +66,16 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
 ## Handoffs
 
 Findings that belong to another persona go into the report under **For other roles**, naming
-the persona; that persona picks them up on its next run (by reading the latest reports). pm's weekly
-project review files an hq issue for any handoff left waiting because its persona won't run again
-soon, or that keeps being carried forward.
+the persona; that persona picks them up on its next run (by reading the latest reports). Some personas run rarely
+(tech-writer's only process is quarterly), so pm's weekly project review files an hq issue for a handoff that:
+
+- is not picked up, is more than 7 days old, and whose persona has no scheduled run (per **Who:** and **When:** in
+  `processes/`) in the next 14 days; or
+- is carried forward as "still open" in two or more reports, regardless of the persona's schedule.
+
+An item is **picked up** when a later report (or a later version of the same `current.md`) by the named persona lists it
+under its handoffs picked up, or the fix is evident (the file, setting or snapshot now shows it done). An item marked
+resolved in the report itself is done.
 
 | From | Finding | To |
 |---|---|---|
