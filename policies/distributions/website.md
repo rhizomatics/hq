@@ -3,7 +3,7 @@ group: distribution
 summary: "Websites and product docs on GitHub Pages, with build and deploy permissions split."
 ---
 
-# Distribution - website
+# Website
 
 Websites and product documentation will be delivered via Github Pages.
 

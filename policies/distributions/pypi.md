@@ -3,7 +3,7 @@ group: distribution
 summary: "Python packages on PyPI by trusted publishing; pre-releases go to TestPyPI."
 ---
 
-# Distribution - PyPI
+# PyPI
 
 Python packages will be distributed via PyPI using [PyPI Organizations](https://pypi.org/organizations/) for the group. Pre-production packages will be published to TestPyPi
 

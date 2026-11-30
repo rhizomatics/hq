@@ -3,7 +3,7 @@ group: distribution
 summary: "Node packages in the org's npm namespace, staged by CI and approved by hand on npmjs.com."
 ---
 
-# Distribution - npm
+# npm
 
 Node packages will be distributed using the organizations `npmjs` account and namespaced using the group name.
 

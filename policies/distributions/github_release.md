@@ -3,7 +3,7 @@ group: distribution
 summary: "Files attached to an immutable GitHub release, and the Marketplace distributions built on it."
 ---
 
-# Distribution - Github Release
+# Github Release
 
 This describes releases where an artefact, typically a `zip` or `tar.gz` is distributed by attachment to a Github release. Like all releases these will always be immutable.
 
