@@ -160,8 +160,6 @@ Secrets are done when:
   `MISE_ENV`, so dev/test needs no extra setup
 - [ ] @pair Non-secret per-environment settings (hosts, ports, URLs) in mise env files instead of
   the secret files
-- [ ] @pair Add an `aws-sm` provider behind the same profile names once the dev environments of
-  [environment separation](env-separation.md) exist; replaces agent-diagnostics' Secrets Manager task
 - [ ] @agent Add "environments through mise" to `policies/project_standards.md` once it works in
   two repos
 
