@@ -71,7 +71,7 @@ Assistant parts move to their modules (its "Claude Code settings" section is age
 
 ### Instance (stays in hq)
 
-`projects/` (all but the README), `CHANGELOG.md`, `README.md`, `LICENSE` (the seed gets its own), `brand/`, `branding/`,
+`projects/` (all but the README), `CHANGELOG.md`, `README.md`, `LICENSE` (the seed gets its own), `brand/` (empty in the seed),
 `data/`, the admin callers in `.github/workflows/admin-*.yml`, `scorecard.yml`, and in `reference/`:
 `cloud-access-probe.md`, `project_tooling.md`, `github_actions.md`. `reference/skill_providers.md` is evidence about
 the product, so it moves to `hq-seed`'s own docs rather than into what's seeded.

@@ -146,7 +146,7 @@ the seed review, the same path as everyone else's. Changes only Rhizomatics need
 | --- | --- | --- |
 | `AGENTS.md`, `team/` (with the maintainer role), `processes/`, `projects/README.md`, core `policies/` | `hq` | names roles, never the org; platform names out |
 | Core skills (`skills/`) | `hq` (`.claude/skills`) | neutral frontmatter, module markers |
-| `hq.toml` and `products.toml` skeleton, `check-hq`, site with HQ Stats | `hq` | the site's home page and branding become placeholders |
+| `hq.toml` and `products.toml` skeleton, `check-hq`, site with HQ Stats | `hq` | the site's home page becomes a placeholder; its brand is the owner's `brand/`, or HQ's |
 | Shared admin workflows (`admin/`, `reusable-*.yml`) | `hq` | callers point at the instance's own `hq`, not Rhizomatics' |
 | `modules/<name>/` | `hq` | policies, skills and sections, reference, templates; per-file sorting in the [inventory](../../reference/hq_seed_inventory.md) |
 | Private skeleton: `private/` | `hq-private` | optional; omitted for an all-public HQ |
@@ -186,6 +186,8 @@ The design principles should fold in the orginal design as amended since initiat
 - [ ] @pair Private-repo skeleton, optional at seed time
 - [ ] @pair `/hq-init`: picks modules from the org's repos (owner confirms), builds them in, drafts `hq.toml` and `products.toml`,
       writes `hq.lock`
+- [ ] @pair Brand set-up at seed time: `brand/` is empty in the seed, and an agent skill (its own, or a step of `/hq-init`) helps the
+      owner fill it to [branding](../../policies/branding.md), or leaves it to default to HQ's
 - [ ] @pair Seed review: fortnightly process and skill, in the core; PRs for likely fits, issues for the rest,
       draft PRs upstream
 - [ ] @pair Scheduling docs: the options per agent and runner, with the GitHub Actions cron note
@@ -261,3 +263,5 @@ _None._
   `products.toml`, `community.toml` in place of `repos.toml`); `module.toml` relevance now reads `platform` from
   `products.toml`. First content, the config skeleton, in hq-seed#1.
 - 2026-11-26: took over HQ Improvements' last item (its projects becoming the seed's roadmap and RFCs), as a Phase 3 task.
+- 2026-11-30: maintainer: a new HQ has an empty `brand/` and an agent skill to fill it with the owner's brand, or defaults to HQ's, so
+  there's always a brand. Added as a Phase 2 task.

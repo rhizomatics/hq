@@ -9,6 +9,8 @@ Home Assistant custom components will be exemplary citizens of the community.
 
 Components will be regularly checked against the [Quality Scale](https://www.home-assistant.io/docs/quality_scale/), and the results checked in. They will aspire towards the highest level, 'Platinum', with 'Silver' as the minimum for all `v1.0.0` products. The potential will be kept open for possible migration from Marketplace to Core.
 
+Branding and image use will follow [Integration brands and images](https://contributors.home-assistant.io/core/integrations/brands/) guidance.
+
 This extends to documentation standards.
 
 ## No YAML configuration

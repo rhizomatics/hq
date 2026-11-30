@@ -11,7 +11,9 @@ import path from 'node:path';
 const NAMES = ['icon', 'logo', 'dark_icon', 'dark_logo'];
 const FILE = new RegExp(`^(${NAMES.join('|')})(@2x)?\\.png$`);
 
-const filesIn = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => !f.startsWith('.')) : []);
+// Files only: subfolders (such as masters/) are the owner's to arrange.
+const filesIn = (dir) =>
+  existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !e.name.startsWith('.')).map((e) => e.name) : [];
 
 // Paths of the images the site uses: header icons, home page logos and favicons for light and dark, and the
 // home-screen icon, which can't switch and is shown on black where transparent, so uses the dark if there is one. `corporate` is false when they're HQ's own.

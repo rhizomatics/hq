@@ -11,6 +11,7 @@ summary: Review and imoprove product branding
 - The SAP utility has been used to generate stripes across the logo per product. Retire all of these in favour of custom logos.
 - Social previews aren't consistently provided or presented.
   - Assumption made that they are all at product level rather than page/module
+- Branding not fully aligned with https://contributors.home-assistant.io/core/integrations/brands/ - including transparency and logo vs icon
 
 
 ## Goals
