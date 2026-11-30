@@ -94,6 +94,7 @@ artefacts.npm = "@rhizomatics/signalk-bluetti-plugin"
 [signalk-delta-squelch-plugin]
 line = "signalk"
 artefacts.npm = "@rhizomatics/signalk-delta-squelch-plugin"
+artefacts.website = { goatcounter = "signalk-delta-squelch" }
 
 [signalk-ble-sensors-plugin]
 line = "signalk"
