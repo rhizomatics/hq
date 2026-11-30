@@ -29,6 +29,8 @@
 #                  (`mise run check-hq` checks). hq-stats counts the ones it knows by the same name.
 #   label:         its name on the site (the Product Catalogue)
 #   note:          what it is
+#   group:         the org's organisation or scope on a registry with names of its own (PyPI, npm)
+#                  How each is published: policies/distributions/<id>.md
 # [labels]:        hq issue labels; an issue gets one source and one area (the areas are the line slugs)
 #
 # security_watch: platform packages our users run but we don't patch, so Dependabot's alerts don't
@@ -99,8 +101,8 @@ builds_on = ["node"]
 [platforms.esp32]
 
 [distributions]
-pypi = { label = "PyPI", note = "a package on PyPI", namespace="rhizomatics" }
-npm = { label = "npm", note = "a package on npm (SignalK plugins reach the SignalK app store this way)", namespace="rhizomatics" }
+pypi = { label = "PyPI", note = "a package on PyPI", group = "rhizomatics" }
+npm = { label = "npm", note = "a package on npm (SignalK plugins reach the SignalK app store this way)", group = "rhizomatics" }
 ghcr = { label = "Container image", note = "a container image on ghcr.io/<org>/" }
 github_release = { label = "GitHub release", note = "a release asset on GitHub, downloaded directly" }
 homeassistant_marketplace_integration = { label = "Marketplace integration", note = "a Home Assistant integration installed through the Home Assistant Marketplace (HACS): its release zip and domain" }

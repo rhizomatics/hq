@@ -1,3 +1,8 @@
+---
+group: distribution
+summary: "Container images on GHCR: tag-driven, multi-arch, signed and attested; a version tag is pushed once, rebuilds are revisions."
+---
+
 # Distribution - GHCR
 
 OCI containers will be used for all Docker, Podman etc targeted packages, distributed via the Github Container Registry (GHCR).

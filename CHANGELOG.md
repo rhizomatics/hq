@@ -22,6 +22,8 @@ title: What's New
 - The release digest lists new releases from a file Collect commits, so it needs no GitHub token.
 - The Deployments page's data reads each repo's recent runs in one or a few calls rather than one per workflow:
   about half the API calls, same result.
+- Policies: one per distribution in `policies/distributions/`, split from Release workflows, listed under Distribution
+  on the site. `check-hq` checks each is named for an entry in `[distributions]`, which can have a `group`.
 - Products: a catalogue at `/products/` and a page per product. Projects: `ongoing`, `blocked` and `ready`
   statuses, dates per status, done and shelved folded away. Community projects can be recommended rather than
   built on.

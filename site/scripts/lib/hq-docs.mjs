@@ -37,6 +37,7 @@ export const COLLAPSED_GROUPS = ['done', 'shelved'];
 // Policy groups (`group:` in each policy's frontmatter), in the order the list shows them.
 export const POLICY_GROUPS = [
   ['general', 'General'],
+  ['distribution', 'Distribution'],
   ['python', 'Python'],
   ['signalk', 'SignalK'],
   ['hq', 'HQ'],
@@ -260,9 +261,11 @@ function projectTables(list, fromDir, org) {
 export async function policies(hqRoot) {
   const dir = path.join(hqRoot, 'policies');
   const out = [];
-  for (const f of (await readdir(dir)).filter((n) => n.endsWith('.md') && n !== 'README.md')) {
+  // Including policies/distributions/: a policy in a subfolder is listed under its `group:` like any other.
+  const files = (await readdir(dir, { recursive: true })).map((n) => n.split(path.sep).join('/'));
+  for (const f of files.filter((n) => n.endsWith('.md') && path.posix.basename(n) !== 'README.md')) {
     const { fields, body } = frontmatter(await readFile(path.join(dir, f), 'utf8'));
-    const title = fields.title || body.match(/^#\s+(.+)$/m)?.[1]?.trim() || f.replace(/\.md$/, '');
+    const title = fields.title || body.match(/^#\s+(.+)$/m)?.[1]?.trim() || path.posix.basename(f, '.md');
     out.push({ rel: `policies/${f}`, title, group: fields.group || null, summary: fields.summary || null });
   }
   return out.sort((a, b) => a.title.localeCompare(b.title));
@@ -508,6 +511,12 @@ export async function checkHq(hqRoot) {
   const platformIds = new Set(Object.keys(settings.platforms ?? {}));
   const distributions = new Set(Object.keys(settings.distributions ?? {}));
   const productIds = new Set(cfg.products.map((p) => p.id));
+
+  // Each distribution policy is named for its distribution (policies/distributions/README.md).
+  for (const p of await policies(hqRoot)) {
+    const id = p.rel.match(/^policies\/distributions\/(.+)\.md$/)?.[1];
+    if (id && !distributions.has(id)) problems.push(`${p.rel}: "${id}" isn't in hq.toml [distributions]`);
+  }
 
   // Platforms named anywhere are in [platforms], and so is what each builds on.
   for (const l of cfg.lines) {

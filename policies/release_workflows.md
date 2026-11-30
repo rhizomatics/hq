@@ -1,15 +1,14 @@
 ---
 group: general
-summary: "Workflow patterns for immutable releases to HA Marketplace, PyPI, OCI and npm: tag-driven, hash-pinned, least privilege, zizmor-clean."
+summary: "Workflow patterns shared by every immutable release: tag-driven, hash-pinned, least privilege, zizmor-clean."
 ---
-
 
 # Release workflows
 
 How the rules in [Build](./build.md) and [Release](./release.md) are applied in GitHub Actions, so every repo
-releases the same way and passes `zizmor` (`admin-zizmor.yml`) without findings. Four kinds of artefact:
-Home Assistant Marketplace (HACS) zips, PyPI packages, OCI images on GHCR and npm packages. A repo that
-releases more than one kind follows each pattern. Decided in hq-private#136 (2026-11), after zizmor's first findings.
+releases the same way and passes `zizmor` (`admin-zizmor.yml`) without findings. What's
+particular to one kind of artefact is in its [distribution policy](distributions/); a repo that releases more
+than one kind follows each. Decided in hq-private#136 (2026-11), after zizmor's first findings.
 
 ## Releasing
 
@@ -52,7 +51,7 @@ runs the tests again for its figures.
 
 ## The release skeleton
 
-Every release workflow has these jobs, in this order:
+Every release workflow has these jobs, in the order below, and workflows incorporate the distribution ID used by HQ:
 
 ```yaml
 on:
@@ -84,10 +83,12 @@ jobs:
 tag. CI is called rather than its result looked up, because the tag is usually pushed while main's own run is
 still going.
 
-Trusted publishers (PyPI, npm) name the workflow file and environment that may publish. Changing either is
-a registry setting only the maintainer can change, so existing file names stay as they are even where they
-don't match the `release-xxxx` naming in Build.
+Distributions such as PyPI, npm may name the workflow file and environment that may publish. Changing either is a registry setting only the maintainer can change, so existing file names stay as they are even where they don't match the `release-xxxx` naming in Build.
+
+ Scorecard is the shared `scorecard.yml` (also in
+`workflows-optional`), as its results can only be published from a workflow in the repo itself.
 
 ## Distributions
 
-See [distribution policies](distributions/) for specific distributions, such as PyPI or HA Marketplace.
+The `build` and `publish` jobs for each kind of artefact, such as PyPI or the Home Assistant Marketplace, are in its
+[distribution policy](distributions/).

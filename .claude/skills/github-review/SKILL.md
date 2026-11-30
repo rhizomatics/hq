@@ -20,7 +20,9 @@ renovate/dependabot PRs whose CI fails for the same reason.
 
 A product's artefacts in `products.toml` give its app type: `homeassistant_marketplace_integration` (HACS
 release zip, hassfest, HACS validation), `npm` on the `signalk` platform (npm publish with OIDC trusted
-publishing), `ghcr` + `pypi` (Docker to GHCR + PyPI), a CLI (`pypi` alone), `website`. Within each type compare `.github/workflows/*`: same jobs, triggers,
+publishing), `ghcr` + `pypi` (Docker to GHCR + PyPI), a CLI (`pypi` alone), `website`. Check each repo's release
+workflow against `policies/release_workflows.md` and the `policies/distributions/` policy for each of its
+artefacts. Within each type compare `.github/workflows/*`: same jobs, triggers,
 action versions (pinned to SHA or major consistently), permissions blocks, concurrency, caching,
 release flow. Identify the best current version per type and the repos behind it. Where a type
 has 3+ repos with near-identical workflows, propose a reusable workflow in hq (`.github/workflows/reusable-*.yml`, with its caller template in `admin/`).
@@ -57,7 +59,7 @@ Checks no other process makes (hq-private#110):
   (`gh api repos/<org>/<repo>/releases?per_page=1 --jq '.[0].immutable'`), except repos with
   `lifecycle = "experimental"` in `products.toml`. GitHub applies immutability to all of a repo's releases, so it may be
   switched off briefly for a beta: flag it only if it's still off a week after the beta.
-- **Container rescans** (`policies/build.md`): every repo that publishes to GHCR (a `ghcr`
+- **Container rescans** (`policies/build.md`, `policies/distributions/ghcr.md`): every repo that publishes to GHCR (a `ghcr`
   artefact in `products.toml`) has a scheduled scan workflow that ran in the last 8 days, and a critical or high
   finding with a fix available led to a rebuilt image.
 - **Badge** (`policies/project_standards.md`): the README shows the "managed by hq" badge.

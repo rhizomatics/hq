@@ -31,5 +31,5 @@ summary: "GitHub Actions for build and release: ci and ci-ok gates, pinned actio
     - An accepted finding is ignored inline with its reason (`# zizmor: ignore[<audit>] <reason>`)
 - Write permissions will be set at job level only (the finest GitHub allows), never at workflow level, which
   is `permissions: {}`
-- How these rules are applied, and the release workflows for each kind of artefact:
-  [Release workflows](./release_workflows.md)
+- How these rules are applied: [Release workflows](./release_workflows.md), and for each kind of artefact its
+  [distribution policy](distributions/)

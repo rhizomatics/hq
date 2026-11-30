@@ -14,7 +14,7 @@ summary: Immutable, semantically versioned releases with notes in a standard for
 - Semantic Versions used for all releases
   - `-betaN` suffix for pre-release except where overridden by conventions, e.g. for NPM or SignalK
 - All releases made by Github Actions, started by pushing a version tag (see
-  [Release workflows](./release_workflows.md))
+  [Release workflows](./release_workflows.md), and the [distribution policies](distributions/) for each kind of artefact)
   - Gated on successful build, test, lint and format
   - Staged Releases for NPM with manual approval
   - Pre-release Python packages released to test pypi

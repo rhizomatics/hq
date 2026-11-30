@@ -13,7 +13,8 @@
 #   description:   used until GitHub has one
 #   formerly:      { name = <old repo name(s)> }, so a renamed repo keeps its history
 #   artefacts.<name>: how it's delivered. The name is the distribution (a key of [distributions] in hq.toml)
-#                  unless it says `distribution =`. A string is the package name. Fields:
+#                  unless it says `distribution =`, and policies/distributions/ says how it's published. A string
+#                  is the package name. Fields:
 #     package:     npm / PyPI package, or GHCR image under ghcr.io/<org>/
 #     asset:       release asset (HACS downloads a zip, or a card's .js; counts = HACS installs/updates)
 #     domain:      Home Assistant integration domain (for HA analytics install counts)

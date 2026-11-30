@@ -1,6 +1,11 @@
+---
+group: distribution
+summary: "Python packages on PyPI by trusted publishing; pre-releases go to TestPyPI."
+---
+
 # Distribution - PyPI
 
-Python packages will be distributed via PyPI using [PyPI Organizations](https://pypi.org/organizations/) as the namespace. Pre-production packages will be published to TestPyPi
+Python packages will be distributed via PyPI using [PyPI Organizations](https://pypi.org/organizations/) for the group. Pre-production packages will be published to TestPyPi
 
 ## Policy Implementation
 

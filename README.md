@@ -7,7 +7,7 @@ How the [Rhizomatics](https://github.com/rhizomatics) open source projects are r
 - [processes/](processes/) — the recurring routines (daily to quarterly) and who runs them
 - [.claude/skills/](.claude/skills/) and [.claude/agents/](.claude/agents/) — each process as a
   Claude Code skill, and the personas that run them ([team.md](team.md))
-- [policies/](policies/) — cross-project policies, such as supported Python and Home Assistant versions
+- [policies/](policies/) — cross-project policies, such as supported Python and Home Assistant versions, and how each [distribution](policies/distributions/) is published
 - [reference/](reference/) — the standards every project should meet, and where users talk about the products
 - [projects/](projects/) — work in progress and ideas
 - [products.toml](products.toml) — every product, its repos and where it's published; [hq.toml](hq.toml) the org, product lines and platforms; [community.toml](community.toml) projects built on ours

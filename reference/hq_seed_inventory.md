@@ -56,7 +56,7 @@ Layout, agents and modules were decided on 2026-11-23 ([HQ Seed](../projects/act
 | --- | --- |
 | python | `policies/python_stack.md`, `policies/python_versions.md` (its Home Assistant tie goes to `homeassistant`), Python parts of `project_standards.md`, `admin/templates/python/` |
 | node | Node parts of `project_standards.md` (npm cooldown), `admin/templates/node/` |
-| github-actions | `policies/release_workflows.md` (15 platform mentions, to their modules), `.github/zizmor.yml`, the zizmor and Dependabot automerge parts of `admin/` |
+| github-actions | `policies/release_workflows.md`, `policies/distributions/` (README, `ghcr`, `github_release`, `website`; `pypi`, `npm` and `homeassistant_marketplace_*` go to the `python`, `node` and `homeassistant` modules), `.github/zizmor.yml`, the zizmor and Dependabot automerge parts of `admin/` |
 | homeassistant | `policies/hass-alignment.md`, `reference/hass_discussion.md`, `reference/hass_platform_changes.md`, `admin/templates/hass-github/` |
 | signalk | `policies/signalk-alignment.md`, `policies/signalk_versions.md`, `reference/signalk_discussion.md` |
 | both (one section each) | `reference/topic_terms.md` (per product, so instance content in a module's shape) |

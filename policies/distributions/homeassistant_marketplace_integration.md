@@ -1,3 +1,8 @@
+---
+group: distribution
+summary: "Home Assistant integrations: a zip attached to the GitHub release, following the Marketplace contributors guide."
+---
+
 # Distribution - Home Assistant Marketplace Integration
 
 Marketplace Integrations will be distributed using [Github Release](./github_release.md) and follow the [Marketplace Contributors Guide](https://contributors.home-assistant.io/marketplace/), including any subsequent changes to the guide. Unless by exception, they will be registered as default repositories.

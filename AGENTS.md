@@ -29,7 +29,8 @@ Three words for what surrounds a product, used only in these senses:
   `picoware`, `mqtt`, `hq`, and `org` for the org's own sites and HQ itself (`kind = "org"`: page views only,
   never counted as products). A line's slug is also its hq issue area.
 - **artefact**: how a product is delivered (`artefacts.<name>`): a package on a registry, a release asset, a
-  website. Its distribution is one of `[distributions]` in `hq.toml`.
+  website. Its distribution is one of `[distributions]` in `hq.toml`, published as
+  `policies/distributions/<distribution>.md` says.
 - **platform**: what a product is built *for* and runs inside, made by others: Home Assistant, SignalK, MQTT
   brokers, or as bare as Linux or an ESP32 (`[platforms]` in `hq.toml`). Set by `platform`: a line's default,
   overridden per product or artefact. Its releases and changes are watched by the platform review; its
@@ -63,7 +64,7 @@ HQ is those two repos:
   SECURITY.md.
 - `.claude/agents/` — personas: `pm`, `architect`, `infra-lead`, `marketing`, `tech-writer`, `auditor`; plus `researcher`, a cheap fast model for farmed-out gathering.
 - `.claude/skills/` — one skill per process.
-- `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
+- `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape) and `distributions/` (how each kind of artefact is published, one policy per `[distributions]` entry). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
 - `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise.
 - `brand/` — the org's own icon and logo, shown on the site; `assets/` — HQ the product's, used where the org has none, and its badges (`policies/branding.md`).
