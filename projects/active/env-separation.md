@@ -92,3 +92,4 @@ production clones with external secrets redacted. These depend on the AWS migrat
 - 2026-11-23: reviewed the project and drafted a Phase 1 plan. The maintainer chose fnox and dropped
   envforge. The plan moved into mise environments, now active. The output becomes an HQ Seed module
   once proven.
+- 2026-11-30 — project-review: Phase 1 is all in [mise environments](vaults.md) and the later phases wait on the AWS migration, so nothing here moves by itself. Proposed (monthly review issue): move to `blocked/`, `blocked_by: aws-migration`.

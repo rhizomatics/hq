@@ -62,3 +62,4 @@ repo so it can be rebuilt and reviewed.
 - 2026-11-15 — project-review: no reply on the Phase 0 question in hq-private#33 (asked 11-13). No movement since 11-09.
 - 2026-11-20 — project-review: no reply on the Phase 0 question in hq-private#33 (asked 11-13). No movement since 11-09; Phase 1 inventory still waits for a local `@pair` session.
 - 2026-11-27 — project-review: no reply on the Phase 0 question in hq-private#33 (asked 11-13); nothing since 11-09. Stalled 18 days, 6 weeks since start. Proposed in #33: move to `blocked/` (`blocked_by: hq-private#33`) until a local `@pair` session is booked.
+- 2026-11-30 — project-review: no reply in hq-private#33 to the 11-27 proposal to move this to `blocked/`; nothing since 11-09 (21 days). Not re-pinged.
