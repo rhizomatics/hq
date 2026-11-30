@@ -14,7 +14,7 @@ const FILE = new RegExp(`^(${NAMES.join('|')})(@2x)?\\.png$`);
 const filesIn = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => !f.startsWith('.')) : []);
 
 // Paths of the images the site uses: header icons, home page logos and favicons for light and dark, and the
-// home-screen icon and social preview, which have no dark version and so use the light. `corporate` is false when they're HQ's own.
+// home-screen icon, which can't switch and is shown on black where transparent, so uses the dark if there is one. `corporate` is false when they're HQ's own.
 export function brandImages(hqRoot, brandDir) {
   const dir = path.join(hqRoot, brandDir);
   const have = new Set(filesIn(dir).filter((f) => FILE.test(f)));
@@ -29,7 +29,7 @@ export function brandImages(hqRoot, brandDir) {
     const icon = own('icon-512.png');
     return {
       corporate: false, icon, darkIcon: icon, logo: icon, darkLogo: icon,
-      favicon: own('icon-128.png'), darkFavicon: own('icon-128.png'), touchIcon: own('icon-180.png'), social: own('social-preview.png'),
+      favicon: own('icon-128.png'), darkFavicon: own('icon-128.png'), touchIcon: own('icon-180.png'),
     };
   }
   const hasLogo = pick('logo') != null;
@@ -42,8 +42,7 @@ export function brandImages(hqRoot, brandDir) {
     darkLogo: pick('dark_logo') ?? (hasLogo ? light.logo : pick('dark_icon') ?? light.logo),
     favicon: small('icon') ?? light.icon,
     darkFavicon: small('dark_icon') ?? pick('dark_icon') ?? small('icon') ?? light.icon,
-    touchIcon: light.icon,
-    social: light.logo,
+    touchIcon: pick('dark_icon') ?? light.icon,
   };
 }
 

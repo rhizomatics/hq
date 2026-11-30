@@ -75,6 +75,7 @@ export default defineConfig({
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', media: '(prefers-color-scheme: dark)', href: '/dark_favicon.png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'meta', attrs: { property: 'og:image', content: `${ORG.siteUrl}/og.png` } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: `${ORG.name}, operated by HQ` } },
         // Lets feed readers find the releases feed from any page.
         { tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: `${ORG.name} releases`, href: '/releases.xml' } },
         ...analyticsHead(),

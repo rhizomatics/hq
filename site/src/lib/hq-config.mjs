@@ -42,6 +42,7 @@ export const ORG = {
   privateRepo: org.private_repo ?? null,
   siteUrl: org.site_url.replace(/\/$/, ''),
   brandDir: org.brand ?? 'brand',
+  socialMode: org.social_mode === 'dark' ? 'dark' : 'light',
   goatcounter: (productOfRepo(hqRepo) && channels(productOfRepo(hqRepo)).goatcounter) || null,
 };
 

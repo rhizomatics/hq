@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORG, githubUrl } from '../src/lib/hq-config.mjs';
 import { brandImages } from './lib/brand.mjs';
+import { writeSocialCard } from './lib/social-card.mjs';
 import { checkHq, expandGenerated, labelsPage, listPage, projectLabels, projects } from './lib/hq-docs.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -278,7 +279,7 @@ await copyFile(brand.darkLogo, path.join(brandOut, 'dark_logo.png'));
 await copyFile(brand.favicon, path.join(publicOut, 'favicon.png'));
 await copyFile(brand.darkFavicon, path.join(publicOut, 'dark_favicon.png'));
 await copyFile(brand.touchIcon, path.join(publicOut, 'apple-touch-icon.png'));
-await copyFile(brand.social, path.join(publicOut, 'og.png'));
+await writeSocialCard(hqRoot, brand, ORG.socialMode, path.join(publicOut, 'og.png'));
 await copyFile(path.join(hqRoot, 'assets', 'badge-operated-by-hq.svg'), path.join(publicOut, 'badge-operated-by-hq.svg'));
 // Left by earlier builds, when the hq icon was the site's logo and favicon.
 for (const old of [path.join(publicOut, 'favicon.svg'), path.join(siteRoot, 'src', 'assets', 'icon.svg')]) await rm(old, { force: true });
