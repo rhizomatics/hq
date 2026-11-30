@@ -7,6 +7,10 @@ summary: Review and imoprove product branding
 ## Known Issues
 
 - Older components - supernotify, autoarm, updates2mqtt - lack product specific logos, and only have the generic rhizomatics particle cloud.
+- Rhizomatics organization logo light icon looks poor, dark is good so ends up being default
+- The SAP utility has been used to generate stripes across the logo per product. Retire all of these in favour of custom logos.
+- Social previews aren't consistently provided or presented.
+  - Assumption made that they are all at product level rather than page/module
 
 
 ## Goals
@@ -16,3 +20,4 @@ All products have a logo that clearly conveys the purpose of the product, and ha
 All will also have recognizable Rhizomatics branding although this is secondary to the product's own presence.
 
 Logos can be tied back from product to organization subtly, by colour choice and common style rather than overt references to the name or organization logo.
+

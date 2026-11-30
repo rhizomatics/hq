@@ -26,6 +26,7 @@ on:
       - community.toml
       - data/**
       - assets/**
+      - brand/**
       - .github/workflows/site.yml
   workflow_dispatch:
     inputs:

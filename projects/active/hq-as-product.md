@@ -168,6 +168,11 @@ plugin manifests, HA brands, social previews and the HQ site, with sizes, format
 check that they stay consistent. Consistent marks across all of those are cheap marketing; the kit makes it
 the default. Rhizomatics' own images stay in its repos.
 
+The HQ site carries two brands, kept apart (2026-11-30): the org's, as its main logo, from `brand/`, named and sized by
+Home Assistant's conventions by default; and HQ's, from `assets/`, as a discreet "operated by hq" badge and as the
+fallback for an org with no logo of its own. "Managed by hq" is only for the managed products. Details in
+[branding](../../policies/branding.md).
+
 ### Docs and domain
 
 `hq.rhizomatics.org.uk` stays Rhizomatics' HQ. Product docs start as the product repo's README and GitHub Pages;
@@ -215,6 +220,7 @@ a separate domain only once there are outside users.
 - [ ] @pair Community: `[community.*]` schema in `repos.toml`; discovery script; registry check proposes
       additions; reputation review and release checks cover it. Seed Rhizomatics' entries (known plugins,
       Supernotify Cards) for the maintainer to approve. Stats side is in [HQ Stats](../done/hq-stats.md)
+- [x] @agent HQ site: the org's brand and HQ's separated, with Rhizomatics first (2026-11-30)
 - [ ] @pair Brand kit structure in core; Rhizomatics images move to wherever its products keep them
 - [ ] @pair Per-agent adapters generated from personas and skills; try one non-Claude engine end to end
 
@@ -275,6 +281,8 @@ Decided:
 
 - 2026-11-29 — `hq-private` shrinks to what has a privacy or security reason to be there: reports go there only by
   exception, and an individual developer's environment isn't kept there at all ([A small private repo](#a-small-private-repo)).
+- 2026-11-30 — HQ the product and the owner of an HQ site have separate brands, starting with Rhizomatics: the main logo is
+  the org's, HQ's is the fallback, and the site says "operated by hq", not "managed by" ([Brand kit](#brand-kit)).
 
 Open:
 
@@ -372,3 +380,8 @@ Open:
   maintainer role; a fortnightly seed review takes updates.
 - 2026-11-27 — project-review: gh-aw trial already closed 11-23, so no 12-03 decision is pending. Phase 2 (community, brand kit, adapters) is parked behind [HQ Seed](hq-seed.md), whose repo hq-seed was created 11-25. Still to fix before 2026-12-10: rename the monthly ecosystem-review routine.
 - 2026-11-29 — Maintainer: shrink `hq-private` as far as possible, reports there only by exception, no individual developer's environment in it; whether scripts belong in the seed or an `hq-ops` package is to be decided. Design section, tasks and the open decision added. The routine rename due before 2026-12-10 is done: routines are named `hq: <role> - <period>`, and the platform review is in `hq: architect - monthly` on the 10th.
+- 2026-11-30 — Maintainer: separate HQ's brand from the site owner's, now, for Rhizomatics. Built: `brand/` (Rhizomatics' light and
+  dark icons, so the site switches with the mode; the light one's quality is for the
+  [branding overhaul](../proposed/branding-overhaul.md)), `site/scripts/lib/brand.mjs` (names, fallbacks, a check in `check-hq`), the "operated by hq" badge
+  under the home page hero. The old `branding/` folder isn't read by anything and is left for the maintainer to remove. Not
+  changed: the site's accent colours, still from HQ's icon.

@@ -1,4 +1,4 @@
-/* Accent colours from the icon (src/assets/icon.svg): navy, orange and cream. They replace Starlight's
+/* Accent colours from HQ's icon (assets/icon.svg): navy, orange and cream. They replace Starlight's
    default blues for the site title, links and buttons. Orange is only used on dark backgrounds, where it
    has enough contrast; light mode uses navy for text and buttons. */
 :root {
@@ -106,3 +106,8 @@ body:has(.hq-list-page) { --sl-content-width: 72rem; }
   font-size: var(--sl-text-sm);
   color: var(--sl-color-gray-3);
 }
+
+/* "operated by hq" badge under the home page hero (components/Hero.astro): there, but not competing with the logo. */
+.hq-operated-by { text-align: end; margin: 0; }
+.hq-operated-by a { display: inline-block; opacity: 0.8; line-height: 0; }
+.hq-operated-by a:hover, .hq-operated-by a:focus-visible { opacity: 1; }

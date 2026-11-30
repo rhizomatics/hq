@@ -46,8 +46,9 @@ Layout, agents and modules were decided on 2026-11-23 ([HQ Seed](../projects/act
 | `policies/README.md`, `policies/scripts_over_agents.md` | none beyond one SignalK example |
 | `hq.toml`, `products.toml`, `community.toml` | `hq.toml`'s header and `[org]`/`[lines]`/`[platforms]`/`[distributions]`/`[labels]`/`[capabilities]` shape → skeleton; `products.toml` and `community.toml` entries, `security_watch` → instance (skeleton `products.toml` empty) |
 | `admin/` (README, `labels.yml`, `sync-admin.sh`, `templates/`), `.github/workflows/reusable-*.yml` | org and pinned ref from `[org]` and the instance's own latest release; `templates/hass-github/` → `homeassistant` |
-| `site/` (config, `scripts/`, `src/`), `mise.toml`, `.pre-commit-config.yaml`, `.gitignore`, `site/.gitignore` | `hq-docs.mjs` paths and routine checks (21 mentions) → `team/` and `skills/`, routine checks dropped; home page and branding → placeholders; `design.astro` has one example of each platform. `@rhizomatics/hq-stats` and its npm cooldown exemption stay as a dependency, not an instance detail |
+| `site/` (config, `scripts/`, `src/`), `mise.toml`, `.pre-commit-config.yaml`, `.gitignore`, `site/.gitignore` | `hq-docs.mjs` paths and routine checks (21 mentions) → `team/` and `skills/`, routine checks dropped; home page → placeholder (the site's brand needs none: it comes from `brand/`, or `assets/` without one); `design.astro` has one example of each platform. `@rhizomatics/hq-stats` and its npm cooldown exemption stay as a dependency, not an instance detail |
 | `.github/workflows/site.yml`, `collect.yml` | org from config |
+| `assets/` | none: HQ's own brand and badges, the fallback for an org without a `brand/` |
 
 ### Modules
 
@@ -70,8 +71,8 @@ Assistant parts move to their modules (its "Claude Code settings" section is age
 
 ### Instance (stays in hq)
 
-`projects/` (all but the README), `CHANGELOG.md`, `README.md`, `LICENSE` (the seed gets its own), `branding/`,
-`assets/`, `data/`, the admin callers in `.github/workflows/admin-*.yml`, `scorecard.yml`, and in `reference/`:
+`projects/` (all but the README), `CHANGELOG.md`, `README.md`, `LICENSE` (the seed gets its own), `brand/`, `branding/`,
+`data/`, the admin callers in `.github/workflows/admin-*.yml`, `scorecard.yml`, and in `reference/`:
 `cloud-access-probe.md`, `project_tooling.md`, `github_actions.md`. `reference/skill_providers.md` is evidence about
 the product, so it moves to `hq-seed`'s own docs rather than into what's seeded.
 

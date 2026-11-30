@@ -1,0 +1,10 @@
+---
+// Starlight's hero, with a discreet "operated by hq" badge below it: the logo is the site owner's, the badge HQ's.
+import Default from '@astrojs/starlight/components/Hero.astro';
+import { HQ_PRODUCT } from '../lib/hq-product.mjs';
+---
+
+<Default><slot /></Default>
+<p class="hq-operated-by not-content">
+  <a href={HQ_PRODUCT.url}><img src="/badge-operated-by-hq.svg" alt={`Operated by ${HQ_PRODUCT.name}`} width="119" height="20" /></a>
+</p>

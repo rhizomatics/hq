@@ -11,6 +11,8 @@
 #   private_repo:  repo for reports, data snapshots and hq issues, checked out next to hq_repo;
 #                  omit for an entirely public set-up (hq issues then go in hq_repo)
 #   site_url:      where the public HQ site is served
+#   brand:         folder of the org's own logo and icon (default "brand"), named and sized as Home Assistant's brands
+#                  are; without one the site uses HQ's (policies/branding.md)
 # [stats]:         usage stats by @rhizomatics/hq-stats (projects/done/hq-stats.md); paths relative to this file
 #   data_dir:      daily snapshots, written by .github/workflows/collect.yml
 #   legacy_hacs:   history from the retired hacs-downloads site

@@ -14,6 +14,7 @@ import { copyFile, readFile, readdir, writeFile, mkdir, rm, stat } from 'node:fs
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORG, githubUrl } from '../src/lib/hq-config.mjs';
+import { brandImages } from './lib/brand.mjs';
 import { checkHq, expandGenerated, labelsPage, listPage, projectLabels, projects } from './lib/hq-docs.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -264,15 +265,23 @@ async function syncReports() {
 }
 
 for (const dir of [...DOC_DIRS, 'reports', 'team.md']) await rm(path.join(docsOut, dir), { recursive: true, force: true });
-// The hq icon doubles as the site logo and favicon.
-await mkdir(path.join(siteRoot, 'src', 'assets'), { recursive: true });
-await mkdir(path.join(siteRoot, 'public'), { recursive: true });
-await copyFile(path.join(hqRoot, 'assets', 'icon.svg'), path.join(siteRoot, 'src', 'assets', 'icon.svg'));
-await copyFile(path.join(hqRoot, 'assets', 'icon.svg'), path.join(siteRoot, 'public', 'favicon.svg'));
-// PNG fallbacks for browsers without SVG favicons, and the home-screen icon on iOS.
-await copyFile(path.join(hqRoot, 'assets', 'icon-128.png'), path.join(siteRoot, 'public', 'favicon.png'));
-await copyFile(path.join(hqRoot, 'assets', 'icon-180.png'), path.join(siteRoot, 'public', 'apple-touch-icon.png'));
-await copyFile(path.join(hqRoot, 'assets', 'social-preview.png'), path.join(siteRoot, 'public', 'og.png'));
+// The site owner's brand, or HQ's own where they have none (lib/brand.mjs); the badge is always HQ's.
+const brand = brandImages(hqRoot, ORG.brandDir);
+const brandOut = path.join(siteRoot, 'src', 'assets', 'brand');
+const publicOut = path.join(siteRoot, 'public');
+await mkdir(brandOut, { recursive: true });
+await mkdir(publicOut, { recursive: true });
+await copyFile(brand.icon, path.join(brandOut, 'icon.png'));
+await copyFile(brand.darkIcon, path.join(brandOut, 'dark_icon.png'));
+await copyFile(brand.logo, path.join(brandOut, 'logo.png'));
+await copyFile(brand.darkLogo, path.join(brandOut, 'dark_logo.png'));
+await copyFile(brand.favicon, path.join(publicOut, 'favicon.png'));
+await copyFile(brand.darkFavicon, path.join(publicOut, 'dark_favicon.png'));
+await copyFile(brand.touchIcon, path.join(publicOut, 'apple-touch-icon.png'));
+await copyFile(brand.social, path.join(publicOut, 'og.png'));
+await copyFile(path.join(hqRoot, 'assets', 'badge-operated-by-hq.svg'), path.join(publicOut, 'badge-operated-by-hq.svg'));
+// Left by earlier builds, when the hq icon was the site's logo and favicon.
+for (const old of [path.join(publicOut, 'favicon.svg'), path.join(siteRoot, 'src', 'assets', 'icon.svg')]) await rm(old, { force: true });
 const docs = await syncDocs();
 if (docs.problems.length) {
   console.error('Possible private details in hq docs; move them to hq-private or reword:');
@@ -281,5 +290,5 @@ if (docs.problems.length) {
 }
 for (const p of await checkHq(hqRoot)) console.warn(`  check: ${p}`);
 const reports = await syncReports();
-console.log(`content: ${docs.count} docs, ${reports.published} reports`);
+console.log(`content: ${docs.count} docs, ${reports.published} reports; ${brand.corporate ? 'own' : 'HQ'} brand`);
 for (const w of reports.withheld) console.warn(`  withheld ${w}`);

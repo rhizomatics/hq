@@ -20,7 +20,7 @@ import { hqRoot, siteRoot, writeJson } from './lib/github.mjs';
 import { ORG } from '../src/lib/hq-config.mjs';
 
 // Tracked files the build reads; the docs it publishes are hashed as generated, below.
-const TRACKED = ['site', 'hq.toml', 'products.toml', 'community.toml', 'assets'];
+const TRACKED = ['site', 'hq.toml', 'products.toml', 'community.toml', 'assets', ORG.brandDir];
 const GENERATED = ['src/content/docs', 'src/data'];
 const VOLATILE = new Set(['generatedAt', 'fetchedAt', 'asOf']);
 

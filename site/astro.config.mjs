@@ -65,11 +65,15 @@ export default defineConfig({
     starlight({
       title: `${ORG.name} HQ`,
       description: `How the ${ORG.name} open source projects are run, and how much they are used.`,
-      logo: { src: './src/assets/icon.svg' },
-      favicon: '/favicon.svg',
+      // The owner's brand, copied here by sync-content.mjs (scripts/lib/brand.mjs).
+      logo: { light: './src/assets/brand/icon.png', dark: './src/assets/brand/dark_icon.png' },
+      favicon: '/favicon.png',
+      routeMiddleware: './src/route-data.ts',
+      components: { Hero: './src/components/Hero.astro' },
       head: [
-        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '128x128', href: '/favicon.png' } },
-        { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', media: '(prefers-color-scheme: light)', href: '/favicon.png' } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', media: '(prefers-color-scheme: dark)', href: '/dark_favicon.png' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'meta', attrs: { property: 'og:image', content: `${ORG.siteUrl}/og.png` } },
         // Lets feed readers find the releases feed from any page.
         { tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: `${ORG.name} releases`, href: '/releases.xml' } },
