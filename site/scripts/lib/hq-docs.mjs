@@ -2,6 +2,7 @@
 //
 // Lists that would otherwise be kept by hand are generated from their one source:
 //   <!-- hq:generated projects -->   project tables, from each project file's folder, title and `summary:`
+//   <!-- hq:generated distributions --> distribution policies, from each file's title and `summary:`
 //   <!-- hq:generated schedule -->   routine schedule, from the cadence files' **When:** / **Who:** / **Environment:**
 //   <!-- hq:runs <persona> -->       the processes a persona runs, from the cadence files' **Who:**
 // The markers stay in the markdown (invisible on GitHub); the site build expands them.
@@ -281,9 +282,13 @@ export function policyGroups(list) {
     .filter((g) => g.items.length);
 }
 
+function policyTable(items, fromDir) {
+  return ['| Policy | What it says |', '|---|---|',
+    ...items.map((p) => `| [${cell(p.title)}](${path.posix.relative(fromDir, p.rel)}) | ${cell(p.summary ?? '_no summary_')} |`)].join('\n');
+}
+
 function policyTables(list, fromDir) {
-  return policyGroups(list).map(({ label, items }) => [`## ${label}`, '', '| Policy | What it says |', '|---|---|',
-    ...items.map((p) => `| [${cell(p.title)}](${path.posix.relative(fromDir, p.rel)}) | ${cell(p.summary ?? '_no summary_')} |`)].join('\n')).join('\n\n');
+  return policyGroups(list).map(({ label, items }) => `## ${label}\n\n${policyTable(items, fromDir)}`).join('\n\n');
 }
 
 // ---- processes ----
@@ -368,7 +373,10 @@ export async function expandGenerated(body, rel, hqRoot) {
   const fromDir = path.posix.dirname(rel);
   const procs = await processes(hqRoot);
   const projectList = body.includes('<!-- hq:generated projects -->') ? await projects(hqRoot, { history: true }) : [];
+  const distributionList = body.includes('<!-- hq:generated distributions -->')
+    ? (await policies(hqRoot)).filter((p) => p.rel.startsWith('policies/distributions/')) : [];
   return body
+    .replace(/<!-- hq:generated distributions -->/g, () => policyTable(distributionList, fromDir))
     .replace(/<!-- hq:generated projects -->/g, () => projectTables(projectList, fromDir, orgOf(hqRoot)))
     .replace(/<!-- hq:generated schedule -->/g, () => scheduleTable(procs, fromDir))
     .replace(/<!-- hq:runs ([\w-]+) -->/g, (_, persona) => runsList(procs, persona, fromDir));
