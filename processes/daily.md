@@ -11,7 +11,7 @@
 - The usage snapshot must stay daily: GitHub traffic data is only kept for 14 days.
 
 ## GitHub snapshot
-- **When:** 04:23 UTC (often hours late, so daily routines may read the day before's)
+- **When:** every 4 hours from 00:23 UTC; each run refreshes the day's file (GitHub often starts runs hours late or drops them, so early routines may still read the day before's)
 - **Who:** GitHub Actions (`hq-private/.github/workflows/collect-github.yml`, running `hq-private/scripts/collect_github.py`)
 - **Output:** `hq-private/data/github/YYYY-MM-DD.json`: security alerts, traffic referrers, the org's repo list, discussions
 - **Report:** private (raw data)
