@@ -30,8 +30,8 @@ Escalate only what needs a human soon. Several reports of one finding are merged
      and relock (`uv lock --upgrade-package uv`) as a PR per repo. Check the locked `uv` version.
    - Published images, which copy `ghcr.io/astral-sh/uv:latest` at build time (products with a `ghcr` artefact in
      `products.toml`; compare the latest release date with the fix date).
-   - Development laptops and/or servers, where uv is installed with mise (`mise upgrade uv`, not
-     `uv self update`).
+   - Development laptops and servers, where uv and/or mise installed
+     -  (`mise upgrade uv`, not `uv self update`).
    Escalate under the area of the repos or images it affects, or `org` if none do.
 7. A released Node.js fix rated critical/high on a supported line. CI uses `node-version: "22"`
    (major only), so it picks up the patch by itself. What stays exposed:
