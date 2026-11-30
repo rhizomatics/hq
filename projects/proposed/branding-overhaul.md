@@ -13,6 +13,7 @@ summary: Review and imoprove product branding
   - Assumption made that they are all at product level rather than page/module
 - Branding not fully aligned with https://contributors.home-assistant.io/core/integrations/brands/ - including transparency and logo vs icon
 - Organization logos after overhaul work fine in light and dark mode, however work poorly as favico or as the tiny icon at top left of docs sites
+- Product home pages either don't show consistent organization branding, or have a plain text "rhizomatics open source" shield
 
 
 ## Goals

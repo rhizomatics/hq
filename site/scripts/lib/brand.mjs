@@ -19,7 +19,7 @@ const filesIn = (dir) =>
   existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !e.name.startsWith('.')).map((e) => e.name) : [];
 
 // Paths of the images the site uses: header icons, home page logos and favicons for light and dark, and the
-// home-screen icon, which can't switch and is shown on black where transparent, so uses the dark if there is one.
+// iOS home-screen icon, which is always HQ's.
 // `corporate` is false when they're HQ's own.
 export function brandImages(hqRoot, brandDir) {
   const dir = path.join(hqRoot, brandDir);
@@ -29,11 +29,12 @@ export function brandImages(hqRoot, brandDir) {
   const pick = (sizes, ...names) => at(names.flatMap((n) => sizes.map((s) => `${n}${s}.png`)).find((f) => have.has(f)));
   const own = (f) => path.join(hqRoot, 'assets', f);
   const hqIcon = own('icon-128.png');
+  const touchIcon = own('icon-180.png');
   if (!have.size) {
     const icon = own('icon-512.png');
     return {
       corporate: false, icon, darkIcon: icon, logo: icon, darkLogo: icon,
-      favicon: hqIcon, darkFavicon: hqIcon, touchIcon: own('icon-180.png'),
+      favicon: hqIcon, darkFavicon: hqIcon, touchIcon,
     };
   }
   // A mode with no image uses the other mode's.
@@ -43,11 +44,10 @@ export function brandImages(hqRoot, brandDir) {
   const icon = has('icon') ? modes('icon', HDPI) : hq;
   const logo = modes(has('logo') ? 'logo' : 'icon', HDPI);
   const favicon = has('icon') ? modes('icon', PLAIN) : { light: hqIcon, dark: hqIcon };
-  const touch = has('icon') ? icon : logo;
   return {
     corporate: true,
     icon: icon.light, darkIcon: icon.dark, logo: logo.light, darkLogo: logo.dark,
-    favicon: favicon.light, darkFavicon: favicon.dark, touchIcon: touch.dark,
+    favicon: favicon.light, darkFavicon: favicon.dark, touchIcon,
   };
 }
 

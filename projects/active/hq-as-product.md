@@ -393,3 +393,4 @@ Open:
 - 2026-11-30 — Maintainer: the corporate logo doesn't work as a favicon or the tiny icon at the header's left, so those are HQ's
   icon unless an org has an `icon`. A small
   Rhizomatics icon is for the [branding overhaul](../proposed/branding-overhaul.md).
+- 2026-11-30 — Maintainer: the iOS home-screen icon is HQ's own, whatever is in `brand/` (it was the dark corporate image).
