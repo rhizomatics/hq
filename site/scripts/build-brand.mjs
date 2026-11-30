@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Makes the org's brand images from its masters: trimmed, sized and named as policies/branding.md says.
 //
-//   node scripts/build-icons.mjs                        icon and dark_icon, from the masters found
-//   node scripts/build-icons.mjs icon=a.png logo=b.png  from these files (icon, dark_icon, logo, dark_logo)
+//   node scripts/build-brand.mjs                        logo and dark_logo, from the masters found
+//   node scripts/build-brand.mjs logo=a.png icon=b.png  from these files (logo, dark_logo, icon, dark_icon)
 //
 // Masters are the PNGs in the brand folder's masters/. With no arguments, the one with the word "light" in its name
-// makes icon and the one with "dark" makes dark_icon; with two of either, say which. Run it by hand (`mise run
-// brand-icons`) when a master changes, look at the results, and commit them: the site build only reads them.
+// makes logo and the one with "dark" makes dark_logo; with two of either, say which. Run it by hand (`mise run
+// brand-images`) when a master changes, look at the results, and commit them: the site build only reads them.
 //
 // Transparent space around the subject is trimmed. A solid background is kept, as it may be part of the design. An
 // icon that isn't square is centred in one.
@@ -42,12 +42,12 @@ function sources(args) {
   }
   const masters = existsSync(mastersDir) ? readdirSync(mastersDir).filter((f) => /\.png$/i.test(f)) : [];
   const out = {};
-  for (const [name, word] of [['icon', 'light'], ['dark_icon', 'dark']]) {
+  for (const [name, word] of [['logo', 'light'], ['dark_logo', 'dark']]) {
     const matches = masters.filter((f) => f.toLowerCase().split(/[^a-z]+/).includes(word));
     if (matches.length > 1) fail(`more than one ${word} master (${matches.join(', ')}): say which, as ${name}=<file>`);
     if (matches.length) out[name] = path.join(mastersDir, matches[0]);
   }
-  if (!Object.keys(out).length) fail(`no light or dark master in ${path.relative(hqRoot, mastersDir)}/: name one, as icon=<file>`);
+  if (!Object.keys(out).length) fail(`no light or dark master in ${path.relative(hqRoot, mastersDir)}/: name one, as logo=<file>`);
   return out;
 }
 

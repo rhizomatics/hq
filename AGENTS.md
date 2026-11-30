@@ -65,6 +65,7 @@ HQ is those two repos:
 - `.claude/skills/` — one skill per process.
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
+- `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise.
 - `brand/` — the org's own icon and logo, shown on the site; `assets/` — HQ the product's, used where the org has none, and its badges (`policies/branding.md`).
 - `site/` — the public HQ site (Astro Starlight), built by
   `.github/workflows/site.yml` when something it publishes has changed: the docs above, public reports, and a Usage section per component

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Mechanical checks on the hq docs: processes vs skills and personas, schedules, project summaries, brand images (policies/scripts_over_agents.md)"
+#MISE depends=["site-deps"]
+#MISE dir="site"
+set -euo pipefail
+
+node scripts/check-hq.mjs

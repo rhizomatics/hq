@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Serve the site at http://localhost:4321/ with live reload of site/ changes (rerun after editing hq docs); it keeps running in the background until `mise run dev-site-stop`"
+#MISE depends=["site-deps"]
+#MISE dir="site"
+set -euo pipefail
+
+: "${GITHUB_TOKEN:=$(gh auth token)}"
+export GITHUB_TOKEN
+npm run stats
+npm run dev

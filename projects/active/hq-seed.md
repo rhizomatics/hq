@@ -93,6 +93,17 @@ Actions cron:
 > process cover the time since its last successful run rather than a fixed window, and have anything that must
 > happen daily notice a missed day.
 
+### Mise (decided 2026-11-30)
+
+Mise tasks are part of what HQ offers, as the GitHub workflows are, and mise is its recommended tool for installing tools
+and running tasks.
+
+- One file per task in `.mise/tasks/`, not `[tasks]` in `mise.toml`: `hq.lock` and the seed review can then follow each on its
+  own, and an instance adds or changes one without touching the rest. `mise.toml` is the instance's: its tools and settings.
+- Recommended, not required: a task is a thin wrapper of a script or npm command that runs without mise, and nothing in
+  Actions depends on it. The exception is the `check-hq` commit hook, which an instance without mise points at the script.
+- Modules bring their own (`python` and `node`: `refresh`, `clean`), through `admin/templates/`.
+
 ### Modules (decided 2026-11-23)
 
 The seed is a core plus **modules**, one per technology or platform: `python`, `node`, `github-actions`,
@@ -148,6 +159,7 @@ the seed review, the same path as everyone else's. Changes only Rhizomatics need
 | Core skills (`skills/`) | `hq` (`.claude/skills`) | neutral frontmatter, module markers |
 | `hq.toml` and `products.toml` skeleton, `check-hq`, site with HQ Stats | `hq` | the site's home page becomes a placeholder; its brand is the owner's `brand/`, or HQ's |
 | Shared admin workflows (`admin/`, `reusable-*.yml`) | `hq` | callers point at the instance's own `hq`, not Rhizomatics' |
+| Mise tasks: `.mise/tasks/`, one file each, and the shared ones `admin/` gives each repo | `hq` | [recommended, not required](#mise-decided-2026-11-30); `mise.toml` is a skeleton the instance owns |
 | `modules/<name>/` | `hq` | policies, skills and sections, reference, templates; per-file sorting in the [inventory](../../reference/hq_seed_inventory.md) |
 | Private skeleton: `private/` | `hq-private` | optional; omitted for an all-public HQ |
 
@@ -187,7 +199,7 @@ The design principles should fold in the orginal design as amended since initiat
 - [ ] @pair `/hq-init`: picks modules from the org's repos (owner confirms), builds them in, drafts `hq.toml` and `products.toml`,
       writes `hq.lock`
 - [ ] @pair Brand set-up at seed time: `brand/` is empty in the seed, and an agent skill (its own, or a step of `/hq-init`) helps the
-      owner fill it to [branding](../../policies/branding.md) (`site/scripts/build-icons.mjs` does the icons), or leaves it to default to HQ's
+      owner fill it to [branding](../../policies/branding.md) (`site/scripts/build-brand.mjs` makes the images), or leaves it to default to HQ's
 - [ ] @pair Seed review: fortnightly process and skill, in the core; PRs for likely fits, issues for the rest,
       draft PRs upstream
 - [ ] @pair Scheduling docs: the options per agent and runner, with the GitHub Actions cron note
@@ -265,3 +277,5 @@ _None._
 - 2026-11-26: took over HQ Improvements' last item (its projects becoming the seed's roadmap and RFCs), as a Phase 3 task.
 - 2026-11-30: maintainer: a new HQ has an empty `brand/` and an agent skill to fill it with the owner's brand, or defaults to HQ's, so
   there's always a brand. Added as a Phase 2 task.
+- 2026-11-30: maintainer: mise tasks are part of the HQ offering, like the workflows, with mise as a recommended tool, so `hq`'s tasks
+  moved from `mise.toml` to `.mise/tasks/`, one file each.

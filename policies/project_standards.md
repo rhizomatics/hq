@@ -63,6 +63,7 @@ Expectations of Rhizomatics projects
   - Sailing projects listed in the boat tech directory also show its badge:
     `[![boat tech directory](https://boat-tech-directory.rhizomatics.org.uk/images/badge.svg)](https://boat-tech-directory.rhizomatics.org.uk)`
 - `mise` used for tooling definition and installation plus development tasks
+  - Tasks that HQ shares or other repos could take are files in `.mise/tasks/`, one each; `mise.toml` has tools, settings and one-off tasks
   - Standard tasks
     - `clean` - removes local ephemeral dirs
     - `refresh` - refreshes dependencies, and pulls in changes merged PRs

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Stop the dev server started by dev-site"
+#MISE dir="site"
+set -euo pipefail
+
+npx astro dev stop

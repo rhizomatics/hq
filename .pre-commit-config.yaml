@@ -13,4 +13,4 @@ repos:
         entry: mise run check-hq
         language: system
         pass_filenames: false
-        files: ^(policies|processes|projects|\.claude)/|^repos\.toml$
+        files: ^(policies|processes|projects|brand|\.claude)/|^(hq|products|community)\.toml$

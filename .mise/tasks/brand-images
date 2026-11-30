@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Make brand/'s logos from brand/masters/ (policies/branding.md); arguments such as `logo=<file>` name the masters"
+#MISE depends=["site-deps"]
+#MISE dir="site"
+set -euo pipefail
+
+node scripts/build-brand.mjs "$@"

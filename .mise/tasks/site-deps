@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Install the site's npm packages when package-lock.json has changed"
+#MISE sources=["site/package-lock.json"]
+#MISE outputs=["site/node_modules/.package-lock.json"]
+set -euo pipefail
+
+npm ci --prefix site
