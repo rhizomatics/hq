@@ -29,6 +29,12 @@ description = "Stop the dev server started by dev-site"
 dir = "site"
 run = "npx astro dev stop"
 
+[tasks.brand-icons]
+description = "Make brand/'s icons from brand/masters/ (policies/branding.md); arguments such as `icon=<file>` name the masters"
+depends = ["site-deps"]
+dir = "site"
+run = "node scripts/build-icons.mjs"
+
 [tasks.check-hq]
 depends = ["site-deps"]
 description = "Mechanical checks on the hq docs: processes vs skills and personas, schedules, project summaries (policies/scripts_over_agents.md)"

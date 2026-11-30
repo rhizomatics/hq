@@ -187,7 +187,7 @@ The design principles should fold in the orginal design as amended since initiat
 - [ ] @pair `/hq-init`: picks modules from the org's repos (owner confirms), builds them in, drafts `hq.toml` and `products.toml`,
       writes `hq.lock`
 - [ ] @pair Brand set-up at seed time: `brand/` is empty in the seed, and an agent skill (its own, or a step of `/hq-init`) helps the
-      owner fill it to [branding](../../policies/branding.md), or leaves it to default to HQ's
+      owner fill it to [branding](../../policies/branding.md) (`site/scripts/build-icons.mjs` does the icons), or leaves it to default to HQ's
 - [ ] @pair Seed review: fortnightly process and skill, in the core; PRs for likely fits, issues for the rest,
       draft PRs upstream
 - [ ] @pair Scheduling docs: the options per agent and runner, with the GitHub Actions cron note

@@ -11,7 +11,7 @@ HQ is a product; the org whose HQ it is owns the site. Their brands are kept apa
 
 - **The org's** is in `brand/` (`[org] brand` in `hq.toml` names another folder). It is the logo on the HQ site's home page
   and the site's header icon, favicon, home-screen icon and social preview.
-  Higher resolution masters are kept in `brand/masters/`. A new HQ starts with `brand/` empty, for its owner to fill.
+  Higher resolution masters are kept in `brand/masters/`; `mise run brand-icons` makes the icons from them. A new HQ starts with `brand/` empty, for its owner to fill.
 - **HQ's** is in `assets/`, the same in every HQ. It stands in for the org's only where `brand/` has no icon or logo, so there
   is always a brand. The site's accent colours come from it too, whoever owns the site.
 - **Badges**: `operated by hq`, small, on the HQ site's home page and social preview, says what runs the site. `managed by hq` is for
