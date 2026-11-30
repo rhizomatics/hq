@@ -99,8 +99,8 @@ builds_on = ["node"]
 [platforms.esp32]
 
 [distributions]
-pypi = { label = "PyPI", note = "a package on PyPI" }
-npm = { label = "npm", note = "a package on npm (SignalK plugins reach the SignalK app store this way)" }
+pypi = { label = "PyPI", note = "a package on PyPI", namespace="rhizomatics" }
+npm = { label = "npm", note = "a package on npm (SignalK plugins reach the SignalK app store this way)", namespace="rhizomatics" }
 ghcr = { label = "Container image", note = "a container image on ghcr.io/<org>/" }
 github_release = { label = "GitHub release", note = "a release asset on GitHub, downloaded directly" }
 homeassistant_marketplace_integration = { label = "Marketplace integration", note = "a Home Assistant integration installed through the Home Assistant Marketplace (HACS): its release zip and domain" }

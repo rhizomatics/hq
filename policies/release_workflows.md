@@ -3,13 +3,13 @@ group: general
 summary: "Workflow patterns for immutable releases to HA Marketplace, PyPI, OCI and npm: tag-driven, hash-pinned, least privilege, zizmor-clean."
 ---
 
+
 # Release workflows
 
 How the rules in [Build](./build.md) and [Release](./release.md) are applied in GitHub Actions, so every repo
 releases the same way and passes `zizmor` (`admin-zizmor.yml`) without findings. Four kinds of artefact:
 Home Assistant Marketplace (HACS) zips, PyPI packages, OCI images on GHCR and npm packages. A repo that
-releases more than one kind follows each pattern. Decided in hq-private#136 (2026-11), after zizmor's first
-findings.
+releases more than one kind follows each pattern. Decided in hq-private#136 (2026-11), after zizmor's first findings.
 
 ## Releasing
 
@@ -88,54 +88,6 @@ Trusted publishers (PyPI, npm) name the workflow file and environment that may p
 a registry setting only the maintainer can change, so existing file names stay as they are even where they
 don't match the `release-xxxx` naming in Build.
 
-## Home Assistant Marketplace
+## Distributions
 
-HACS installs the zip named by `hacs.json` (`zip_release`) from the release, so the zip must be attached
-before the release is published.
-
-- `build`: zip `custom_components/<domain>` (excluding `__pycache__`), with a `.sha256` beside it, attest both.
-- `publish`: none, as HACS reads the GitHub release itself. A repo with versioned docs (supernotify) deploys them
-  after `github-release`, by calling its docs workflow with the tag.
-
-## PyPI
-
-- `build`: `uv build`, so the wheel and sdist are attested and attached to the release.
-- `publish`: download the `release` artifact and publish the `.whl` and `.tar.gz` with
-  `pypa/gh-action-pypi-publish`: environment `pypi` for a release, `testpypi` (with `skip-existing`) for a
-  pre-release, chosen by `github-release.yml`'s `prerelease` output.
-- Where PyPI's trusted publisher names `pypi-publish.yml`, that file is the tag-triggered release workflow. In a
-  repo that also releases a zip (homeassistant-repl), `release.yml` publishes the GitHub release and then
-  starts `pypi-publish.yml` with `gh workflow run`, from a job holding only `actions: write`.
-
-## OCI images (GHCR)
-
-`docker-publish.yml`, on the tag, alongside the PyPI release workflow:
-
-- `ci`, then build for `linux/amd64,linux/arm64` with SBOM, push, sign with cosign (keyless) and attest.
-- A version tag (`1.2.3`) is pushed once and never again: the run fails if it already exists. A rebuild of a
-  published release, for base image or apt fixes, is a new revision `1.2.3-r1` and moves only the floating tags.
-- Floating tags (`1.2`, `release`) move only for a release, never for a pre-release.
-- The scan of the image just published is started by the last job, `gh workflow run image-scan.yml`, from a job
-  holding only `actions: write`, not by a `workflow_run` trigger on `image-scan.yml`. (It can't be called with
-  `workflow_call`: the scan workflow's rebuild job needs `actions: write`, which the caller would then have to
-  grant.) The weekly scheduled scan starts a rebuild the same way, `gh workflow run docker-publish.yml -f
-  release_tag=...`; a scan started after a publish never rebuilds, so the two can't loop.
-
-## npm
-
-The npm trusted publisher is stage-only, so each release waits for approval on npmjs.com (Release policy:
-"Staged Releases for NPM with manual approval").
-
-- `build`: `npm ci --ignore-scripts`, lint, format check and tests, with `package-manager-cache: false`.
-  SignalK plugins run this in place of calling `signalk-ci.yml`, whose upstream matrix is slow and needs no
-  release-time repeat.
-- `publish`: environment `npm`, `id-token: write`; installs the pinned npm, checks the tag matches
-  `package.json`, and runs `npm stage publish --provenance --access public --tag <dist-tag>`, the dist-tag
-  following SignalK's convention (`alpha`, `beta` or `rc` from the version, `next` for other pre-releases,
-  otherwise `latest`).
-
-## Docs sites and other workflows
-
-GitHub Pages deploys follow the same split: the build job has `contents: read`, the deploy job alone has
-`pages: write` and `id-token: write`. Scorecard is the shared `scorecard.yml` (also in
-`workflows-optional`), as its results can only be published from a workflow in the repo itself.
+See [distribution policies](distributions/) for specific distributions, such as PyPI or HA Marketplace.
