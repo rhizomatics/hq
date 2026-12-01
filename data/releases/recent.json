@@ -1,5 +1,15 @@
 [
  {
+  "key": "appliance_autonotify@v1.2.0",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.2.0",
+  "name": "v1.2.0",
+  "date": "2026-11-30T10:00:15Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.2.0",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
   "key": "camera_autonotify@v1.2.2",
   "repo": "camera_autonotify",
   "line": "homeassistant",
@@ -888,35 +898,5 @@
   "date": "2026-11-01T12:04:43Z",
   "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.10.0",
   "repoUrl": "https://github.com/rhizomatics/remote_logger"
- },
- {
-  "key": "pico-ais-reporter@v0.1.0",
-  "repo": "pico-ais-reporter",
-  "line": "picoware",
-  "tag": "v0.1.0",
-  "name": "v0.1.0",
-  "date": "2026-10-30T19:08:10Z",
-  "url": "https://github.com/rhizomatics/pico-ais-reporter/releases/tag/v0.1.0",
-  "repoUrl": "https://github.com/rhizomatics/pico-ais-reporter"
- },
- {
-  "key": "pico-ble-proxy@v0.2.0",
-  "repo": "pico-ble-proxy",
-  "line": "picoware",
-  "tag": "v0.2.0",
-  "name": "v0.2.0",
-  "date": "2026-10-30T16:47:47Z",
-  "url": "https://github.com/rhizomatics/pico-ble-proxy/releases/tag/v0.2.0",
-  "repoUrl": "https://github.com/rhizomatics/pico-ble-proxy"
- },
- {
-  "key": "supernotify@v2.16.2",
-  "repo": "supernotify",
-  "line": "homeassistant",
-  "tag": "v2.16.2",
-  "name": "v2.16.2",
-  "date": "2026-10-30T15:44:06Z",
-  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.16.2",
-  "repoUrl": "https://github.com/rhizomatics/supernotify"
  }
 ]
