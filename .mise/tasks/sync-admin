@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Copy the shared admin workflows, zizmor config and mise tasks into every org repo checked out under $HQ_WORKSPACE (default ~/Projects); `-- --check` only lists what's out of date (admin/README.md)"
+set -euo pipefail
+
+if [[ ${1:-} == --check ]]; then shift; set -- --check "${1:-${HQ_WORKSPACE:-$HOME/Projects}}"
+else set -- "${1:-${HQ_WORKSPACE:-$HOME/Projects}}"; fi
+exec "$MISE_PROJECT_ROOT/admin/sync-admin.sh" "$@"

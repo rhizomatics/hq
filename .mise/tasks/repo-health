@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Check the local checkouts under $HQ_WORKSPACE (default ~/Projects): git state (merges, conflicts, behind, gone branches), prek hooks, the scriptable rules in policies/project_standards.md, and sync-admin's files. `-- --fix` installs hooks, fast-forwards and deletes merged gone branches; `-- --offline` skips fetching"
+#MISE depends=["site-deps"]
+#MISE dir="site"
+set -euo pipefail
+
+status=0
+node scripts/repo-health.mjs "$@" || status=$?
+root=
+for a in "$@"; do [[ $a == --* ]] || root=$a; done
+echo
+echo "Shared admin files (mise run sync-admin to update):"
+stale=$("$MISE_PROJECT_ROOT/admin/sync-admin.sh" --check "${root:-${HQ_WORKSPACE:-$HOME/Projects}}" | grep -v ': up to date$') || true
+if [[ -n $stale ]]; then echo "$stale"; status=1; else echo "  all up to date"; fi
+exit $status

@@ -20,7 +20,7 @@ Expectations of Rhizomatics projects
   - `npm` for Node
   - Package managers themselves provisioned by `mise`
   - Licences must be compatible with Apache 2.0 usage
-- `prek` configured and local hooks installed
+- `prek` configured and local hooks installed (`mise run repo-health` in hq checks every local checkout, and `-- --fix` installs them)
   - legacy hooks for 'pre-commit' removed
   - No pre-commit.ci: hooks run locally through prek, and the CI workflow runs the linters and
     type checks itself (decided in hq-private#83, 2026-11-08)
@@ -103,7 +103,7 @@ Expectations of Rhizomatics projects
 
 ## Shared repo admin
 
-Every production repo uses the shared setup in `rhizomatics/hq` (`admin/`), synced by `admin/sync-admin.sh` (how it works is in [admin/README.md](../admin/README.md)):
+Every production repo uses the shared setup in `rhizomatics/hq` (`admin/`), synced by `mise run sync-admin` (how it works is in [admin/README.md](../admin/README.md)):
 
 - Admin workflows: auto-assign issues and PRs to `jeyrb`, weekly label sync from `admin/labels.yml`,
   dependency review on PRs, and auto-merge of Dependabot PRs touching only trusted deps (astral's
