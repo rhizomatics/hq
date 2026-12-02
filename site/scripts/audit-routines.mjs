@@ -9,7 +9,8 @@
 //
 // Checks enabled `hq:` routines against processes/README.md ("Scheduling") and their entries: name, persona, skills,
 // schedule, model, environment, attached repos, last run, and files the prompt names. Then that each entry has
-// one enabled routine, and lists disabled and other routines that may be orphans.
+// one enabled routine, and lists disabled ones that may be orphans. Only routines named `hq:` are HQ's; the account's
+// other routines aren't looked at (processes/README.md, "Scheduling").
 
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -132,11 +133,11 @@ async function main() {
     if (off.length) problems.push(`/${skill}: its only routine ${complete ? '' : 'seen '}is disabled: ${off.map(label).join(', ')}`);
     else problems.push(`/${skill}: ${complete ? 'no routine' : 'no routine seen (the listing is incomplete)'}`);
   }
-  const notes = routines.filter((r) => !r.enabled || !r.name.startsWith('hq:')).map((r) => `${label(r)}: ${r.enabled ? 'enabled, not an hq: routine' : `disabled${r.ended_reason ? ` (${r.ended_reason})` : ''}`}`);
+  const notes = hq.filter((r) => !r.enabled).map((r) => `${label(r)}: disabled${r.ended_reason ? ` (${r.ended_reason})` : ''}`);
 
   for (const p of problems) console.log(p);
-  if (notes.length) console.log(`\nPossible orphans, or finished one-offs to delete:\n${notes.map((n) => `  ${n}`).join('\n')}`);
-  console.log(`\n${active.length} enabled hq: routines of ${routines.length} seen, ${new Set(entries.map((e) => e.skill)).size} skills in processes, ${problems.length} problem(s)`);
+  if (notes.length) console.log(`\nDisabled hq: routines, possible orphans to delete:\n${notes.map((n) => `  ${n}`).join('\n')}`);
+  console.log(`\n${active.length} enabled hq: routines of ${hq.length} seen, ${new Set(entries.map((e) => e.skill)).size} skills in processes, ${problems.length} problem(s)`);
   if (!complete) console.log('INCOMPLETE: the listing was cut short, so routines may exist that were not checked');
   process.exit(problems.length || !complete ? 1 : 0);
 }
