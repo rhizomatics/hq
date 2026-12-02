@@ -16,17 +16,17 @@
 //   - GitHub REST API                                --fetch: each product's releases (drafts and pre-releases left
 //                                                    out: flagged on GitHub, or tagged like -beta4, b1, rc2)
 //   - hq/data/releases/recent.json                   the releases fetched, newest first; committed when they change
-//   - hq-private/data/releases/summaries.json        the digest's judgement per release, keyed "<repo>@<tag>":
+//   - hq/data/releases/summaries.json                the digest's judgement per release, keyed "<repo>@<tag>":
 //       { "include": bool, "kind": "enhancement" | "critical-fix" | "maintenance", "summary": "..." }
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { gh, hqRoot, inBatches, privateRoot, publicRepos, readCollected, siteRoot, token, writeJson } from './lib/github.mjs';
+import { gh, hqRoot, inBatches, publicRepos, readCollected, siteRoot, token, writeJson } from './lib/github.mjs';
 
 const WINDOW_DAYS = 31;
 const outPath = path.join(siteRoot, 'src', 'data', 'releases.json');
 const recentPath = path.join(hqRoot, 'data', 'releases', 'recent.json');
-const summariesPath = path.join(privateRoot, 'data', 'releases', 'summaries.json');
+const summariesPath = path.join(hqRoot, 'data', 'releases', 'summaries.json');
 
 async function readSummaries() {
   try {
