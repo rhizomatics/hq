@@ -1,13 +1,14 @@
 ---
 name: project-review
-description: Weekly and monthly review of everything in projects/ — first acting on the maintainer's decisions left as comments on hq issues, then progress updates and next steps weekly; monthly, also refine each project itself (goal, scope, shape, whether it's still worth doing).
-agent: pm
+description: Weekly review of everything in projects/ — first acting on the maintainer's decisions left as comments on hq issues, then chasing stale handoffs, then progress, status and next steps for each project. The monthly refinement of the projects themselves is /project-refinement.
+agent: project-assistant
 ---
 
 # Project review
 
-Runs every Monday. The last Monday of the month is the **monthly** review (weekly + refinement);
-every other Monday is the **weekly** review.
+Runs every Monday. It tracks; it doesn't reshape. Whether a project is still the right goal, size and
+priority is pm's monthly `/project-refinement`: put anything you find on that under **For other roles** in the report, for pm,
+rather than proposing it here.
 
 Active projects are `projects/active/*.md`, background ones `projects/ongoing/`, stuck ones `projects/blocked/` (with `blocked:` and `blocked_by:` in frontmatter); drafted projects waiting to start are in `projects/ready/`, ideas not yet started in `projects/proposed/`. Project files
 are the maintainer's own documents and vary in shape, from a one-line idea to the fuller template
@@ -55,7 +56,7 @@ Make sure no handoff (**For other roles** in a report, see "Handoffs" in `team.m
 2. File an hq issue for each item that "Handoffs" in `team.md` says needs one. One issue per
    item, labelled for the persona's area, its body linking the report section (at the commit that added it) and starting with
    `<!-- hq:handoff <report path> <persona> -->`. Search open and closed issues for that marker
-   first and don't file twice. Items that are pm's own are worked here, not filed.
+   first and don't file twice. Items addressed to project-assistant are worked here, not filed.
 
 ## Weekly: RFCs
 
@@ -87,32 +88,15 @@ project tables are generated from each file's folder and `summary:`, so there's 
 moving a file between folders is the whole change. Add a `summary:` to any project missing one
 (`mise run check-hq` lists them).
 
-## Monthly, additionally
-
-- **Refine the project itself**: is the goal clear and testable? Is it the right size, or should
-  it split/merge? Do "Soon"/"Distant" items now have the feedback they were waiting on (check
-  process reports)? Still worth doing?
-- For a free-form project that has grown many steps or approval gates, propose the fuller shape
-  (Goal / Context / Plan with tagged tasks / Decisions / Log) as a draft in the report; leave
-  short projects short.
-- Cross-project: dependencies, conflicts, and what should be next to start given capacity.
-- Ideas raised in process reports that deserve to become projects (draft them for `projects/proposed/`).
-- Is it really a policy (`projects/README.md`)? Propose the move and a draft of the policy.
-- Proposed projects: is any now drafted enough to be ready (move to `projects/ready/`), or better shelved?
-- Ready projects that should start given capacity (propose moving to `projects/active/`); active projects that look finished (propose moving to `projects/done/`) or abandoned (propose
-  `projects/shelved/` with a dated reason).
-- Ongoing projects: still worth carrying?
-- Shelved projects: has anything changed (platform, demand) that makes one worth reviving?
-
 ## Output
 
-Rewrite `hq-private/reports/projects/current.md` (see "Rolling reports" in `AGENTS.md`), weekly and monthly runs alike: a **Decisions picked up** line per hq issue acted on
+Rewrite `hq-private/reports/projects/current.md` (see "Rolling reports" in `AGENTS.md`): a **Decisions picked up** line per hq issue acted on
 (issue link and what was done, or "none"; the detail is in the follow-up comment, since the report
 is public), a **Handoffs chased** line (issue links filed this run, or "none"; no item detail, since
-handoffs can come from private reports), one section per project (status, moved, next steps, flags), then for the monthly review
-a **Refinements** section with proposed edits as diffs or drafts.
+handoffs can come from private reports), one section per project (status, moved, next steps, flags), then **For other roles**: for pm, questions of goal, scope or
+priority for the next `/project-refinement`, each with its evidence (or "none").
 
-Every `@human` next step, flag (blocked on the maintainer, stalled) and refinement needing a decision
+Every `@human` next step and flag (blocked on the maintainer, stalled) needing a decision
 must be in an hq issue (label `project` + area, one per project, per "Issues and PRs" in
 `AGENTS.md`) linking back to its section here; update the project's existing issue rather than
 opening another.

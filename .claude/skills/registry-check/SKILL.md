@@ -2,7 +2,7 @@
 name: registry-check
 description: Weekly check that products.toml matches the org on GitHub — new, removed, renamed or archived repos, and new publishing channels.
 context: fork
-agent: pm
+agent: project-assistant
 ---
 
 # Weekly registry check

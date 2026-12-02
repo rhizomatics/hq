@@ -40,9 +40,11 @@ Every agent process runs in a Claude Code cloud routine (manage at https://claud
 Some routines run on London time, which the web app doesn't show or let you change, so in summer they run an hour before the UTC time given here; nothing depends on that hour.
 Each process's cadence entry is the one place its time (**When:**, UTC) and persona (**Who:**) are set; daily agent routines read the latest stats and GitHub snapshots from Actions, which can be the day before's: GitHub starts scheduled runs late. On the site, the [list of processes](./) is generated from those entries.
 
-Models: Sonnet for daily and weekly routines, Opus for monthly and quarterly ones (a shared routine that also runs a monthly
-process, like `hq: pm - weekly`, uses Opus), Haiku for
-the `researcher` subagent they farm gathering out to. What cloud routines can and can't reach is in
+Models: a routine runs on its persona's model, set once by `model:` in `.claude/agents/<persona>.md` (shown in the
+schedule and on the [team](../team.md) page). Opus for the personas whose work is judgement (pm, architect, auditor,
+tech-writer), Sonnet for those whose runs are mostly routine sweeps (project-assistant, infra-lead, marketing), Haiku
+for the `researcher` subagent they farm gathering out to. Work that needs the other model moves to a persona that
+has it (pm's routine sweeps are the project-assistant's), rather than a routine overriding its persona. What cloud routines can and can't reach is in
 `CLAUDE.md` ("Running as a cloud routine"); the probe behind it is `reference/cloud-access-probe.md`.
 Run any process by hand with `/<skill-name>`; `hq-private/commands/collect-stats.sh` triggers the stats and GitHub snapshots.
 

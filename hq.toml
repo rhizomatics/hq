@@ -208,3 +208,6 @@ providers = [{ kind = "hq", ref = "process-audit" }]
 
 [capabilities.projects]
 providers = [{ kind = "hq", ref = "project-review" }]
+
+[capabilities.project-refinement]
+providers = [{ kind = "hq", ref = "project-refinement" }]

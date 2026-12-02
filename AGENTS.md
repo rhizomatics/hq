@@ -62,7 +62,7 @@ HQ is those two repos:
   `labels.yml` ([admin/README.md](admin/README.md)). The reusable workflows they call are in `.github/workflows/reusable-*.yml`;
   repos pin them to an hq release (`vX.Y.Z`). The `.github` repo holds only the main website and the org's profile and
   SECURITY.md.
-- `.claude/agents/` — personas: `pm`, `architect`, `infra-lead`, `marketing`, `tech-writer`, `auditor`; plus `researcher`, a cheap fast model for farmed-out gathering.
+- `.claude/agents/` — personas: `pm`, `project-assistant`, `architect`, `infra-lead`, `marketing`, `tech-writer`, `auditor`; plus `researcher`, a cheap fast model for farmed-out gathering. Each sets its model (`model:`), which its routines use too.
 - `.claude/skills/` — one skill per process.
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape) and `distributions/` (how each kind of artefact is published, one policy per `[distributions]` entry). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
