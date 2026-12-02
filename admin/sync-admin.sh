@@ -84,8 +84,9 @@ while IFS= read -r gitdir; do
       $check || { mkdir -p "$(dirname "$dest")"; cp "$tpl" "$dest"; }
     done
   fi
-  # npm repos share one .npmrc, which holds the release cooldown for npm install/update.
-  if [[ $eco == node ]] && ! cmp -s "$here/templates/node/npmrc" "$repo/.npmrc"; then
+  # Every repo with an npm lock shares one .npmrc, which holds the release cooldown for npm install/update:
+  # Python repos too, where package.json only holds dev tools (supernotify's prettier).
+  if [[ -f $repo/package-lock.json ]] && ! cmp -s "$here/templates/node/npmrc" "$repo/.npmrc"; then
     changes+=("update .npmrc")
     $check || cp "$here/templates/node/npmrc" "$repo/.npmrc"
   fi
