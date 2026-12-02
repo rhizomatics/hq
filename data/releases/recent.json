@@ -1,5 +1,45 @@
 [
  {
+  "key": "signalk-datalab-plugin@v0.7.2",
+  "repo": "signalk-datalab-plugin",
+  "line": "signalk",
+  "tag": "v0.7.2",
+  "name": "v0.7.2",
+  "date": "2026-12-02T19:44:46Z",
+  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.7.2",
+  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
+ },
+ {
+  "key": "updates2mqtt@v1.19.1",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.19.1",
+  "name": "v1.19.1",
+  "date": "2026-12-02T17:49:45Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.19.1",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "camera_autonotify@v1.3.0",
+  "repo": "camera_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.3.0",
+  "name": "v1.3.0",
+  "date": "2026-12-02T16:54:12Z",
+  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v1.3.0",
+  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
+ },
+ {
+  "key": "homeassistant-repl@v1.0.1",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v1.0.1",
+  "name": "v1.0.1",
+  "date": "2026-12-02T16:53:21Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v1.0.1",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
   "key": "autoarm@v2.3.0",
   "repo": "autoarm",
   "line": "homeassistant",
@@ -888,15 +928,5 @@
   "date": "2026-11-04T15:43:02Z",
   "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.2.0",
   "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
- },
- {
-  "key": "updates2mqtt@v1.15.0",
-  "repo": "updates2mqtt",
-  "line": "mqtt",
-  "tag": "v1.15.0",
-  "name": "v1.15.0",
-  "date": "2026-11-01T17:00:21Z",
-  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.15.0",
-  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
  }
 ]
