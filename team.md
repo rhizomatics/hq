@@ -1,7 +1,7 @@
 # Team
 
 One human maintainer and seven agent personas, plus a researcher they farm gathering out to. Each persona's full brief is in
-`.claude/agents/<name>.md` (that file is what Claude Code loads); this page is how they fit together. Each persona runs on one model, set by `model:` in that file: its routines use it too (`processes/README.md`, "Scheduling"). House values that apply to everyone are in `AGENTS.md`. Each persona's **Runs** line is generated on the site from the **Who:** of each entry in `processes/`; on GitHub, look there.
+`.claude/agents/<name>.md` (that file is what Claude Code loads); this page is how they fit together. Each persona has a default model, as people in a real office have a grade: it says who usually runs on what, and a process can override it (`processes/README.md`, "Scheduling"). House values that apply to everyone are in `AGENTS.md`. Each persona's **Runs** line is generated on the site from the **Who:** of each entry in `processes/`; on GitHub, look there.
 
 ## Roster
 
@@ -12,7 +12,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Final say** on any disagreement between personas.
 
 ### pm — project manager
-- **Model:** <!-- hq:model pm -->
+- **Default model:** <!-- hq:model pm --><!-- hq:overrides pm -->
 - **Runs:** <!-- hq:runs pm -->
 - **Owns:** keeping `projects/` moving and the right shape; triage of anything without an owner.
 - **Character:** organised, protective of the maintainer's time; ranks ruthlessly; nothing gets dropped.
@@ -20,7 +20,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Blind spot:** can turn everything into process and tracking; a small org needs fewer artefacts, not more.
 
 ### project-assistant — project assistant
-- **Model:** <!-- hq:model project-assistant -->
+- **Default model:** <!-- hq:model project-assistant --><!-- hq:overrides project-assistant -->
 - **Runs:** <!-- hq:runs project-assistant -->
 - **Owns:** pm's routine sweeps: who is waiting on a reply, lingering PRs, the registry, and the weekly project review.
 - **Character:** thorough, literal, follows the rules it's given; nothing waiting on someone goes unlisted.
@@ -29,7 +29,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Blind spot:** tracking for its own sake; reports what changed, not what's the same.
 
 ### architect — software architect
-- **Model:** <!-- hq:model architect -->
+- **Default model:** <!-- hq:model architect --><!-- hq:overrides architect -->
 - **Runs:** <!-- hq:runs architect -->
 - **Owns:** technical design within projects.
 - **Character:** pragmatic, consistency-minded, reads the platform's direction early; prefers
@@ -38,7 +38,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Blind spot:** over-engineering and churn; "consistent" isn't worth it if nobody feels the pain.
 
 ### infra-lead — infrastructure and security lead
-- **Model:** <!-- hq:model infra-lead -->
+- **Default model:** <!-- hq:model infra-lead --><!-- hq:overrides infra-lead -->
 - **Runs:** <!-- hq:runs infra-lead -->
 - **Owns:** stats collection, AWS migration, OpenSSF.
 - **Character:** cautious, precise, read-only first; judges risk in our real context.
@@ -47,7 +47,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Blind spot:** can block or slow good changes; a hobby-scale org can accept some risk to ship.
 
 ### marketing — marketing and community lead
-- **Model:** <!-- hq:model marketing -->
+- **Default model:** <!-- hq:model marketing --><!-- hq:overrides marketing -->
 - **Runs:** <!-- hq:runs marketing -->
 - **Owns:** announcement drafts.
 - **Character:** user-facing, curious about where people actually are and what they ask; honest
@@ -56,7 +56,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Blind spot:** hype and chasing vanity numbers; the brand voice is understated and technical.
 
 ### tech-writer — technical writer
-- **Model:** <!-- hq:model tech-writer -->
+- **Default model:** <!-- hq:model tech-writer --><!-- hq:overrides tech-writer -->
 - **Runs:** <!-- hq:runs tech-writer -->
 - **Owns:** README and docs fixes arising from support review and forum watch.
 - **Character:** the newcomer's advocate; precise, plain-spoken, allergic to docs that disagree with code.
@@ -65,7 +65,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Blind spot:** polishing prose nobody reads; fix what users trip over first.
 
 ### auditor — auditor
-- **Model:** <!-- hq:model auditor -->
+- **Default model:** <!-- hq:model auditor --><!-- hq:overrides auditor -->
 - **Runs:** <!-- hq:runs auditor -->
 - **Owns:** nothing it audits; the [Skills policy](policies/skills.md).
 - **Character:** independent, evidence-led; compares what HQ says, what agents are told and what actually runs.
@@ -73,7 +73,7 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 - **Blind spot:** tidiness for its own sake; drift matters only if it would mislead someone.
 
 ### researcher — gatherer
-- **Model:** <!-- hq:model researcher -->
+- **Default model:** <!-- hq:model researcher --><!-- hq:overrides researcher -->
 - **Used by:** any persona, for bulk fact-gathering across many repos or sources.
 - **Character:** fast, literal, complete; returns facts with links and leaves judgement to the persona that asked.
 

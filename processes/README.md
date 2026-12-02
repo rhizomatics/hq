@@ -40,11 +40,16 @@ Every agent process runs in a Claude Code cloud routine (manage at https://claud
 Some routines run on London time, which the web app doesn't show or let you change, so in summer they run an hour before the UTC time given here; nothing depends on that hour.
 Each process's cadence entry is the one place its time (**When:**, UTC) and persona (**Who:**) are set; daily agent routines read the latest stats and GitHub snapshots from Actions, which can be the day before's: GitHub starts scheduled runs late. On the site, the [list of processes](./) is generated from those entries.
 
-Models: a routine runs on its persona's model, set once by `model:` in `.claude/agents/<persona>.md` (shown in the
-schedule and on the [team](../team.md) page). Opus for the personas whose work is judgement (pm, architect, auditor,
-tech-writer), Sonnet for those whose runs are mostly routine sweeps (project-assistant, infra-lead, marketing), Haiku
-for the `researcher` subagent they farm gathering out to. Work that needs the other model moves to a persona that
-has it (pm's routine sweeps are the project-assistant's), rather than a routine overriding its persona. What cloud routines can and can't reach is in
+Models: each persona has a default model, like a grade in a real office: `model:` (and optionally `effort:`, the
+thinking level) in `.claude/agents/<persona>.md`. Opus for the personas whose work is mostly judgement (pm, architect,
+auditor, tech-writer), Sonnet for those whose runs are mostly routine sweeps (project-assistant, infra-lead,
+marketing), Haiku for the `researcher` subagent they farm gathering out to. It's there so it's easy to remember who
+runs on what, not as a rule: a process that needs more or less overrides it with
+`- **Model:** <model>[, <effort> effort]` in its entry (`opus`, `sonnet, high effort`; another provider's model as
+`<name> (<provider>)`), rather than adding a senior persona for one task. A body of routine work that's all on a
+cheaper model is a different matter: that's a persona of its own (the project-assistant does pm's routine sweeps).
+Processes sharing a routine run on the same model. The schedule shows each process's model; `mise run check-hq`
+checks the overrides. What cloud routines can and can't reach is in
 `CLAUDE.md` ("Running as a cloud routine"); the probe behind it is `reference/cloud-access-probe.md`.
 Run any process by hand with `/<skill-name>`; `hq-private/commands/collect-stats.sh` triggers the stats and GitHub snapshots.
 

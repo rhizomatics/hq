@@ -43,6 +43,7 @@
 ## 11th — GitHub review — `/github-review`
 - **Who:** infra-lead
 - **When:** 08:00 UTC
+- **Model:** opus
 - **Output:** `hq-private/reports/github/YYYY-MM.md`
 - **Report:** private by exception; snapshot
 - Workflow consistency per app type, settings drift, new GitHub features, root causes of recurring build failures.
@@ -60,6 +61,7 @@
 ## 24th — Reputation review — `/reputation-review`
 - **Who:** marketing
 - **When:** 08:00 UTC
+- **Model:** opus
 - **Output:** `hq-private/reports/reputation/YYYY-MM.md`
 - **Report:** private; snapshot
 - Mentions and sentiment trends, search visibility, listings, competitors. Files an hq issue for a manual check only when there's a specific reason to look.

@@ -4,7 +4,7 @@
 
 Everything above is shared with other agents. These notes are Claude-only.
 
-- Each persona's model is `model:` in its `.claude/agents/` file (`researcher` is Haiku); a routine uses its persona's model.
+- Each persona's default model is `model:` in its `.claude/agents/` file (`researcher` is Haiku); a process's `**Model:**` overrides it, and its routine uses that.
 - Personas are in `.claude/agents/`, skills in `.claude/skills/`; run a process by hand with `/<skill-name>`.
 
 ## Running as a cloud routine
