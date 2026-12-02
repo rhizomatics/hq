@@ -109,22 +109,31 @@ async function checkGit(dir, repo, out) {
     );
 }
 
-// A branch is safe to delete when its tip is in the default branch, or is the head of a merged PR (a squash
-// merge leaves no ancestry to check). Anything else may hold work that was never merged.
+// A branch is safe to delete when its tip is in the default branch, or in the final head of a merged PR from it
+// (a squash merge leaves no ancestry to check against main, and the PR often gained commits after the last local
+// push; GitHub keeps that head as pull/<n>/head). Anything else may hold work that was never merged.
 async function isMerged(dir, repo, b, defaultRef) {
   const tip = await git(dir, 'rev-parse', b);
   if ((await git(dir, 'merge-base', '--is-ancestor', tip, defaultRef)) !== null) return true;
+  let merged;
   try {
     const { stdout } = await run('gh', [
       'api',
       `repos/${ORG.github}/${repo}/pulls?state=closed&head=${ORG.github}:${encodeURIComponent(b)}&per_page=100`,
       '--jq',
-      '[.[] | select(.merged_at != null) | .head.sha]',
+      '[.[] | select(.merged_at != null) | {number, sha: .head.sha}]',
     ]);
-    return JSON.parse(stdout).includes(tip);
+    merged = JSON.parse(stdout);
   } catch {
     return false;
   }
+  for (const { number, sha } of merged) {
+    if (sha === tip) return true;
+    if ((await git(dir, 'cat-file', '-e', `${sha}^{commit}`)) === null && (await git(dir, 'fetch', '--quiet', 'origin', `pull/${number}/head`)) === null)
+      continue;
+    if ((await git(dir, 'merge-base', '--is-ancestor', tip, sha)) !== null) return true;
+  }
+  return false;
 }
 
 async function checkHooks(dir, config, out) {
@@ -169,12 +178,15 @@ async function checkHooks(dir, config, out) {
 async function checkPolicy(r, dir, config, out) {
   const has = (f) => existsSync(path.join(dir, f));
   const python = has('pyproject.toml');
+  const pythonCode = lines(await git(dir, 'ls-files', '*.py')).length > 0; // bandit has nothing to scan without it
 
   if (config === null) out.problem('no .pre-commit-config.yaml (prek configured, local hooks installed)');
   else {
-    const want = [...REQUIRED_HOOKS, ...(python ? ['bandit'] : []), ...(has('properdocs.yml') ? ['optimize-png'] : [])];
+    const want = [...REQUIRED_HOOKS, ...(pythonCode ? ['bandit'] : [])];
     const lacking = want.filter((id) => !hasHook(config, id));
     if (lacking.length) out.problem(`.pre-commit-config.yaml lacks hook(s): ${lacking.join(', ')}`);
+    // Repos move to it at their next release (projects/ongoing/docs-png-hook.md), so a note until then.
+    if (has('properdocs.yml') && !hasHook(config, 'optimize-png')) out.note('no optimize-png hook yet (projects/ongoing/docs-png-hook.md)');
   }
 
   const mise = read(path.join(dir, 'mise.toml'));
@@ -209,8 +221,10 @@ async function checkPolicy(r, dir, config, out) {
     out.problem('README has no "managed by hq" badge');
 
   if (r.product.significance === 'major' && r.name === r.product.repos[0]) {
-    const design = ['design_principles.md', 'roadmap.md'].filter((f) => !has(path.join('docs', 'developer', 'design', f)));
-    if (design.length) out.problem(`major product without docs/developer/design/${design.join(', ')} (policies/design.md)`);
+    // Anywhere under docs/, as the site's Design Process page finds them (scripts/build-design.mjs).
+    const docs = lines(await git(dir, 'ls-files', 'docs')).map((f) => path.basename(f));
+    const design = ['design_principles.md', 'roadmap.md'].filter((f) => !docs.includes(f));
+    if (design.length) out.problem(`major product without ${design.join(' or ')} under docs/ (policies/design.md)`);
   }
 
   if (has('.claude')) {
