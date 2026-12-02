@@ -172,7 +172,7 @@ They have `design_principles.md` and `roadmap.md` in `docs/developer/design/`, a
 
 - Quality Scale assessed and maintained
 - Rolling 6 months of Home Assistant compatibility maintained, including where the underlying Python version changes.
-  In November 2026 that means 2026.5.0 to 2026.11.x. `hacs.json` `homeassistant` is the oldest release in the window,
+  In December 2026 that means 2026.6.0 to 2026.12.x. `hacs.json` `homeassistant` is the oldest release in the window,
   and CI tests the oldest and newest.
 
 ## Other Home Assistant standards
