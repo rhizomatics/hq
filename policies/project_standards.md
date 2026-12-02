@@ -84,8 +84,10 @@ Expectations of Rhizomatics projects
     - This may be extended for less trusted packages
     - This may be reduced to 0 for rhizomatics own packages, and to 2 days for trusted packages with strong process and wide usage
     - Trusted at 2 days: Home Assistant (`homeassistant`, `homeassistant-stubs`, `pytest-homeassistant`,
-      `pytest-homeassistant-custom-component`), Astral (`uv`, `uv_build`, `ruff`, `ty`, `astral-sh/*` actions)
-      and oxc (`oxfmt`, `oxlint`)
+      `pytest-homeassistant-custom-component`, `hass-nabucasa`), Astral (`uv`, `uv_build`, `ruff`, `ty`,
+      `astral-sh/*` actions) and oxc (`oxfmt`, `oxlint`)
+      - `hass-nabucasa` is Nabu Casa's, and Home Assistant pins it exactly, so a new release can't be locked until
+        it clears too (HA 2026.12.0 pinned a hass-nabucasa 2 days older than itself)
       - `homeassistant-stubs` and `pytest-homeassistant-custom-component` are deprecated: drop them here once no
         repo uses them (in November 2026 still supernotify, autoarm and remote_logger)
     - This may temporarily be reduced to 0 for one-off critical events and then restored, for example taking a critical CVE remediation
@@ -148,6 +150,10 @@ instructions. If not, ask in a comment whether to delete or keep it. Checked by 
 ## Python Projects
 
 Standard tools - `ruff`,`mypy`,`ty`,`uv`
+
+Lock files hold stable releases only: `prerelease = "disallow"` in `[tool.uv]`. A pre-release locked by a routine
+refresh is tested by CI as if it were the release (camera_autonotify locked a Home Assistant beta that way in
+December 2026).
 
 Python versions supported by PyPI packages: see `policies/python_versions.md`.
 

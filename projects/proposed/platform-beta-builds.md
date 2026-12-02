@@ -14,3 +14,7 @@ The regular platform alignment reviews should take these into account, ensuring 
 Further lookahead is possible from merged PRs, and beta release notes - together with approved architecture decision records, should also be incorporated into regular review (process to be determined, since a monthly or quarterly review not appropriate for a stream of merged PRs ).
 
 Possibly extend the parallel build into a post-release cooldown of the published release, so that issues can still be detected and users who move early supported, without additional exposure.
+
+## HQ Changes
+
+Update platform policies, and regular processes.
