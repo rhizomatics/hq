@@ -87,6 +87,8 @@ HQ is those two repos:
 - `data/stats/` — daily usage snapshots, public data only, written by `hq-stats collect` from
   `.github/workflows/collect.yml` (committed; GitHub traffic is lost after 14 days otherwise).
 - `data/releases/recent.json` — the last month's releases, from the same workflow; what `/release-digest` works from.
+- `data/releases/summaries.json`, `data/community/feeds.json` — written by `/release-digest`: its summary of each release, and
+  saved copies of the community blogs' feeds, for the Releases and Community pages.
 - `data/legacy/` — frozen HACS download history from before the snapshots began, used by the site.
 - `hq-private/commands/` — helper shell commands for the maintainer.
 - `hq-private/scripts/` — deterministic data collection (stdlib Python 3.11+, no deps), run by `hq-private/.github/workflows/collect-github.yml`.

@@ -1,0 +1,30 @@
+{
+ "boat-tech-projects": {
+  "title": "Boat Tech Projects",
+  "description": "Networking and automation for my sailing boat, largely with SignalK, NMEA2000 and plugins from Rhizomatics",
+  "posts": [
+   {
+    "title": "10 Uses for a Boat Router",
+    "url": "https://automatedboat.substack.com/p/10-uses-for-a-boat-router",
+    "date": "2026-10-29T22:11:23.000Z"
+   },
+   {
+    "title": "Low Power Way to Remotely Monitor my Boat",
+    "url": "https://automatedboat.substack.com/p/frugal-remote-monitoring-for-my-boat",
+    "date": "2026-10-27T14:38:24.000Z"
+   },
+   {
+    "title": "The Boat Tech Directory",
+    "url": "https://automatedboat.substack.com/p/the-boat-tech-directory",
+    "date": "2026-10-15T13:31:26.000Z"
+   }
+  ],
+  "fetchedAt": "2026-12-02T06:42:36.708Z"
+ },
+ "home-tech-projects": {
+  "title": "Home Tech Projects",
+  "description": "Adventures in Home Automation, mostly with Home Assistant and its ecosystem such as Frigate and Rhizomatics",
+  "posts": [],
+  "fetchedAt": "2026-12-02T06:42:36.990Z"
+ }
+}

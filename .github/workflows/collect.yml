@@ -6,8 +6,8 @@ name: Collect
 #   - usage stats, by @rhizomatics/hq-stats: daily, committed to data/stats/ (GitHub traffic is lost after 14 days)
 #   - recent releases: every run, committed to data/releases/ when they change; the release digest reads them
 #   - Actions state, issue counts, design documents, public security settings: saved to the Actions cache
-# Private data (alerts, referrers) is collect-github.yml's, in hq-private. Community blog feeds are the release
-# digest's, as Substack refuses GitHub's servers.
+# Private data (alerts, referrers) is collect-github.yml's, in hq-private. Release summaries and community blog feeds
+# are the release digest's (data/releases/summaries.json, data/community/feeds.json): Substack refuses GitHub's servers.
 #
 # Secrets:
 #   STATS_TOKEN           fine-grained PAT, rhizomatics org, all repos: read-only "Administration" (traffic API)
@@ -116,8 +116,8 @@ jobs:
           done
           exit 1
 
-  # A push by github.token starts no workflows, but a dispatch does. Also picks up reports and release summaries
-  # pushed to hq-private since the last build.
+  # A push by github.token starts no workflows, but a dispatch does. Also picks up reports pushed to hq-private
+  # since the last build.
   site:
     needs: collect
     if: ${{ !cancelled() }}

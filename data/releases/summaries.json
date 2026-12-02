@@ -1,0 +1,687 @@
+{
+ "anpr2mqtt@v1.1.15": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "The Docker image no longer sets MQTT environment variables that silently overrode the same settings in your YAML config."
+ },
+ "anpr2mqtt@v1.1.4": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Dependency security fixes and docs."
+ },
+ "anpr2mqtt@v1.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Entities show as unavailable while ANPR2MQTT is down, using MQTT availability; smaller, security-scanned Docker image."
+ },
+ "anpr2mqtt@v1.2.1": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Fixes target sensors getting a new entity, with a _2 suffix, after every restart; tidy up any leftovers after upgrading."
+ },
+ "anpr2mqtt@v1.2.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Fixes OCR in the Docker image, broken since 1.2.0 so every OCR field read Unknown. Adds a startup OCR check and a working built-in Docker health check."
+ },
+ "anpr2mqtt@v1.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Cameras can be linked to the same camera in Frigate, UniFi Protect and others, and devices identify themselves for integrations such as Camera AutoNotify to build on."
+ },
+ "anpr2mqtt@v1.3.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Cache library change and a small fix."
+ },
+ "anpr2mqtt@v1.3.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Italian/French plate pattern correction, image rebuild for CVEs, docs"
+ },
+ "anpr2mqtt@v1.4.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "anpr2mqtt now handles any camera that uploads events by FTP or to a NAS, such as face capture, scene change or line crossing, published as Home Assistant event entities, with per-camera image counts for health checks. Non-plate events replace their old sensors, and plates from Frigate are now validated, closing a path-traversal hole."
+ },
+ "anpr2mqtt@v1.4.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "New `upload` target type monitors an FTP landing zone, counting every file that arrives, and `mqtt.client_id` lets several anpr2mqtt instances share one broker. An event's `images` counts now cover only its own images."
+ },
+ "anpr2mqtt@v1.4.2": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Upload sensors now show how many files are in the watched directory and their size in bytes, and count files removed, so a directory no longer looks empty after a restart."
+ },
+ "appliance_autonotify@v0.10.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Robot vacuums from any make supported, Samsung appliances through SmartThings or LocalThings, and a choice of what the Live Activity title and body show."
+ },
+ "appliance_autonotify@v0.11.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Each appliance gets a device of its own, linked to the device from its manufacturer's integration."
+ },
+ "appliance_autonotify@v0.12.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Robot vacuums are finished soon after docking where they report progress, and a recharge part way through counts as one cleaning."
+ },
+ "appliance_autonotify@v0.13.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A cycle under way survives a Home Assistant restart, and robot vacuums show progress, cleaning mode and status in their Live Activity."
+ },
+ "appliance_autonotify@v0.14.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Home Connect Local, LG ThinQ and Miele appliances discovered as new integrations, plus optional cycle-based maintenance reminders for cleaning and parts."
+ },
+ "appliance_autonotify@v0.14.0-beta4": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Pre-release."
+ },
+ "appliance_autonotify@v0.14.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "LG ThinQ washers are now set up automatically, having been seen through a whole cycle; dryers and dishwashers are still offered as discovered until one of each has been tried."
+ },
+ "appliance_autonotify@v0.14.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Fix to Live Activity countdowns for LG ThinQ dryers."
+ },
+ "appliance_autonotify@v0.14.3": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "LG ThinQ dryers are now supported and set up automatically like other appliances."
+ },
+ "appliance_autonotify@v0.9.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Power monitors detected automatically, with icons for common appliances, and a tap on a notification opens the chosen dashboard."
+ },
+ "appliance_autonotify@v1.0.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Reaches 1.0 and Gold on the Home Assistant quality scale. Settings, repairs and notifications are translated into seven more languages, and a repair now appears when there is nowhere to send notifications or an appliance has been removed. Discovery diagnostics list appliance-like devices that weren't matched, to attach to an issue."
+ },
+ "appliance_autonotify@v1.0.0-beta1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "appliance_autonotify@v1.0.0-beta2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "appliance_autonotify@v1.0.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "narrow robot vacuum progress fix"
+ },
+ "appliance_autonotify@v1.1.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Notifications now follow Home Assistant's language (including Italian), and the end message can show how long a cycle ran, its energy and its cost. Live Activity can show program, phase and state, and an appliance whose integration goes unreachable can be reported offline."
+ },
+ "appliance_autonotify@v1.1.1": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Live Activities no longer get stuck at the start, as a robot vacuum's at 0%, when several updates arrive in the first moments of a cycle. Updates are now held back briefly and only the latest is sent."
+ },
+ "appliance_autonotify@v1.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Robot vacuum and dock faults, such as a full dustbin, are now notified once they've lasted 5 minutes and cleared when put right (switch off with Notify faults). Live Activity no longer sits at 0% early in a long cycle."
+ },
+ "autoarm@v2.0.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Zero YAML: everything can be set up from the UI, with existing YAML migrated automatically, and new Bedtime and Morning terms. Needs Home Assistant 2026.4 or later."
+ },
+ "autoarm@v2.1.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Switches Frigate profiles automatically as the alarm state changes, matching states to profiles for you."
+ },
+ "autoarm@v2.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Confirms calendar changes by notification, can run any action when the alarm state changes, and accepts alarm state names in any case. Arm-only calendars stop a shared invitation from disarming the alarm."
+ },
+ "autoarm@v2.2.0-beta1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; final release gets its own entry"
+ },
+ "autoarm@v2.2.0-beta2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; final release gets its own entry"
+ },
+ "boat-tech-directory@v1.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The directory now includes SignalK plugins, grouped by App Store category, along with new links and software entries."
+ },
+ "boat-tech-directory@v1.3.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "release automation only"
+ },
+ "boat-tech-directory@v1.3.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "release version fix only"
+ },
+ "camera_autonotify@v0.0.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Pre-release."
+ },
+ "camera_autonotify@v0.0.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Pre-release."
+ },
+ "camera_autonotify@v0.10.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Frigate notifications gain phone buttons to keep the clip, mark the review seen, send the snapshot to Frigate+ or export the recording, and the message now says more of what Frigate saw: speed, unknown plates, faces, stopped objects."
+ },
+ "camera_autonotify@v0.11.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Early access: number plates from anpr2mqtt (1.3.0 or later) are notified by themselves, described with sightings and DVLA details, with priorities and scenarios per kind of vehicle. With Supernotify 2.19.0 or later, an event image falls back to the still when the preview can't be made."
+ },
+ "camera_autonotify@v0.11.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Speeds are reported in km/h or mph by a new setting, defaulting to mph where roads are signed in it, rather than whatever unit Frigate uses."
+ },
+ "camera_autonotify@v0.3.0": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Pre-release."
+ },
+ "camera_autonotify@v0.3.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Docs and tests."
+ },
+ "camera_autonotify@v0.4.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Frigate's GenAI review summaries and object descriptions update the notification, with priority from the threat level, and rules can set priority, silence or tidy notifications by their text."
+ },
+ "camera_autonotify@v0.5.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Notifications when a Frigate server or a camera goes offline and comes back, using stats Frigate already collects."
+ },
+ "camera_autonotify@v0.6.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Cameras can be tied to the PoE port, smart plug or schedule that powers them, so they're only reported offline while they should be on."
+ },
+ "camera_autonotify@v0.7.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A daily or few-hourly GenAI summary of recent reviews, written by Frigate, and recovery from a Frigate server restart without false offline alerts."
+ },
+ "camera_autonotify@v0.7.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Docs and a small default fix."
+ },
+ "camera_autonotify@v0.7.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Minor fixes."
+ },
+ "camera_autonotify@v0.8.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Friendly names for Frigate's objects, a choice of picture per camera (snapshot, bounding box, cropped or clip), translatable notifications with French, German and Italian, and a guide to migrating from the Frigate blueprint."
+ },
+ "camera_autonotify@v0.9.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Notification images can now be an animated GIF preview of the event, made by Frigate from the camera's recordings. Adds Spanish, Portuguese and Hindi translations."
+ },
+ "camera_autonotify@v0.9.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "refines when the GIF option is offered"
+ },
+ "camera_autonotify@v1.0.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Plates from Frigate, anpr2mqtt or image-processing integrations such as OpenALPR can be classified as known, unknown or dangerous, with visit history and UK DVLA lookup, so anpr2mqtt is no longer needed for plate enrichment. Adds actions to manage plates and an import of existing anpr2mqtt data."
+ },
+ "camera_autonotify@v1.0.0-beta1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "camera_autonotify@v1.0.0-beta2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "camera_autonotify@v1.0.0-beta3": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "camera_autonotify@v1.0.0-beta4": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "camera_autonotify@v1.0.0-beta5": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "camera_autonotify@v1.0.0-beta6": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "camera_autonotify@v1.0.0-beta7": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ },
+ "camera_autonotify@v1.0.0-beta8": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; final v1.0.0 has its own entry"
+ },
+ "camera_autonotify@v1.0.0-beta9": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; final v1.0.0 has its own entry"
+ },
+ "camera_autonotify@v1.0.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "ANPR notifications now headline the vehicle by its colour and make (or category) instead of the bare plate, and images are retried at Home Assistant's own address so email still gets them without hairpin NAT (needs Supernotify 2.19.0 or later). Frigate on-demand recordings no longer trigger notifications."
+ },
+ "camera_autonotify@v1.1.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Objects Frigate hasn't reviewed yet, such as a car that stops as it arrives, are notified from their events, and late GenAI summaries say how long ago they ended and can have their own priority or be suppressed."
+ },
+ "camera_autonotify@v1.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Notifies anpr2mqtt's other events, such as a face at the front door, with the event's image and its own priority and quiet period. An entry whose Frigate server or anpr2mqtt entity is removed now becomes a repair instead of retrying forever."
+ },
+ "camera_autonotify@v1.2.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Cameras, zones and image processing entities that are found are now offered as Discovered to add or ignore, rather than set up without asking, and Global Settings are reorganised into sections for each source."
+ },
+ "camera_autonotify@v1.2.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "A plate seen only a few times is no longer reported as 'at an unusual time'; that is now judged only after 5 sightings. Health notifications name Frigate rather than its address, and spoken ones say how long, such as 'over 5 minutes'."
+ },
+ "homeassistant-repl@v0.14.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Auto-complete for code and the object tree, help and source lookup, whole blocks kept as one history entry, and Ctrl-C stops a running command rather than the shell."
+ },
+ "homeassistant-repl@v0.14.1": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "The live server loads again on Home Assistant 2026.8, broken in 0.14.0."
+ },
+ "homeassistant-repl@v0.15.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The REPL's completion now knows your Home Assistant: entity ids, action domains and actions, config entry ids, and SQL table and column names. A line under the prompt shows whether a statement will run on HA or locally, and flags problems before you press Enter."
+ },
+ "homeassistant-repl@v0.16.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The shell reconnects automatically to Home Assistant after an idle or restart in live and API modes, with read-only commands retried and code never run twice. Also adds an experimental catalogue of the events Home Assistant core fires."
+ },
+ "homeassistant-repl@v1.0.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The Live Server reaches Platinum on the Integration Quality Scale (self-assessed), adding diagnostics and a repair issue when `sql` can't load. Fixes root-level `obj.values()`/`obj.items()` lookups and error reporting for exceptions whose message can't be built."
+ },
+ "hq-stats@v0.1.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "First release: daily snapshots of stars, traffic, downloads and installs across GitHub, npm, PyPI, GHCR and Home Assistant analytics, plus Starlight pages for downloads and page views."
+ },
+ "hq-stats@v0.1.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "npm publish and tooling"
+ },
+ "hq-stats@v0.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds a Community page for other people's projects built on yours, the hq-stats logo and theme, and an example workflow to publish the pages on GitHub Pages."
+ },
+ "hq-stats@v0.2.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "credit line on pages"
+ },
+ "hq-stats@v0.2.2": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Renamed products keep their history: old repo, package and domain names are read alongside the new ones."
+ },
+ "hq-stats@v0.2.3": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "better error messages for failed stats calls"
+ },
+ "hq-stats@v0.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Configuration moves to products, product lines and artefacts (hq.toml and products.toml), so one product can span several repos; hq-stats migrate converts an existing repos.toml."
+ },
+ "hq-stats@v0.3.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Community projects can be marked as recommended rather than built on a product, and the Community page shows which."
+ },
+ "hq-stats@v0.4.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Collects platform ratings daily: the Home Assistant Integration Quality Scale level each integration declares and earns, and each SignalK plugin's registry score."
+ },
+ "hq@v1.0.0": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "meta repo, not a product"
+ },
+ "pico-ais-reporter@v0.1.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "First versioned release, with an installer for OpenWrt and RutOS hosts that keeps your config, and version and config check commands."
+ },
+ "pico-ble-proxy@v0.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "An installer for OpenWrt and RutOS hosts, and the install now survives RutOS firmware upgrades."
+ },
+ "remote_logger@v2.10.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Declared Bronze on the Home Assistant Integration Quality Scale, with actions available before an entry loads and sensors that survive renaming; re-authentication fixed ahead of Home Assistant 2026.12."
+ },
+ "remote_logger@v2.11.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Optional strict RFC 5424 Syslog mode for receivers such as Grafana Alloy that check messages closely, with fixes to Syslog quoting and escaping."
+ },
+ "remote_logger@v2.11.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Strict RFC 5424 Syslog now uses Rhizomatics' own IANA enterprise number in its SD-ID by default."
+ },
+ "remote_logger@v2.12.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Security hardening: codes, PINs and tokens in event data are now redacted before export, and `last_log` and `flush` are administrator-only. Syslog over TLS gains private CA and mutual TLS support, and queued records are capped at 10,000 rather than growing without limit. Several breaking changes, so read the release notes before upgrading."
+ },
+ "remote_logger@v2.13.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Now meets the Platinum level of the Home Assistant Integration Quality Scale, adds downloadable diagnostics, and logs one warning rather than one per send while the collector is unreachable. Fixes Syslog send failures being counted as successes, and adds Configuration and Troubleshooting docs pages."
+ },
+ "signalk-ble-sensors-plugin@v0.1.5": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Package move only."
+ },
+ "signalk-ble-sensors-plugin@v1.0.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "First release under Rhizomatics; outdoor pressure can only be chosen from sensors that report it."
+ },
+ "signalk-ble-sensors-plugin@v1.0.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Fixes wrong temperatures from SwitchBot Meter Plus set to Fahrenheit and Xiaomi sensors with atc1441 firmware. Humidity now goes to the SignalK spec path relativeHumidity, so update dashboards and alarms."
+ },
+ "signalk-bluetti-plugin@v2.2.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Shutdown handling with BLE Manager."
+ },
+ "signalk-bluetti-plugin@v2.2.3": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Revert of a shutdown change."
+ },
+ "signalk-cli@v3.0.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Docs and dependency updates."
+ },
+ "signalk-cli@v3.0.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Python minimums raised for a certificate distrust fix."
+ },
+ "signalk-datalab-plugin@v0.5.5": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Library fixes and tests."
+ },
+ "signalk-datalab-plugin@v0.6.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A Geospatial Passage notebook that splits position history into legs and stops, mapped over OpenStreetMap and OpenSeaMap, with GeoJSON export."
+ },
+ "signalk-datalab-plugin@v0.7.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A Performance Polar notebook built from your own sailing, with best VMG angles and a .pol export for OpenCPN; notebooks now open with their code hidden."
+ },
+ "signalk-datalab-plugin@v0.7.1": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Fixes the DuckDB notebook crashing in Safari, and two notebooks failing to install their Python package in 0.7.0."
+ },
+ "signalk-delta-squelch-plugin@v0.5.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Paths with more than one source get a shorter heartbeat so preferred sources don't flap, and memory no longer grows with every AIS target seen."
+ },
+ "signalk-einklabel-genai-plugin@v0.3.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "A disabled plugin no longer makes paid LLM calls, and labels rendered in parallel no longer get each other's content."
+ },
+ "signalk-einklabel-plugin@v1.3.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Shutdown fix and docs."
+ },
+ "signalk-einklabel-plugin@v1.3.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Shutdown timing fix and docs."
+ },
+ "signalk-einklabel-plugin@v1.3.3": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Works with SignalK servers using self-signed SSL certificates, and uses the SignalK BLE Manager by default."
+ },
+ "signalk-teltonika-sms-plugin@v0.3.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Fixes the plugin failing to start on SignalK servers. Recent releases also add an optional alarm-level prefix and splitting long notifications into numbered SMS."
+ },
+ "supernotify@v2.16.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Email through Home Assistant's SMTP integration with priority, HTML and images, priority aliases matching SMTP, and more text in the Home Assistant language. Direct emails now come from the home's name."
+ },
+ "supernotify@v2.16.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Telegram Bot notify entities can be targets with images and buttons, HTML5 notifications carry the language, and MQTT and SMS deliveries fixed."
+ },
+ "supernotify@v2.16.2": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Pushover emergencies can be cancelled by tag, and ntfy and LaMetric notify entities can be targets with full priority and media support; archive fixes."
+ },
+ "supernotify@v2.17.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Supports Home Assistant 2026.11: exclude blocks in targets, titles on Echo screens, Discord notify entities and full entity names for voice. Home Assistant 2026.5 is now the minimum."
+ },
+ "supernotify@v2.17.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A notification with only a title speaks the title on voice and other title-less transports; the default media path now matches the docs."
+ },
+ "supernotify@v2.18.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Recipients and transports can be set up from the integration's page with no YAML; existing YAML is imported once. Needs Home Assistant 2026.5 or later for attachments."
+ },
+ "supernotify@v2.18.0-beta7": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Pre-release."
+ },
+ "supernotify@v2.18.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Minor fixes to Alexa and Chime targeting."
+ },
+ "supernotify@v2.18.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "small fixes to link URLs, snooze saving and Companion App targets; no new features"
+ },
+ "supernotify@v2.19.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A security release: admin-only enquiry and purge actions, tighter limits on email attachments and snapshot URLs, and secrets left out of the archive. Several breaking changes, so read the release notes before upgrading; also adds a list of fallback `snapshot_url`s."
+ },
+ "supernotify@v2.19.0-beta1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; final release gets its own entry"
+ },
+ "supernotify@v2.19.0-beta2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; final release gets its own entry"
+ },
+ "supernotify@v2.19.0-beta5": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; the final release gets its own entry"
+ },
+ "supernotify@v2.19.0-beta6": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release; final release gets its own entry"
+ },
+ "supernotify@v2.19.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Mobile devices nobody is using (a sleeping Mac, a watch off the wrist) are now left out of a notification unless it's critical, and direct email can reuse the connection of the Email Notifier integration. `enquire_archive` with daily verbosity is several times quicker on a large archive."
+ },
+ "updates2mqtt@v1.14.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "First Portainer support, in beta, bringing it close to what Docker Compose updates can do."
+ },
+ "updates2mqtt@v1.14.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Portainer with a private root CA, and optional removal of the old image after a successful update."
+ },
+ "updates2mqtt@v1.14.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Config generation change and a display fix."
+ },
+ "updates2mqtt@v1.14.3": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Portainer redeploys are only reported as successful once the deployment completes; failures, previously shown as successful updates, are now reported with Portainer's error."
+ },
+ "updates2mqtt@v1.14.4": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Certificate and dependency security rebuild."
+ },
+ "updates2mqtt@v1.15.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Entities show as unavailable while Updates2MQTT is down, including while it updates itself, using MQTT availability."
+ },
+ "updates2mqtt@v1.16.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Updates run in parallel, up to three at once by default, and no longer block the service; self-updates finish reliably using a short-lived helper container."
+ },
+ "updates2mqtt@v1.17.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Private container registries supported using docker login credentials, with a new registry client that follows each registry's own authentication; update titles lead with the container name."
+ },
+ "updates2mqtt@v1.17.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "85 more common self-hosted images recognised for release information, and hotio images enriched automatically."
+ },
+ "updates2mqtt@v1.17.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Minor fixes and tests."
+ },
+ "updates2mqtt@v1.17.3": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Image tooling and CVE rebuild."
+ },
+ "updates2mqtt@v1.17.4": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Display and version fixes."
+ },
+ "updates2mqtt@v1.17.6": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A container label or env var sets the title shown in Home Assistant, and unrecognised settings are logged as warnings rather than silently ignored."
+ },
+ "updates2mqtt@v1.18.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "First supply chain protection: updates install the exact image digest found by the last scan, moved tags are reported, and a release history records when each digest was first seen. An update cooldown is now calculated and reported, ahead of being enforced."
+ },
+ "updates2mqtt@v1.19.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Security hardening of container settings, local git builds, MQTT commands and the Docker image. Breaking: settings from an image's own labels or environment are now ignored unless listed in `trust_image_settings`, and `mosquitto-clients` and `jq` are gone from the image."
+ },
+ "updates2mqtt@v1.19.1-beta1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
+ }
+}

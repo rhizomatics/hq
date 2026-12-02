@@ -6,17 +6,17 @@
 // Sources, all read-only and public:
 //   - community.toml    entries with kind = "blog"
 //   - each blog's RSS feed (<url>/feed)   its title, description and latest posts. Some hosts (Substack) refuse
-//     GitHub's build servers, so each feed read is also kept in hq-private/data/community/feeds.json and that
+//     GitHub's build servers, so each feed read is also kept in data/community/feeds.json and that
 //     copy is used when a fetch fails. `node scripts/build-community.mjs --update-feeds` only refreshes that copy
 //     (the daily release digest runs it), exiting 1 if any feed couldn't be read.
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { privateRoot, siteRoot, writeJson } from './lib/github.mjs';
+import { hqRoot, siteRoot, writeJson } from './lib/github.mjs';
 import { CONFIG, ORG, USER_AGENT } from '../src/lib/hq-config.mjs';
 
 const outPath = path.join(siteRoot, 'src', 'data', 'community.json');
-const feedsPath = path.join(privateRoot, 'data', 'community', 'feeds.json');
+const feedsPath = path.join(hqRoot, 'data', 'community', 'feeds.json');
 
 async function readFeedCopies() {
   try {
