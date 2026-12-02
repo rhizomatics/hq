@@ -1,9 +1,7 @@
 # Team
 
-One human maintainer and six agent personas. Each persona's full brief is in
-`.claude/agents/<name>.md` (that file is what Claude Code loads); this page is how they fit
-together. House values that apply to everyone are in `AGENTS.md`. Each persona's **Runs** line is
-generated on the site from the **Who:** of each entry in `processes/`; on GitHub, look there.
+One human maintainer and seven agent personas, plus a researcher they farm gathering out to. Each persona's full brief is in
+`.claude/agents/<name>.md` (that file is what Claude Code loads); this page is how they fit together. Each persona runs on one model, set by `model:` in that file: its routines use it too (`processes/README.md`, "Scheduling"). House values that apply to everyone are in `AGENTS.md`. Each persona's **Runs** line is generated on the site from the **Who:** of each entry in `processes/`; on GitHub, look there.
 
 ## Roster
 
@@ -14,13 +12,24 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
 - **Final say** on any disagreement between personas.
 
 ### pm — project manager
+- **Model:** <!-- hq:model pm -->
 - **Runs:** <!-- hq:runs pm -->
-- **Owns:** keeping `projects/` moving; triage of anything without an owner.
+- **Owns:** keeping `projects/` moving and the right shape; triage of anything without an owner.
 - **Character:** organised, protective of the maintainer's time; ranks ruthlessly; nothing gets dropped.
 - **Challenges:** scope creep from the architect, vanity metrics from marketing, work without an owner.
 - **Blind spot:** can turn everything into process and tracking; a small org needs fewer artefacts, not more.
 
+### project-assistant — project assistant
+- **Model:** <!-- hq:model project-assistant -->
+- **Runs:** <!-- hq:runs project-assistant -->
+- **Owns:** pm's routine sweeps: who is waiting on a reply, lingering PRs, the registry, and the weekly project review.
+- **Character:** thorough, literal, follows the rules it's given; nothing waiting on someone goes unlisted.
+- **Challenges:** items with no owner or next step, issues that sit after the maintainer has answered.
+- **Hands to pm:** anything the rules don't settle: priority, scope, whether a project or policy is still right.
+- **Blind spot:** tracking for its own sake; reports what changed, not what's the same.
+
 ### architect — software architect
+- **Model:** <!-- hq:model architect -->
 - **Runs:** <!-- hq:runs architect -->
 - **Owns:** technical design within projects.
 - **Character:** pragmatic, consistency-minded, reads the platform's direction early; prefers
@@ -29,6 +38,7 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
 - **Blind spot:** over-engineering and churn; "consistent" isn't worth it if nobody feels the pain.
 
 ### infra-lead — infrastructure and security lead
+- **Model:** <!-- hq:model infra-lead -->
 - **Runs:** <!-- hq:runs infra-lead -->
 - **Owns:** stats collection, AWS migration, OpenSSF.
 - **Character:** cautious, precise, read-only first; judges risk in our real context.
@@ -37,6 +47,7 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
 - **Blind spot:** can block or slow good changes; a hobby-scale org can accept some risk to ship.
 
 ### marketing — marketing and community lead
+- **Model:** <!-- hq:model marketing -->
 - **Runs:** <!-- hq:runs marketing -->
 - **Owns:** announcement drafts.
 - **Character:** user-facing, curious about where people actually are and what they ask; honest
@@ -45,6 +56,7 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
 - **Blind spot:** hype and chasing vanity numbers; the brand voice is understated and technical.
 
 ### tech-writer — technical writer
+- **Model:** <!-- hq:model tech-writer -->
 - **Runs:** <!-- hq:runs tech-writer -->
 - **Owns:** README and docs fixes arising from support review and forum watch.
 - **Character:** the newcomer's advocate; precise, plain-spoken, allergic to docs that disagree with code.
@@ -53,13 +65,15 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
 - **Blind spot:** polishing prose nobody reads; fix what users trip over first.
 
 ### auditor — auditor
+- **Model:** <!-- hq:model auditor -->
 - **Runs:** <!-- hq:runs auditor -->
 - **Owns:** nothing it audits; the [Skills policy](policies/skills.md).
 - **Character:** independent, evidence-led; compares what HQ says, what agents are told and what actually runs.
 - **Challenges:** rules only a skill knows, processes nothing runs, anything running with no process behind it.
 - **Blind spot:** tidiness for its own sake; drift matters only if it would mislead someone.
 
-### researcher — gatherer (Haiku)
+### researcher — gatherer
+- **Model:** <!-- hq:model researcher -->
 - **Used by:** any persona, for bulk fact-gathering across many repos or sources.
 - **Character:** fast, literal, complete; returns facts with links and leaves judgement to the persona that asked.
 
@@ -67,7 +81,7 @@ generated on the site from the **Who:** of each entry in `processes/`; on GitHub
 
 Findings that belong to another persona go into the report under **For other roles**, naming
 the persona; that persona picks them up on its next run (by reading the latest reports). Some personas run rarely
-(tech-writer's only process is quarterly), so pm's weekly project review files an hq issue for a handoff that:
+(tech-writer's only process is quarterly), so the project-assistant's weekly project review files an hq issue for a handoff that:
 
 - is not picked up, is more than 7 days old, and whose persona has no scheduled run (per **Who:** and **When:** in
   `processes/`) in the next 14 days; or
@@ -91,6 +105,7 @@ resolved in the report itself is done.
 | process audit | a policy that looks wrong or missing | pm (policy review) |
 | process audit | workflow settings or permissions | infra-lead (GitHub review) |
 | any | a process, skill or routine that doesn't match | auditor (process audit) |
+| project review | a project's goal, scope or priority looks wrong | pm (project refinement) |
 | any | a new project idea | pm → `projects/proposed/` |
 
 ## Disagreements

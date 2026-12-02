@@ -2,7 +2,7 @@
 name: support-sweep
 description: Daily sweep of unanswered GitHub issues and discussions across all the org's repos. Produces a ranked report of who is waiting on a maintainer reply.
 context: fork
-agent: pm
+agent: project-assistant
 ---
 
 # Daily support sweep

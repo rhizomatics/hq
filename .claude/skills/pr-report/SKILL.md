@@ -2,7 +2,7 @@
 name: pr-report
 description: Weekly report on lingering open pull requests across the org's repos — external contributions awaiting review, stuck dependency bumps, and stale drafts.
 context: fork
-agent: pm
+agent: project-assistant
 ---
 
 # Weekly lingering PR report

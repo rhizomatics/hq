@@ -5,6 +5,7 @@
 //   <!-- hq:generated distributions --> distribution policies, from each file's title and `summary:`
 //   <!-- hq:generated schedule -->   routine schedule, from the cadence files' **When:** / **Who:** / **Environment:**
 //   <!-- hq:runs <persona> -->       the processes a persona runs, from the cadence files' **Who:**
+//   <!-- hq:model <persona> -->      the model a persona (and so its routines) runs on, from `model:` in its file
 // The markers stay in the markdown (invisible on GitHub); the site build expands them.
 // The index pages of projects/, processes/ and policies/ on the site are generated lists too (listPage);
 // each folder's README becomes that section's "How it works" page.
@@ -330,19 +331,38 @@ export async function processes(hqRoot) {
 }
 
 // The Environment column appears only if some entry sets one (the default environment is in processes/README.md).
-function scheduleTable(list, fromDir) {
+function scheduleTable(list, fromDir, models = {}) {
   const envs = list.some((e) => e.fields.environment);
   const rows = list.map((e) => {
     const when = e.fields.when ? [e.day, e.fields.when].filter(Boolean).join(', ') : '_not scheduled_';
     const link = `${path.posix.relative(fromDir, e.rel)}#${e.anchor}`;
     const env = envs ? ` ${cell(e.fields.environment ?? 'default')} |` : '';
     const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : routineName(e);
-    return `| [${cell(e.name)}](${link}) | \`/${e.skill}\` | ${e.cadenceLabel} | ${cell(when)} | ${e.who ?? ''} | ${cell(routine)} |${env}`;
+    const model = e.skill ? modelLabel(models[e.who]) : '';
+    return `| [${cell(e.name)}](${link}) | \`/${e.skill}\` | ${e.cadenceLabel} | ${cell(when)} | ${e.who ?? ''} | ${cell(routine)} | ${model} |${env}`;
   });
   const head = envs
-    ? ['| Process | Skill | Cadence | When | Who | Routine | Environment |', '|---|---|---|---|---|---|---|']
-    : ['| Process | Skill | Cadence | When | Who | Routine |', '|---|---|---|---|---|---|'];
+    ? ['| Process | Skill | Cadence | When | Who | Routine | Model | Environment |', '|---|---|---|---|---|---|---|---|']
+    : ['| Process | Skill | Cadence | When | Who | Routine | Model |', '|---|---|---|---|---|---|---|'];
   return [...head, ...rows].join('\n');
+}
+
+// ---- personas ----
+
+// The models a persona can name (`model:` in .claude/agents/<name>.md), as Claude Code's aliases.
+export const MODELS = ['haiku', 'sonnet', 'opus'];
+const modelLabel = (m) => (m ? m[0].toUpperCase() + m.slice(1) : '');
+
+// Each persona in .claude/agents/ with its model: { name: model }.
+export async function personas(hqRoot) {
+  const dir = path.join(hqRoot, '.claude', 'agents');
+  if (!(await exists(dir))) return {};
+  const out = {};
+  for (const f of (await readdir(dir)).filter((x) => x.endsWith('.md'))) {
+    const { fields } = frontmatter(await readFile(path.join(dir, f), 'utf8'));
+    out[f.replace(/\.md$/, '')] = fields.model ?? null;
+  }
+  return out;
 }
 
 // Every routine is named for its persona and period (processes/README.md, "Scheduling").
@@ -360,7 +380,7 @@ function runsList(list, persona, fromDir) {
 export async function listPage(section, hqRoot) {
   const fromDir = section;
   if (section === 'projects') return projectTables(await projects(hqRoot, { history: true }), fromDir, orgOf(hqRoot));
-  if (section === 'processes') return scheduleTable(await processes(hqRoot), fromDir);
+  if (section === 'processes') return scheduleTable(await processes(hqRoot), fromDir, await personas(hqRoot));
   if (section === 'policies') return policyTables(await policies(hqRoot), fromDir);
   throw new Error(`no list page for ${section}`);
 }
@@ -372,14 +392,16 @@ export async function expandGenerated(body, rel, hqRoot) {
   if (!body.includes('<!-- hq:')) return body;
   const fromDir = path.posix.dirname(rel);
   const procs = await processes(hqRoot);
+  const models = await personas(hqRoot);
   const projectList = body.includes('<!-- hq:generated projects -->') ? await projects(hqRoot, { history: true }) : [];
   const distributionList = body.includes('<!-- hq:generated distributions -->')
     ? (await policies(hqRoot)).filter((p) => p.rel.startsWith('policies/distributions/')) : [];
   return body
     .replace(/<!-- hq:generated distributions -->/g, () => policyTable(distributionList, fromDir))
     .replace(/<!-- hq:generated projects -->/g, () => projectTables(projectList, fromDir, orgOf(hqRoot)))
-    .replace(/<!-- hq:generated schedule -->/g, () => scheduleTable(procs, fromDir))
-    .replace(/<!-- hq:runs ([\w-]+) -->/g, (_, persona) => runsList(procs, persona, fromDir));
+    .replace(/<!-- hq:generated schedule -->/g, () => scheduleTable(procs, fromDir, models))
+    .replace(/<!-- hq:runs ([\w-]+) -->/g, (_, persona) => runsList(procs, persona, fromDir))
+    .replace(/<!-- hq:model ([\w-]+) -->/g, (_, persona) => modelLabel(models[persona]) || '_not set_');
 }
 
 // ---- checks ----
@@ -467,6 +489,12 @@ export async function checkHq(hqRoot) {
     const time = new Set(list.map((e) => e.fields.when?.match(/\d{2}:\d{2} UTC/)?.[0]));
     if (who.size > 1) problems.push(`routine ${routine}: processes with different personas (${[...who].join(', ')})`);
     if (time.size > 1) problems.push(`routine ${routine}: processes with different start times (${[...time].join(', ')})`);
+  }
+
+  // Every persona runs on one model, which its routines use too (processes/README.md, "Scheduling").
+  for (const [name, model] of Object.entries(await personas(hqRoot))) {
+    if (!model) problems.push(`.claude/agents/${name}.md: no model: (one of ${MODELS.join(', ')})`);
+    else if (!MODELS.includes(model)) problems.push(`.claude/agents/${name}.md: model: ${model} isn't one of ${MODELS.join(', ')}`);
   }
 
   const used = new Set(procs.map((e) => e.skill));

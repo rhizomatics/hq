@@ -3,9 +3,18 @@
 ## 4th — Support review — `/support-review`
 - **Who:** pm
 - **When:** 08:00 UTC
+- **Routine:** `hq: pm - monthly`
 - **Output:** `hq-private/reports/support-review/YYYY-MM.md`
 - **Report:** private; snapshot
 - Recurring support themes and root-cause fixes in code, tests or docs.
+
+## 4th — Project refinement — `/project-refinement`
+- **Who:** pm
+- **When:** 08:00 UTC, after the support review
+- **Routine:** `hq: pm - monthly`
+- **Output:** `hq-private/reports/project-refinement/YYYY-MM.md`
+- **Report:** public; snapshot
+- Refines each project, building on the weekly project reviews: goal, scope, shape, whether it's still worth doing, and that it's in the folder for its status (`projects/README.md`); what should start next; ideas that should become projects.
 
 ## 10th — Alignment review — `/alignment-review`
 - **Who:** architect
@@ -56,11 +65,3 @@
 - Mentions and sentiment trends, search visibility, listings, competitors. Files an hq issue for a manual check only when there's a specific reason to look.
 - Reviews the main site, www.rhizomatics.org.uk (source in `docs/` of the `.github` repo): products covered and
   current, positioning for newcomers, discoverability. Fixes as a PR on `.github`.
-
-## Last Monday — Project review (monthly) — `/project-review`
-- **Who:** pm
-- **When:** 07:20 UTC, as the weekly project review
-- **Routine:** `hq: pm - weekly`
-- **Output:** `hq-private/reports/projects/current.md`
-- **Report:** public; rolling
-- The weekly review plus refining each project: goal, scope, shape, whether it's still worth doing and ensuring it's in the folder for its status (`projects/README.md`).

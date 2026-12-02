@@ -10,24 +10,24 @@
 - Download, install and clone trends from `data/stats/`.
 
 ### Lingering PRs — `/pr-report`
-- **Who:** pm
+- **Who:** project-assistant
 - **When:** 07:20 UTC
-- **Routine:** `hq: pm - weekly`
+- **Routine:** `hq: project-assistant - weekly`
 - **Output:** `hq-private/reports/prs/current.md`
 - **Report:** private; rolling
 
 ### Registry check — `/registry-check`
-- **Who:** pm
+- **Who:** project-assistant
 - **When:** 07:20 UTC, after the PR report
-- **Routine:** `hq: pm - weekly`
+- **Routine:** `hq: project-assistant - weekly`
 - **Output:** section in `hq-private/reports/prs/current.md`; clear-cut fixes committed to `products.toml`
 - **Report:** private (a section of the PR report); rolling
 - New, removed, renamed or archived repos in the org; new publishing channels.
 
 ### Project review — `/project-review`
-- **Who:** pm
+- **Who:** project-assistant
 - **When:** 07:20 UTC, after the registry check
-- **Routine:** `hq: pm - weekly`
+- **Routine:** `hq: project-assistant - weekly`
 - **Output:** `hq-private/reports/projects/current.md`; factual updates to `projects/`
 - **Report:** public; rolling
 - First acts on the maintainer's decisions left as comments on hq issues (approvals, choices), and posts a follow-up comment on each. Ask in a session for anything more urgent than a week.
@@ -35,7 +35,7 @@
 - Chases handoffs nobody has picked up ([Handoffs](../team.md#handoffs)) and branches without a PR ([Branches](../policies/project_standards.md#branches)).
 - Check open RFCs and their status and template usage, flag up drafts open for more than 2 weeks and `ready for review` ones have a GitHub discussion open. Identify where work can be identified to move them to closed.
 - Ensure responsibility either clear or status is unscheduled.
-- On the last Monday of the month this becomes the monthly project review (see [monthly.md](monthly.md)).
+- Whether projects are still the right shape and priority is pm's monthly project refinement (see [monthly.md](monthly.md)); this review hands it questions under **For other roles**.
 
 ## Any day (human)
 

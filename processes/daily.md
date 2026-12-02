@@ -34,7 +34,7 @@
   else waits for the PR report.
 
 ## Support sweep — `/support-sweep`
-- **Who:** pm
+- **Who:** project-assistant
 - **When:** 06:00 UTC
 - **Output:** `hq-private/reports/support-sweep/current.md`
 - **Report:** private; rolling

@@ -14,11 +14,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG, ORG, REPOS } from '../src/lib/hq-config.mjs';
-import { processes, routineName } from './lib/hq-docs.mjs';
+import { personas, processes, routineName } from './lib/hq-docs.mjs';
 import { hqRoot, privateRoot } from './lib/github.mjs';
 
-// Model family per cadence (processes/README.md).
-const MODELS = { daily: 'sonnet', weekly: 'sonnet', monthly: 'opus', quarterly: 'opus' };
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
@@ -61,7 +59,7 @@ const skillsOf = (r) => [...new Set([...promptOf(r).matchAll(/\.claude\/skills\/
 const reposOf = (r) => (r.job_config?.ccr?.session_context?.sources ?? []).map((s) => s.git_repository?.url.replace(/\.git$/, '').replace(/^https:\/\/github\.com\//, '')).filter(Boolean);
 const label = (r) => `"${r.name}" (${r.id})`;
 
-function checkRoutine(r, entries, expectedRepos, environment) {
+function checkRoutine(r, entries, expectedRepos, environment, models) {
   const out = [];
   const [, persona, period] = r.name.match(/^hq: ([\w-]+) - (\w+)$/) ?? [];
   if (!persona) out.push('not named hq: <role> - <period>');
@@ -84,11 +82,11 @@ function checkRoutine(r, entries, expectedRepos, environment) {
   for (const a of new Set([...promptOf(r).matchAll(/\.claude\/agents\/([\w-]+)\.md/g)].map((m) => m[1]))) {
     if (persona && a !== persona) out.push(`its prompt uses the ${a} persona`);
   }
+  // A routine runs on its persona's model (`model:` in .claude/agents/<persona>.md; processes/README.md).
   const model = r.job_config?.ccr?.session_context?.model ?? '';
-  // A shared routine uses the bigger model if any of its processes does (project review is monthly as well as weekly).
-  const own = entries.filter((e) => skills.includes(e.skill) && (e.fields.routine?.replace(/`/g, '') ?? routineName(e)) === r.name);
-  const want = own.some((e) => MODELS[e.cadence] === 'opus') ? 'opus' : MODELS[period];
-  if (want && !model.includes(want)) out.push(`model is ${model || 'not set'}; this routine should use ${want}`);
+  const want = persona ? models[persona] : null;
+  if (persona && !(persona in models)) out.push(`${persona} isn't a persona in .claude/agents/`);
+  else if (want && !model.includes(want)) out.push(`model is ${model || 'not set'}; the ${persona} persona uses ${want}`);
   if (r.job_config?.ccr?.environment_id !== environment) out.push('a different environment from most routines');
 
   const repos = reposOf(r);
@@ -113,6 +111,7 @@ async function main() {
   if (!files.length) throw new Error('usage: audit-routines.mjs <saved routines response>...');
   const { routines, complete } = load(files);
   const entries = await processes(hqRoot);
+  const models = await personas(hqRoot);
   const expectedRepos = [...new Set(REPOS.filter((r) => !r.archived).map((r) => r.name).concat([ORG.hqRepo, ORG.privateRepo].filter(Boolean)).map((name) => `${ORG.github}/${name}`))];
   const hq = routines.filter((r) => r.name.startsWith('hq:'));
   const active = hq.filter((r) => r.enabled);
@@ -120,7 +119,7 @@ async function main() {
   const environment = Object.entries(byEnv).sort((a, b) => b[1].length - a[1].length)[0]?.[0];
 
   const problems = [];
-  for (const r of active) problems.push(...checkRoutine(r, entries, expectedRepos, environment).map((p) => `${label(r)}: ${p}`));
+  for (const r of active) problems.push(...checkRoutine(r, entries, expectedRepos, environment, models).map((p) => `${label(r)}: ${p}`));
 
   for (const skill of new Set(entries.map((e) => e.skill))) {
     const running = active.filter((r) => skillsOf(r).includes(skill));
