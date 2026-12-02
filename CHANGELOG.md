@@ -10,6 +10,8 @@ title: What's New
   pull request and weekly): zizmor audits workflows only, and its online checks use the repo's API allowance.
 - The reusable workflows are named "… (shared)", so a repo's Actions list tells them apart from its own callers
   of the same name. Check names are unchanged.
+- Auto assign uses one REST call, retried up to four times, instead of gh issue edit/gh pr edit, whose GraphQL calls sometimes failed and left PRs unassigned. 
+- Public repos need an Actions policy that allows pull_request_target for admin-auto-assign.yml (GitHub blocks it by default from 2026-12-02).
 
 ## HQ
 
