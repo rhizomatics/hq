@@ -30,11 +30,13 @@ time, so label changes take effect everywhere on the next run.
 ## Adding or updating repos
 
 ```sh
-admin/sync-admin.sh --check   # list rhizomatics repos under ~/Projects that are out of date
-admin/sync-admin.sh           # copy callers in, remove the per-repo workflows they replace
+mise run sync-admin -- --check   # list rhizomatics repos under $HQ_WORKSPACE (default ~/Projects) that are out of date
+mise run sync-admin              # copy callers in, remove the per-repo workflows they replace
 ```
 
-Then commit in each repo.
+Then commit in each repo. The task wraps `admin/sync-admin.sh`, which also runs without mise
+(`admin/sync-admin.sh [--check] [root]`). `mise run checkout` clones any repo that's missing, and
+`mise run repo-health` includes the `--check`.
 
 A repo that shouldn't get a template lists its file name in `.github/admin-skip`, one per line (`#`
 comments allowed); `sync-admin.sh` then leaves it out and removes it if present. Example: hq-private

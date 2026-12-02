@@ -58,7 +58,7 @@ HQ is those two repos:
 - `projects/` — one folder per status: `active/` in progress, `ongoing/` background work done as products are touched, `blocked/` waiting on something (with `blocked:` saying why), `ready/` drafted and waiting to start, `proposed/` ideas not started, `done/` finished, `shelved/` rejected or postponed indefinitely. Format, task tags (`@agent`/`@pair`/`@human`) in `projects/README.md`; the site's project list is generated from each file's folder and `summary:`.
 - `processes/` — recurring routines, one file per cadence (`daily.md` … `quarterly.md`): when, persona, environment, output. The site's process list (the schedule) and each persona's **Runs** in `team.md` are generated from them.
 - `team.md` — who owns what, character, handoffs between personas, disagreements.
-- `admin/` — shared repo admin for every product repo: caller templates, `sync-admin.sh` and the shared
+- `admin/` — shared repo admin for every product repo: caller templates, `sync-admin.sh` (`mise run sync-admin`) and the shared
   `labels.yml` ([admin/README.md](admin/README.md)). The reusable workflows they call are in `.github/workflows/reusable-*.yml`;
   repos pin them to an hq release (`vX.Y.Z`). The `.github` repo holds only the main website and the org's profile and
   SECURITY.md.
@@ -67,6 +67,8 @@ HQ is those two repos:
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape) and `distributions/` (how each kind of artefact is published, one policy per `[distributions]` entry). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
 - `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise.
+  `checkout`, `repo-health` and `sync-admin` work on the maintainer's local checkouts of every repo, under
+  `$HQ_WORKSPACE` (default `~/Projects`) in a folder per product line (`dir` in `hq.toml`); not for scheduled runs.
 - `brand/` — the org's own icon and logo, shown on the site; `assets/` — HQ the product's, used where the org has none, and its badges (`policies/branding.md`).
 - `site/` — the public HQ site (Astro Starlight), built by
   `.github/workflows/site.yml` when something it publishes has changed: the docs above, public reports, and a Usage section per component

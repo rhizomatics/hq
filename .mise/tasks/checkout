@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Clone every repo in products.toml into its product line's folder (hq.toml `dir`) under $HQ_WORKSPACE (default ~/Projects) and install its prek hooks; existing checkouts are never moved. `-- --check` clones nothing"
+#MISE depends=["site-deps"]
+#MISE dir="site"
+set -euo pipefail
+
+node scripts/checkout-repos.mjs "$@"
