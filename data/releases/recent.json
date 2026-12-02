@@ -1,5 +1,15 @@
 [
  {
+  "key": "autoarm@v2.3.0",
+  "repo": "autoarm",
+  "line": "homeassistant",
+  "tag": "v2.3.0",
+  "name": "v2.3.0",
+  "date": "2026-12-02T01:39:29Z",
+  "url": "https://github.com/rhizomatics/autoarm/releases/tag/v2.3.0",
+  "repoUrl": "https://github.com/rhizomatics/autoarm"
+ },
+ {
   "key": "appliance_autonotify@v1.2.0",
   "repo": "appliance_autonotify",
   "line": "homeassistant",
@@ -888,15 +898,5 @@
   "date": "2026-11-01T17:00:21Z",
   "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.15.0",
   "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
- },
- {
-  "key": "remote_logger@v2.10.0",
-  "repo": "remote_logger",
-  "line": "homeassistant",
-  "tag": "v2.10.0",
-  "name": "v2.10.0",
-  "date": "2026-11-01T12:04:43Z",
-  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.10.0",
-  "repoUrl": "https://github.com/rhizomatics/remote_logger"
  }
 ]
