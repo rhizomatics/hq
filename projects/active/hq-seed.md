@@ -167,7 +167,7 @@ the seed review, the same path as everyone else's. Changes only Rhizomatics need
 
 Like other products, the HQ should have a roadmap, design principles and RFCs.
 
-The design principles should fold in the orginal design as amended since initiation of HQ, some of which is recorded in lessons learned, and others in the HQ projects done
+The design principles should fold in the original design as amended since initiation of HQ, some of which is recorded in lessons learned, and others in the HQ projects done
 
 ## Plan
 

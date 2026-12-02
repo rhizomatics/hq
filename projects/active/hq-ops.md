@@ -16,7 +16,7 @@ Presumably this will be distributed as a pyPi package, using the established sta
 
 ### Exceptions
 
-Scripts that are not re-usable, which may be better to suited to being treated as templates in hq-seed and customized by agent or owner as part of HQ construction.
+Scripts that are not reusable, which may be better to suited to being treated as templates in hq-seed and customized by agent or owner as part of HQ construction.
 
 A structure for ad hoc scripts should continue to be supported within a built HQ instance, including the ability to override the packaged library.
 
@@ -24,8 +24,8 @@ A structure for ad hoc scripts should continue to be supported within a built HQ
 
 Some scripts are in hq and some in hq-private, this may be historical accident or for good reason.
 
-hq-ops could be i) solely Python and solely used as a pyPI dependency and import, ii) a combination of directly reusable python, python seed scripts, mise-en-place, github workflows etc, either iia) cosumed directly from a checked out hq-ops repo, iib) copied into an hq instance, or iic) multiple platform specific packages built out of one repo.
+hq-ops could be i) solely Python and solely used as a pyPI dependency and import, ii) a combination of directly reusable python, python seed scripts, mise-en-place, github workflows etc, either iia) consumed directly from a checked out hq-ops repo, iib) copied into an hq instance, or iic) multiple platform specific packages built out of one repo.
 
 ### Related
 
-Aside from hq-stats, there's shared code or code-like in the form of mise-en-place tasks, agent skills and Github Action workflows. Some of these may use hq-ops code routines. Potentially Github Actions are published and re-used directly from hq-ops. 
+Aside from hq-stats, there's shared code or code-like in the form of mise-en-place tasks, agent skills and Github Action workflows. Some of these may use hq-ops code routines. Potentially Github Actions are published and reused directly from hq-ops. 

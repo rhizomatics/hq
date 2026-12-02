@@ -4,7 +4,7 @@ summary: Reduce unnecessary variation across the stack
 
 # Project Alignment
 
-Reduce unncessary variation across the stack, and adopt successful packages, techniques etc across the products.
+Reduce unnecessary variation across the stack, and adopt successful packages, techniques etc across the products.
 
 This is always within the limitations of the underlying platform, and its imports, so 2nd best may be preferred if it minimizes the stack.
 

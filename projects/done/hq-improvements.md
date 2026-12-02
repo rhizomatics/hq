@@ -15,7 +15,7 @@ programme: hq-as-product
   - Used for background projects, or opportunistic ones like the pngquant migration, where changes happen as products are touched rather than concerted effort
 - Add `programme` as column in projects list
 - By default `shelved` and `done` are collapsed 
-- Consider supporting `projects` stucture within product repos
+- Consider supporting `projects` structure within product repos
   - No product line repos, HQ is effectively the home for anything that might be product line level
   - Supports overall goal of keeping HQ sprawl down, so only org wide, or product-line wide, things there
 - Project view on site should have date proposed, date ready, date started, last revision, last known work date, date complete. Only show columns that make sense for the status, so proposed and ready don't show started, complete etc

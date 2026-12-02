@@ -19,7 +19,7 @@ Expectations of Rhizomatics projects
     - `.venv` holds a virtual environment for all Python projects
   - `npm` for Node
   - Package managers themselves provisioned by `mise`
-  - Licences must be compatibile with Apache 2.0 usage
+  - Licences must be compatible with Apache 2.0 usage
 - `prek` configured and local hooks installed
   - legacy hooks for 'pre-commit' removed
   - No pre-commit.ci: hooks run locally through prek, and the CI workflow runs the linters and

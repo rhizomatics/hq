@@ -38,7 +38,7 @@ The minimum Node version is the `engines.node` of the oldest supported `signalk-
 
 ## Responsibilities
 
-  - Vulnerabilities in Node, SignalK, other plugins or SignalK dependencies are not Rhizomatics responsibilites. An exception is if there is some specific vulnerable feature that is used by the plugins and which requires immediate remediation and/or advice to users to avoid. 
+  - Vulnerabilities in Node, SignalK, other plugins or SignalK dependencies are not Rhizomatics responsibilities. An exception is if there is some specific vulnerable feature that is used by the plugins and which requires immediate remediation and/or advice to users to avoid. 
 
 ## Checking
 
