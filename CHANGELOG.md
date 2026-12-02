@@ -2,7 +2,7 @@
 title: What's New
 ---
 
-# Unreleased
+# 1.1.1
 
 ## Shared admin workflows
 
