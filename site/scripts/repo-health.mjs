@@ -209,10 +209,11 @@ async function checkPolicy(r, dir, config, out) {
   } else {
     for (const block of dependabot.split(/^(?=[ \t]*-[ \t]*package-ecosystem:)/m).slice(1)) {
       const dirName = block.match(/director(?:y|ies):\s*['"]?([^'"\n]+)/)?.[1].trim();
-      const eco = `${block.match(/package-ecosystem:\s*['"]?([\w-]+)/)[1]}${dirName && dirName !== '/' ? ` (${dirName})` : ''}`;
-      if (!/^\s*cooldown:/m.test(block)) out.problem(`dependabot ${eco}: no cooldown`);
+      const eco = block.match(/package-ecosystem:\s*['"]?([\w-]+)/)[1];
+      const label = `${eco}${dirName && dirName !== '/' ? ` (${dirName})` : ''}`;
+      if (!/^\s*cooldown:/m.test(block)) out.problem(`dependabot ${label}: no cooldown`);
       if (['pip', 'uv', 'npm'].includes(eco) && !/versioning-strategy:\s*increase-if-necessary/.test(block))
-        out.problem(`dependabot ${eco}: versioning-strategy isn't increase-if-necessary (floors stay put)`);
+        out.problem(`dependabot ${label}: versioning-strategy isn't increase-if-necessary (floors stay put)`);
     }
   }
 
