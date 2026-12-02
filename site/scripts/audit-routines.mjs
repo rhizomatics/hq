@@ -14,7 +14,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG, ORG, REPOS } from '../src/lib/hq-config.mjs';
-import { personas, processes, routineName } from './lib/hq-docs.mjs';
+import { MODELS, personas, processes, processModel, routineName } from './lib/hq-docs.mjs';
 import { hqRoot, privateRoot } from './lib/github.mjs';
 
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -82,11 +82,14 @@ function checkRoutine(r, entries, expectedRepos, environment, models) {
   for (const a of new Set([...promptOf(r).matchAll(/\.claude\/agents\/([\w-]+)\.md/g)].map((m) => m[1]))) {
     if (persona && a !== persona) out.push(`its prompt uses the ${a} persona`);
   }
-  // A routine runs on its persona's model (`model:` in .claude/agents/<persona>.md; processes/README.md).
+  // A routine runs on its processes' model: a **Model:** override, else the persona's default (processes/README.md).
+  // check-hq makes a shared routine's processes agree. Effort isn't in the routine's config, so only the model is checked.
   const model = r.job_config?.ccr?.session_context?.model ?? '';
-  const want = persona ? models[persona] : null;
+  const own = entries.filter((e) => skills.includes(e.skill) && (e.fields.routine?.replace(/`/g, '') ?? routineName(e)) === r.name);
+  const want = own.length ? processModel(own[0], models).model : models[persona]?.model;
   if (persona && !(persona in models)) out.push(`${persona} isn't a persona in .claude/agents/`);
-  else if (want && !model.includes(want)) out.push(`model is ${model || 'not set'}; the ${persona} persona uses ${want}`);
+  else if (want && !MODELS.includes(want)) out.push(`its processes run on ${want}, which isn't a Claude routine's model`);
+  else if (want && !model.includes(want)) out.push(`model is ${model || 'not set'}; its processes run on ${want}`);
   if (r.job_config?.ccr?.environment_id !== environment) out.push('a different environment from most routines');
 
   const repos = reposOf(r);

@@ -5,7 +5,7 @@
 //   <!-- hq:generated distributions --> distribution policies, from each file's title and `summary:`
 //   <!-- hq:generated schedule -->   routine schedule, from the cadence files' **When:** / **Who:** / **Environment:**
 //   <!-- hq:runs <persona> -->       the processes a persona runs, from the cadence files' **Who:**
-//   <!-- hq:model <persona> -->      the model a persona (and so its routines) runs on, from `model:` in its file
+//   <!-- hq:model <persona> -->      a persona's default model, from `model:` (and `effort:`) in its file
 // The markers stay in the markdown (invisible on GitHub); the site build expands them.
 // The index pages of projects/, processes/ and policies/ on the site are generated lists too (listPage);
 // each folder's README becomes that section's "How it works" page.
@@ -338,7 +338,7 @@ function scheduleTable(list, fromDir, models = {}) {
     const link = `${path.posix.relative(fromDir, e.rel)}#${e.anchor}`;
     const env = envs ? ` ${cell(e.fields.environment ?? 'default')} |` : '';
     const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : routineName(e);
-    const model = e.skill ? modelLabel(models[e.who]) : '';
+    const model = e.skill ? modelLabel(processModel(e, models)) : '';
     return `| [${cell(e.name)}](${link}) | \`/${e.skill}\` | ${e.cadenceLabel} | ${cell(when)} | ${e.who ?? ''} | ${cell(routine)} | ${model} |${env}`;
   });
   const head = envs
@@ -347,26 +347,58 @@ function scheduleTable(list, fromDir, models = {}) {
   return [...head, ...rows].join('\n');
 }
 
-// ---- personas ----
+// ---- personas and models ----
 
-// The models a persona can name (`model:` in .claude/agents/<name>.md), as Claude Code's aliases.
+// A persona's model is a default, like a job grade: `model:` (and optionally `effort:`) in .claude/agents/<name>.md.
+// A process entry overrides it with **Model:** <model>[, <effort> effort], e.g. "opus, high effort"; <model> is one
+// of Claude Code's aliases, or another provider's model written "<name> (<provider>)" (processes/README.md).
 export const MODELS = ['haiku', 'sonnet', 'opus'];
-const modelLabel = (m) => (m ? m[0].toUpperCase() + m.slice(1) : '');
+export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 
-// Each persona in .claude/agents/ with its model: { name: model }.
+// "opus, high effort" -> { model: 'opus', effort: 'high' }; null when the text doesn't say.
+export function parseModel(text) {
+  if (!text) return null;
+  const [name, ...rest] = text.split(',').map((x) => x.trim());
+  const effort = rest.join(' ').match(/^(\w+) effort$/)?.[1] ?? null;
+  return { model: MODELS.includes(name.toLowerCase()) ? name.toLowerCase() : name, effort, rest: rest.join(', ') };
+}
+
+const modelLabel = (m) => {
+  if (!m?.model) return '';
+  const name = MODELS.includes(m.model) ? m.model[0].toUpperCase() + m.model.slice(1) : m.model;
+  return m.effort ? `${name}, ${m.effort} effort` : name;
+};
+
+// Each persona in .claude/agents/ with its default model: { name: { model, effort } }.
 export async function personas(hqRoot) {
   const dir = path.join(hqRoot, '.claude', 'agents');
   if (!(await exists(dir))) return {};
   const out = {};
   for (const f of (await readdir(dir)).filter((x) => x.endsWith('.md'))) {
     const { fields } = frontmatter(await readFile(path.join(dir, f), 'utf8'));
-    out[f.replace(/\.md$/, '')] = fields.model ?? null;
+    out[f.replace(/\.md$/, '')] = { model: fields.model ?? null, effort: fields.effort ?? null };
   }
   return out;
 }
 
+// The model a process runs on: its **Model:** where it sets one, otherwise its persona's default. An override that
+// names only the model keeps the persona's effort only if the model is the same.
+export function processModel(e, models) {
+  const own = parseModel(e.fields.model);
+  const persona = models[e.who] ?? { model: null, effort: null };
+  if (!own) return persona;
+  return { model: own.model, effort: own.effort ?? (own.model === persona.model ? persona.effort : null) };
+}
+
 // Every routine is named for its persona and period (processes/README.md, "Scheduling").
 export const routineName = (e) => `hq: ${e.who} - ${e.cadence}`;
+
+// The processes of a persona that override its default model, as "; <process> on <model>, ...", or nothing.
+function overridesList(list, persona, models, fromDir) {
+  const mine = list.filter((e) => e.who === persona && e.fields.model);
+  if (!mine.length) return '';
+  return `; ${mine.map((e) => `[${e.name}](${path.posix.relative(fromDir, e.rel)}) on ${modelLabel(processModel(e, models))}`).join(', ')}`;
+}
 
 function runsList(list, persona, fromDir) {
   const mine = list.filter((e) => e.who === persona);
@@ -401,7 +433,8 @@ export async function expandGenerated(body, rel, hqRoot) {
     .replace(/<!-- hq:generated projects -->/g, () => projectTables(projectList, fromDir, orgOf(hqRoot)))
     .replace(/<!-- hq:generated schedule -->/g, () => scheduleTable(procs, fromDir, models))
     .replace(/<!-- hq:runs ([\w-]+) -->/g, (_, persona) => runsList(procs, persona, fromDir))
-    .replace(/<!-- hq:model ([\w-]+) -->/g, (_, persona) => modelLabel(models[persona]) || '_not set_');
+    .replace(/<!-- hq:model ([\w-]+) -->/g, (_, persona) => modelLabel(models[persona]) || '_not set_')
+    .replace(/<!-- hq:overrides ([\w-]+) -->/g, (_, persona) => overridesList(procs, persona, models, fromDir));
 }
 
 // ---- checks ----
@@ -440,6 +473,7 @@ async function checkWorkflows(hqRoot) {
 export async function checkHq(hqRoot) {
   const problems = [];
   const procs = await processes(hqRoot);
+  const models = await personas(hqRoot);
   const skillsDir = path.join(hqRoot, '.claude', 'skills');
   const agentsDir = path.join(hqRoot, '.claude', 'agents');
   const skills = (await exists(skillsDir)) ? await readdir(skillsDir) : [];
@@ -489,12 +523,24 @@ export async function checkHq(hqRoot) {
     const time = new Set(list.map((e) => e.fields.when?.match(/\d{2}:\d{2} UTC/)?.[0]));
     if (who.size > 1) problems.push(`routine ${routine}: processes with different personas (${[...who].join(', ')})`);
     if (time.size > 1) problems.push(`routine ${routine}: processes with different start times (${[...time].join(', ')})`);
+    const runOn = new Set(list.map((e) => modelLabel(processModel(e, models))));
+    if (runOn.size > 1) problems.push(`routine ${routine}: processes on different models (${[...runOn].join('; ')}); split the routine or align **Model:**`);
   }
 
-  // Every persona runs on one model, which its routines use too (processes/README.md, "Scheduling").
-  for (const [name, model] of Object.entries(await personas(hqRoot))) {
+  // Every persona has a default model, which a process may override (processes/README.md, "Scheduling").
+  for (const [name, { model, effort }] of Object.entries(models)) {
     if (!model) problems.push(`.claude/agents/${name}.md: no model: (one of ${MODELS.join(', ')})`);
     else if (!MODELS.includes(model)) problems.push(`.claude/agents/${name}.md: model: ${model} isn't one of ${MODELS.join(', ')}`);
+    if (effort && !EFFORTS.includes(effort)) problems.push(`.claude/agents/${name}.md: effort: ${effort} isn't one of ${EFFORTS.join(', ')}`);
+  }
+  for (const e of procs.filter((p) => p.fields.model)) {
+    const m = parseModel(e.fields.model);
+    const where = `${e.rel} "${e.name}"`;
+    if (m.rest && !m.effort) problems.push(`${where}: **Model:** is "<model>[, <effort> effort]", not "${e.fields.model}"`);
+    else if (m.effort && !EFFORTS.includes(m.effort)) problems.push(`${where}: **Model:** effort ${m.effort} isn't one of ${EFFORTS.join(', ')}`);
+    if (!MODELS.includes(m.model) && !/\(.+\)$/.test(m.model)) problems.push(`${where}: **Model:** ${m.model} isn't one of ${MODELS.join(', ')}, or "<name> (<provider>)"`);
+    const d = models[e.who];
+    if (d && d.model === m.model && (m.effort ?? d.effort) === d.effort) problems.push(`${where}: **Model:** is the same as ${e.who}'s default; drop it`);
   }
 
   const used = new Set(procs.map((e) => e.skill));
