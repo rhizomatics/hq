@@ -111,10 +111,22 @@ async function checkGit(dir, repo, out) {
 
 // A branch is safe to delete when its tip is in the default branch, or in the final head of a merged PR from it
 // (a squash merge leaves no ancestry to check against main, and the PR often gained commits after the last local
-// push; GitHub keeps that head as pull/<n>/head). Anything else may hold work that was never merged.
+// push; GitHub keeps that head as pull/<n>/head), or when merging it into the default branch would change nothing
+// (its work landed some other way, and nothing of it is left to lose; merge-tree works in memory). Anything else
+// may hold work that was never merged.
 async function isMerged(dir, repo, b, defaultRef) {
   const tip = await git(dir, 'rev-parse', b);
   if ((await git(dir, 'merge-base', '--is-ancestor', tip, defaultRef)) !== null) return true;
+  const mergedTree = await git(dir, 'merge-tree', '--write-tree', defaultRef, tip); // null on a conflict
+  if (mergedTree && mergedTree === (await git(dir, 'rev-parse', `${defaultRef}^{tree}`))) return true;
+  // The files it changed were, at some commit on the default branch, exactly as the branch has them: it landed,
+  // and the default branch has moved on since (a later rewrite would make a merge re-add the old version).
+  const base = await git(dir, 'merge-base', tip, defaultRef);
+  const changed = base ? lines(await git(dir, 'diff', '--name-only', base, tip)) : [];
+  if (changed.length) {
+    for (const c of lines(await git(dir, 'rev-list', '--first-parent', '--max-count=500', `${base}..${defaultRef}`)))
+      if ((await git(dir, 'diff', '--quiet', tip, c, '--', ...changed)) !== null) return true;
+  }
   let merged;
   try {
     const { stdout } = await run('gh', [
