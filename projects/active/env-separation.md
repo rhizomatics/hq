@@ -43,7 +43,7 @@ Scope
 - Dedicated LAN and Wifi
 - On-demand ephemeral sandboxes
 - Longer running "dirty" servers for things like Home Assistant or SignalK
-- Pre-defined clean enviroments, for integration testing HA/SignalK plugins or UI review
+- Pre-defined clean environments, for integration testing HA/SignalK plugins or UI review
 - UAT type clones of production environments with external secrets redacted
 
 
