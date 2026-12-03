@@ -43,7 +43,7 @@ function canonical(value) {
 function dataContent(file, text) {
   const data = JSON.parse(text);
   if (path.basename(file) === 'actions.json') {
-    for (const r of data.repos) r.workflows = r.workflows.map((w) => (w.state === 'green' ? { state: w.state } : w));
+    for (const r of data.repos) r.workflows = r.workflows.map((w) => (w.state === 'green' ? { state: w.state, kind: w.kind } : w));
   }
   return canonical(data);
 }

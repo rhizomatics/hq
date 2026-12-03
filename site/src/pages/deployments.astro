@@ -5,12 +5,15 @@ import actions from '../data/actions.json';
 import { LINES, ORG, ORG_LINES, githubUrl } from '../lib/hq-config.mjs';
 
 type State = 'red' | 'flapping' | 'recovered' | 'green' | 'none';
+type Kind = 'build' | 'quality' | 'admin';
 type Repo = {
   id: string;
   line: string;
   url: string;
   state: State;
-  workflows: { name: string; state: Exclude<State, 'none'>; conclusion: string; lastRun: string; url: string; failures24h: number; streaks7d: number }[];
+  quality: State;
+  admin: State;
+  workflows: { name: string; kind: Kind; state: Exclude<State, 'none'>; conclusion: string; lastRun: string; url: string; failures24h: number; streaks7d: number }[];
   dependabot: { job: string; since: string; url: string }[];
 };
 
@@ -20,7 +23,8 @@ const LABEL: Record<State, string> = { red: 'Broken', flapping: 'Flapping', reco
 const groups = [...LINES, ...ORG_LINES]
   .map(([line, label]) => [label, repos.filter((r) => r.line === line).sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.id.localeCompare(b.id))] as const)
   .filter(([, list]) => list.length);
-const count = (s: State) => repos.filter((r) => r.state === s).length;
+const count = (s: State, key: 'state' | 'quality' | 'admin' = 'state') => repos.filter((r) => r[key] === s).length;
+const ofKind = (r: Repo, kind: Kind) => r.workflows.filter((w) => w.kind === kind);
 const asOf = actions.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
 const day = (t: string) => t.slice(0, 10);
 const detail = (w: Repo['workflows'][number]) =>
@@ -34,17 +38,23 @@ const detail = (w: Repo['workflows'][number]) =>
 ---
 <StarlightPage frontmatter={{ title: 'Deployments', description: `GitHub Actions state of each public ${ORG.name} repo, updated daily.`, tableOfContents: false }}>
   <p>
-    The GitHub Actions state of each public repo, as of {asOf}. Updated daily. A repo takes the state of its worst deployment:
+    The GitHub Actions state of each public repo, as of {asOf}. Updated daily. Workflows are counted in three groups:
   </p>
+  <ul>
+    <li><strong>Builds</strong>: CI, tests, releases, publishing and docs deploys. A repo takes the state of its worst build.</li>
+    <li><strong>Quality</strong>: security and dependency checks (CodeQL, Scorecard, zizmor, dependency review, Dependabot updates).</li>
+    <li><strong>Admin</strong>: upkeep such as auto assign and label sync.</li>
+  </ul>
+  <p>Quality and admin failures are listed apart and never mark a build as broken. Each workflow is:</p>
   <ul class="ci-legend">
-    <li><span class="ci-status ci-status--red">Broken</span> the deployment's latest run failed.</li>
+    <li><span class="ci-status ci-status--red">Broken</span> the workflow's latest run failed.</li>
     <li><span class="ci-status ci-status--flapping">Flapping</span> passing now, but it has failed and recovered three or more times in the last 7 days, most recently within the last day.</li>
     <li><span class="ci-status ci-status--recovered">Recovered</span> passing now, after a failure in the last day, or after flapping but with no failures for a day or more.</li>
     <li><span class="ci-status ci-status--green">Passing</span> no failures in the last day, and fewer than three in the last 7 days.</li>
   </ul>
   <p class="ci-meta">
     Runs from pull requests, Dependabot branches and Copilot reviews are left out, so this covers the main branch,
-    releases and scheduled jobs. Failing Dependabot update jobs are listed but don't change the state.
+    releases and scheduled jobs. A failing Dependabot update job counts as a broken quality check.
   </p>
 
   {actions.available ? (
@@ -54,6 +64,8 @@ const detail = (w: Repo['workflows'][number]) =>
         <Kpi label="Flapping" value={String(count('flapping'))} note="repos" />
         <Kpi label="Recovered" value={String(count('recovered'))} note="repos" />
         <Kpi label="Passing" value={String(count('green'))} note="repos" />
+        <Kpi label="Quality checks failing" value={String(count('red', 'quality'))} note="repos" />
+        <Kpi label="Admin jobs failing" value={String(count('red', 'admin'))} note="repos" />
       </div>
 
       {groups.map(([label, list]) => (
@@ -64,38 +76,44 @@ const detail = (w: Repo['workflows'][number]) =>
               <tr>
                 <th scope="col">Repo</th>
                 <th scope="col">State</th>
-                <th scope="col">Deployments</th>
+                <th scope="col">Builds</th>
+                <th scope="col">Quality</th>
+                <th scope="col">Admin</th>
               </tr>
             </thead>
             <tbody>
-              {list.map((r) => {
-                const problems = r.workflows.filter((w) => w.state !== 'green');
-                const passing = r.workflows.length - problems.length;
-                return (
-                  <tr>
-                    <th scope="row"><a href={r.url}>{r.id}</a></th>
-                    <td><span class={`ci-status ci-status--${r.state}`}>{LABEL[r.state]}</span></td>
-                    <td>
-                      {problems.length > 0 && (
-                        <ul class="ci-problems">
-                          {problems.map((w) => (
-                            <li>
-                              <span class={`ci-dot ci-dot--${w.state}`} aria-hidden="true"></span>
-                              <a href={w.url}>{w.name}</a> <span class="ci-meta">{detail(w)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {r.workflows.length === 0
-                        ? <span class="ci-meta">No runs outside pull requests</span>
-                        : passing > 0 && <span class="ci-meta">{problems.length ? '+ ' : ''}{passing} passing</span>}
-                      {r.dependabot.map((d) => (
-                        <div class="ci-meta">Dependabot <a href={d.url}>{d.job}</a> update failing since {day(d.since)}</div>
-                      ))}
-                    </td>
-                  </tr>
-                );
-              })}
+              {list.map((r) => (
+                <tr>
+                  <th scope="row"><a href={r.url}>{r.id}</a></th>
+                  <td><span class={`ci-status ci-status--${r.state}`}>{LABEL[r.state]}</span></td>
+                  {(['build', 'quality', 'admin'] as const).map((kind) => {
+                    const all = ofKind(r, kind);
+                    const problems = all.filter((w) => w.state !== 'green');
+                    const passing = all.length - problems.length;
+                    const dependabot = kind === 'quality' ? r.dependabot : [];
+                    return (
+                      <td>
+                        {problems.length > 0 && (
+                          <ul class="ci-problems">
+                            {problems.map((w) => (
+                              <li>
+                                <span class={`ci-dot ci-dot--${w.state}`} aria-hidden="true"></span>
+                                <a href={w.url}>{w.name}</a> <span class="ci-meta">{detail(w)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {dependabot.map((d) => (
+                          <div><span class="ci-dot ci-dot--red" aria-hidden="true"></span> Dependabot <a href={d.url}>{d.job}</a> <span class="ci-meta">update failing since {day(d.since)}</span></div>
+                        ))}
+                        {all.length === 0 && dependabot.length === 0
+                          ? <span class="ci-meta">{kind === 'build' ? 'No runs outside pull requests' : 'None'}</span>
+                          : passing > 0 && <span class="ci-meta">{problems.length || dependabot.length ? '+ ' : ''}{passing} passing</span>}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
             </tbody>
           </table>
         </>
