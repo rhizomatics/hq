@@ -37,7 +37,8 @@ For each relevant change: which of our repos, and is it a
 - **Threat** — breaks us, deprecates an API we use (grep our repos for it), or core now does what
   we do (e.g. a new core notify feature overlapping supernotify). Give the deadline/version.
 - **Opportunity** — new API/feature we could use, a gap core declined to fill, a proposal we
-  should comment on to steer it.
+  should comment on to steer it. Rank opportunities by fit with the product line's strategy
+  (`strategies/<line>.md`).
 
 Also check our `hacs.json` `homeassistant` minimum versions and SignalK server version ranges
 against what's now current.

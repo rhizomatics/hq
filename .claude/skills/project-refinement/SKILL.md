@@ -33,7 +33,8 @@ themselves are still right. Read `projects/README.md` ("Reviews") first.
 
 ## Across projects
 
-- Dependencies, conflicts, and what should be next to start given capacity.
+- Dependencies, conflicts, and what should be next to start given capacity and the product line strategies
+  (`strategies/<line>.md`): say when a project runs against its line's.
 - Ideas raised in process reports that deserve to become projects (draft them for `projects/proposed/`).
 - Proposed projects: is any now drafted enough to be ready (move to `projects/ready/`), or better shelved?
 - Ready projects that should start given capacity (propose moving to `projects/active/`).

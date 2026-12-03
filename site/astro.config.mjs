@@ -25,10 +25,10 @@ function projectRedirects() {
   );
 }
 
-// Products: the catalogue, then each product line that has products, linking to its section of the catalogue.
+// Products: a page per product line that has products (src/pages/lines), with its strategy and its products.
+const productLines = LINES.filter(([line]) => PRODUCTS.some((p) => p.line === line && isProduct(p)));
 function productsSidebar() {
-  const lines = LINES.filter(([line]) => PRODUCTS.some((p) => p.line === line && isProduct(p)));
-  return [{ label: 'All products', link: '/products/' }, ...lines.map(([line, label]) => ({ label, link: `/products/#${line}` }))];
+  return productLines.map(([line, label]) => ({ label, link: `/lines/${line}/` }));
 }
 
 // Projects: the list and how it works, then each status group with its name capitalised; done and shelved folded.
@@ -59,6 +59,8 @@ export default defineConfig({
   trailingSlash: 'always',
   redirects: {
     '/actions/': '/deployments/',
+    // The one catalogue page there was before the line pages.
+    '/products/': `/lines/${productLines[0][0]}/`,
     ...projectRedirects(),
   },
   integrations: [

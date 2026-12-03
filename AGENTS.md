@@ -64,6 +64,8 @@ HQ is those two repos:
   SECURITY.md.
 - `.claude/agents/` — personas: `pm`, `project-assistant`, `architect`, `infra-lead`, `marketing`, `tech-writer`, `auditor`; plus `researcher`, a cheap fast model for farmed-out gathering. Each has a default model (`model:`), which a process may override (`processes/README.md`).
 - `.claude/skills/` — one skill per process.
+- `strategies/` — the maintainer's strategy for each product line, `<line>.md` named by its slug: long-term direction,
+  including what won't be done. Shown at the top of the line's page on the site. Still thin; more to come at org level.
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape) and `distributions/` (how each kind of artefact is published, one policy per `[distributions]` entry). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
 - `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise.
@@ -130,6 +132,9 @@ HQ is those two repos:
   and link it from `current.md`: its own judgement, not a schedule. A `snapshot` report is a new dated file each run, kept for periodic audits and the monthly and
   quarterly reviews.
 - Keep reports short and compare with the previous one (the last version of a rolling report); say what changed, not what's the same. **Daily reports**: a quiet day is one or two lines; otherwise a headline, the action items (each with its hq issue link) and then only the detail those items need, aiming for under ~20 lines plus drafts. No lists of sources checked or unchanged tables unless something failed or changed; data gaps are one line each.
+- **Strategies** guide judgement: where a product line has one (`strategies/<line>.md`), weigh priorities, roadmap
+  items, project ideas and platform opportunities against it, and say so when a proposal runs against it. Treat it as
+  direction, not a rule; only the maintainer changes it.
 - Fix what an agent can fix (hq reference files, `products.toml`, docs) in the same run, or as a PR for product repos, instead of listing it as a to-do.
 - **Scripts over agents** (`policies/scripts_over_agents.md`): never hand-edit a generated list; change its source. Run `mise run check-hq` after changing processes, skills, personas or projects. Mechanical work you find yourself repeating each run is a candidate for a script: say so in your report.
 - When working a project, update its **Log** and task checkboxes in the same session.

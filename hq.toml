@@ -26,6 +26,10 @@
 #   dir:           the folder its repos are checked out in locally, under the workspace root ($HQ_WORKSPACE, default
 #                  ~/Projects); default the slug. Lines may share one. Read by `mise run checkout` and `repo-health`.
 # [platforms.<id>]: what products run on or inside, made by others. Static facts only.
+#   name:          its name on the site
+#   url:           its home page
+#   logo, colour:  its badge on the site's product line pages: a Simple Icons slug (simpleicons.org; omit when
+#                  there's none) and a hex colour
 #   builds_on:     the platforms it runs on in turn (Home Assistant on Python)
 # [distributions.<id>]: every way a product is delivered; an artefact's distribution must be one of these
 #                  (`mise run check-hq` checks). hq-stats counts the ones it knows by the same name.
@@ -94,18 +98,41 @@ dir = "rhizomatics"
 kind = "org"
 
 [platforms.homeassistant]
+name = "Home Assistant"
+url = "https://www.home-assistant.io/"
+logo = "homeassistant"
+colour = "18bcf2"
 builds_on = ["python"]
 
 [platforms.signalk]
+name = "SignalK"
+url = "https://signalk.org/"
+colour = "2a6db0"
 builds_on = ["node"]
 
 [platforms.python]
+name = "Python"
+url = "https://www.python.org/"
+logo = "python"
+colour = "3776ab"
 
 [platforms.node]
+name = "Node.js"
+url = "https://nodejs.org/"
+logo = "nodedotjs"
+colour = "5fa04e"
 
 [platforms.linux]
+name = "Linux"
+url = "https://www.kernel.org/"
+logo = "linux"
+colour = "555555"
 
 [platforms.esp32]
+name = "ESP32"
+url = "https://www.espressif.com/en/products/socs/esp32"
+logo = "espressif"
+colour = "e7352c"
 
 [distributions]
 pypi = { label = "PyPI", note = "a package on PyPI", group = "rhizomatics" }

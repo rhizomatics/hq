@@ -20,6 +20,7 @@ on:
       - processes/**
       - projects/**
       - reference/**
+      - strategies/**
       - team.md
       - hq.toml
       - products.toml
