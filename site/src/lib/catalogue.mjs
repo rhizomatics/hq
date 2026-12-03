@@ -17,9 +17,9 @@ const actionsByRepo = byRepo(actions.repos);
 const securityByRepo = byRepo(security.repos);
 const usageById = byRepo(stats.components);
 const distributions = CONFIG.settings.distributions ?? {};
-const platformNames = { homeassistant: 'Home Assistant', signalk: 'SignalK', esp32: 'ESP32', linux: 'Linux', python: 'Python', node: 'Node.js' };
+const platforms = CONFIG.platforms ?? {};
 
-export const platformLabel = (id) => platformNames[id] ?? id;
+export const platformLabel = (id) => platforms[id]?.name ?? id;
 
 // Platform ratings, from hq-stats (`health` on each component in stats.json): Home Assistant's Integration Quality
 // Scale and the SignalK plugin registry's score, each as the catalogue shows it, with a shields.io badge.
@@ -40,6 +40,13 @@ export function qualityRating(ha) {
     image: shield('quality scale', `${level} (self-assessed)`, QUALITY_COLOURS[level] ?? 'lightgrey'),
     url: ha.assessment_url,
   };
+}
+
+// A platform's badge, from hq.toml [platforms.<id>]: its name, logo and colour, linking to its home page.
+export function platformBadge(id) {
+  const pl = platforms[id] ?? {};
+  const logo = pl.logo ? `?logo=${encodeURIComponent(pl.logo)}&logoColor=white` : '';
+  return { id, name: platformLabel(id), url: pl.url ?? null, image: `${shield('platform', platformLabel(id), pl.colour ?? 'lightgrey')}${logo}` };
 }
 
 export function signalkRating(sk) {
@@ -172,6 +179,15 @@ export const CATALOGUE_BY_LINE = LINES.map(([line, label]) => [
 ]).filter(([, , list]) => list.length);
 
 export const lineLabel = (line) => LINES.find(([l]) => l === line)?.[1] ?? line;
+
+// A product line's page, and the platforms its products run on: the line's default first, then any others its
+// products or their artefacts name.
+export const linePage = (line) => `/lines/${line}/`;
+export function linePlatforms(line) {
+  const own = CONFIG.lines.find((l) => l.id === line)?.platforms ?? [];
+  const named = PRODUCTS.filter((p) => p.line === line && isProduct(p)).flatMap((p) => p.platforms);
+  return [...new Set([...own, ...named])];
+}
 
 export const DATA_AS_OF = {
   usage: stats.snapshotDate,

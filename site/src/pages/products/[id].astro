@@ -1,7 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Kpi from '../../components/Kpi.astro';
-import { CATALOGUE, DATA_AS_OF, lineLabel, platformLabel } from '../../lib/catalogue.mjs';
+import { CATALOGUE, DATA_AS_OF, lineLabel, linePage, platformLabel } from '../../lib/catalogue.mjs';
 
 export function getStaticPaths() {
   return CATALOGUE.map((p) => ({ params: { id: p.id }, props: { p } }));
@@ -34,7 +34,7 @@ const headings = [
     {p.description}
   </p>
   <p class="ci-meta">
-    <a href={`/products/#${p.line}`}>{lineLabel(p.line)}</a>
+    <a href={linePage(p.line)}>{lineLabel(p.line)}</a>
     {p.platforms.length > 0 && <> · runs on {p.platforms.map(platformLabel).join(', ')}</>}
     {' · '}{p.repos.map((r, i) => <>{i > 0 && ', '}<a href={r.url}>{r.name}</a></>)} on GitHub
   </p>
