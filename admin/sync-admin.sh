@@ -33,8 +33,9 @@ legacy=(
 stale=0
 while IFS= read -r gitdir; do
   repo=$(dirname "$gitdir")
-  # Forks, retired and throwaway checkouts are not maintained repos
-  [[ /${repo#"$root"/}/ =~ /(clones|archive|experiments)/ ]] && continue
+  # Forks (a fork of a platform has an org origin too), platform checkouts, retired and throwaway ones are not
+  # maintained repos
+  [[ /${repo#"$root"/}/ =~ /(clones|forks|platforms|archive|experiments)/ ]] && continue
   url=$(git -C "$repo" remote get-url origin 2>/dev/null || true)
   [[ $url =~ github\.com[:/]rhizomatics/ ]] || continue
 
