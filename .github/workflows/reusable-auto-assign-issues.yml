@@ -1,0 +1,39 @@
+# Reusable: assign new and reopened issues to a maintainer.
+#
+# The pull request half is reusable-auto-assign-prs.yml. They're separate so each caller can have its own Actions
+# policy: anyone can open an issue, so this one runs on `issues` with a token that can't touch pull requests, while
+# the pull request caller needs pull_request_target, which GitHub blocks in public repos unless a policy allows it.
+name: Auto assign issues (shared)
+
+on:
+  workflow_call:
+    inputs:
+      assignee:
+        type: string
+        default: jeyrb
+
+# Nothing by default; the job grants only what it needs (OpenSSF Scorecard Token-Permissions).
+permissions: {}
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      # REST, not `gh issue edit`: that goes through GraphQL, which has failed runs with "Something went wrong while
+      # executing your query". Retried, since GitHub is sometimes slow.
+      - name: Assign issue
+        run: |
+          for attempt in 1 2 3 4; do
+            gh api --method POST "repos/$GH_REPO/issues/$NUMBER/assignees" \
+              -f "assignees[]=$ASSIGNEE" --jq '.html_url' && exit 0
+            echo "Attempt $attempt failed; retrying in $((attempt * 15))s" >&2
+            sleep $((attempt * 15))
+          done
+          exit 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          ASSIGNEE: ${{ inputs.assignee }}
