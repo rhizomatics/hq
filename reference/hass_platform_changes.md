@@ -7,11 +7,10 @@ repo has caught up.
 - Support the HA change to the new Contributors site by updating URLs that point to the old developer or data sites
 - HACS moving into Home Assistant as Marketplace (project: `projects/done/ha_marketplace.md`)
   - https://github.com/home-assistant/home-assistant.io/blob/7896394058b9b9576692cf990cbb36dcfbef1c8a/source/_integrations/marketplace.markdown
-- `homeassistant-stubs` is deprecated, since HA now ships its own types (still used by supernotify, autoarm and
-  remote_logger in November 2026)
-- `pytest-homeassistant-custom-component` is deprecated in favour of HA's own `pytest-homeassistant` from HA 2026.11
-  (still used by supernotify and remote_logger in December 2026). Its last release pins HA 2026.10.4, so their lock
-  files can't move past that until they switch
+- `pytest-homeassistant-custom-component` is deprecated in favour of HA's own `pytest-homeassistant` from HA 2026.11.
+  No repo locks it or `homeassistant-stubs` any more (December 2026, hq-private#166): CI installs it only for the
+  releases before 2026.11 that are still supported, through each repo's `tests/ha_testing.py` fallback. Drop the
+  fallback, and those CI pins, once the oldest supported release reaches 2026.11 (from May 2027)
 - `homeassistant.helpers.typing.UNDEFINED` and `UndefinedType` are deprecated in favour of `Undefined` (HA 2026.12,
   removed in 2027.12). homeassistant-repl uses `UNDEFINED`. `Undefined` only exists from 2026.12, so switch once the
   repo's oldest supported release reaches 2026.12, before 2027.12
