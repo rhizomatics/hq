@@ -16,8 +16,11 @@
 //                recovered = passing now, and either a run failed in the last 24 hours, or it was
 //                            flapping but has had no failures for 24 hours or more
 //                green     = passing, no failures in the last day and not flapping this week
-// A repo takes its worst workflow's state. Dependabot's update jobs don't set the state; their
-// failures are listed separately.
+// Each workflow is also sorted by what it's for (KINDS below): a build (CI, tests, releases, publishing,
+// docs deploys), a quality check (security and dependency scans) or an admin job (auto assign, label sync).
+// A repo's `state` is its worst build's; its quality checks and admin jobs get a state of their own, so a
+// failed label sync never shows as a broken build. Dependabot's update jobs are quality checks, judged
+// per ecosystem: a failing one makes the repo's quality state red.
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +35,19 @@ const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
 const PR_EVENTS = new Set(['pull_request', 'pull_request_target', 'merge_group']);
 const RANK = { red: 4, flapping: 3, recovered: 2, green: 1, none: 0 };
 const FLAPPING_STREAKS = 3; // separate failure streaks in 7 days
+
+// What a workflow is for, by its file (the path's last part, so the org's own and GitHub's dynamic
+// workflows both match). Anything not listed is a build, so a new CI or release workflow counts by default.
+// admin-* and reusable-* are the shared admin workflows (hq's admin/ templates and the reusable workflows
+// they call); housekeeping, IndexNow, docs pruning and HQ's data collection are upkeep, not builds.
+const KINDS = {
+  quality: ['admin-dependency-review.yml', 'reusable-dependency-review.yml', 'admin-zizmor.yml', 'reusable-zizmor.yml',
+    'scorecard.yml', 'codeql.yml', 'image-scan.yml', 'codeql', 'update-graph', 'dependabot-updates'],
+  admin: ['admin-auto-assign.yml', 'reusable-auto-assign.yml', 'admin-dependabot-automerge.yml', 'reusable-dependabot-automerge.yml',
+    'admin-labels.yml', 'reusable-labels.yml', 'housekeeping.yaml', 'indexnow.yml', 'prune-docs.yml', 'collect.yml'],
+};
+const kindOf = (wf) => Object.keys(KINDS).find((k) => KINDS[k].includes(wf.path.split('/').at(-1))) ?? 'build';
+const worst = (states) => states.reduce((s, x) => (RANK[x] > RANK[s] ? x : s), 'none');
 
 async function gh(route) {
   for (let attempt = 1; ; attempt += 1) {
@@ -105,6 +121,7 @@ async function workflowHealth(repo, wf, now, recent) {
   const lastFailure = own.find((r) => FAILED.has(r.conclusion));
   return {
     name: wf.name,
+    kind: kindOf(wf),
     state,
     conclusion: latest.conclusion,
     lastRun: latest.updated_at,
@@ -139,8 +156,11 @@ async function repoHealth(org, name, now) {
   const results = await Promise.all(active.filter((w) => !isDependabot(w)).map((w) => workflowHealth(repo, w, now, recent)));
   const dependabot = (await Promise.all(active.filter(isDependabot).map((w) => dependabotFailures(repo, w, recent)))).flat();
   const list = results.filter(Boolean).sort((a, b) => RANK[b.state] - RANK[a.state] || a.name.localeCompare(b.name));
+  const stateOf = (kind) => worst(list.filter((w) => w.kind === kind).map((w) => w.state));
   return {
-    state: list.reduce((s, w) => (RANK[w.state] > RANK[s] ? w.state : s), 'none'),
+    state: stateOf('build'),
+    quality: dependabot.length ? 'red' : stateOf('quality'),
+    admin: stateOf('admin'),
     workflows: list,
     dependabot,
   };
@@ -175,8 +195,9 @@ async function main() {
   }
 
   await writeJson(outPath, { generatedAt: new Date(now).toISOString(), available: Boolean(token), notes, repos });
-  const count = (s) => repos.filter((r) => r.state === s).length;
-  console.log(`actions: ${repos.length} repos, ${count('red')} red, ${count('flapping')} flapping, ${count('recovered')} recovered${notes.length ? `; ${notes.length} gaps` : ''}`);
+  const count = (s, key = 'state') => repos.filter((r) => r[key] === s).length;
+  console.log(`actions: ${repos.length} repos, builds ${count('red')} red, ${count('flapping')} flapping, ${count('recovered')} recovered; `
+    + `quality ${count('red', 'quality')} red; admin ${count('red', 'admin')} red${notes.length ? `; ${notes.length} gaps` : ''}`);
   for (const n of notes) console.warn(`  ${n}`);
 }
 
