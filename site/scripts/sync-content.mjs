@@ -192,7 +192,8 @@ async function syncDocs() {
 }
 
 // Product line strategies, for the line pages: links rewritten as for docs, title (the H1) dropped as the page has
-// its own. The folder's README says what a strategy is and isn't published.
+// its own, and headings one level down, as they sit under the page's "Strategy". The folder's README says what a
+// strategy is.
 async function syncStrategies() {
   await rm(strategiesOut, { recursive: true, force: true });
   await mkdir(strategiesOut, { recursive: true });
@@ -204,11 +205,12 @@ async function syncStrategies() {
     const found = findPrivate(text);
     if (found.length) problems.push(`${rel}: ${found.join(', ')}`);
     const { body } = titleAndBody(text, f);
+    const demoted = body.split(/(```[\s\S]*?```)/).map((part, i) => (i % 2 ? part : part.replace(/^(#{2,5}) /gm, '#$1 '))).join('');
     await writeFile(path.join(strategiesOut, f), `---
 editUrl: ${yamlString(`${REPO}/edit/main/${rel}`)}
 ---
 
-${rewriteLinks(body, rel, { linkBase: REPO })}`);
+${rewriteLinks(demoted, rel, { linkBase: REPO })}`);
     count += 1;
   }
   return { count, problems };
