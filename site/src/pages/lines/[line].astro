@@ -1,9 +1,9 @@
 ---
-// A product line: its strategy (strategies/<line>.md in hq), the platforms it's built for, and its products.
+// A product line: what it is (hq.toml [lines.<line>] summary), the platforms it's built for, a link to its strategy
+// (strategies/<line>.md in hq, published as its own page), and its products.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { getCollection, render } from 'astro:content';
 import CatalogueTable from '../../components/CatalogueTable.astro';
-import { CATALOGUE_BY_LINE, DATA_AS_OF, linePlatforms, platformBadge } from '../../lib/catalogue.mjs';
+import { CATALOGUE_BY_LINE, DATA_AS_OF, linePlatforms, lineSummary, platformBadge, strategyPage } from '../../lib/catalogue.mjs';
 import { ORG } from '../../lib/hq-config.mjs';
 
 export function getStaticPaths() {
@@ -12,40 +12,28 @@ export function getStaticPaths() {
 
 const { line, label, list } = Astro.props;
 const badges = linePlatforms(line).map(platformBadge);
-// Not every line has a strategy yet.
-const strategy = (await getCollection('strategies')).find((e) => e.id === line);
-const Strategy = strategy ? (await render(strategy)).Content : null;
-const headings = [
-  ...(Strategy ? [{ depth: 2, slug: 'strategy', text: 'Strategy' }] : []),
-  { depth: 2, slug: 'products', text: 'Products' },
-];
+const summary = lineSummary(line);
+const strategy = strategyPage(line);
 ---
 <StarlightPage
   frontmatter={{
     title: label,
-    description: `${ORG.name}'s ${label} products: what each does, where to get it, and how it's used.`,
-    tableOfContents: true,
-    editUrl: strategy?.data.editUrl ?? false,
+    description: summary || `${ORG.name}'s ${label} products: what each does, where to get it, and how it's used.`,
+    tableOfContents: false,
   }}
-  headings={headings}
 >
   {badges.length > 0 && (
     <p class="line-platforms">
       {badges.map((b) => (b.url ? <a href={b.url}><img src={b.image} alt={`Platform: ${b.name}`} /></a> : <img src={b.image} alt={`Platform: ${b.name}`} />))}
     </p>
   )}
-
-  {Strategy && (
-    <>
-      <h2 id="strategy">Strategy</h2>
-      <Strategy />
-    </>
-  )}
+  {summary && <p>{summary}</p>}
+  {strategy && <p>Where it's heading, and what it won't do: the <a href={strategy}>{label} strategy</a>.</p>}
 
   <h2 id="products">Products</h2>
   <p>
-    Each {label} product: what it does, where to get it, and how much it's used. Each has its own page with its
-    releases, design documents, support and the state of its builds. {list.length} product{list.length === 1 ? '' : 's'}.
+    What each does, where to get it, and how much it's used. Each has its own page with its releases, design
+    documents, support and the state of its builds. {list.length} product{list.length === 1 ? '' : 's'}.
   </p>
   <CatalogueTable list={list} />
 

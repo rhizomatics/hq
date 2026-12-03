@@ -21,6 +21,7 @@
 # [lines.<slug>]:  product lines, in display order: the heading products are listed under. The slug is also the
 #                  hq issue area label.
 #   name:          the heading
+#   summary:       what the line is, in a sentence: opens its page on the site
 #   platform:      default platform of its products (a product or artefact can override it)
 #   kind:          "org" for the org's own things (sites, HQ itself): page views only, never counted as products
 #   dir:           the folder its repos are checked out in locally, under the workspace root ($HQ_WORKSPACE, default
@@ -75,22 +76,27 @@ out = "site/src/data/stats.json"
 name = "Home Assistant"
 dir = "hass"
 platform = "homeassistant"
+summary = "Marketplace integrations and cards, plus developer tools for Home Assistant, the open source home automation platform."
 
 [lines.signalk]
 name = "SignalK"
 dir = "sailing"
 platform = "signalk"
+summary = "SignalK plugins and tools for the open source marine data platform."
 
 [lines.picoware]
 name = "Picoware"            # no default platform: each product names its own (esp32, linux)
+summary = "Tiny services with minimal dependencies, suitable for running on resource-constrained devices and embedded systems."
 
 [lines.mqtt]
 name = "MQTT"
 dir = "hass"
+summary = "MQTT publishers, with additional support for Home Assistant."
 
 [lines.hq]
 name = "HQ"
 dir = "rhizomatics"
+summary = "Agentic product management and development tooling for Open Source developers."
 
 [lines.org]
 name = "Organisation"

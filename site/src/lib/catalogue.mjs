@@ -8,7 +8,9 @@ import issues from '../data/issues.json';
 import releases from '../data/releases.json';
 import security from '../data/security.json';
 import stats from '../data/stats.json';
-import { CONFIG, LINES, ORG, PRODUCTS, isProduct } from './hq-config.mjs';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { CONFIG, HQ_ROOT, LINES, ORG, PRODUCTS, isProduct } from './hq-config.mjs';
 
 const byRepo = (list) => Object.fromEntries((list ?? []).map((r) => [r.id, r]));
 const designByRepo = byRepo(design.products);
@@ -183,6 +185,9 @@ export const lineLabel = (line) => LINES.find(([l]) => l === line)?.[1] ?? line;
 // A product line's page, and the platforms its products run on: the line's default first, then any others its
 // products or their artefacts name.
 export const linePage = (line) => `/lines/${line}/`;
+// Its summary (hq.toml [lines.<line>] summary) and the page of its strategy (strategies/<line>.md), if it has one.
+export const lineSummary = (line) => CONFIG.lines.find((l) => l.id === line)?.summary ?? '';
+export const strategyPage = (line) => (existsSync(path.join(HQ_ROOT, 'strategies', `${line}.md`)) ? `/strategies/${line}/` : null);
 export function linePlatforms(line) {
   const own = CONFIG.lines.find((l) => l.id === line)?.platforms ?? [];
   const named = PRODUCTS.filter((p) => p.line === line && isProduct(p)).flatMap((p) => p.platforms);
