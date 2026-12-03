@@ -39,7 +39,7 @@ move the tag (`git tag -f`, `git push -f origin <tag>`) and push again.
 | No expressions in shell | Pass every `${{ }}` that isn't a literal written in the workflow (`inputs`, `github.event`, step outputs, `secrets`) into `run:` through `env:`, and quote it (`"$TAG"`). A `matrix` value listed in the workflow may stay inline | `template-injection` |
 | No caches where artefacts are built for release | `enable-cache: false` (setup-uv), `package-manager-cache: false` (setup-node), no `cache:` (setup-python) in any job of a release workflow | `cache-poisoning` |
 | Tools at exact versions | `npm install -g npm@11.21.2`, never `@latest`; bumped by hand under the usual cooldown. zizmor flags any global install, pinned or not, so the pinned line carries an inline ignore | `adhoc-packages` |
-| No `pull_request_target` or `workflow_run` | Chain workflows with `workflow_call` within a run, or `gh workflow run` from a job holding only `actions: write`. The one exception is hq's `admin-auto-assign.yml`, ignored inline | `dangerous-triggers` |
+| No `pull_request_target` or `workflow_run` | Chain workflows with `workflow_call` within a run, or `gh workflow run` from a job holding only `actions: write`. The one exception is hq's `admin-auto-assign-prs.yml`, ignored inline | `dangerous-triggers` |
 
 Exceptions are rare and go inline, on the flagged line, as `# zizmor: ignore[<audit>] <reason>`. The shared
 `.github/zizmor.yml` (from `admin/templates/zizmor.yml`) only turns off `self-repository`, a style audit that

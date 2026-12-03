@@ -4,11 +4,17 @@ Shared GitHub admin automation for rhizomatics repos. Moved here from the `.gith
 
 | Caller (in each repo) | Reusable workflow (in `.github/workflows/`) | What it does |
 |---|---|---|
-| `admin-auto-assign.yml` | `reusable-auto-assign.yml` | Assigns new/reopened issues and PRs (including fork PRs) to `jeyrb` |
+| `admin-auto-assign-issues.yml` | `reusable-auto-assign-issues.yml` | Assigns new/reopened issues to `jeyrb`, with no access to pull requests |
+| `admin-auto-assign-prs.yml` | `reusable-auto-assign-prs.yml` | Assigns new/reopened PRs (including fork PRs, not bots') to `jeyrb`; `pull_request_target` |
 | `admin-labels.yml` | `reusable-labels.yml` | Weekly sync of [`labels.yml`](labels.yml) into the repo; repo-only labels are kept |
 | `admin-dependency-review.yml` | `reusable-dependency-review.yml` | Flags known-vulnerable dependencies on PRs, commenting only when it fails |
 | `admin-dependabot-automerge.yml` | `reusable-dependabot-automerge.yml` | Squash-merges Dependabot PRs touching only trusted deps (`TRUSTED` regex) once every other check passes |
 | `admin-zizmor.yml` | `reusable-zizmor.yml` | Audits the repo's Actions workflows with [zizmor](https://docs.zizmor.sh) on push, PRs and weekly; findings go to code scanning (public repos) for `/security-escalation` |
+
+The two auto-assign callers are separate files because the org's Actions policies match on the workflow file, so
+each has a policy of its own: anyone may trigger `admin-auto-assign-issues.yml`, whose token has no access to pull
+requests; `admin-auto-assign-prs.yml` runs on `pull_request_target`, which GitHub blocks in public repos unless a
+policy allows it, limited to the actors that policy names.
 
 Alongside the callers, `sync-admin.sh` keeps three more files in step
 ([policies/release_workflows.md](../policies/release_workflows.md) says how they're used):
