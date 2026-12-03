@@ -18,7 +18,8 @@ export async function writeJson(file, data, indent) {
   await writeFile(file, `${JSON.stringify(data, null, indent)}\n`);
 }
 
-// When each collection job (scripts/collect.mjs) last succeeded, as { job: ISO time }.
+// When each collection job (scripts/collect.mjs) last succeeded, as { job: ISO time }, and under `scripts` a hash
+// of the script that wrote its data, as { job: hash }.
 const collectedPath = path.join(siteRoot, 'src', 'data', 'collected.json');
 
 export async function readCollected() {
@@ -29,8 +30,10 @@ export async function readCollected() {
   }
 }
 
-export async function recordCollected(job) {
-  await writeJson(collectedPath, { ...(await readCollected()), [job]: new Date().toISOString() });
+export async function recordCollected(job, scriptHash) {
+  const collected = await readCollected();
+  const scripts = { ...collected.scripts, ...(scriptHash && { [job]: scriptHash }) };
+  await writeJson(collectedPath, { ...collected, [job]: new Date().toISOString(), scripts });
 }
 
 export async function gh(route) {
