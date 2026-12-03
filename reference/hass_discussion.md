@@ -10,7 +10,8 @@ even ISO weeks) | monthly (1st). `How to search` tells the agent which access me
 | Feature Requests | https://github.com/orgs/home-assistant/discussions | daily | Regular Github Discussions|
 | Architecture | https://github.com/home-assistant/architecture/discussions | daily | Regular Github discussions |
 | What the Heck | https://community.home-assistant.io/c/month-of-what-the-heck/ | daily | Home Assistant's way of prompting to users to share frustrations with core or integrations |
-| Core Blog     | https://contributors.home-assistant.io/blog/.    | weekly | Core development team blog |
+| Contributors Blog  | https://contributors.home-assistant.io/blog/    | weekly | Core development team blog |
+
 ## Manual checks
 
 Places agents can't read (login walls, chat apps). The cadence is a guide for
