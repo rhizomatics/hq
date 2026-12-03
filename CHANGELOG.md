@@ -2,6 +2,15 @@
 title: What's New
 ---
 
+# 1.2.0
+
+## Shared admin workflows
+
+- Auto assign is split in two, `reusable-auto-assign-issues.yml` and `reusable-auto-assign-prs.yml`, so each caller
+  can have an Actions policy of its own: the issues one, which anyone can trigger, gets a token without pull request
+  access; the pull request one keeps `pull_request_target` for limited actors. The callers move to them with the
+  next `sync-admin.sh`. `reusable-auto-assign.yml` is deprecated, and goes in the release after.
+
 # 1.1.1
 
 ## Shared admin workflows

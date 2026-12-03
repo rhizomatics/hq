@@ -16,7 +16,7 @@ Layout, agents and modules were decided on 2026-11-23 ([HQ Seed](../projects/act
 - **144 files in `hq`** once data, generated pages and images are left out. Most of the core needs only small
   edits; `hq-private` gives the seed three files and the rest is instance.
 - **Org names are cheap.** Mostly comments, plus a few real values: the admin callers pin
-  `rhizomatics/hq/...@<sha>`, `reusable-auto-assign.yml` defaults to `jeyrb`, `reusable-labels.yml` checks out
+  `rhizomatics/hq/...@<sha>`, `reusable-auto-assign-issues.yml` and `-prs.yml` default to `jeyrb`, `reusable-labels.yml` checks out
   `rhizomatics/hq`, and `sync-admin.sh` matches `github.com/rhizomatics/`. All can read `hq.toml` `[org]`.
 - **Platform names are the bulk of the core work**: 20 core files mention them, mostly as examples or
   module-shaped sections (below).
