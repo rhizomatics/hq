@@ -6,13 +6,16 @@
 //   node scripts/collect.mjs all               runs everything
 //   node scripts/collect.mjs daily releases    runs a cadence, named jobs, or both
 //   node scripts/collect.mjs site              runs the jobs whose data isn't in git (src/data), for local builds
-//   node scripts/collect.mjs missing           runs the ones of those with no data yet (the site build's fallback)
+//   node scripts/collect.mjs missing           runs the ones of those with no data yet, or with data written by an
+//                                              older version of their script (the site build's fallback)
 //
 // "Due" goes by when a job last succeeded, not by the clock, because GitHub starts scheduled runs hours late and
 // drops some. A failed or missed job is picked up by the next run:
 //   intraday  every run
 //   daily     not yet run today (UTC), or today's run left gaps (notes in its data)
 //   weekly    not yet run this ISO week (none at present)
+// A job whose script has changed since its data was written is due whatever its cadence, so a page never reads
+// data in an older format from the cache.
 //
 // Each job's last success is kept in src/data/collected.json, which travels with its data in the Actions cache.
 // Exits 1 if any job failed, after running the others.
@@ -21,6 +24,7 @@
 // snapshot only. Without STATS_TOKEN the snapshot uses GITHUB_TOKEN, and records traffic as errors.
 
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { hqRoot, readCollected, recordCollected, siteRoot } from './lib/github.mjs';
@@ -47,6 +51,14 @@ const monday = (d) => day(new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86_
 
 const outFile = (name) => path.join(siteRoot, 'src', 'data', JOBS[name].out);
 
+// The hash of the script that writes a job's data, for the jobs run from scripts/.
+function scriptHash(name) {
+  const [cmd, args] = JOBS[name].run;
+  if (cmd !== process.execPath) return null;
+  return createHash('sha256').update(readFileSync(path.join(siteRoot, args[0]))).digest('hex').slice(0, 16);
+}
+const stale = (name, collected) => Boolean(JOBS[name].out && scriptHash(name) && collected.scripts?.[name] !== scriptHash(name));
+
 function hasGaps(name) {
   return JOBS[name].out ? !existsSync(outFile(name)) || JSON.parse(readFileSync(outFile(name), 'utf8')).notes?.length > 0 : false;
 }
@@ -55,7 +67,7 @@ function isDue(name, now, collected) {
   const job = JOBS[name];
   if (job.notBefore && now.getUTCHours() < job.notBefore) return false;
   if (job.done) return !job.done(day(now));
-  if (job.every === 'intraday' || !collected[name] || hasGaps(name)) return true;
+  if (job.every === 'intraday' || !collected[name] || hasGaps(name) || stale(name, collected)) return true;
   const last = new Date(collected[name]);
   return job.every === 'weekly' ? monday(last) !== monday(now) : day(last) !== day(now);
 }
@@ -67,7 +79,7 @@ function select(args, now, collected) {
   for (const a of args) {
     if (a === 'all') names.forEach((n) => chosen.add(n));
     else if (a === 'site') names.filter((n) => JOBS[n].out).forEach((n) => chosen.add(n));
-    else if (a === 'missing') names.filter((n) => JOBS[n].out && !existsSync(outFile(n))).forEach((n) => chosen.add(n));
+    else if (a === 'missing') names.filter((n) => JOBS[n].out && (!existsSync(outFile(n)) || stale(n, collected))).forEach((n) => chosen.add(n));
     else if (CADENCES.includes(a)) names.filter((n) => JOBS[n].every === a).forEach((n) => chosen.add(n));
     else if (JOBS[a]) chosen.add(a);
     else throw new Error(`unknown job "${a}" (all, site, missing, ${[...CADENCES, ...names].join(', ')})`);
@@ -90,7 +102,7 @@ async function main() {
   for (const name of jobs) {
     const [cmd, args] = JOBS[name].run;
     const res = spawnSync(cmd, args, { cwd: siteRoot, env: envFor(name), stdio: 'inherit' });
-    if (res.status === 0) await recordCollected(name);
+    if (res.status === 0) await recordCollected(name, scriptHash(name));
     else failed.push(name);
   }
   if (failed.length) {
