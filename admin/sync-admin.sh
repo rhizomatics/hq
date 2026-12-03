@@ -20,6 +20,7 @@ check=false
 root=${1:-$HOME/Projects}
 
 legacy=(
+  .github/workflows/admin-auto-assign.yml
   .github/workflows/auto_assign_issue.yml
   .github/workflows/auto_assign_pr.yml
   .github/workflows/auto-assign.yml
