@@ -1,6 +1,10 @@
 # HQ
 
+## Summary
+
 Work towards offering HQ as a reusable tool for other open source developers, as a whole, or using individual tools.
+
+## Considerations
 
 The productization of HQ will not be at the expense of its utility for Rhizomatics own use, and anticipated that good product design will make it a stronger and easier to manage tool over the long term for that use.
 
