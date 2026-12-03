@@ -1,3 +1,7 @@
+# Deprecated: split into reusable-auto-assign-issues.yml and reusable-auto-assign-prs.yml, so the two callers can have
+# Actions policies of their own. Kept until every repo calls those (admin/sync-admin.sh), as Dependabot moves callers'
+# pins to new releases; remove it in the release after.
+#
 # Reusable: assign new issues and PRs to a maintainer. Bot PRs (Dependabot, pre-commit.ci) are not
 # assigned, so they don't notify the maintainer; the hq Dependabot sweep handles them.
 #

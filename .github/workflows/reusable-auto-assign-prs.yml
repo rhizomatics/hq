@@ -1,0 +1,45 @@
+# Reusable: assign new and reopened pull requests to a maintainer. Bot PRs (Dependabot, pre-commit.ci) are not
+# assigned, so they don't notify the maintainer; the hq Dependabot sweep handles them.
+#
+# Callers must trigger on `pull_request_target`, not `pull_request`: PRs from forks get a read-only GITHUB_TOKEN under
+# pull_request whatever `permissions` says, so assigning fails with a 403. This job never checks out or runs PR code,
+# which is what makes the elevated token safe. GitHub blocks pull_request_target in public repos unless an Actions
+# policy allows it, so its caller (admin-auto-assign-prs.yml) has a policy of its own, apart from the issues caller's
+# (reusable-auto-assign-issues.yml).
+name: Auto assign pull requests (shared)
+
+on:
+  workflow_call:
+    inputs:
+      assignee:
+        type: string
+        default: jeyrb
+
+# Nothing by default; the job grants only what it needs (OpenSSF Scorecard Token-Permissions).
+permissions: {}
+
+jobs:
+  assign:
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    permissions:
+      # assignees are set through the issues API, which covers pull requests
+      issues: write
+      pull-requests: write
+    steps:
+      # REST, not `gh pr edit`: that goes through GraphQL, which has failed runs with "Something went wrong while
+      # executing your query". Retried, since GitHub is sometimes slow.
+      - name: Assign pull request
+        run: |
+          for attempt in 1 2 3 4; do
+            gh api --method POST "repos/$GH_REPO/issues/$NUMBER/assignees" \
+              -f "assignees[]=$ASSIGNEE" --jq '.html_url' && exit 0
+            echo "Attempt $attempt failed; retrying in $((attempt * 15))s" >&2
+            sleep $((attempt * 15))
+          done
+          exit 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          ASSIGNEE: ${{ inputs.assignee }}
