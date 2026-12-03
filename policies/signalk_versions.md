@@ -31,7 +31,12 @@ The minimum Node version is the `engines.node` of the oldest supported `signalk-
   - Set `engines.node` in every plugin's `package.json` to exactly that range
   - When the window moves past a `signalk-server` release that raised its Node minimum, raise the
     plugins' `engines.node` to match. Never set it lower than the server's.
-  - CI `node-version` uses that minimum major
+  - CI tests that minimum major and the current Node LTS, set explicitly in the plugin's CI
+    (`node-versions: '["22", "24"]'` for SignalK's shared plugin CI), not left to the shared workflow's default,
+    which grows as its pin moves. Every version is one more job on each of its four platforms, Windows and macOS
+    among them.
+    - Exception: `signalk-datalab-plugin` is experimental, so it requires Node 24 (`engines.node` `>=24`) and tests
+      24 and 26. The other plugins keep the minimum, as many boats lag behind on Node.
   - Always use the latest point release within a major version
   - Example
     - `signalk-server` `v2.25.0` declares `"node": ">=22"`, so plugins declare `"node": ">=22"`
