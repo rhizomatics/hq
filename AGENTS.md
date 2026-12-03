@@ -65,7 +65,8 @@ HQ is those two repos:
 - `.claude/agents/` — personas: `pm`, `project-assistant`, `architect`, `infra-lead`, `marketing`, `tech-writer`, `auditor`; plus `researcher`, a cheap fast model for farmed-out gathering. Each has a default model (`model:`), which a process may override (`processes/README.md`).
 - `.claude/skills/` — one skill per process.
 - `strategies/` — the maintainer's strategy for each product line, `<line>.md` named by its slug: long-term direction,
-  including what won't be done. Shown at the top of the line's page on the site. Still thin; more to come at org level.
+  including what won't be done. Published on the site and linked from the line's page, which opens with the line's
+  `summary` from `hq.toml`. Still thin; more to come at org level.
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape) and `distributions/` (how each kind of artefact is published, one policy per `[distributions]` entry). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
 - `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise.

@@ -3,11 +3,10 @@
 // content folder. The markdown in hq stays plain (readable on GitHub); this adds the frontmatter
 // Starlight needs and turns relative .md links into site links.
 //
-// Published: team.md, policies/, processes/, projects/, reference/ from hq; reports from
+// Published: team.md, policies/, processes/, projects/, reference/, strategies/ from hq; reports from
 // hq-private/reports/<area>/ for processes whose "**Report:**" line says public or
 // "private by exception" (minus any report with `visibility: private` in its frontmatter),
-// dated on or after REPORTS_FROM. Product line strategies (strategies/<line>.md) go to their own collection,
-// src/content/strategies, shown at the top of each line's page rather than as pages of their own. For the LIST_DIRS, the folder's README becomes <dir>/how-it-works
+// dated on or after REPORTS_FROM. For the LIST_DIRS, the folder's README becomes <dir>/how-it-works
 // and the section's index page is a generated list with a "How it works" button. Every page is scanned for private details first: a hit in an
 // hq doc fails the build (fix the doc), a hit in a report leaves that report out.
 
@@ -23,13 +22,12 @@ const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const hqRoot = path.resolve(siteRoot, '..');
 const privateRoot = path.resolve(process.env.HQ_PRIVATE ?? path.join(hqRoot, '..', 'hq-private'));
 const docsOut = path.join(siteRoot, 'src', 'content', 'docs');
-const strategiesOut = path.join(siteRoot, 'src', 'content', 'strategies');
 const BASE = '/';
 const REPO = githubUrl(ORG.hqRepo);
 
 // Reports written before visibility was declared assumed they were private; none of those are published.
 const REPORTS_FROM = '2026-11-14';
-const DOC_DIRS = ['policies', 'processes', 'projects', 'reference'];
+const DOC_DIRS = ['policies', 'processes', 'projects', 'reference', 'strategies'];
 const DOC_FILES = ['team.md'];
 // Sections whose index is a generated list; the README explains how the section works.
 const LIST_DIRS = {
@@ -191,31 +189,6 @@ async function syncDocs() {
   return { count: sources.length, problems };
 }
 
-// Product line strategies, for the line pages: links rewritten as for docs, title (the H1) dropped as the page has
-// its own, and headings one level down, as they sit under the page's "Strategy". The folder's README says what a
-// strategy is.
-async function syncStrategies() {
-  await rm(strategiesOut, { recursive: true, force: true });
-  await mkdir(strategiesOut, { recursive: true });
-  const problems = [];
-  let count = 0;
-  for (const f of (await readdir(path.join(hqRoot, 'strategies')).catch(() => [])).filter((n) => n.endsWith('.md') && n.toLowerCase() !== 'readme.md')) {
-    const rel = `strategies/${f}`;
-    const text = await readFile(path.join(hqRoot, rel), 'utf8');
-    const found = findPrivate(text);
-    if (found.length) problems.push(`${rel}: ${found.join(', ')}`);
-    const { body } = titleAndBody(text, f);
-    const demoted = body.split(/(```[\s\S]*?```)/).map((part, i) => (i % 2 ? part : part.replace(/^(#{2,5}) /gm, '#$1 '))).join('');
-    await writeFile(path.join(strategiesOut, f), `---
-editUrl: ${yamlString(`${REPO}/edit/main/${rel}`)}
----
-
-${rewriteLinks(demoted, rel, { linkBase: REPO })}`);
-    count += 1;
-  }
-  return { count, problems };
-}
-
 // Report visibility per area, from the "**Output:**" and "**Report:**" lines of each process.
 // Where two processes share an area, the more private one wins.
 async function reportVisibility() {
@@ -311,8 +284,6 @@ await copyFile(path.join(hqRoot, 'assets', 'badge-operated-by-hq.svg'), path.joi
 // Left by earlier builds, when the hq icon was the site's logo and favicon.
 for (const old of [path.join(publicOut, 'favicon.svg'), path.join(siteRoot, 'src', 'assets', 'icon.svg')]) await rm(old, { force: true });
 const docs = await syncDocs();
-const strategies = await syncStrategies();
-docs.problems.push(...strategies.problems);
 if (docs.problems.length) {
   console.error('Possible private details in hq docs; move them to hq-private or reword:');
   for (const p of docs.problems) console.error(`  ${p}`);
@@ -320,5 +291,5 @@ if (docs.problems.length) {
 }
 for (const p of await checkHq(hqRoot)) console.warn(`  check: ${p}`);
 const reports = await syncReports();
-console.log(`content: ${docs.count} docs, ${strategies.count} strategies, ${reports.published} reports; ${brand.corporate ? 'own' : 'HQ'} brand`);
+console.log(`content: ${docs.count} docs, ${reports.published} reports; ${brand.corporate ? 'own' : 'HQ'} brand`);
 for (const w of reports.withheld) console.warn(`  withheld ${w}`);
