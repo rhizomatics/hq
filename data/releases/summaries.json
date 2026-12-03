@@ -683,5 +683,30 @@
   "include": false,
   "kind": "maintenance",
   "summary": "pre-release"
+ },
+ "signalk-datalab-plugin@v0.7.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "small SQL upload filename fix, bandit check"
+ },
+ "updates2mqtt@v1.19.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A new `strict` registry option, on by default, refuses image digests that can't be verified against the manifest the registry serves, so an image failing the check shows no update. Locally built images from common packages now get the package's logo and release notes, and no longer report their base image's version as their own."
+ },
+ "camera_autonotify@v1.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "With Supernotify v2.20.0 or later, e-mail can include a close-up of an unknown number plate that Frigate is unsure of, after the snapshot, so the read can be checked. Needs a Frigate model with `license_plate` as an attribute, such as Frigate+."
+ },
+ "homeassistant-repl@v1.0.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The Event Catalogue has an RSS feed listing events that are new, removed, changed or coming on Home Assistant's dev branch. Code that runs more than 30 seconds without printing is now waited for instead of the connection being dropped and remade."
+ },
+ "autoarm@v2.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A Schedule can now stand in for a Times of the Day sensor to set bedtime, for example later at weekends, with a Repairs warning if it goes over 24 hours without a bedtime. Self-assessed Platinum on the Home Assistant Quality Scale, with translated errors and action names."
  }
 }
