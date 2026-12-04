@@ -19,7 +19,7 @@ Mise-en-place is defined in [Project Standards](../../policies/project_standards
 Secrets are all encrypted at rest, scoped to one command and ready to move to a different vaulting technology, e.g. 
 AWS Secrets Manager, without changing how agents ask for them.
 
-This is Phase 1 of [environment separation](env-separation.md). Once proven, its generic parts become
+This is Phase 1 of [environment separation](../blocked/env-separation.md). Once proven, its generic parts become
 an [HQ Seed](hq-seed.md) module (working name `secrets`).
 
 ## Context
@@ -166,7 +166,7 @@ Secrets are done when:
 ## Decisions
 
 - 2026-11-23 jeyrb: fnox is the first choice for secrets; envforge is dropped. This project is
-  active as Phase 1 of [environment separation](env-separation.md).
+  active as Phase 1 of [environment separation](../blocked/env-separation.md).
 - 2026-11-23 jeyrb: no Keychain dependence, so it runs on a Linux dev machine too: age keys.
   Break-glass is a passphrase the maintainer types, with a lease time.
 

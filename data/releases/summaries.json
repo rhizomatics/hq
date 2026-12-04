@@ -708,5 +708,10 @@
   "include": true,
   "kind": "enhancement",
   "summary": "A Schedule can now stand in for a Times of the Day sensor to set bedtime, for example later at weekends, with a Repairs warning if it goes over 24 hours without a bedtime. Self-assessed Platinum on the Home Assistant Quality Scale, with translated errors and action names."
+ },
+ "supernotify@v2.20.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Notifications can carry several images (all attached to email) and a cropped close-up, a Mobile Push can fall back to another delivery such as an Alexa announcement when the phone never confirms receipt, and websocket commands support a delivery editor. Home Assistant 2026.12 is now tested and 2026.5 dropped; the integration is self-assessed at Platinum on the Quality Scale."
  }
 }

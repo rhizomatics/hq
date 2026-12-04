@@ -7,7 +7,7 @@ productline: hq
 # HQ data from hq-stats
 
 hq-stats does the scanning and collecting; HQ works only from what it captures, plus HQ's own docs and config
-(decided 2026-11-25, with the platform ratings in [SignalK Platform Health](../active/hq-signalk-platform-health.md)).
+(decided 2026-11-25, with the platform ratings in [SignalK Platform Health](../done/hq-signalk-platform-health.md)).
 That keeps one collector with one schedule and one history, and leaves the HQ site build reading files rather than
 APIs, which is cheaper on the API allowance and what a seeded HQ would inherit.
 

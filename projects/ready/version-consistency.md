@@ -53,8 +53,8 @@ changelog check. Every repo gets that through `sync-admin.sh` with no hook neede
 - [ ] @pair Write the hook: stdlib Python 3.11+ (`tomllib`, `json`, `git` for tags), no dependencies, with tests
   for the version forms and each repo shape above; `.pre-commit-hooks.yaml` with `files` limited to the version
   files and `CHANGELOG.md`, `pass_filenames: false`
-- [ ] @pair Add the exact-tag check to `admin/templates/workflows-optional/github-release.yml`, then
-  `sync-admin.sh`
+- [x] @pair Add the exact-tag check to `admin/templates/workflows-optional/github-release.yml`, then
+  `sync-admin.sh` (2026-12-04: hq#56, `c237e22`; synced to every repo with the release workflow)
 - [ ] @human Release hq so the hook has a tag to pin
 - [ ] @pair camera_autonotify first: fix its drift, then add the hook
 - [ ] @pair Remaining repos with version files, opportunistically as each is next touched (as `docs-png-hook.md`)
@@ -70,3 +70,7 @@ changelog check. Every repo gets that through `sync-admin.sh` with no hook neede
 
 - 2026-11-22: proposed from appliance_autonotify, asking for manifest.json to be checked against the changelog;
   widened to every version file and to the release tags, as other repos need it. Survey above.
+- 2026-12-04 — project-refinement: the release-time half is done outside this plan (hq#56, merged 12-04): `github-release.yml`
+  fails before publishing when `pyproject.toml`, `package.json` or a `manifest.json` at the tag holds another version,
+  and it's in all 12 repos checked. camera_autonotify's drift is gone (manifest `1.3.0`, tag `v1.3.0`). Left: the
+  commit-time hook. Proposed in the monthly refinement: call this done without it.

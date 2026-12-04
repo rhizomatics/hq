@@ -1,5 +1,15 @@
 [
  {
+  "key": "homeassistant-repl@v1.0.3",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v1.0.3",
+  "name": "v1.0.3",
+  "date": "2026-12-04T01:21:59Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v1.0.3",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
   "key": "supernotify@v2.20.0",
   "repo": "supernotify",
   "line": "homeassistant",

@@ -1,5 +1,5 @@
 ---
-summary: Review and imoprove product branding
+summary: Review and improve product branding
 ---
 
 # Branding Overhaul

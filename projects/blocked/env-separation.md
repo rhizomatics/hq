@@ -6,6 +6,8 @@ lead: infra-lead
 infra: security, infra
 owner: jeyrb
 started: 2026-11-23
+blocked: Phase 1 runs as the vaults project; later phases need the AWS accounts from aws-migration
+blocked_by: aws-migration
 ---
 # Environment Separation
 
@@ -15,7 +17,7 @@ Increasing supply chain attacks make it essential to keep development and produc
 
 ## Depends On
 
-- [AWS Account Segregation](aws-migration.md)
+- [AWS Account Segregation](../active/aws-migration.md)
 
 ## Environments
 
@@ -96,3 +98,5 @@ production clones with external secrets redacted. These depend on the AWS migrat
 - 2026-12-04: agents in repos with no memory of the lease couldn't find it (supernotify). Now every dev-host
   session gets it from `~/.claude/CLAUDE.md` and the private `diagnostics` plugin, and product repos' agent
   instructions stay generic (`policies/project_standards.md`, "Agent instructions").
+- 2026-12-04 — project-refinement: moved to `blocked/` (`blocked_by: aws-migration`), as approved in
+  [hq-private#153](https://github.com/rhizomatics/hq-private/issues/153).
