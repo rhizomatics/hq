@@ -18,6 +18,8 @@ Contributor agents:
 - One-command dev setup and test run; tests runnable without real hardware/services (fixtures,
   devcontainer, `ha-repl` for HA repos).
 - `.claude/` settings or skills where they'd help; no stale or contradictory instructions.
+- For a Home Assistant or SignalK repo, a section on checking behaviour against a running instance, and
+  nothing private in it (`policies/project_standards.md`, "Agent instructions").
 
 User agents:
 - Docs site publishes `llms.txt` (and ideally `llms-full.txt`) — check `https://<CNAME>/llms.txt`.
