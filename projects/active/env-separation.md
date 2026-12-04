@@ -93,3 +93,6 @@ production clones with external secrets redacted. These depend on the AWS migrat
   envforge. The plan moved into mise environments, now active. The output becomes an HQ Seed module
   once proven.
 - 2026-11-30 — project-review: Phase 1 is all in [mise environments](vaults.md) and the later phases wait on the AWS migration, so nothing here moves by itself. Proposed (monthly review issue): move to `blocked/`, `blocked_by: aws-migration`.
+- 2026-12-04: agents in repos with no memory of the lease couldn't find it (supernotify). Now every dev-host
+  session gets it from `~/.claude/CLAUDE.md` and the private `diagnostics` plugin, and product repos' agent
+  instructions stay generic (`policies/project_standards.md`, "Agent instructions").

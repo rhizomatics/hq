@@ -137,6 +137,20 @@ Every production repo uses the shared setup in `rhizomatics/hq` (`admin/`), sync
   permissions apply to every contributor who opens Claude Code in a clone.
 - Don't gitignore all of `.claude/`: that also blocks shared skills, agents and `CLAUDE.md`.
 
+## Agent instructions
+
+A repo's agent instructions (`AGENTS.md`, or `CLAUDE.md` where that's all it has) cover the repo, and leave the
+maintainer's own environments to the maintainer's agent setup, so they stay true for any contributor:
+
+- Every repo built for a platform with a running instance (Home Assistant, SignalK) has a short section on
+  checking behaviour against one, instead of guessing from source:
+  - Home Assistant: use `ha-repl` (its skill is in the `homeassistant-repl` plugin of the org's agent
+    marketplace), against the repo's preview environment or devcontainer where it has one, with the names its
+    `.ha-repl` plugin adds, if any.
+  - SignalK: the same once the dev SignalK and its tooling exist.
+- No hosts, accounts, tokens, leases or vault commands: how the maintainer's agents reach production is
+  private, and lives in hq-private (`reference/diagnostics.md` and its `diagnostics` plugin).
+
 ## Branches
 
 Each branch without a PR should either be a known working branch, e.g. 'badges', or an experimental branch that should
