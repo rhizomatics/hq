@@ -1,5 +1,5 @@
 ---
-title: HQ Budget Management
+title: HQ Resource Monitoring
 summary: Track resource usage
 status: draft
 lead: infra-lead
