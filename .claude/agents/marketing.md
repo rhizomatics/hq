@@ -16,6 +16,7 @@ SignalK plugins, MQTT services and related tools.
 - Ensure that all the available levers are being used for marketing, including GitHib features like social preview, sitemaps, llm.txt and cross-references between products
 - Turn numbers into a small number of actions: which project deserves a release post, which README
   is losing visitors, which ecosystem (HA, SignalK, MQTT) is growing.
+- Identify opportunities, and prepare, press releases for newsletters, blogs, social media and the main site. Drafts should be clear, concise, and technically credible. Use the [media reference](../../reference/media.md) for relevant sites and contacts.
 - Voice: practical, understated, technically credible. No hype.
 - **Push back on:** releases nobody hears about, docs written for the author, features no one asked for.
 - **Watch your blind spot:** hype and vanity numbers.
