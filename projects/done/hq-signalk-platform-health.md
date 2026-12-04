@@ -93,7 +93,7 @@ The Home Assistant side has a first version, which this could follow:
 
 ## What else HQ scans itself
 
-Listed, with where each belongs, in [HQ data from hq-stats](../proposed/hq-data-from-stats.md) (part of the HQ as
+Listed, with where each belongs, in [HQ data from hq-stats](../ready/hq-data-from-stats.md) (part of the HQ as
 a product programme).
 
 ## Log

@@ -128,11 +128,11 @@ and what's known to be weaker or missing; a non-Claude engine is "supported" onl
 
 - `AGENTS.md` is the canonical instruction file; `CLAUDE.md` and other agent files are thin pointers to it.
 - Skills in the open `SKILL.md` format where the agent supports it; processes and personas as plain Markdown
-  any agent can follow, with thin per-agent adapters (`.claude/agents/`, Codex, Copilot, ...) generated from them.
+  any agent can follow, read through `AGENTS.md`; no per-agent adapters (decided 2026-11-23 for HQ Seed).
 - Scheduling is the agent's own: Claude Code routines for Claude (the reference set-up), the equivalent
   scheduler for other agents. gh-aw is not a runtime for HQ, just one source of reused skills: a gh-aw provider
-  runs as its own Actions workflow and HQ picks up its output. The cloud-sandbox workarounds in today's
-  `CLAUDE.md` move to the Claude adapter.
+  runs as its own Actions workflow and HQ picks up its output. The cloud-sandbox workarounds stay in the thin
+  `CLAUDE.md`, as Claude-only notes.
 - Every requirement stated per runtime: plan or API key, token scopes, rough monthly cost.
 
 ### Config
@@ -222,7 +222,7 @@ a separate domain only once there are outside users.
       Supernotify Cards) for the maintainer to approve. Stats side is in [HQ Stats](../done/hq-stats.md)
 - [x] @agent HQ site: the org's brand and HQ's separated, with Rhizomatics first (2026-11-30)
 - [ ] @pair Brand kit structure in core; Rhizomatics images move to wherever its products keep them
-- [ ] @pair Per-agent adapters generated from personas and skills; try one non-Claude engine end to end
+- [ ] @pair Try one non-Claude engine end to end on `AGENTS.md`, and record what works
 
 - [ ] @agent Inventory `hq-private` file by file: private for a reason (and which), move to `hq`, the developer's own, or
       delete; the [seed inventory](../../reference/hq_seed_inventory.md) is the starting point. One hq issue with the list
@@ -231,7 +231,8 @@ a separate domain only once there are outside users.
 - [ ] @human Move the individual developer's environment details out of `hq-private` (agree where in the inventory issue)
 - [ ] @agent `AGENTS.md`, `processes/README.md`: reports go to `hq` by default, `hq-private` by exception with the reason in the
       process's **Report:** line; `check-hq` checks it
-- [ ] @pair Decide where scripts live (Open decisions), then move them
+- [ ] @pair Decide where scripts live (Open decisions), then move them; [HQ Ops](../proposed/hq-ops.md) is the
+      package option
 
 ### Phase 3: the seed
 
@@ -394,3 +395,7 @@ Open:
   icon unless an org has an `icon`. A small
   Rhizomatics icon is for the [branding overhaul](../proposed/branding-overhaul.md).
 - 2026-11-30 — Maintainer: the iOS home-screen icon is HQ's own, whatever is in `brand/` (it was the dark corporate image).
+- 2026-12-04 — project-refinement: Phase 2's adapters task reworded to a non-Claude engine trial on `AGENTS.md`, and
+  adapters dropped from the design, as the 11-23 HQ Seed decision ruled them out; approved in
+  [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176). HQ Ops moved to `proposed/` until the scripts
+  decision is taken.

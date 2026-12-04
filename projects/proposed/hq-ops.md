@@ -29,3 +29,8 @@ hq-ops could be i) solely Python and solely used as a pyPI dependency and import
 ### Related
 
 Aside from hq-stats, there's shared code or code-like in the form of mise-en-place tasks, agent skills and Github Action workflows. Some of these may use hq-ops code routines. Potentially Github Actions are published and reused directly from hq-ops. 
+## Log
+
+- 2026-12-04 — project-refinement: moved from `active/` to `proposed/`, approved in [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176). It has a
+  goal and options but no plan yet: it's [HQ as a Product](../active/hq-as-product.md)'s open "Decide where scripts
+  live", and becomes ready once that's decided.

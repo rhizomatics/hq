@@ -20,7 +20,7 @@ in every project.
 
 ## Dependencies
 
-- [Environment Separarion](env-separation.md)
+- [Environment Separarion](../blocked/env-separation.md)
 - [Vaults](vaults.md)
 
 ## Context
@@ -36,7 +36,7 @@ accounts and gaps, is `hq-private/reference/diagnostics.md`.
   mode 600. `ha-repl` tokens stay in its own user-level config. Never in hq or hq-private.
 - **Docs, skills, sandbox profiles, account list**: hq-private, because they name private hosts;
   generic skills that name nothing private go in the agent-plugins marketplace.
-- **Later**: AWS Secrets Manager, once the remote [developer environment](env-separation.md) exists.
+- **Later**: AWS Secrets Manager, once the remote [developer environment](../blocked/env-separation.md) exists.
 
 **Agent accounts** are separate from the maintainer's own logins, read-only unless a task needs
 more, so access shows up in audit logs and can be revoked without touching anything else.
@@ -91,4 +91,4 @@ that environment a spec to build to.
 - 2026-11-13 — project-review: no commits since 11-10. Open: preview pattern, home dev SignalK, browser guidance, snapshot sweep, stale MCP entry. Not stalled yet (3 days).
 - 2026-11-15 — project-review: no change since 11-10; five items still open.
 - 2026-11-20 — project-review: no change since 11-10; five items still open. Stalled at 10 days; the maintainer's local work (preview pattern, home dev SignalK) is the gate.
-- 2026-11-27 — project-review: no change since 11-10 (17 days). Monthly check: the preview pattern and home dev SignalK items are also tasks in [Environment Vaults](../active/vaults.md); worth folding the rest there and closing this, proposed in the project review report.
+- 2026-11-27 — project-review: no change since 11-10 (17 days). Monthly check: the preview pattern and home dev SignalK items are also tasks in [Environment Vaults](vaults.md); worth folding the rest there and closing this, proposed in the project review report.

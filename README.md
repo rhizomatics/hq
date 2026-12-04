@@ -29,7 +29,7 @@ Reports, metrics and the maintainer's to-do list live in a private companion rep
 - `hq-stats`
   A node packaged published to npmjs for collecting stats such as page and download analytics, plus quality scores
 - `hq-ops`
-  A package that abstracts the administrative scripting out of hq itself (Work in Progress)
+  A package that abstracts the administrative scripting out of hq itself (Proposed)
 - `hq-seed`
   A package that modularizes the skills of HQ and the platform specific policies and processes (Work In Progress)
 - `hq-private`

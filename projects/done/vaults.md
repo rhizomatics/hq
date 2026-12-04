@@ -1,7 +1,7 @@
 ---
 title: Environment Vaults
 summary: environment scoped for vaults for encrypted secrets and private information scoped per dev/test/prod
-status: active
+status: done
 lead: infra-lead
 owner: jeyrb
 labels: security, infra
@@ -20,7 +20,7 @@ Secrets are all encrypted at rest, scoped to one command and ready to move to a 
 AWS Secrets Manager, without changing how agents ask for them.
 
 This is Phase 1 of [environment separation](../blocked/env-separation.md). Once proven, its generic parts become
-an [HQ Seed](hq-seed.md) module (working name `secrets`).
+an [HQ Seed](../active/hq-seed.md) module (working name `secrets`).
 
 ## Context
 
@@ -116,10 +116,9 @@ and the maintainer's own logins.
 - [x] @pair At the first real lease under 1.50.0: check that an expired value makes `prod-run` fail
   loudly rather than prompting or running without it (tested only with dummy, passphrase-free values).
   Done 2026-11-26, see the Log
-- [ ] @agent Inventory, names only, of every secret or private value an agent or repo uses: the
-  diagnostics accounts, `ha-repl` config, MCP server configs, mise `[env]`, `.env.example` files,
-  publish tokens (npm, PyPI, AWS) held locally. Goes in `hq-private/projects/mise-environments/inventory.md`,
-  each value tagged with a tier
+- [x] @agent Inventory, names only, of every secret or private value an agent or repo uses, each tagged with a
+  tier: in `hq-private/reference/diagnostics.md` beside the profiles it describes, rather than a file of its own
+  (2026-12-04)
 - [x] @pair `~/Projects/.hq.env/fnox.toml`: `prod` and `dev` providers, `[daemon] enabled = true`,
   `idle_timeout = "30m"`, one `prod-*` profile per production service, named as its sandbox profile
   (2026-11-23). `dev-*` profiles follow as dev secrets arrive
@@ -144,9 +143,7 @@ and the maintainer's own logins.
 - [x] @human Delete the plaintext copies: `Prod2Dev/openobserve.env`, `Prod2Dev/prod_env.tar`, and in
   time `~/Projects/.hq.env/prod/` on the MacBook (the only remaining originals) (2026-11-23)
 - [x] @pair Add EMQX, LibreNMS and Frigate to `hq-private/reference/diagnostics.md` (2026-11-23)
-- [ ] @pair Package the generic parts as the `secrets` module in `hq-seed`. Its `module.toml` says
-  when the module applies (a repo with `.env.example`, or an HQ with production diagnostics). Do
-  this once HQ Seed's module formats exist (its Phase 1)
+- Moved to [HQ Seed](../active/hq-seed.md) (Phase 2), 2026-12-04: package the generic parts as its `secrets` module
 
 Secrets are done when:
 - no plaintext secrets that agents use remain under `~/Projects` or `~/.config`
@@ -156,12 +153,9 @@ Secrets are done when:
 
 ### Environments (later)
 
-- [ ] @pair `preview-*` tasks and the home dev SignalK select the `dev` environment through
-  `MISE_ENV`, so dev/test needs no extra setup
-- [ ] @pair Non-secret per-environment settings (hosts, ports, URLs) in mise env files instead of
-  the secret files
-- [ ] @agent Add "environments through mise" to `policies/project_standards.md` once it works in
-  two repos
+Moved to [environment separation](../blocked/env-separation.md), 2026-12-04: `MISE_ENV` for the `preview-*` tasks and
+the home dev SignalK, per-environment settings in mise env files, and the project-standards line once it works in two
+repos.
 
 ## Decisions
 
@@ -169,6 +163,8 @@ Secrets are done when:
   active as Phase 1 of [environment separation](../blocked/env-separation.md).
 - 2026-11-23 jeyrb: no Keychain dependence, so it runs on a Linux dev machine too: age keys.
   Break-glass is a passphrase the maintainer types, with a lease time.
+- 2026-12-04 jeyrb: close once the inventory is done; the `secrets` module goes to HQ Seed and the Environments tasks
+  to environment separation ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)).
 
 ## Log
 
@@ -312,3 +308,9 @@ Secrets are done when:
   `prod-run`, with no terminal, stopped at once with exit 97 ("has ended or is not serving"), without
   prompting or running the command. Expiry takes the same path. Lease ended with `lease-end`.
 - 2026-11-26: MacBook's cap set to 1h too; both machines now match.
+- 2026-12-04: names-only inventory done, on virtdevmac. The ten `prod-*` profiles are all the `production` tier (two
+  go further than read-only: `prod-ha-repl` is admin, the boat router can send SMS). No `dev-*` profiles yet, no `.env`
+  files of ours, and no publish or cloud tokens held locally: npm, PyPI and GHCR publish from Actions. Not covered:
+  GitHub Actions secrets, which need an admin token to list. Recorded in `hq-private/reference/diagnostics.md`.
+- 2026-12-04: done, approved in [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176). The `secrets` module moved to HQ Seed, the Environments tasks to
+  environment separation.

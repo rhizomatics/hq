@@ -1,7 +1,7 @@
 ---
 title: Version consistency check
-summary: A shared prek hook keeps every repo's version files in step with each other and its release tags
-status: draft
+summary: A release fails before publishing when its tag doesn't match the repo's version files
+status: done
 lead: infra-lead
 owner: jeyrb
 started: 2026-11-22
@@ -49,22 +49,18 @@ changelog check. Every repo gets that through `sync-admin.sh` with no hook neede
 
 ## Plan
 
-- [ ] @human Decide where the hook lives (see **Decisions**)
-- [ ] @pair Write the hook: stdlib Python 3.11+ (`tomllib`, `json`, `git` for tags), no dependencies, with tests
-  for the version forms and each repo shape above; `.pre-commit-hooks.yaml` with `files` limited to the version
-  files and `CHANGELOG.md`, `pass_filenames: false`
 - [x] @pair Add the exact-tag check to `admin/templates/workflows-optional/github-release.yml`, then
   `sync-admin.sh` (2026-12-04: hq#56, `c237e22`; synced to every repo with the release workflow)
-- [ ] @human Release hq so the hook has a tag to pin
-- [ ] @pair camera_autonotify first: fix its drift, then add the hook
-- [ ] @pair Remaining repos with version files, opportunistically as each is next touched (as `docs-png-hook.md`)
-- [ ] @agent Add the hook to `policies/project_standards.md` (All Projects, prek) and move this to `done/`
+
+Dropped 2026-12-04 (see **Decisions**): where the hook lives, writing it, an hq release to pin it, and the per-repo
+rollout.
 
 ## Decisions
 
-- Open: the hook in hq (`admin/hooks/`, pinned as `repo: https://github.com/rhizomatics/hq` at a release, as the
-  reusable workflows already are) or a small repo of its own. hq is "no product code", but already holds the shared
-  admin scripts and workflows; a separate repo would version the hook apart from hq's docs churn. Proposed: hq.
+- 2026-12-04 jeyrb: done with the release-time check alone; no commit-time hook
+  ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)). The hook would only move the failure
+  from tag to commit, for a home decision, an hq release and a per-repo rollout. If a release fails on the new check
+  in a way a hook would have caught cheaply, propose it again then.
 
 ## Log
 
@@ -74,3 +70,4 @@ changelog check. Every repo gets that through `sync-admin.sh` with no hook neede
   fails before publishing when `pyproject.toml`, `package.json` or a `manifest.json` at the tag holds another version,
   and it's in all 12 repos checked. camera_autonotify's drift is gone (manifest `1.3.0`, tag `v1.3.0`). Left: the
   commit-time hook. Proposed in the monthly refinement: call this done without it.
+- 2026-12-04: moved to `done/` without the hook, approved in [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176).

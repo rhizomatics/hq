@@ -38,3 +38,5 @@ APIs, which is cheaper on the API allowance and what a seeded HQ would inherit.
 ## Log
 
 - 2026-11-25: Proposed, from the inventory in SignalK Platform Health. The three Nos agreed by the maintainer.
+- 2026-12-04 — project-refinement: moved to `ready/`, approved in [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176). Start after HQ Seed's
+  formats task, or earlier as agent work.

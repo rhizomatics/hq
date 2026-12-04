@@ -108,7 +108,7 @@ and running tasks.
 
 The seed is a core plus **modules**, one per technology or platform: `python`, `node`, `github-actions`,
 `homeassistant`, `signalk` to start (candidates found in the inventory: `docs`, `containers`; planned: `secrets`, from
-[environment separation](../blocked/env-separation.md)). This supersedes
+[Environment Vaults](../done/vaults.md)). This supersedes
 "platform packs" and the earlier "no language modules" in the HQ as a product design. Each module holds:
 
 - its default policies (e.g. `python`: the Python stack and versions; `homeassistant`: platform alignment and
@@ -200,6 +200,9 @@ The design principles should fold in the original design as amended since initia
       writes `hq.lock`
 - [ ] @pair Brand set-up at seed time: `brand/` is empty in the seed, and an agent skill (its own, or a step of `/hq-init`) helps the
       owner fill it to [branding](../../policies/branding.md) (`site/scripts/build-brand.mjs` makes the images), or leaves it to default to HQ's
+- [ ] @pair `secrets` module: the generic parts of [Environment Vaults](../done/vaults.md) (`policies/secrets.md`, how agents load
+      a secret, the break-glass lease tasks, the pinned fnox install). Its `module.toml` says when it applies (a repo with
+      `.env.example`, or an HQ with production diagnostics). Needs the module formats (Phase 1)
 - [ ] @pair Seed review: fortnightly process and skill, in the core; PRs for likely fits, issues for the rest,
       draft PRs upstream
 - [ ] @pair Scheduling docs: the options per agent and runner, with the GitHub Actions cron note
@@ -279,3 +282,5 @@ _None._
   there's always a brand. Added as a Phase 2 task.
 - 2026-11-30: maintainer: mise tasks are part of the HQ offering, like the workflows, with mise as a recommended tool, so `hq`'s tasks
   moved from `mise.toml` to `.mise/tasks/`, one file each.
+- 2026-12-04 — project-refinement: took over the `secrets` module task from Environment Vaults, now done
+  ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)).
