@@ -15,6 +15,8 @@ than one kind follows each. Decided in hq-private#136 (2026-11), after zizmor's 
 1. Write the version's notes in `CHANGELOG.md`, in the Release Notes Format, and merge them with the release's
    other changes. The heading is the version: `# 1.2.3`, `# v1.2.3`, `## [1.2.3]` or `## 1.2.3 - 2026-11-22` all
    work. A pre-release can have its own heading (`# 1.2.3-beta1`) or use the one of the version it leads to.
+   Set the same version in the repo's version files: `pyproject.toml` (unless its version is dynamic),
+   `package.json`, and each `custom_components/*/manifest.json`. A pre-release may keep the version it leads to.
 2. Tag and push: `git tag v1.2.3 && git push origin v1.2.3`. That's all.
 
 The tag starts the release workflow(s). Each re-runs CI on the tag, builds and attests the artefacts, then
@@ -25,8 +27,10 @@ PyPI and to the matching npm dist-tag, and never moves the `latest` release or a
 
 Releases are no longer drafted in the GitHub UI: a release published there is immutable at once, so nothing
 can be attached to it. If a run fails, fix the cause and re-run the failed jobs; a draft left behind is picked
-up and finished. A tag whose changelog section is missing fails before anything is created: add the notes,
-move the tag (`git tag -f`, `git push -f origin <tag>`) and push again.
+up and finished. A tag whose changelog section is missing, or whose version files hold another version, fails
+before anything is created: fix it, move the tag (`git tag -f`, `git push -f origin <tag>`) and push again.
+Without that check, homeassistant-repl's 1.0.1 and 1.0.2 tags built packages still numbered 1.0.0, which PyPI
+refused (2026-12).
 
 ## Every workflow
 
