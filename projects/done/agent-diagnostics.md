@@ -20,7 +20,7 @@ in every project.
 
 ## Dependencies
 
-- [Environment Separarion](../blocked/env-separation.md)
+- [Environment Separarion](../active/env-separation.md)
 - [Vaults](vaults.md)
 
 ## Context
@@ -36,7 +36,7 @@ accounts and gaps, is `hq-private/reference/diagnostics.md`.
   mode 600. `ha-repl` tokens stay in its own user-level config. Never in hq or hq-private.
 - **Docs, skills, sandbox profiles, account list**: hq-private, because they name private hosts;
   generic skills that name nothing private go in the agent-plugins marketplace.
-- **Later**: AWS Secrets Manager, once the remote [developer environment](../blocked/env-separation.md) exists.
+- **Later**: AWS Secrets Manager, once the remote [developer environment](../active/env-separation.md) exists.
 
 **Agent accounts** are separate from the maintainer's own logins, read-only unless a task needs
 more, so access shows up in audit logs and can be revoked without touching anything else.

@@ -1,13 +1,11 @@
 ---
 title: Provision fully segregated development and test environments
 summary: Keep development and test apart from personal production machines, against supply chain attacks
-status: draft
+status: active
 lead: infra-lead
 labels: security, infra
 owner: jeyrb
 started: 2026-11-23
-blocked: Phase 1 is done (vaults); the AWS parts are now aws-environments, so whether the rest still waits on aws-migration is asked in hq-private#176
-blocked_by: aws-migration
 ---
 # Environment Separation
 
@@ -119,3 +117,6 @@ Sandboxes, clean test environments, production clones and AWS Secrets Manager ar
   AWS-hosted environments moved out to [AWS Environments](../proposed/aws-environments.md) with AWS Vaults, as the
   maintainer asked in [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176). Left here: the laptop, the home dev server and network, and the mise
   environment tasks. Whether those still wait on the AWS migration is asked in the same issue.
+- 2026-12-04: moved to `active/` by the maintainer
+  ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)): with the AWS parts in AWS Environments,
+  what's left doesn't wait on the AWS migration. Next: Phase 2's `MISE_ENV` tasks.

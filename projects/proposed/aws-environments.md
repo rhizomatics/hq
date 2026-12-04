@@ -9,7 +9,7 @@ labels: security, infra
 
 # AWS Environments
 
-The parts of [environment separation](../blocked/env-separation.md) that run in AWS, with
+The parts of [environment separation](../active/env-separation.md) that run in AWS, with
 [AWS Vaults](https://github.com/rhizomatics/hq/blob/beb601e/projects/proposed/aws-vaults.md) folded in
 (2026-12-04, [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)): development and test
 environments kept off the maintainer's laptop and home network, and their secrets in AWS Secrets Manager.
