@@ -54,6 +54,10 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   credentials are generated when an environment is created and written to its `dev-*` profile.
 - **Isolation:** one Incus project per environment, with its own bridge network. Deleting the project removes
   everything in it.
+- **Who may touch what:** the maintainer marks instances to leave alone with the `keep` Incus profile
+  (`user.keep=true`, plus Incus's delete protection). Everything else on devenv1 product agents may change and
+  HQ may clean up or rebuild. The rule is in the maintainer's global agent instructions, so every repo's agents
+  see it.
 - **Agent rights:** a restricted Incus certificate for agents, limited to the environments' projects, so agents
   can't touch the instances made by hand. The maintainer's certificate stays admin.
 - **Previews** are controlled ephemeral environments: each runs the product's own preview definition (e.g.
@@ -78,7 +82,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - [x] @pair Create it from scratch, move the hand-made broker's users across (updates2mqtt uses it), cut over, and
   update `reference/diagnostics.md` and the fnox profiles (2026-12-06)
 - [ ] @pair Run the Mosquitto broker path (written, not yet run), in a controlled environment first
-- [ ] @human Delete the stopped hand-made `emqx` once happy with the stack
+- [x] @agent Delete the hand-made `emqx` and `updates2mqtt` the stack replaced (2026-12-06)
 - [ ] @pair Scheduled weekly rebuild with the smoke check
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
@@ -97,6 +101,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - 2026-12-06 jeyrb: accounts created by the tooling follow a pattern showing which environment they came from,
   and are cleaned up with it.
 - 2026-12-06 jeyrb: everything on devenv1 is disposable, including the instances made by hand.
+- 2026-12-06 jeyrb: instances the maintainer wants left alone are marked; everything else is fair game for product
+  agents and HQ. Existing names could be changed to fit the account pattern, as nothing there needed preserving.
 - 2026-12-06: definition tooling is Incus YAML and a script for now, the cheaper of the two options, since
   [AWS Account Segregation](aws-migration.md) hasn't chosen its IaC tool yet. Revisit if it picks OpenTofu, which
   has an Incus provider.
@@ -112,3 +118,6 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   loaded, SignalK sample data streaming, MQTT round trip). Destroyed and recreated once to test both ways. Cut over
   from the hand-made EMQX, keeping updates2mqtt's user, and updates2mqtt reconnected. In practice the "Incus YAML"
   is JSON the script builds from the TOML definition and hands to `incus`.
+- 2026-12-06: added the `keep` profile and `devenv.py inventory`, and put the rule in the maintainer's global agent
+  instructions. updates2mqtt became a client in the stack definition (`stack-updates2mqtt`), so every broker
+  account now follows the pattern; the hand-made `emqx` and `updates2mqtt` were deleted.
