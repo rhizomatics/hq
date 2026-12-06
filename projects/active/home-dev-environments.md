@@ -47,7 +47,7 @@ platform beta.
 
 ## Design
 
-As decided on 2026-12-06 (see **Decisions**):
+As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `environments/README.md`:
 
 - **Definitions:** Incus YAML (project, network, profiles, instances) and a script that applies them, in
   hq-private `environments/`, one folder per environment kind. Addresses and credentials stay in fnox:
@@ -58,18 +58,27 @@ As decided on 2026-12-06 (see **Decisions**):
   can't touch the instances made by hand. The maintainer's certificate stays admin.
 - **Previews** are controlled ephemeral environments: each runs the product's own preview definition (e.g.
   supernotify's `preview/compose.sh`) from a given branch, and can use the shared stack's broker and SignalK.
+- **Brokers:** EMQX or Mosquitto, chosen per environment. Mosquitto is simpler, and it's what most Home Assistant
+  users run, so it suits controlled environments that should look like a typical install; the shared stack runs EMQX.
+- **Accounts:** everything the tooling creates is named `<environment>-<role>` (`stack-agent`, `stack-admin`), so
+  where an account came from is plain. Accounts go with the environment; each create removes broker users the
+  definition doesn't name; destroying an ephemeral environment removes its credentials from fnox, while the shared
+  stack keeps them across rebuilds so its clients keep working.
 - **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip).
 
 ## Plan
 
 - [x] @pair Decide definition tooling, isolation, agent rights, previews and rebuild cadence (2026-12-06)
-- [ ] @agent List what each of devenv1's current instances is for, and which become part of the shared stack or
-  can go (ask about any not made by an agent)
-- [ ] @pair Define the shared stack (HA, SignalK, EMQX) as code: project, network, instances, broker listeners,
-  users and ACL, HA seed, SignalK config; `create`, `destroy` and `smoke` commands
-- [ ] @pair Create it from scratch, move the hand-made broker's users across (updates2mqtt uses it), cut over, and
-  update `reference/diagnostics.md` and the fnox profiles
+- [x] @agent List what each of devenv1's current instances is for, and which become part of the shared stack or
+  can go (2026-12-06, in hq-private `reference/diagnostics.md`; all are disposable)
+- [x] @pair Define the shared stack (HA, SignalK, EMQX) as code: project, network, instances, broker listeners and
+  users, HA onboarding and MQTT integration, SignalK admin and sample data; `create`, `destroy`, `smoke` and
+  `status` commands (2026-12-06, hq-private `environments/`)
+- [x] @pair Create it from scratch, move the hand-made broker's users across (updates2mqtt uses it), cut over, and
+  update `reference/diagnostics.md` and the fnox profiles (2026-12-06)
+- [ ] @pair Run the Mosquitto broker path (written, not yet run), in a controlled environment first
+- [ ] @human Delete the stopped hand-made `emqx` once happy with the stack
 - [ ] @pair Scheduled weekly rebuild with the smoke check
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
@@ -83,6 +92,11 @@ As decided on 2026-12-06 (see **Decisions**):
   spec, for automated tests or previews for visual feedback) or exploratory (diagnosing an issue, researching a
   new feature). Agreed the proposed isolation (Incus project per environment), restricted agent certificate,
   weekly rebuild with a smoke check, and definitions in hq-private with credentials in fnox.
+- 2026-12-06 jeyrb: Mosquitto as well as EMQX, where something simpler is needed and as the broker most Home
+  Assistant users have.
+- 2026-12-06 jeyrb: accounts created by the tooling follow a pattern showing which environment they came from,
+  and are cleaned up with it.
+- 2026-12-06 jeyrb: everything on devenv1 is disposable, including the instances made by hand.
 - 2026-12-06: definition tooling is Incus YAML and a script for now, the cheaper of the two options, since
   [AWS Account Segregation](aws-migration.md) hasn't chosen its IaC tool yet. Revisit if it picks OpenTofu, which
   has an Incus provider.
@@ -93,3 +107,8 @@ As decided on 2026-12-06 (see **Decisions**):
   preview were set up on it by hand.
 - 2026-12-06: the maintainer split the ephemeral environments into controlled and exploratory, agreed the design
   and moved the project to `active/`.
+- 2026-12-06: built the shared stack: hq-private `environments/devenv.py` and `stack.toml` make Incus project `stack`
+  with EMQX 6.3.3, Home Assistant 2026.12.0 and SignalK 2.38.0, connected, and smoke check it (HA's MQTT integration
+  loaded, SignalK sample data streaming, MQTT round trip). Destroyed and recreated once to test both ways. Cut over
+  from the hand-made EMQX, keeping updates2mqtt's user, and updates2mqtt reconnected. In practice the "Incus YAML"
+  is JSON the script builds from the TOML definition and hands to `incus`.
