@@ -6,14 +6,16 @@
 //   mise run repo-health [-- --offline] [-- --fix] [-- <root>]
 //
 // --fix makes the safe local fixes: installs missing prek hooks (replacing legacy pre-commit ones),
-// fast-forwards a clean branch that's only behind its upstream, and deletes branches whose remote branch is gone
-// once they're provably merged (see isMerged). Everything else is reported, never changed.
+// fast-forwards a clean branch that's only behind its upstream, prunes records of worktrees whose folder is gone,
+// removes clean worktrees left idle on merged work (see checkWorktrees), and deletes branches whose remote branch is
+// gone once they're provably merged (see isMerged). Everything else is reported, never changed.
 // ✗ is a problem (exit 1); · is a note on work in progress, which doesn't fail the run.
 // The admin files sync-admin keeps in step are checked by `mise run sync-admin -- --check`, which the
 // repo-health task runs too.
 
 import { execFile } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { ORG } from '../src/lib/hq-config.mjs';
@@ -92,6 +94,9 @@ async function checkGit(dir, repo, out) {
     if (stale) out.note(`local ${defaultBranch} is ${stale} commit(s) behind ${defaultRef}`);
   }
 
+  // Before the gone branches: git won't delete a branch a worktree still has checked out.
+  await checkWorktrees(dir, repo, defaultRef, out);
+
   const gone = lines(await git(dir, 'for-each-ref', '--format=%(refname:short) %(upstream:track)', 'refs/heads'))
     .filter((l) => l.endsWith('[gone]'))
     .map((l) => l.split(' ')[0]);
@@ -106,6 +111,64 @@ async function checkGit(dir, repo, out) {
   if (left.length)
     out.problem(
       `branch(es) whose remote branch is gone: ${left.join(', ')}${fix ? ' (not provably merged: check, then git branch -D)' : ' (--fix deletes the merged ones)'}`,
+    );
+}
+
+// Linked worktrees (agent sessions leave them behind, in .claude/worktrees or a temp folder). A record whose folder
+// is gone is pruned. A worktree idle for WORKTREE_IDLE_DAYS is dead when nothing in it would be lost: no uncommitted
+// or untracked files, and HEAD provably merged (isMerged); --fix removes it (git refuses if it has changed since).
+// One idle that long with work in it is a note. Idle is since the last commit, checkout, reflog entry or index write
+// in it, so a worktree a session is still using is left alone. Locked worktrees are skipped.
+const WORKTREE_IDLE_DAYS = 7;
+
+async function checkWorktrees(dir, repo, defaultRef, out) {
+  const entries = ((await git(dir, 'worktree', 'list', '--porcelain')) ?? '')
+    .split(/\n\n+/)
+    .slice(1) // the main worktree
+    .map((block) => Object.fromEntries(lines(block).map((l) => [l.split(' ')[0], l.slice(l.indexOf(' ') + 1)])));
+  const show = (wt) => {
+    const rel = path.relative(dir, wt.worktree);
+    const where = rel.startsWith('..') ? wt.worktree.replace(os.homedir(), '~') : rel;
+    return `${where} (${wt.branch ? wt.branch.replace('refs/heads/', '') : `detached at ${wt.HEAD.slice(0, 7)}`})`;
+  };
+
+  const prunable = entries.filter((wt) => 'prunable' in wt && !('locked' in wt));
+  if (prunable.length) {
+    if (fix && (await git(dir, 'worktree', 'prune')) !== null)
+      out.fixed(`pruned ${prunable.length} worktree record(s) whose folder is gone`);
+    else out.problem(`${prunable.length} worktree record(s) whose folder is gone: ${prunable.map(show).join(', ')} (--fix prunes)`);
+  }
+
+  const dead = [];
+  const idle = [];
+  for (const wt of entries.filter((e) => !('prunable' in e) && !('locked' in e) && !('bare' in e))) {
+    const wtGit = await git(wt.worktree, 'rev-parse', '--absolute-git-dir');
+    const touched = ['HEAD', 'index', 'logs/HEAD'].map((f) => {
+      try {
+        return statSync(path.join(wtGit, f)).mtimeMs;
+      } catch {
+        return 0;
+      }
+    });
+    const committed = Number(await git(wt.worktree, 'log', '-1', '--format=%ct')) * 1000 || 0;
+    const days = Math.floor((Date.now() - Math.max(committed, ...touched)) / 86_400_000);
+    if (days < WORKTREE_IDLE_DAYS) continue;
+    const clean = (await git(wt.worktree, '--no-optional-locks', 'status', '--porcelain')) === ''; // no index refresh, which would reset its idle time
+    const merged = clean && (await isMerged(dir, repo, wt.branch?.replace('refs/heads/', '') ?? wt.HEAD, defaultRef));
+    (merged ? dead : idle).push({ wt, days });
+  }
+
+  const removed = [];
+  if (fix) for (const { wt } of dead) if ((await git(dir, 'worktree', 'remove', wt.worktree)) !== null) removed.push(wt);
+  if (removed.length) out.fixed(`removed merged worktree(s) idle ${WORKTREE_IDLE_DAYS}+ days: ${removed.map(show).join(', ')}`);
+  const left = dead.filter(({ wt }) => !removed.includes(wt));
+  if (left.length)
+    out.problem(
+      `dead worktree(s), clean and merged: ${left.map(({ wt, days }) => `${show(wt)} idle ${days}d`).join(', ')}${fix ? ' (git worktree remove failed)' : ' (--fix removes)'}`,
+    );
+  if (idle.length)
+    out.note(
+      `worktree(s) idle ${WORKTREE_IDLE_DAYS}+ days with unmerged or uncommitted work: ${idle.map(({ wt, days }) => `${show(wt)} idle ${days}d`).join(', ')}`,
     );
 }
 

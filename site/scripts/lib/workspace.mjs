@@ -52,7 +52,8 @@ export function orgRepoOf(url) {
 }
 
 // Git checkouts under the root (not descending into a checkout, nor into SKIP_DIRS), as [{ path, repo }] where
-// repo is the org repo its origin points at, or null for anything else.
+// repo is the org repo its origin points at, or null for anything else. Linked worktrees aren't checkouts:
+// repo-health checks them from their main checkout.
 export async function findCheckouts(root, maxDepth = 4) {
   const dirs = [];
   const walk = (dir, depth) => {
@@ -62,8 +63,9 @@ export async function findCheckouts(root, maxDepth = 4) {
     } catch {
       return;
     }
-    if (entries.some((e) => e.name === '.git')) {
-      dirs.push(dir);
+    const dotGit = entries.find((e) => e.name === '.git');
+    if (dotGit) {
+      if (dotGit.isDirectory()) dirs.push(dir); // a .git file is a linked worktree (or submodule), checked from its repo
       return;
     }
     if (depth >= maxDepth) return;
