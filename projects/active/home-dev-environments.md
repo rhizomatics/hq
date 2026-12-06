@@ -1,0 +1,95 @@
+---
+title: Home dev environments on Incus
+summary: Disposable dev and test environments on the home Incus server, defined as code - a shared stack rebuilt on a schedule, and ephemeral environments built to spec or for exploring
+lead: infra-lead
+owner: jeyrb
+started: 2026-12-06
+productline: homeassistant, signalk, mqtt
+programme: env-separation
+labels: infra, testing
+---
+
+# Home dev environments on Incus
+
+Phase 2 of [environment separation](env-separation.md), on the home Incus dev server (devenv1, up since
+2026-12-06). Everything on it is dev: it can be changed, broken, removed and recreated at will. The goal is that
+nothing on it is precious, because every environment can be rebuilt from definitions kept in git, and config
+can't drift because environments are rebuilt regularly.
+
+## Goal
+
+Two kinds of environment, each created and destroyed by one command:
+
+1. **Shared stack:** a connected Home Assistant, SignalK server and MQTT broker that run together, for previews
+   and end-to-end testing across products. Long-running, but thrown away and recreated on a schedule, so its
+   config is always what the definitions say.
+2. **Ephemeral environments:** created for one purpose and disposed of after, in two flavours:
+   - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch), so every run
+     starts from the same place. For automated test suites, and previews of an app for visual feedback.
+   - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with
+     no approval needed, and cleaned up automatically if nobody does it by hand.
+
+## Context
+
+What's there now was made by hand on 2026-12-06 and is the starting point, not the design. Details are in
+hq-private's `reference/diagnostics.md`:
+
+- An EMQX broker in an app container, with its credentials in `dev-*` fnox profiles.
+- The supernotify preview in a Debian system container, running the repo's own `preview/compose.sh` under podman.
+- A few instances made by hand for other work, some of them connected to the home LAN.
+
+The dev machine's Incus client certificate has full admin on devenv1, including those instances.
+
+[AWS Environments](../proposed/aws-environments.md) lists similar environments in AWS. Home first is cheaper and
+needs no AWS accounts; that project then decides what, if anything, moves or is duplicated in AWS.
+[Platform beta builds](../proposed/platform-beta-builds.md) could use a controlled environment pinned to a
+platform beta.
+
+## Design
+
+As decided on 2026-12-06 (see **Decisions**):
+
+- **Definitions:** Incus YAML (project, network, profiles, instances) and a script that applies them, in
+  hq-private `environments/`, one folder per environment kind. Addresses and credentials stay in fnox:
+  credentials are generated when an environment is created and written to its `dev-*` profile.
+- **Isolation:** one Incus project per environment, with its own bridge network. Deleting the project removes
+  everything in it.
+- **Agent rights:** a restricted Incus certificate for agents, limited to the environments' projects, so agents
+  can't touch the instances made by hand. The maintainer's certificate stays admin.
+- **Previews** are controlled ephemeral environments: each runs the product's own preview definition (e.g.
+  supernotify's `preview/compose.sh`) from a given branch, and can use the shared stack's broker and SignalK.
+- **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
+  stream, MQTT publish/subscribe round trip).
+
+## Plan
+
+- [x] @pair Decide definition tooling, isolation, agent rights, previews and rebuild cadence (2026-12-06)
+- [ ] @agent List what each of devenv1's current instances is for, and which become part of the shared stack or
+  can go (ask about any not made by an agent)
+- [ ] @pair Define the shared stack (HA, SignalK, EMQX) as code: project, network, instances, broker listeners,
+  users and ACL, HA seed, SignalK config; `create`, `destroy` and `smoke` commands
+- [ ] @pair Create it from scratch, move the hand-made broker's users across (updates2mqtt uses it), cut over, and
+  update `reference/diagnostics.md` and the fnox profiles
+- [ ] @pair Scheduled weekly rebuild with the smoke check
+- [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
+  supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
+- [ ] @pair Exploratory ephemeral environment command, with an expiry label and a cleanup timer on devenv1
+- [ ] @human Restricted Incus certificate for agents; keep the admin one for the maintainer
+- [ ] @agent Write the reusable preview pattern for other HA repos (an open item in `reference/diagnostics.md`)
+
+## Decisions
+
+- 2026-12-06 jeyrb: two kinds of environment: the shared stack, and ephemeral ones, either controlled (built to
+  spec, for automated tests or previews for visual feedback) or exploratory (diagnosing an issue, researching a
+  new feature). Agreed the proposed isolation (Incus project per environment), restricted agent certificate,
+  weekly rebuild with a smoke check, and definitions in hq-private with credentials in fnox.
+- 2026-12-06: definition tooling is Incus YAML and a script for now, the cheaper of the two options, since
+  [AWS Account Segregation](aws-migration.md) hasn't chosen its IaC tool yet. Revisit if it picks OpenTofu, which
+  has an Incus provider.
+
+## Log
+
+- 2026-12-06: proposed from the maintainer's outline, after devenv1 came up and the EMQX broker and the supernotify
+  preview were set up on it by hand.
+- 2026-12-06: the maintainer split the ephemeral environments into controlled and exploratory, agreed the design
+  and moved the project to `active/`.
