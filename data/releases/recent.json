@@ -1,5 +1,15 @@
 [
  {
+  "key": "updates2mqtt@v1.20.0",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.20.0",
+  "name": "v1.20.0",
+  "date": "2026-12-06T03:36:46Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.20.0",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
   "key": "homeassistant-repl@v1.0.3",
   "repo": "homeassistant-repl",
   "line": "homeassistant",
@@ -888,35 +898,5 @@
   "date": "2026-11-05T14:41:29Z",
   "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.17.0",
   "repoUrl": "https://github.com/rhizomatics/supernotify"
- },
- {
-  "key": "signalk-cli@v3.0.2",
-  "repo": "signalk-cli",
-  "line": "signalk",
-  "tag": "v3.0.2",
-  "name": "v3.0.2",
-  "date": "2026-11-05T12:04:32Z",
-  "url": "https://github.com/rhizomatics/signalk-cli/releases/tag/v3.0.2",
-  "repoUrl": "https://github.com/rhizomatics/signalk-cli"
- },
- {
-  "key": "signalk-einklabel-plugin@v1.3.1",
-  "repo": "signalk-einklabel-plugin",
-  "line": "signalk",
-  "tag": "v1.3.1",
-  "name": "v1.3.1",
-  "date": "2026-11-05T11:52:37Z",
-  "url": "https://github.com/rhizomatics/signalk-einklabel-plugin/releases/tag/v1.3.1",
-  "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-plugin"
- },
- {
-  "key": "anpr2mqtt@v1.2.1",
-  "repo": "anpr2mqtt",
-  "line": "mqtt",
-  "tag": "v1.2.1",
-  "name": "v1.2.1",
-  "date": "2026-11-05T11:03:03Z",
-  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.2.1",
-  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
  }
 ]
