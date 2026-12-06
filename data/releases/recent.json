@@ -858,45 +858,5 @@
   "date": "2026-11-07T11:28:41Z",
   "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.1",
   "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
- },
- {
-  "key": "homeassistant-repl@v0.14.1",
-  "repo": "homeassistant-repl",
-  "line": "homeassistant",
-  "tag": "v0.14.1",
-  "name": "v0.14.1",
-  "date": "2026-11-05T18:25:55Z",
-  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v0.14.1",
-  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
- },
- {
-  "key": "signalk-datalab-plugin@v0.5.5",
-  "repo": "signalk-datalab-plugin",
-  "line": "signalk",
-  "tag": "v0.5.5",
-  "name": "v0.5.5",
-  "date": "2026-11-05T16:51:04Z",
-  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.5.5",
-  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
- },
- {
-  "key": "signalk-ble-sensors-plugin@v1.0.0",
-  "repo": "signalk-ble-sensors-plugin",
-  "line": "signalk",
-  "tag": "v1.0.0",
-  "name": "v1.0.0",
-  "date": "2026-11-05T15:44:09Z",
-  "url": "https://github.com/rhizomatics/signalk-ble-sensors-plugin/releases/tag/v1.0.0",
-  "repoUrl": "https://github.com/rhizomatics/signalk-ble-sensors-plugin"
- },
- {
-  "key": "supernotify@v2.17.0",
-  "repo": "supernotify",
-  "line": "homeassistant",
-  "tag": "v2.17.0",
-  "name": "v2.17.0",
-  "date": "2026-11-05T14:41:29Z",
-  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.17.0",
-  "repoUrl": "https://github.com/rhizomatics/supernotify"
  }
 ]
