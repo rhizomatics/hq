@@ -16,6 +16,7 @@ Increasing supply chain attacks make it essential to keep development and produc
 ## Projects
 
 - Phase 1, secrets: [Environment Vaults](../done/vaults.md), done
+- Phase 2, home dev environments: [Home dev environments on Incus](../proposed/home-dev-environments.md), proposed
 - Environments in AWS, and AWS Secrets Manager: [AWS Environments](../proposed/aws-environments.md), which depends on
   [AWS Account Segregation](../active/aws-migration.md)
 
@@ -81,8 +82,10 @@ The next phases, dev on separate machines, close that gap.
 
 ### Phase 2: development environments at home
 
-Not planned yet: the dedicated dev server and network. Tasks so far, from
-[Environment Vaults](../done/vaults.md) (2026-12-04):
+The dev server is devenv1, an Incus server, up since 2026-12-06. Its environments (a shared HA, SignalK and MQTT
+stack, controlled test environments, ephemeral ones for exploring) are
+[Home dev environments on Incus](../proposed/home-dev-environments.md). The dedicated dev network isn't planned
+yet. Tasks so far, from [Environment Vaults](../done/vaults.md) (2026-12-04):
 
 - [ ] @pair `preview-*` tasks and the home dev SignalK select the `dev` environment through
   `MISE_ENV`, so dev/test needs no extra setup
@@ -124,3 +127,5 @@ Sandboxes, clean test environments, production clones and AWS Secrets Manager ar
   long-running). Its address is in fnox (`dev-incus`, `INCUS_HOST`), the first `dev-*` profile; recorded in
   hq-private's `reference/diagnostics.md`. It unblocks the work that was waiting for a Linux dev machine
   (the supernotify preview, a home dev SignalK). Still to do: an `incus` client and trust on virtdevmac.
+- 2026-12-06: the maintainer outlined the home environments wanted on devenv1; proposed as
+  [Home dev environments on Incus](../proposed/home-dev-environments.md).
