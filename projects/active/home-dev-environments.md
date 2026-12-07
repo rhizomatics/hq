@@ -73,6 +73,17 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip).
 
+## Questions
+
+- **A Home Assistant OS flavour?** Environments run HA as its container image: quick to build, and what HA's own
+  container install is. Most users run Home Assistant OS, with the Supervisor and add-ons (the Mosquitto add-on is
+  the broker most of them have), and Incus runs the HAOS image as a VM (devenv1's `haostest` was an early check of
+  that). Proposed: let a controlled environment choose `haos` or `container`, so a preview or test can look like a
+  typical user's install when that matters, at the cost of a slower build and onboarding through the Supervisor.
+  HA's new installer ([home-assistant/installer](https://github.com/home-assistant/installer)) was looked at and
+  doesn't fit: it's a desktop app that writes HAOS to hardware or makes Proxmox or UTM VMs, and its mock backend
+  stands in for those to test the installer itself, not to give a running Home Assistant.
+
 ## Plan
 
 - [x] @pair Decide definition tooling, isolation, agent rights, previews and rebuild cadence (2026-12-06)
@@ -88,6 +99,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - [x] @pair ha-repl in every environment's Home Assistant without a lease: its server component at a pinned version,
   `HASS_SERVER` and `HASS_TOKEN` in the environment's dev profile (2026-12-07). No change to homeassistant-repl was
   needed, since it already works from those two variables, ephemeral environments included
+- [ ] @pair Decide whether controlled environments may be a Home Assistant OS VM as well as the HA container (see
+  **Questions**)
 - [ ] @pair Scheduled weekly rebuild with the smoke check
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
@@ -133,3 +146,6 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   ha-repl`, `fnox exec`, `mise run ha-repl --server stack`), and the smoke check now runs an ha-repl exec. Rebuilt
   the stack from scratch to prove it, after fixing three traps found on the way (in hq-private
   `environments/README.md`).
+- 2026-12-07: the maintainer suggested HA's new installer as closer to how HA test. Looked at: it installs HAOS on
+  hardware, Proxmox or UTM from a desktop app, so it doesn't fit Incus; proposed a HAOS VM flavour instead
+  (**Questions**).
