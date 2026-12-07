@@ -182,7 +182,7 @@ Standard tools - `npm`,`oxfmt`,`oxlint`
 ## Major Projects
 
 Major projects are the ones with `significance = "major"` in `products.toml` (chosen by downloads and known installs).
-They have `design_principles.md` and `roadmap.md` in `docs/developer/design/`, as set out in `design.md`.
+They have a design principles page and a roadmap, where `design.md` puts them.
 
 
 ## Home Assistant Projects

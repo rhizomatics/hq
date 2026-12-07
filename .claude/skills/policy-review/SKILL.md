@@ -46,9 +46,9 @@ Only cheap checks, by REST (`gh api`), farmed to the `researcher` subagent for m
   "managed by hq" badge in the README.
 - `release.md`: latest release immutable (`.immutable` on `releases?per_page=1`), except
   `experimental` repos.
-- `design.md` / `project_standards.md`: major products (`significance = "major"`) have
-  `docs/developer/design/design_principles.md` and `roadmap.md`; RFCs have a status line in the
-  agreed format.
+- `design.md` / `project_standards.md`: major products (`significance = "major"`) have the design
+  principles page and roadmap `design.md` asks for (`mise run repo-health` checks this); RFCs have a status line in
+  the agreed format.
 
 Anything deeper belongs to the process that owns it (`/github-review`, `/alignment-review`,
 `/roadmap-review`): hand it over in the issue rather than redoing their work.

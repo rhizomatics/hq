@@ -276,6 +276,15 @@ async function checkPolicy(r, dir, config, out) {
   }
   if (has('package.json') && !has('package-lock.json')) out.problem('package.json without package-lock.json');
   if (has('mkdocs.yml')) out.problem('mkdocs.yml present (properdocs.yml only, policies/docs_toolchain.md)');
+  // Sites move over as their docs are next edited (projects/ongoing/docs-shared-elements.md), so notes until then.
+  const properdocs = read(path.join(dir, 'properdocs.yml'));
+  if (properdocs !== null) {
+    const unused = ['docs_hooks/child_pills.py', 'docs_hooks/external_links.py', 'assets/stylesheets/shared.css'].filter(
+      (f) => !properdocs.includes(f),
+    );
+    if (unused.length) out.note(`properdocs.yml doesn't use the shared ${unused.join(', ')} (projects/ongoing/docs-shared-elements.md)`);
+    if (has('docs/developer/design')) out.note('docs/developer/design/ still there (policies/design.md; projects/ongoing/docs-shared-elements.md)');
+  }
 
   const skip = read(path.join(dir, '.github', 'admin-skip')) ?? '';
   const dependabot = read(path.join(dir, '.github', 'dependabot.yml'));

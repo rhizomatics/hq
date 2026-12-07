@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Copy the admin workflow callers in templates/workflows, the optional shared workflows in
-# templates/workflows-optional and zizmor's configuration into every rhizomatics repo
+# templates/workflows-optional, zizmor's configuration and, where there's a properdocs site, the shared
+# docs hooks and stylesheet in templates/properdocs into every rhizomatics repo
 # checked out under a root directory (default ~/Projects), and remove the per-repo
 # workflows and label files they replace. Only touches working trees; review and commit
 # in each repo afterwards.
@@ -91,6 +92,17 @@ while IFS= read -r gitdir; do
   if [[ -f $repo/package-lock.json ]] && ! cmp -s "$here/templates/node/npmrc" "$repo/.npmrc"; then
     changes+=("update .npmrc")
     $check || cp "$here/templates/node/npmrc" "$repo/.npmrc"
+  fi
+  # Shared docs site elements (policies/docs_toolchain.md): every properdocs repo gets templates/properdocs at the
+  # same paths. Each site wires them into its properdocs.yml itself, as its docs are next edited.
+  if [[ -f $repo/properdocs.yml ]]; then
+    while IFS= read -r tpl; do
+      rel=${tpl#"$here"/templates/properdocs/}
+      [[ " $skip " == *" $(basename "$rel") "* ]] && continue
+      cmp -s "$tpl" "$repo/$rel" && continue
+      changes+=("update $rel")
+      $check || { mkdir -p "$(dirname "$repo/$rel")"; cp "$tpl" "$repo/$rel"; }
+    done < <(find "$here/templates/properdocs" -type f | sort)
   fi
   for f in "${legacy[@]}"; do
     [[ -e $repo/$f ]] || continue

@@ -60,7 +60,8 @@ Make sure no handoff (**For other roles** in a report, see "Handoffs" in `team.m
 
 ## Weekly: RFCs
 
-Read the RFCs in each product's repos (`docs/developer/design/rfcs/`; the site's RFCs page lists the open ones)
+Read the RFCs in each product's repos (where `policies/design.md` puts them, or any `rfcs/` folder under `docs/` in a
+repo not moved yet; the site's RFCs page lists the open ones)
 against `policies/design.md` ("RFC Process") and what this process's entry in `processes/weekly.md` says to check and
 flag. Findings are flags in the report; PRs and issues as for a project.
 

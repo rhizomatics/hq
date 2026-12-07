@@ -14,6 +14,22 @@ Basic sites, for new or minor products, will have a single `README.md` and `CHAN
 
 All other sites will have a full searchable documentation website, while retaining the same files as basic site for use in a GitHub repo browsing context.
 
+## Full Sites
+
+### Section Pages
+
+Each section's index page lists the pages in it as child pills, one per page with its icon, title and description,
+so a reader sees what's in a section before opening anything. So every page in a section has an `icon` and a
+`description` in its front matter. The description is one sentence on what the reader finds there, not the title
+again.
+
+### External Links
+
+A link that leaves the site has an icon before it, so a reader knows before clicking that they're going elsewhere.
+Links to the site itself have none, even when written as an absolute URL: README.md links to the docs site that way
+so its links work on GitHub too, and on the site they stay on it. A link around an image only, such as a shield,
+has none either.
+
 ## Common Elements
 
 ### README.md
@@ -71,3 +87,32 @@ A `hero` type entry to announce relevant Rhizomatics news may be added to the to
 ```
 
 Major features may be broken out to the top of the version entry in a quoted block.
+
+## Site Structure
+
+!!! note
+    This doesn't apply to new or minor products that have only the basic markdown files as above.
+
+Home page has the same content as the README.md, either using an include statement or a properdocs copy page plugin ( To be Decided which is standard, revisit with Zensical move )
+
+- `help`
+  - `troubleshooting`
+  - `faq`
+  - `roadmap`
+- `usage`
+- `configuration`
+  - `quick_start`
+- `developer`
+  - `design_principles`
+  - `rfcs`
+  - `coverage`
+- `What's New`
+  - CHANGELOG.md content included or copied
+
+Where possible, `help` should also include specific guidance on using AI and agents to diagnose issues or produce config, and how agents themselves can use the product.
+
+The roadmap is for anyone, users included, so it sits under Help so people can find out if something that's missing or they'd like is planned.
+
+Design principles and RFCs sit directly in `developer`, with no `design` level between ([Design](./design.md)).
+
+

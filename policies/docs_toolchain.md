@@ -20,6 +20,27 @@ A Markdown formatted `README.md` and `CHANGELOG.md` may be sufficient.
   the hook gets prebuilt binaries from `pngquant-cli`, so a build doesn't fail when the Ubuntu package mirrors
   are down. Existing repos move over the next time they're released (projects/ongoing/docs-png-hook.md).
 
+### Shared Site Elements
+
+The child pills and external link icons that [Documentation](./docs.md) asks of every full site have one
+implementation for all properdocs sites, kept in hq's `admin/templates/properdocs/` and copied into each repo by
+`sync-admin` ([admin/README.md](../admin/README.md)). Change them there, never in a product repo.
+
+| File | What it does |
+|---|---|
+| `docs_hooks/child_pills.py` | Replaces a `{{ child_pills }}` line with a pill for each page in the section, from its `icon` and `description` front matter |
+| `docs_hooks/external_links.py` | Marks links that leave `site_url`, apart from those around an image only |
+| `docs/assets/stylesheets/shared.css` | Styles for both; a site's own styles stay in `extra.css` |
+
+A site uses them by listing the two hooks under `hooks:` and `assets/stylesheets/shared.css` under `extra_css:` in
+`properdocs.yml`, then putting `{{ child_pills }}` on each section's `index.md`. The pills are filled in after the
+`llmstxt` plugin has read the page, so a site with that plugin drops the marker in its preprocess script, as
+remote_logger's `docs_hooks/llmstxt_preprocess.py` does. Sites move over as their docs are next edited
+(`projects/ongoing/docs-shared-elements.md`).
+
+Moved pages keep their old addresses with an entry in the `redirects` plugin, since earlier releases' READMEs and
+changelogs link to them.
+
 ## JavaScript Projects
 
 - Use `astro` with `starlight`, to avoid adding dependencies.

@@ -27,6 +27,14 @@ Alongside the callers, `sync-admin.sh` keeps three more files in step
 
 A new repo copies the optional workflows in once by hand; from then on `sync-admin.sh` updates them.
 
+## Shared docs site files
+
+Every repo with a `properdocs.yml` gets the files under `templates/properdocs/`, at the same paths: the hooks and
+stylesheet for the child pills and external link icons that
+[policies/docs.md](../policies/docs.md) asks of every docs site. Change them here, never in a product repo.
+Copying them in doesn't switch them on: each site adds them to its `properdocs.yml`
+([policies/docs_toolchain.md](../policies/docs_toolchain.md) says how) as its docs are next edited.
+
 Callers pin the reusable workflows to a release tag's commit SHA (`@<sha> # 1.0.0`), so a
 change to a reusable workflow reaches a repo only when its pin moves. To release one, tag this
 repo (immutable release), update the pins in `admin/templates/workflows/`, and run `sync-admin.sh`;

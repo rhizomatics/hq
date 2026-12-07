@@ -1,0 +1,63 @@
+---
+title: Docs sites on the shared elements
+summary: Every properdocs site has child pills, external link icons and the flatter developer and roadmap layout, as its docs are next edited
+lead: tech-writer
+owner: jeyrb
+labels: docs
+started: 2026-12-07
+---
+
+## Goal
+
+Every properdocs site follows the full-site parts of `policies/docs.md`: child pills on each section's index page,
+an icon before links that leave the site, the site structure it lists, and the design pages where
+`policies/design.md` puts them. All sites use one implementation of the pills and link icons, kept in hq's
+`admin/templates/properdocs/` and copied in by `sync-admin` (`policies/docs_toolchain.md`).
+
+**Opportunistic**: each site moves over the next time its docs are edited anyway, as part of that work. No PRs
+for this alone. `mise run repo-health` notes the sites still to move.
+
+## The change, per repo
+
+1. `mise run sync-admin` in hq copies the shared hooks and stylesheet in; commit them with the rest.
+2. In `properdocs.yml`, add `docs_hooks/child_pills.py` and `docs_hooks/external_links.py` under `hooks:` and
+   `assets/stylesheets/shared.css` under `extra_css:` (before `extra.css`, so the site's own styles win). Remove any
+   copy of the pill styles from `extra.css`.
+3. Put `{{ child_pills }}` on each section's `index.md`, and give every page in a section `icon` and `description`
+   front matter. With the `llmstxt` plugin, make its preprocess drop the marker (remote_logger's
+   `docs_hooks/llmstxt_preprocess.py`).
+4. Move `docs/developer/design/roadmap.md` (or `docs/developer/roadmap.md`) to `docs/help/roadmap.md`, and
+   `design_principles.md` and `rfcs/` up from `docs/developer/design/` to `docs/developer/`. Add a `redirects` entry
+   for each old address, and fix links to them, including README's absolute ones and `llmstxt` sections.
+5. `properdocs build` passes, `htmlproofer` included; check a page with external links and a section page.
+
+## Plan
+
+- [x] @agent Shared hooks and stylesheet in `admin/templates/properdocs/`, copied by `sync-admin`; repo-health notes
+  sites still to move (2026-12-07)
+- [ ] @pair remote_logger: steps 1–3 and the roadmap move done in the working tree 2026-12-07, not yet committed
+- [ ] @pair anpr2mqtt
+- [ ] @pair appliance_autonotify
+- [ ] @pair autoarm
+- [ ] @pair camera_autonotify
+- [ ] @pair homeassistant-repl
+- [ ] @pair supernotify
+- [ ] @pair updates2mqtt
+- [ ] @pair signalk-cli
+- [ ] @human Astro Starlight sites: decide whether they get the same elements (no shared implementation yet)
+- [ ] @agent When the last repo above is done, move this project to `done/`
+
+## Decisions
+
+- 2026-12-07 jeyrb: remote_logger's child pills are the standard for every properdocs site, with one shared
+  implementation; links that leave the site get an icon, absolute links to the site itself don't; design principles
+  and RFCs sit directly under Developer. The roadmap is for anyone, so it goes under Help: someone missing a feature
+  goes from there to a feature request, as from troubleshooting or the FAQ to a bug report. Opportunistic, as each
+  site's docs are next edited.
+
+## Log
+
+- 2026-12-07: started from remote_logger's docs upgrade. Shared files taken from remote_logger's
+  `docs_hooks/child_pills.py` and pill styles, plus a new `external_links.py`. Survey of local checkouts: only
+  remote_logger uses pills; seven sites still have `docs/developer/design/` (anpr2mqtt, appliance_autonotify,
+  autoarm, camera_autonotify, homeassistant-repl, supernotify, updates2mqtt).

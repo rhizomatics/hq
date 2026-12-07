@@ -7,7 +7,7 @@ Four reviews, each run every four months, the policy and roadmap ones together. 
 - **When:** 08:30 UTC daily on the 1st–14th; each run reviews the next batch until all products are done (batched)
 - **Output:** `hq-private/reports/docs-review/YYYY-Qn/` (one file per product); docs fixes as PRs in the product repos
 - **Report:** public; snapshot
-- Readability, accessibility and fidelity to the code.
+- Readability, accessibility and fidelity to the code, and each site against [Documentation](../policies/docs.md).
 
 ## Feb / Jun / Oct — Architecture review — `/architecture-review`
 - **Who:** architect
