@@ -52,7 +52,7 @@ As done in camera_autonotify (the first, 2026-11-11):
 - [ ] @pair remote_logger
 - [ ] @pair supernotify
 - [ ] @pair updates2mqtt
-- [ ] @pair signalk-cli
+- [x] @pair signalk-cli (2026-12-07), early: its docs deploy was failing on the `optimize` plugin
 - [x] @pair homeassistant-repl: only step 4's `apt-get` line, since it installs pngquant without using `optimize`
 - [x] @agent Once two repos are done and green, add the rule to `policies/docs_toolchain.md` and `project_standards.md`,
   so new repos start this way (2026-11-26)
@@ -75,3 +75,8 @@ As done in camera_autonotify (the first, 2026-11-11):
   homeassistant-repl no longer installs pngquant. Added the rule to `policies/docs_toolchain.md` and the
   `optimize-png` hook to `policies/project_standards.md`, so new repos start this way and the alignment
   review flags the remaining six (anpr2mqtt, autoarm, remote_logger, supernotify, updates2mqtt, signalk-cli).
+- 2026-12-07: signalk-cli moved early, outside a release: its docs deploy failed with "favicon-64.png not in
+  collection". The `optimize` plugin's worker renames a file to its cache path while the build is still removing
+  it, and signalk-cli had its `.cache/` committed, so it always ran warm and one more docs file tipped the race.
+  Another reason not to keep the plugin anywhere. Its bandit hook scans every Python file, so `docgen/` joined
+  `tests/` in `exclude_dirs`.
