@@ -31,9 +31,10 @@ implementation for all properdocs sites, kept in hq's `admin/templates/properdoc
 |---|---|
 | `docs_hooks/child_pills.py` | Replaces `{{ child_pills }}` with a pill per page in the section |
 | `docs_hooks/external_links.py` | Marks links that leave `site_url`, apart from those around an image only |
+| `docs_hooks/serve_link_check.py` | Turns `htmlproofer` off for `properdocs serve`, so checking external links on every save doesn't get it throttled and the next `build` failing |
 | `docs/assets/stylesheets/shared.css` | Styles for both; a site's own styles stay in `extra.css` |
 
-A site uses them by listing the two hooks under `hooks:` and `assets/stylesheets/shared.css` under `extra_css:` in
+A site uses them by listing the three hooks under `hooks:` and `assets/stylesheets/shared.css` under `extra_css:` in
 `properdocs.yml`, then putting `{{ child_pills }}` on each section's `index.md`. The pills are filled in after the
 `llmstxt` plugin has read the page, so a site with that plugin drops the marker in its preprocess script, as
 remote_logger's `docs_hooks/llmstxt_preprocess.py` does. Sites move over as their docs are next edited

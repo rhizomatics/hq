@@ -20,7 +20,8 @@ for this alone. `mise run repo-health` notes the sites still to move.
 ## The change, per repo
 
 1. `mise run sync-admin` in hq copies the shared hooks and stylesheet in; commit them with the rest.
-2. In `properdocs.yml`, add `docs_hooks/child_pills.py` and `docs_hooks/external_links.py` under `hooks:` and
+2. In `properdocs.yml`, add `docs_hooks/child_pills.py`, `docs_hooks/external_links.py` and
+   `docs_hooks/serve_link_check.py` under `hooks:` and
    `assets/stylesheets/shared.css` under `extra_css:` (before `extra.css`, so the site's own styles win). Remove any
    copy of the pill styles from `extra.css`.
 3. Put `{{ child_pills }}` on each section's `index.md`, and give every page in a section `icon` and `description`
@@ -73,3 +74,6 @@ for this alone. `mise run repo-health` notes the sites still to move.
   each `properdocs.yml`, every build is clean with no new warnings, every external link is marked and none back to
   its own site. Pills (step 3) and the design pages' move (step 4) are still for each site's next docs edit, so their
   checkboxes stay open.
+- 2026-12-07: a third shared hook, `docs_hooks/serve_link_check.py`, turns `htmlproofer` off for `properdocs serve`.
+  Checking external links on every save got it throttled (HTTP 429 from GitHub), and then the real build failed.
+  Started in appliance_autonotify; the other sites take it with step 2 as their docs are next edited.
