@@ -68,6 +68,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   where an account came from is plain. Accounts go with the environment; each create removes broker users the
   definition doesn't name; destroying an ephemeral environment removes its credentials from fnox, while the shared
   stack keeps them across rebuilds so its clients keep working.
+- **ha-repl:** every environment with Home Assistant runs ha-repl's server component, so agents can work inside it
+  with no lease, from the environment's `dev-*` fnox profile.
 - **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip).
 
@@ -83,6 +85,9 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   update `reference/diagnostics.md` and the fnox profiles (2026-12-06)
 - [ ] @pair Run the Mosquitto broker path (written, not yet run), in a controlled environment first
 - [x] @agent Delete the hand-made `emqx` and `updates2mqtt` the stack replaced (2026-12-06)
+- [x] @pair ha-repl in every environment's Home Assistant without a lease: its server component at a pinned version,
+  `HASS_SERVER` and `HASS_TOKEN` in the environment's dev profile (2026-12-07). No change to homeassistant-repl was
+  needed, since it already works from those two variables, ephemeral environments included
 - [ ] @pair Scheduled weekly rebuild with the smoke check
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
@@ -103,6 +108,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - 2026-12-06 jeyrb: everything on devenv1 is disposable, including the instances made by hand.
 - 2026-12-06 jeyrb: instances the maintainer wants left alone are marked; everything else is fair game for product
   agents and HQ. Existing names could be changed to fit the account pattern, as nothing there needed preserving.
+- 2026-12-07 jeyrb: Home Assistant dev environments get ha-repl, with no lease, so agents can poke about from
+  the inside; homeassistant-repl may change if ephemeral environments need it.
 - 2026-12-06: definition tooling is Incus YAML and a script for now, the cheaper of the two options, since
   [AWS Account Segregation](aws-migration.md) hasn't chosen its IaC tool yet. Revisit if it picks OpenTofu, which
   has an Incus provider.
@@ -121,3 +128,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - 2026-12-06: added the `keep` profile and `devenv.py inventory`, and put the rule in the maintainer's global agent
   instructions. updates2mqtt became a client in the stack definition (`stack-updates2mqtt`), so every broker
   account now follows the pattern; the hand-made `emqx` and `updates2mqtt` were deleted.
+- 2026-12-07: ha-repl in the stack's Home Assistant: `devenv.py` installs `ha_repl_server` at the definition's
+  version (1.0.3) and writes `HASS_SERVER` beside `HASS_TOKEN`. Checked three ways without a lease (`devenv.py
+  ha-repl`, `fnox exec`, `mise run ha-repl --server stack`), and the smoke check now runs an ha-repl exec. Rebuilt
+  the stack from scratch to prove it, after fixing three traps found on the way (in hq-private
+  `environments/README.md`).
