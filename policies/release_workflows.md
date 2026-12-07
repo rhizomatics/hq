@@ -1,6 +1,6 @@
 ---
 group: general
-summary: "Workflow patterns shared by every immutable release: tag-driven, hash-pinned, least privilege, zizmor-clean."
+summary: "Workflow patterns shared by every immutable release: tag-driven, hash-pinned, least privilege, scanned-clean."
 ---
 
 # Release workflows

@@ -1,6 +1,6 @@
 ---
 group: general
-summary: "What every product gets: a products.toml entry, GitHub features enabled, Apache-2.0 licence, the HQ badge."
+summary: "What every product gets: a products.toml entry, GitHub features enabled, `Apache-2.0` licence, the HQ badge."
 ---
 
 # Products

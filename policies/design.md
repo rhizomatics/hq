@@ -1,6 +1,6 @@
 ---
 group: general
-summary: RFCs and design principles under each product repo's docs/developer/, and its roadmap at docs/help/roadmap.md.
+summary: RFCs and design principles under each product repo's `docs/developer/`, and its roadmap at `docs/help/roadmap.md`.
 ---
 
 # Design

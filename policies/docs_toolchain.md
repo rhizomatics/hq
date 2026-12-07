@@ -1,6 +1,6 @@
 ---
 group: general
-summary: properdocs with the materialx theme for Python projects; Astro Starlight for the rest.
+summary: properdocs with the `materialx` theme for Python projects; Astro Starlight for the rest.
 ---
 
 # Documentation Toolchain
