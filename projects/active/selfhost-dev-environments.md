@@ -1,6 +1,6 @@
 ---
-title: Home dev environments on Incus
-summary: Disposable dev and test environments on the home Incus server, defined as code - a shared stack rebuilt on a schedule, and ephemeral environments built to spec or for exploring
+title: Self hosted dev environments on Incus
+summary: Disposable dev and test environments on a self-hosted Incus server, defined as code - a shared stack rebuilt on a schedule, and ephemeral environments built to spec or for exploring
 lead: infra-lead
 owner: jeyrb
 started: 2026-12-06
@@ -9,12 +9,9 @@ programme: env-separation
 labels: infra, testing
 ---
 
-# Home dev environments on Incus
+# Self-hosted dev environments on Incus
 
-Phase 2 of [environment separation](env-separation.md), on the home Incus dev server (devenv1, up since
-2026-12-06). Everything on it is dev: it can be changed, broken, removed and recreated at will. The goal is that
-nothing on it is precious, because every environment can be rebuilt from definitions kept in git, and config
-can't drift because environments are rebuilt regularly.
+Phase 2 of [environment separation](env-separation.md), on Incus dev server. Everything on it is dev: it can be changed, broken, removed and recreated at will. The goal is that nothing on it is precious, because every environment can be rebuilt from definitions kept in git, and config can't drift because environments are rebuilt regularly.
 
 ## Goal
 
@@ -38,9 +35,9 @@ hq-private's `reference/diagnostics.md`:
 - The supernotify preview in a Debian system container, running the repo's own `preview/compose.sh` under podman.
 - A few instances made by hand for other work, some of them connected to the home LAN.
 
-The dev machine's Incus client certificate has full admin on devenv1, including those instances.
+The dev machine's Incus client certificate has full admin rights, including those instances.
 
-[AWS Environments](../proposed/aws-environments.md) lists similar environments in AWS. Home first is cheaper and
+[AWS Environments](../proposed/aws-environments.md) lists similar environments in AWS. Self hosted is simpler, cheaper and
 needs no AWS accounts; that project then decides what, if anything, moves or is duplicated in AWS.
 [Platform beta builds](../proposed/platform-beta-builds.md) could use a controlled environment pinned to a
 platform beta.
@@ -55,7 +52,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - **Isolation:** one Incus project per environment, with its own bridge network. Deleting the project removes
   everything in it.
 - **Who may touch what:** the maintainer marks instances to leave alone with the `keep` Incus profile
-  (`user.keep=true`, plus Incus's delete protection). Everything else on devenv1 product agents may change and
+  (`user.keep=true`, plus Incus's delete protection). Everything else on dev infra product agents may change and
   HQ may clean up or rebuild. The rule is in the maintainer's global agent instructions, so every repo's agents
   see it.
 - **Agent rights:** a restricted Incus certificate for agents, limited to the environments' projects, so agents
@@ -77,8 +74,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 
 - **A Home Assistant OS flavour?** Environments run HA as its container image: quick to build, and what HA's own
   container install is. Most users run Home Assistant OS, with the Supervisor and add-ons (the Mosquitto add-on is
-  the broker most of them have), and Incus runs the HAOS image as a VM (devenv1's `haostest` was an early check of
-  that). Proposed: let a controlled environment choose `haos` or `container`, so a preview or test can look like a
+  the broker most of them have), and Incus runs the HAOS image as a VM. Proposed: let a controlled environment choose `haos` or `container`, so a preview or test can look like a
   typical user's install when that matters, at the cost of a slower build and onboarding through the Supervisor.
   HA's new installer ([home-assistant/installer](https://github.com/home-assistant/installer)) was looked at and
   doesn't fit: it's a desktop app that writes HAOS to hardware or makes Proxmox or UTM VMs, and its mock backend
@@ -87,7 +83,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 ## Plan
 
 - [x] @pair Decide definition tooling, isolation, agent rights, previews and rebuild cadence (2026-12-06)
-- [x] @agent List what each of devenv1's current instances is for, and which become part of the shared stack or
+- [x] @agent List what each of current dev env instances is for, and which become part of the shared stack or
   can go (2026-12-06, in hq-private `reference/diagnostics.md`; all are disposable)
 - [x] @pair Define the shared stack (HA, SignalK, EMQX) as code: project, network, instances, broker listeners and
   users, HA onboarding and MQTT integration, SignalK admin and sample data; `create`, `destroy`, `smoke` and
@@ -104,7 +100,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - [ ] @pair Scheduled weekly rebuild with the smoke check
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
-- [ ] @pair Exploratory ephemeral environment command, with an expiry label and a cleanup timer on devenv1
+- [ ] @pair Exploratory ephemeral environment command, with an expiry label and a cleanup timer on dev servers
 - [ ] @human Restricted Incus certificate for agents; keep the admin one for the maintainer
 - [ ] @agent Write the reusable preview pattern for other HA repos (an open item in `reference/diagnostics.md`)
 
@@ -118,7 +114,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   Assistant users have.
 - 2026-12-06 jeyrb: accounts created by the tooling follow a pattern showing which environment they came from,
   and are cleaned up with it.
-- 2026-12-06 jeyrb: everything on devenv1 is disposable, including the instances made by hand.
+- 2026-12-06 jeyrb: everything on dev servers is disposable, including the instances made by hand.
 - 2026-12-06 jeyrb: instances the maintainer wants left alone are marked; everything else is fair game for product
   agents and HQ. Existing names could be changed to fit the account pattern, as nothing there needed preserving.
 - 2026-12-07 jeyrb: Home Assistant dev environments get ha-repl, with no lease, so agents can poke about from
@@ -129,7 +125,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 
 ## Log
 
-- 2026-12-06: proposed from the maintainer's outline, after devenv1 came up and the EMQX broker and the supernotify
+- 2026-12-06: proposed from the maintainer's outline, after first dev server came up and the EMQX broker and the supernotify
   preview were set up on it by hand.
 - 2026-12-06: the maintainer split the ephemeral environments into controlled and exploratory, agreed the design
   and moved the project to `active/`.

@@ -80,11 +80,14 @@ This phase keeps secrets off disk in plaintext, but the laptop is still in both 
 Development. A malicious dependency running as the maintainer can still ask the unlocked Keychain.
 The next phases, dev on separate machines, close that gap.
 
-### Phase 2: development environments at home
+### Phase 2: self-hosted development environments
 
-The dev server is devenv1, an Incus server, up since 2026-12-06. Its environments (a shared HA, SignalK and MQTT
+!!! info
+    Details of self-hosted environments is restricted to `hq-private` repo
+
+The dev server runs Incus, up since 2026-12-06. Its environments (a shared HA, SignalK and MQTT
 stack, controlled test environments, ephemeral ones for exploring) are
-[Home dev environments on Incus](home-dev-environments.md). The dedicated dev network isn't planned
+[Self hosted dev environments on Incus](selfhosted-dev-environments.md). The dedicated dev network isn't planned
 yet. Tasks so far, from [Environment Vaults](../done/vaults.md) (2026-12-04):
 
 - [ ] @pair `preview-*` tasks and the home dev SignalK select the `dev` environment through
@@ -123,9 +126,9 @@ Sandboxes, clean test environments, production clones and AWS Secrets Manager ar
 - 2026-12-04: moved to `active/` by the maintainer
   ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)): with the AWS parts in AWS Environments,
   what's left doesn't wait on the AWS migration. Next: Phase 2's `MISE_ENV` tasks.
-- 2026-12-06: devenv1, an Incus dev server, is up on the home network (VMs, OCI and LXC containers, on demand or
+- 2026-12-06: Incus dev server, build and available (VMs, OCI and LXC containers, on demand or
   long-running). Its address is in fnox (`dev-incus`, `INCUS_HOST`), the first `dev-*` profile; recorded in
   hq-private's `reference/diagnostics.md`. It unblocks the work that was waiting for a Linux dev machine
   (the supernotify preview, a home dev SignalK). Still to do: an `incus` client and trust on virtdevmac.
-- 2026-12-06: the maintainer outlined the home environments wanted on devenv1; proposed as
-  [Home dev environments on Incus](home-dev-environments.md).
+- 2026-12-06: the maintainer outlined the me environments; proposed as
+  [Self hosted dev environments on Incus](selfhosted-dev-environments.md).
