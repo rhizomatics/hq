@@ -20,6 +20,7 @@ Expectations of Rhizomatics projects
   - `npm` for Node
   - Package managers themselves provisioned by `mise`
   - Licences must be compatible with Apache 2.0 usage
+- Lines are at most 120 columns, in code and in docs, and formatters are set to match
 - `prek` configured and local hooks installed (`mise run repo-health` in hq checks every local checkout, and `-- --fix` installs them)
   - legacy hooks for 'pre-commit' removed
   - No pre-commit.ci: hooks run locally through prek, and the CI workflow runs the linters and
@@ -161,6 +162,8 @@ instructions. If not, ask in a comment whether to delete or keep it. Checked by 
 ## Python Projects
 
 Standard tools - `ruff`,`mypy`,`ty`,`uv`
+
+`line-length = 120` under `[tool.ruff]` in `pyproject.toml`, so `ruff format` keeps code to the 120 columns above.
 
 Lock files hold stable releases only: `prerelease = "disallow"` in `[tool.uv]`. A pre-release locked by a routine
 refresh is tested by CI as if it were the release (camera_autonotify locked a Home Assistant beta that way in

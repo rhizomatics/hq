@@ -273,6 +273,8 @@ async function checkPolicy(r, dir, config, out) {
     const pyproject = read(path.join(dir, 'pyproject.toml'));
     if (!/^\s*exclude-newer\s*=/m.test(pyproject) && !/^\s*exclude-newer\s*=/m.test(read(path.join(dir, 'uv.toml')) ?? ''))
       out.problem('no uv cooldown: exclude-newer in [tool.uv]');
+    if (pythonCode && !/^\s*line-length\s*=\s*120\s*$/m.test(pyproject))
+      out.problem('ruff line-length isn\'t 120 (policies/project_standards.md)');
   }
   if (has('package.json') && !has('package-lock.json')) out.problem('package.json without package-lock.json');
   if (has('mkdocs.yml')) out.problem('mkdocs.yml present (properdocs.yml only, policies/docs_toolchain.md)');
