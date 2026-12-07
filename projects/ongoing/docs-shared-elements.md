@@ -1,6 +1,6 @@
 ---
 title: Docs sites on the shared elements
-summary: Every properdocs site has child pills, external link icons and the flatter developer and roadmap layout, as its docs are next edited
+summary: Child pills, external link icons and the new developer and roadmap layout on every properdocs site
 lead: tech-writer
 owner: jeyrb
 labels: docs
@@ -37,7 +37,7 @@ for this alone. `mise run repo-health` notes the sites still to move.
 
 - [x] @agent Shared hooks and stylesheet in `admin/templates/properdocs/`, copied by `sync-admin`; repo-health notes
   sites still to move (2026-12-07)
-- [ ] @pair remote_logger: steps 1–3 and the roadmap move done in the working tree 2026-12-07, not yet committed
+- [x] @pair remote_logger (2026-12-07)
 - [ ] @pair anpr2mqtt
 - [ ] @pair appliance_autonotify
 - [ ] @pair autoarm
@@ -46,7 +46,8 @@ for this alone. `mise run repo-health` notes the sites still to move.
 - [ ] @pair supernotify
 - [ ] @pair updates2mqtt
 - [ ] @pair signalk-cli
-- [ ] @human Astro Starlight sites: decide whether they get the same elements (no shared implementation yet)
+- [ ] @human Astro Starlight sites: restructure them first, then decide how they get the same elements and the
+  policies page (2026-12-07: the maintainer's, as their structure is so different)
 - [ ] @agent When the last repo above is done, move this project to `done/`
 
 ## Decisions
@@ -56,6 +57,8 @@ for this alone. `mise run repo-health` notes the sites still to move.
   and RFCs sit directly under Developer. The roadmap is for anyone, so it goes under Help: someone missing a feature
   goes from there to a feature request, as from troubleshooting or the FAQ to a bug report. Opportunistic, as each
   site's docs are next edited.
+- 2026-12-07 jeyrb: the Astro Starlight sites wait until the maintainer has restructured them; until then the policies
+  page and shared elements are for properdocs sites only.
 
 ## Log
 
@@ -66,3 +69,7 @@ for this alone. `mise run repo-health` notes the sites still to move.
 - 2026-12-07: every product's docs get a Policies and Standards page under Developer, the same for each product on a
   line: generated in hq as `lines/<line>/policies.md` from the policies' `group:` and `summary:`, copied in by
   sync-admin. `hass-alignment` moved to a new `homeassistant` group so a line's own policies are its group.
+- 2026-12-07: steps 1–2 done for all eight remaining properdocs sites: the shared hooks and stylesheet are listed in
+  each `properdocs.yml`, every build is clean with no new warnings, every external link is marked and none back to
+  its own site. Pills (step 3) and the design pages' move (step 4) are still for each site's next docs edit, so their
+  checkboxes stay open.
