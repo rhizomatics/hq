@@ -36,6 +36,7 @@
 - Check open RFCs and their status and template usage, flag up drafts open for more than 2 weeks and `ready for review` ones have a GitHub discussion open. Identify where work can be identified to move them to closed.
 - Ensure responsibility either clear or status is unscheduled.
 - Whether projects are still the right shape and priority is pm's monthly project refinement (see [monthly.md](monthly.md)); this review hands it questions under **For other roles**.
+- Roll up anything in other reports produced that week which didn't generate an issue or PR but should have attention of maintainer
 
 ## Any day (human)
 

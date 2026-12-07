@@ -13,6 +13,11 @@ It seems that `zensical` may be the best long term replacement, however too earl
 - Trailblazer projects using Zensical that are brand new and have fewer demands
 - Migrate all other mkdocs projects to `properdocs` with `materialx` as the theme, so there are no moribund projects
 
+## Ongoing Work
+
+- Bi-monthly checks on Zensical progress (roadmap at https://zensical.org/roadmap/)
+- Recommend moving products to Zensical based on smaller/simpler first and where there's coverage in Zensical for plugins and features needed
+
 ## Other Documentation
 
 Non-python projects will continue to use `astro` and `starlight`
