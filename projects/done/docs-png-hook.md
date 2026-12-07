@@ -82,8 +82,8 @@ As done in camera_autonotify (the first, 2026-11-11):
   `tests/` in `exclude_dirs`.
 - 2026-12-07: the last five (anpr2mqtt, autoarm, remote_logger, supernotify, updates2mqtt) moved together, not each at
   its next release, since the plugin's race could break any of their deploys. None has JPEGs in its docs, so nothing
-  the plugin did is lost. anpr2mqtt's ruff exempts `docgen/` from its `print` and `subprocess-without-shell-equals-true` rules (by
-  name: its config rejects rule codes, which failed CI once), and its bandit and
-  updates2mqtt's leave `docgen/` alone, as commit-time tooling. repo-health now flags a properdocs site without the
-  hook, or with the plugin, as a problem. That turned up homeassistant-repl, which never used the plugin and so had
-  only step 4 done: it has the hook now too, and its nine uncompressed docs PNGs were compressed. Done.
+  the plugin did is lost. anpr2mqtt's ruff exempts `docgen/` from its `print` and
+  `subprocess-without-shell-equals-true` rules (by name: its config rejects rule codes, which failed CI once), and its
+  bandit and updates2mqtt's leave `docgen/` alone, as commit-time tooling. repo-health now flags a properdocs site
+  without the hook, or with the plugin, as a problem. That turned up homeassistant-repl, which never used the plugin
+  and so had only step 4 done: it has the hook now too, and its nine uncompressed docs PNGs were compressed. Done.
