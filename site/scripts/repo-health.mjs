@@ -284,7 +284,10 @@ async function checkPolicy(r, dir, config, out) {
   const properdocs = read(path.join(dir, 'properdocs.yml'));
   if (properdocs !== null) {
     const project = 'projects/ongoing/docs-shared-elements.md';
-    const shared = ['docs_hooks/child_pills.py', 'docs_hooks/external_links.py', 'assets/stylesheets/shared.css'];
+    const shared = [
+      'docs_hooks/child_pills.py', 'docs_hooks/external_links.py', 'docs_hooks/serve_link_check.py',
+      'assets/stylesheets/shared.css',
+    ];
     const unused = shared.filter((f) => !properdocs.includes(f));
     if (unused.length) out.note(`properdocs.yml doesn't use the shared ${unused.join(', ')} (${project})`);
     if (has('docs/developer/design')) out.note(`docs/developer/design/ still there (policies/design.md; ${project})`);

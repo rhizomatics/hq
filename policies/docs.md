@@ -77,6 +77,7 @@ The version numbers are the first level headings
 ## ⚠️ Deprecated
 ## ✨ Enhancements
 ## 🐞 Bug Fixes
+## 🔒 Security
 ## 📚 Documentation
 ## 📝 Other changes
 ## 🚧 Work in Progress
