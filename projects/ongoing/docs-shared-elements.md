@@ -29,7 +29,9 @@ for this alone. `mise run repo-health` notes the sites still to move.
 4. Move `docs/developer/design/roadmap.md` (or `docs/developer/roadmap.md`) to `docs/help/roadmap.md`, and
    `design_principles.md` and `rfcs/` up from `docs/developer/design/` to `docs/developer/`. Add a `redirects` entry
    for each old address, and fix links to them, including README's absolute ones and `llmstxt` sections.
-5. `properdocs build` passes, `htmlproofer` included; check a page with external links and a section page.
+5. Check the policies page sync-admin copied to `docs/developer/policies.md` shows under Developer (a site with an
+   explicit `nav:`, such as signalk-cli, lists it there).
+6. `properdocs build` passes, `htmlproofer` included; check a page with external links and a section page.
 
 ## Plan
 
@@ -61,3 +63,6 @@ for this alone. `mise run repo-health` notes the sites still to move.
   `docs_hooks/child_pills.py` and pill styles, plus a new `external_links.py`. Survey of local checkouts: only
   remote_logger uses pills; seven sites still have `docs/developer/design/` (anpr2mqtt, appliance_autonotify,
   autoarm, camera_autonotify, homeassistant-repl, supernotify, updates2mqtt).
+- 2026-12-07: every product's docs get a Policies and Standards page under Developer, the same for each product on a
+  line: generated in hq as `lines/<line>/policies.md` from the policies' `group:` and `summary:`, copied in by
+  sync-admin. `hass-alignment` moved to a new `homeassistant` group so a line's own policies are its group.

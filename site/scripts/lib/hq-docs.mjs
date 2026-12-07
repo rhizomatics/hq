@@ -40,6 +40,7 @@ export const COLLAPSED_GROUPS = ['done', 'shelved'];
 export const POLICY_GROUPS = [
   ['general', 'General'],
   ['distribution', 'Distribution'],
+  ['homeassistant', 'Home Assistant'],
   ['python', 'Python'],
   ['signalk', 'SignalK'],
   ['hq', 'HQ'],
@@ -290,6 +291,75 @@ function policyTable(items, fromDir) {
 
 function policyTables(list, fromDir) {
   return policyGroups(list).map(({ label, items }) => `## ${label}\n\n${policyTable(items, fromDir)}`).join('\n\n');
+}
+
+// ---- product line policy pages ----
+
+// lines/<line>/policies.md: the page every product on a line carries in its docs as docs/developer/policies.md,
+// copied in by sync-admin (policies/docs.md), linking the HQ policies that apply on the HQ site. The line's own
+// (`group:` is the line's slug) come first, then the general ones, the Python ones where the line ships Python,
+// and those for the distributions its products use. Generated: `mise run line-pages` writes them, and check-hq
+// flags stale ones. Lists with numbered reference links, not tables, so every line fits the 120 columns of
+// policies/project_standards.md.
+const PYTHON_DISTRIBUTIONS = ['pypi', 'homeassistant_marketplace_integration'];
+
+// Words joined into lines of at most `width`, every line after the first indented by `indent`.
+function wrap(text, width, indent) {
+  const out = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    if (line && line.length + 1 + word.length > width) {
+      out.push(line);
+      line = indent + word;
+    } else line = line ? `${line} ${word}` : word;
+  }
+  return [...out, line].join('\n');
+}
+
+export async function linePolicyPages(hqRoot) {
+  const cfg = loadConfig({ config: hqRoot });
+  const { org, lines } = cfg.settings;
+  const site = org.site_url.replace(/\/$/, '');
+  const list = await policies(hqRoot);
+  const slug = (p) => p.rel.replace(/^policies\//, '').replace(/\.md$/, '');
+  const pages = {};
+  for (const [line, def] of Object.entries(lines)) {
+    if (def.kind === 'org') continue;
+    const products = cfg.products.filter((p) => p.line === line);
+    const used = new Set(products.flatMap((p) => p.artefacts.map((a) => a.distribution)));
+    const delivered = (p) => p.group === 'distribution' && used.has(path.posix.basename(p.rel, '.md'));
+    const python = PYTHON_DISTRIBUTIONS.some((d) => used.has(d));
+    const sections = [
+      [def.name, list.filter((p) => p.group === line)],
+      ['Every product', list.filter((p) => p.group === 'general')],
+      ['Python', python ? list.filter((p) => p.group === 'python') : []],
+      ['How it is delivered', list.filter(delivered)],
+    ].filter(([, items]) => items.length);
+    const linked = sections.flatMap(([, items]) => items);
+    const ref = (p) => linked.indexOf(p) + 1;
+    const item = (p) => wrap(`- [${p.title}][${ref(p)}]${p.summary ? `: ${p.summary}` : ''}`, 120, '  ');
+    pages[`lines/${line}/policies.md`] = [
+      '---',
+      'title: Policies and Standards',
+      'icon: material/scale-balance',
+      `description: The ${org.name} HQ policies this product is built to, its product line's first`,
+      '---',
+      '',
+      `<!-- Generated in ${org.github}/${org.hq_repo ?? 'hq'} from its policies (lines/${line}/policies.md)`,
+      '     and copied in by sync-admin: change the policies there, never this page. -->',
+      '',
+      '# Policies and Standards',
+      '',
+      wrap(`Every ${org.name} product is built to the policies kept at [${org.name} HQ][policies], where each is ` +
+        `explained in full. These are the ones that apply to ${def.name} products.`, 120, ''),
+      '',
+      ...sections.map(([heading, items]) => `## ${heading}\n\n${items.map(item).join('\n')}\n`),
+      `[policies]: ${site}/policies/`,
+      ...linked.map((p) => `[${ref(p)}]: ${site}/policies/${slug(p)}/`),
+      '',
+    ].join('\n');
+  }
+  return pages;
 }
 
 // ---- processes ----
@@ -676,6 +746,11 @@ export async function checkHq(hqRoot) {
       const caps = providedBy[s] ?? [];
       if (caps.length !== 1) problems.push(`.claude/skills/${s}: hq provider of ${caps.length ? caps.join(', ') : 'no capability'} in hq.toml (should be one)`);
     }
+  }
+
+  for (const [rel, text] of Object.entries(await linePolicyPages(hqRoot))) {
+    if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
+      problems.push(`${rel}: out of date with policies/ (mise run line-pages)`);
   }
 
   // Markdown headings broken by a non-breaking space after the #s.

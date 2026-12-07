@@ -1,0 +1,61 @@
+---
+title: Policies and Standards
+icon: material/scale-balance
+description: The Rhizomatics HQ policies this product is built to, its product line's first
+---
+
+<!-- Generated in rhizomatics/hq from its policies (lines/hq/policies.md)
+     and copied in by sync-admin: change the policies there, never this page. -->
+
+# Policies and Standards
+
+Every Rhizomatics product is built to the policies kept at [Rhizomatics HQ][policies], where each is explained in full.
+These are the ones that apply to HQ products.
+
+## HQ
+
+- [Scripts over agents][1]: Work that needs no judgement is done by a script, not an agent.
+- [Skills][2]: Policies and processes say what is done and why; skills only add what an agent needs to carry them out.
+
+## Every product
+
+- [Branding][3]: The org's brand and HQ's kept apart, logo names and sizes from Home Assistant's, and what every website
+  must have.
+- [Build][4]: GitHub Actions for build and release: ci and ci-ok gates, pinned actions, release workflows, image
+  scanning.
+- [Dependabot merges][5]: Which Dependabot PRs an agent merges or closes without review, and which wait for the
+  maintainer.
+- [Design][6]: RFCs and design principles under each product repo's docs/developer/, and its roadmap at
+  docs/help/roadmap.md.
+- [Documentation][7]: Documentation standards and conventions
+- [Documentation Toolchain][8]: properdocs with the materialx theme for Python projects; Astro Starlight for the rest.
+- [Products][9]: What every product gets: a products.toml entry, GitHub features enabled, Apache-2.0 licence, the HQ
+  badge.
+- [Project Standards][10]: The baseline every repo should meet: tooling, cooldowns, shared admin workflows, Dependabot
+  shape.
+- [Release][11]: Immutable, semantically versioned releases with notes in a standard format.
+- [Release workflows][12]: Workflow patterns shared by every immutable release: tag-driven, hash-pinned, least
+  privilege, zizmor-clean.
+- [Secrets][13]: No plaintext secrets; agents reach production only through a short lease a human opens.
+- [Security escalation][14]: Which security alerts reach the maintainer, and which are the platform's to fix.
+
+## How it is delivered
+
+- [npm][15]: Node packages in the org's npm namespace, staged by CI and approved by hand on npmjs.com.
+
+[policies]: https://hq.rhizomatics.org.uk/policies/
+[1]: https://hq.rhizomatics.org.uk/policies/scripts_over_agents/
+[2]: https://hq.rhizomatics.org.uk/policies/skills/
+[3]: https://hq.rhizomatics.org.uk/policies/branding/
+[4]: https://hq.rhizomatics.org.uk/policies/build/
+[5]: https://hq.rhizomatics.org.uk/policies/dependabot_merges/
+[6]: https://hq.rhizomatics.org.uk/policies/design/
+[7]: https://hq.rhizomatics.org.uk/policies/docs/
+[8]: https://hq.rhizomatics.org.uk/policies/docs_toolchain/
+[9]: https://hq.rhizomatics.org.uk/policies/products/
+[10]: https://hq.rhizomatics.org.uk/policies/project_standards/
+[11]: https://hq.rhizomatics.org.uk/policies/release/
+[12]: https://hq.rhizomatics.org.uk/policies/release_workflows/
+[13]: https://hq.rhizomatics.org.uk/policies/secrets/
+[14]: https://hq.rhizomatics.org.uk/policies/security_escalation/
+[15]: https://hq.rhizomatics.org.uk/policies/distributions/npm/

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Write lines/<line>/policies.md, the policies page each product's docs carry, from policies/ (policies/docs.md)"
+#MISE depends=["site-deps"]
+#MISE dir="site"
+set -euo pipefail
+
+node scripts/build-line-pages.mjs

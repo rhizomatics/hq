@@ -38,6 +38,10 @@ A site uses them by listing the two hooks under `hooks:` and `assets/stylesheets
 remote_logger's `docs_hooks/llmstxt_preprocess.py` does. Sites move over as their docs are next edited
 (`projects/ongoing/docs-shared-elements.md`).
 
+`sync-admin` also copies the product line's policies page, `lines/<line>/policies.md` in hq, to
+`docs/developer/policies.md`. `mise run line-pages` regenerates it from the policies, and `mise run check-hq` says when
+that's due.
+
 Moved pages keep their old addresses with an entry in the `redirects` plugin, since earlier releases' READMEs and
 changelogs link to them.
 

@@ -1,5 +1,5 @@
 ---
-group: python
+group: homeassistant
 summary: "Home Assistant components as exemplary citizens: Quality Scale, UI configuration, new features within the month."
 ---
 

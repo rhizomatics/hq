@@ -105,6 +105,7 @@ Home page has the same content as the README.md, either using an include stateme
 - `developer`
   - `design_principles`
   - `rfcs`
+  - `policies`
   - `coverage`
 - `What's New`
   - CHANGELOG.md content included or copied
@@ -114,5 +115,9 @@ Where possible, `help` should also include specific guidance on using AI and age
 The roadmap is for anyone, users included, so it sits under Help so people can find out if something that's missing or they'd like is planned.
 
 Design principles and RFCs sit directly in `developer`, with no `design` level between ([Design](./design.md)).
+
+`developer` also has a Policies and Standards page linking the HQ policies the product follows, its product line's
+first. Every product on a line has the same page: it's generated in hq as `lines/<line>/policies.md` from the policies
+themselves and copied in, never written by hand.
 
 
