@@ -718,5 +718,10 @@
   "include": true,
   "kind": "enhancement",
   "summary": "A function that takes a `hass` or `obj` parameter now runs inside Home Assistant in live and exec modes, so it can reach Home Assistant's own files, where before the call was refused unless the body happened to use them. Client only; the server component is unchanged."
+ },
+ "updates2mqtt@v1.20.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Rootful Podman hosts are now checked and updated through the Docker integration (beta; rootless isn't supported yet). The app also keeps running with a clear warning when no Docker daemon can be reached, instead of exiting with a stack trace."
  }
 }
