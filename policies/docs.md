@@ -76,9 +76,11 @@ The version numbers are the first level headings
 ## 🚨 Breaking changes
 ## ⚠️ Deprecated
 ## ✨ Enhancements
-## 🐛 Bug fixes
+## 🐞 Bug Fixes
 ## 📚 Documentation
 ## 📝 Other changes
+## 🚧 Work in Progress
+## 🧪 Experimental
 ```
 
 A `hero` type entry to announce relevant Rhizomatics news may be added to the top of the changelog with
