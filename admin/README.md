@@ -35,6 +35,12 @@ stylesheet for the child pills and external link icons that
 Copying them in doesn't switch them on: each site adds them to its `properdocs.yml`
 ([policies/docs_toolchain.md](../policies/docs_toolchain.md) says how) as its docs are next edited.
 
+Each repo lints, formats and type-checks them with its own settings, so they're written to pass every repo's checks
+unchanged: no `properdocs` imports (type checkers in some repos can't see it; small Protocols stand in), every
+statement within 88 columns (two repos format at 88, the rest at 128), docstrings on the hook functions. Before
+syncing a change, run `prek run --files docs_hooks/*.py` in anpr2mqtt and supernotify, the strictest, and check the
+files come out unchanged.
+
 Callers pin the reusable workflows to a release tag's commit SHA (`@<sha> # 1.0.0`), so a
 change to a reusable workflow reaches a repo only when its pin moves. To release one, tag this
 repo (immutable release), update the pins in `admin/templates/workflows/`, and run `sync-admin.sh`;
