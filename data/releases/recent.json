@@ -1,5 +1,15 @@
 [
  {
+  "key": "remote_logger@v2.14.0",
+  "repo": "remote_logger",
+  "line": "homeassistant",
+  "tag": "v2.14.0",
+  "name": "v2.14.0",
+  "date": "2026-12-07T01:08:21Z",
+  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.14.0",
+  "repoUrl": "https://github.com/rhizomatics/remote_logger"
+ },
+ {
   "key": "updates2mqtt@v1.20.0",
   "repo": "updates2mqtt",
   "line": "mqtt",
