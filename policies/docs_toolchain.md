@@ -28,7 +28,7 @@ implementation for all properdocs sites, kept in hq's `admin/templates/properdoc
 
 | File | What it does |
 |---|---|
-| `docs_hooks/child_pills.py` | Replaces a `{{ child_pills }}` line with a pill for each page in the section, from its `icon` and `description` front matter |
+| `docs_hooks/child_pills.py` | Replaces `{{ child_pills }}` with a pill per page in the section |
 | `docs_hooks/external_links.py` | Marks links that leave `site_url`, apart from those around an image only |
 | `docs/assets/stylesheets/shared.css` | Styles for both; a site's own styles stay in `extra.css` |
 
