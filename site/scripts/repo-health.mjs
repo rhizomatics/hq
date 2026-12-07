@@ -260,8 +260,8 @@ async function checkPolicy(r, dir, config, out) {
     const want = [...REQUIRED_HOOKS, ...(pythonCode ? ['bandit'] : [])];
     const lacking = want.filter((id) => !hasHook(config, id));
     if (lacking.length) out.problem(`.pre-commit-config.yaml lacks hook(s): ${lacking.join(', ')}`);
-    // Repos move to it at their next release (projects/ongoing/docs-png-hook.md), so a note until then.
-    if (has('properdocs.yml') && !hasHook(config, 'optimize-png')) out.note('no optimize-png hook yet (projects/ongoing/docs-png-hook.md)');
+    if (has('properdocs.yml') && !hasHook(config, 'optimize-png'))
+      out.problem('no optimize-png hook to compress docs PNGs (policies/docs_toolchain.md)');
   }
 
   const mise = read(path.join(dir, 'mise.toml'));
@@ -278,6 +278,8 @@ async function checkPolicy(r, dir, config, out) {
   }
   if (has('package.json') && !has('package-lock.json')) out.problem('package.json without package-lock.json');
   if (has('mkdocs.yml')) out.problem('mkdocs.yml present (properdocs.yml only, policies/docs_toolchain.md)');
+  if (/^\s*-\s*optimize\s*$/m.test(read(path.join(dir, 'properdocs.yml')) ?? ''))
+    out.problem('properdocs.yml uses the optimize plugin (PNGs are compressed at commit, policies/docs_toolchain.md)');
   // Sites move over as their docs are next edited (projects/ongoing/docs-shared-elements.md), so notes until then.
   const properdocs = read(path.join(dir, 'properdocs.yml'));
   if (properdocs !== null) {

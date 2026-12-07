@@ -46,17 +46,17 @@ As done in camera_autonotify (the first, 2026-11-11):
 ## Plan
 
 - [x] @pair camera_autonotify (2026-11-11), pending its first green CI run
-- [ ] @pair anpr2mqtt
+- [x] @pair anpr2mqtt (2026-12-07)
 - [x] @pair appliance_autonotify
-- [ ] @pair autoarm
-- [ ] @pair remote_logger
-- [ ] @pair supernotify
-- [ ] @pair updates2mqtt
+- [x] @pair autoarm (2026-12-07)
+- [x] @pair remote_logger (2026-12-07)
+- [x] @pair supernotify (2026-12-07)
+- [x] @pair updates2mqtt (2026-12-07)
 - [x] @pair signalk-cli (2026-12-07), early: its docs deploy was failing on the `optimize` plugin
 - [x] @pair homeassistant-repl: only step 4's `apt-get` line, since it installs pngquant without using `optimize`
 - [x] @agent Once two repos are done and green, add the rule to `policies/docs_toolchain.md` and `project_standards.md`,
   so new repos start this way (2026-11-26)
-- [ ] @agent When the last repo above is done, move this project to `done/`
+- [x] @agent When the last repo above is done, move this project to `done/` (2026-12-07)
 
 ## Decisions
 
@@ -80,3 +80,10 @@ As done in camera_autonotify (the first, 2026-11-11):
   it, and signalk-cli had its `.cache/` committed, so it always ran warm and one more docs file tipped the race.
   Another reason not to keep the plugin anywhere. Its bandit hook scans every Python file, so `docgen/` joined
   `tests/` in `exclude_dirs`.
+- 2026-12-07: the last five (anpr2mqtt, autoarm, remote_logger, supernotify, updates2mqtt) moved together, not each at
+  its next release, since the plugin's race could break any of their deploys. None has JPEGs in its docs, so nothing
+  the plugin did is lost. anpr2mqtt's ruff exempts `docgen/` from its `print` and `subprocess-without-shell-equals-true` rules (by
+  name: its config rejects rule codes, which failed CI once), and its bandit and
+  updates2mqtt's leave `docgen/` alone, as commit-time tooling. repo-health now flags a properdocs site without the
+  hook, or with the plugin, as a problem. That turned up homeassistant-repl, which never used the plugin and so had
+  only step 4 done: it has the hook now too, and its nine uncompressed docs PNGs were compressed. Done.
