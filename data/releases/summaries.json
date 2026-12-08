@@ -723,5 +723,25 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Rootful Podman hosts are now checked and updated through the Docker integration (beta; rootless isn't supported yet). The app also keeps running with a clear warning when no Docker daemon can be reached, instead of exiting with a stack trace."
+ },
+ "homeassistant-repl@v1.1.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Debug console helpers (ent_reg, dev_reg, help, source), richer completion and entity-id lookup in obj.find(); tested against Home Assistant 2026.12. Client and server both change, so update both."
+ },
+ "homeassistant-repl@v1.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Sensors show who is connected and what they last ran, switches turn hass and sql access on or off, and the log level for remote commands is now choosable. Commands now log at info by default, so only failures show in Home Assistant's default log."
+ },
+ "homeassistant-repl@v1.2.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "New sensors count commands received and bytes in and out, per client too. Last command's command attribute is renamed command_type."
+ },
+ "remote_logger@v2.14.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Each log destination can link to its own search page, and System information shows whether destinations are reachable. Home Assistant 2026.12 is now tested; 2026.5 no longer is."
  }
 }
