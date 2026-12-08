@@ -1,5 +1,35 @@
 [
  {
+  "key": "homeassistant-repl@v1.2.1",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v1.2.1",
+  "name": "v1.2.1",
+  "date": "2026-12-07T22:43:14Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v1.2.1",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
+  "key": "homeassistant-repl@v1.2.0",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v1.2.0",
+  "name": "v1.2.0",
+  "date": "2026-12-07T22:09:00Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v1.2.0",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
+  "key": "homeassistant-repl@v1.1.0",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v1.1.0",
+  "name": "v1.1.0",
+  "date": "2026-12-07T20:21:06Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v1.1.0",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
   "key": "remote_logger@v2.14.0",
   "repo": "remote_logger",
   "line": "homeassistant",
