@@ -1,5 +1,15 @@
 [
  {
+  "key": "homeassistant-repl@v1.3.0",
+  "repo": "homeassistant-repl",
+  "line": "homeassistant",
+  "tag": "v1.3.0",
+  "name": "v1.3.0",
+  "date": "2026-12-08T13:43:58Z",
+  "url": "https://github.com/rhizomatics/homeassistant-repl/releases/tag/v1.3.0",
+  "repoUrl": "https://github.com/rhizomatics/homeassistant-repl"
+ },
+ {
   "key": "homeassistant-repl@v1.2.1",
   "repo": "homeassistant-repl",
   "line": "homeassistant",
@@ -867,36 +877,6 @@
   "name": "v1.17.2",
   "date": "2026-11-08T11:13:24Z",
   "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.2",
-  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
- },
- {
-  "key": "camera_autonotify@v0.4.0",
-  "repo": "camera_autonotify",
-  "line": "homeassistant",
-  "tag": "v0.4.0",
-  "name": "v0.4.0",
-  "date": "2026-11-07T14:02:15Z",
-  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.4.0",
-  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
- },
- {
-  "key": "signalk-ble-sensors-plugin@v1.0.2",
-  "repo": "signalk-ble-sensors-plugin",
-  "line": "signalk",
-  "tag": "v1.0.2",
-  "name": "v1.0.2",
-  "date": "2026-11-07T12:33:04Z",
-  "url": "https://github.com/rhizomatics/signalk-ble-sensors-plugin/releases/tag/v1.0.2",
-  "repoUrl": "https://github.com/rhizomatics/signalk-ble-sensors-plugin"
- },
- {
-  "key": "updates2mqtt@v1.17.1",
-  "repo": "updates2mqtt",
-  "line": "mqtt",
-  "tag": "v1.17.1",
-  "name": "v1.17.1",
-  "date": "2026-11-07T11:28:41Z",
-  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.1",
   "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
  }
 ]
