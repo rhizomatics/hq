@@ -32,7 +32,11 @@ for this alone. `mise run repo-health` notes the sites still to move.
    for each old address, and fix links to them, including README's absolute ones and `llmstxt` sections.
 5. Check the policies page sync-admin copied to `docs/developer/policies.md` shows under Developer (a site with an
    explicit `nav:`, such as signalk-cli, lists it there).
-6. `properdocs build` passes, `htmlproofer` included; check a page with external links and a section page.
+6. Home page and changelog as `docs/index.md` and `docs/changelog.md` wrappers around `--8<-- "README.md"` and
+   `--8<-- "CHANGELOG.md"`, with `docs_hooks/root_includes.py` under `hooks:` and both files under `watch:`. Move any
+   front matter out of README.md and CHANGELOG.md into the wrappers, drop `mkdocs-homepage-copier` and its gitignore
+   entries, and write README's links to other pages as `docs/...`.
+7. `properdocs build` passes, `htmlproofer` included; check a page with external links and a section page.
 
 ## Plan
 
@@ -58,6 +62,9 @@ for this alone. `mise run repo-health` notes the sites still to move.
   and RFCs sit directly under Developer. The roadmap is for anyone, so it goes under Help: someone missing a feature
   goes from there to a feature request, as from troubleshooting or the FAQ to a bug report. Opportunistic, as each
   site's docs are next edited.
+- 2026-12-08 jeyrb: home page and changelog by include, not `mkdocs-homepage-copier`: the front matter stays out of
+  README.md and CHANGELOG.md, and the README links to pages as `docs/...` so they work on GitHub and the site alike,
+  `root_includes.py` making them right for the site.
 - 2026-12-07 jeyrb: the Astro Starlight sites wait until the maintainer has restructured them; until then the policies
   page and shared elements are for properdocs sites only.
 
@@ -77,3 +84,7 @@ for this alone. `mise run repo-health` notes the sites still to move.
 - 2026-12-07: a third shared hook, `docs_hooks/serve_link_check.py`, turns `htmlproofer` off for `properdocs serve`.
   Checking external links on every save got it throttled (HTTP 429 from GitHub), and then the real build failed.
   Started in appliance_autonotify; the other sites take it with step 2 as their docs are next edited.
+- 2026-12-08: a fourth shared hook, `docs_hooks/root_includes.py`, includes README.md and CHANGELOG.md with their
+  `docs/` links made relative to the page (step 6). The include and the copier were split about evenly: the copier in
+  appliance_autonotify, camera_autonotify, homeassistant-repl and signalk-cli, the include in the other five. Only
+  appliance_autonotify had any rewriting of the README's links, in a hook of its own. Started in appliance_autonotify.

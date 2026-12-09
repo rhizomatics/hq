@@ -97,7 +97,9 @@ Major features may be broken out to the top of the version entry in a quoted blo
 !!! note
     This doesn't apply to new or minor products that have only the basic markdown files as above.
 
-Home page has the same content as the README.md, either using an include statement or a properdocs copy page plugin ( To be Decided which is standard, revisit with Zensical move )
+Home page has the same content as the README.md, included into a `docs/index.md` that holds the page's front matter, as
+[Documentation Toolchain](./docs_toolchain.md#home-page-and-changelog) describes. README.md links to other pages as
+`docs/...`, from the repository root, so its links work on GitHub as well as on the site.
 
 - `help`
   - `troubleshooting`
@@ -112,7 +114,7 @@ Home page has the same content as the README.md, either using an include stateme
   - `policies`
   - `coverage`
 - `What's New`
-  - CHANGELOG.md content included or copied
+  - CHANGELOG.md content included, the same way as README.md
 
 Where possible, `help` should also include specific guidance on using AI and agents to diagnose issues or produce config, and how agents themselves can use the product.
 

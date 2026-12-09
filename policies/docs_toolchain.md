@@ -32,9 +32,10 @@ implementation for all properdocs sites, kept in hq's `admin/templates/properdoc
 | `docs_hooks/child_pills.py` | Replaces `{{ child_pills }}` with a pill per page in the section |
 | `docs_hooks/external_links.py` | Marks links that leave `site_url`, apart from those around an image only |
 | `docs_hooks/serve_link_check.py` | Turns `htmlproofer` off for `properdocs serve`, so checking external links on every save doesn't get it throttled and the next `build` failing |
+| `docs_hooks/root_includes.py` | Puts `README.md` or `CHANGELOG.md` in place of its `--8<--` snippet line, with its `docs/` links made relative to the page |
 | `docs/assets/stylesheets/shared.css` | Styles for both; a site's own styles stay in `extra.css` |
 
-A site uses them by listing the three hooks under `hooks:` and `assets/stylesheets/shared.css` under `extra_css:` in
+A site uses them by listing the hooks under `hooks:` and `assets/stylesheets/shared.css` under `extra_css:` in
 `properdocs.yml`, then putting `{{ child_pills }}` on each section's `index.md`. The pills are filled in after the
 `llmstxt` plugin has read the page, so a site with that plugin drops the marker in its preprocess script, as
 remote_logger's `docs_hooks/llmstxt_preprocess.py` does. Sites move over as their docs are next edited
@@ -43,6 +44,16 @@ remote_logger's `docs_hooks/llmstxt_preprocess.py` does. Sites move over as thei
 `sync-admin` also copies the product line's policies page, `lines/<line>/policies.md` in hq, to
 `docs/developer/policies.md`. `mise run line-pages` regenerates it from the policies, and `mise run check-hq` says when
 that's due.
+
+### Home Page and Changelog
+
+The home page is `docs/index.md` and the changelog `docs/changelog.md`, each a wrapper holding the page's front matter
+around one snippet line, `--8<-- "README.md"` or `--8<-- "CHANGELOG.md"`. README.md and CHANGELOG.md have no front
+matter of their own, which GitHub would show as a table, and link to other pages as from the repository root,
+`docs/usage/index.md`, so the links work on GitHub too. `root_includes.py` puts the file in, with those links made
+relative to the page, before `pymdownx.snippets` would, so the site's own link check covers them. List both files under
+`watch:` in `properdocs.yml`, so `serve` rebuilds when they change. No site uses `mkdocs-homepage-copier`: the page it
+makes is gitignored, so its *Edit this page* link goes nowhere, and its front matter has to live in the README.
 
 Moved pages keep their old addresses with an entry in the `redirects` plugin, since earlier releases' READMEs and
 changelogs link to them.

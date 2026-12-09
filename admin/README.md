@@ -32,7 +32,7 @@ A new repo copies the optional workflows in once by hand; from then on `sync-adm
 Every repo with a `properdocs.yml` gets the files under `templates/properdocs/`, at the same paths: the hooks and
 stylesheet for the child pills and external link icons that
 [policies/docs.md](../policies/docs.md) asks of every docs site, a hook that keeps the link checker out of
-`properdocs serve`, and its product line's policies page from
+`properdocs serve`, one that includes README.md and CHANGELOG.md with their links made right for the site, and its product line's policies page from
 [`lines/`](../lines/) as `docs/developer/policies.md`. Change them here, never in a product repo.
 The policies page shows in the Developer section as soon as it's there, but copying the hooks in doesn't switch
 them on: each site adds them to its `properdocs.yml`
