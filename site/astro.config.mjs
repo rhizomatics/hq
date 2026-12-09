@@ -25,10 +25,21 @@ function projectRedirects() {
   );
 }
 
-// Products: a page per product line that has products (src/pages/lines), with its strategy and its products.
+// Products: a page per product line that has products (src/pages/lines), with its strategy and its products. In the
+// sidebar each line is a folded group, its page first and then its products' pages (src/pages/products), A to Z.
 const productLines = LINES.filter(([line]) => PRODUCTS.some((p) => p.line === line && isProduct(p)));
 function productsSidebar() {
-  return productLines.map(([line, label]) => ({ label, link: `/lines/${line}/` }));
+  return productLines.map(([line, label]) => ({
+    label,
+    collapsed: true,
+    items: [
+      { label: 'Overview', link: `/lines/${line}/` },
+      ...PRODUCTS.filter((p) => p.line === line && isProduct(p))
+        .map((p) => p.id)
+        .sort((a, b) => a.localeCompare(b))
+        .map((id) => ({ label: id, link: `/products/${id}/` })),
+    ],
+  }));
 }
 
 // Projects: the list and how it works, then each status group with its name capitalised; done and shelved folded.

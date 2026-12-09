@@ -281,8 +281,6 @@ await copyFile(brand.darkFavicon, path.join(publicOut, 'dark_favicon.png'));
 await copyFile(brand.touchIcon, path.join(publicOut, 'apple-touch-icon.png'));
 await writeSocialCard(hqRoot, brand, ORG.socialMode, path.join(publicOut, 'og.png'));
 await copyFile(path.join(hqRoot, 'assets', 'badge-operated-by-hq.svg'), path.join(publicOut, 'badge-operated-by-hq.svg'));
-// Left by earlier builds, when the hq icon was the site's logo and favicon.
-for (const old of [path.join(publicOut, 'favicon.svg'), path.join(siteRoot, 'src', 'assets', 'icon.svg')]) await rm(old, { force: true });
 const docs = await syncDocs();
 if (docs.problems.length) {
   console.error('Possible private details in hq docs; move them to hq-private or reword:');
