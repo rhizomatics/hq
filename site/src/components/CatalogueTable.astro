@@ -25,7 +25,7 @@ const registry = list.some((p) => p.registry);
       {list.map((p) => (
         <tr>
           <th scope="row">
-            <a href={`/products/${p.id}/`}>{p.id}</a>
+            <a href={`/products/${p.id}/`}>{p.name}</a>
           </th>
           <td>
             {p.description || <span class="ci-meta">–</span>}

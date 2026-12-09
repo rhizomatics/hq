@@ -2,7 +2,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import community from '../data/community.json';
 import { COMMUNITY_PROJECTS, DATA_AS_OF } from '../lib/catalogue.mjs';
-import { ORG } from '../lib/hq-config.mjs';
+import { ORG, productName } from '../lib/hq-config.mjs';
 
 // Projects other people have built on our products, or that we recommend using with them: from community.toml,
 // with their figures from @rhizomatics/hq-stats once a snapshot has them (the full figures are on its Usage ›
@@ -46,7 +46,7 @@ const asOf = community.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
   {count ? (
     products.map((product) => (
       <>
-        <h2>{product.id ? <>For <a href={`/products/${product.id}/`}>{product.id}</a></> : 'Other'}</h2>
+        <h2>{product.id ? <>For <a href={`/products/${product.id}/`}>{productName(product.id)}</a></> : 'Other'}</h2>
         <table class="usage-table">
           <thead>
             <tr>

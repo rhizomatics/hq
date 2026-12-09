@@ -24,6 +24,8 @@ const hqRepo = org.hq_repo ?? 'hq';
 
 // Products, in products.toml order; each repo belongs to exactly one.
 export const PRODUCTS = CONFIG.products;
+// What a product is called on the site: its `name` in products.toml, else its slug.
+export const productName = (id) => PRODUCTS.find((p) => p.id === id)?.name ?? id;
 export const productOfRepo = (repo) => PRODUCTS.find((p) => p.repos.includes(repo)) ?? null;
 
 // A product for the catalogue and the per-product pages: public, active, not on an org line (policies/products.md).

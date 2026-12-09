@@ -35,9 +35,8 @@ function productsSidebar() {
     items: [
       { label: 'Overview', link: `/lines/${line}/` },
       ...PRODUCTS.filter((p) => p.line === line && isProduct(p))
-        .map((p) => p.id)
-        .sort((a, b) => a.localeCompare(b))
-        .map((id) => ({ label: id, link: `/products/${id}/` })),
+        .map((p) => ({ label: p.name ?? p.id, link: `/products/${p.id}/` }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
     ],
   }));
 }
@@ -82,7 +81,7 @@ export default defineConfig({
       logo: { light: './src/assets/brand/icon.png', dark: './src/assets/brand/dark_icon.png' },
       favicon: '/favicon.png',
       routeMiddleware: './src/route-data.ts',
-      components: { Hero: './src/components/Hero.astro' },
+      components: { Hero: './src/components/Hero.astro', Sidebar: './src/components/Sidebar.astro' },
       head: [
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', media: '(prefers-color-scheme: light)', href: '/favicon.png' } },
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', media: '(prefers-color-scheme: dark)', href: '/dark_favicon.png' } },

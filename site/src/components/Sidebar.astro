@@ -1,0 +1,13 @@
+---
+// Starlight's sidebar, keeping the groups around the current page open. Starlight remembers for the session which
+// groups the reader opened or closed and restores that on every page, even over a group holding the page being
+// read: close Home Assistant once, and every Home Assistant product page opens with its group shut.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<Default />
+<script is:inline aria-hidden="true">
+  for (const a of document.querySelectorAll('#starlight__sidebar [aria-current="page"]')) {
+    for (let d = a.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
+  }
+</script>

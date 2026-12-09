@@ -136,6 +136,7 @@ function entry(p) {
   const issueRows = repos.map((r) => issuesByRepo[r]).filter(Boolean);
   return {
     id: p.id,
+    name: p.name ?? p.id,
     line: p.line,
     quality: qualityRating(usage?.health?.homeassistant),
     registry: signalkRating(usage?.health?.signalk),
@@ -178,7 +179,7 @@ export const CATALOGUE = PRODUCTS.filter(isProduct).map(entry);
 export const CATALOGUE_BY_LINE = LINES.map(([line, label]) => [
   line,
   label,
-  CATALOGUE.filter((p) => p.line === line).sort((a, b) => a.id.localeCompare(b.id)),
+  CATALOGUE.filter((p) => p.line === line).sort((a, b) => a.name.localeCompare(b.name)),
 ]).filter(([, , list]) => list.length);
 
 export const lineLabel = (line) => LINES.find(([l]) => l === line)?.[1] ?? line;

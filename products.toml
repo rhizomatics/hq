@@ -2,6 +2,8 @@
 # cadence. Lines, platforms and distributions are in hq.toml; terms in AGENTS.md and
 # projects/done/hq-product-catalog.md. Update it when a repo is added, renamed or starts publishing somewhere new.
 #
+#   name:          what it's called on the site (default: its slug), as its own docs, manifest or registry entry
+#                  call it
 #   line:          a key of [lines] in hq.toml
 #   repos:         the repos it's built in (default: [slug]); every org repo is in exactly one product
 #   platform:      what it runs on or inside, one or a list (default: its line's); a key of [platforms]. Security
@@ -26,24 +28,28 @@
 # --- Home Assistant -------------------------------------------------------------------------------------------
 
 [supernotify]
+name = "Supernotify"
 line = "homeassistant"
 significance = "major"
 artefacts.homeassistant_marketplace_integration = { asset = "supernotify.zip", domain = "supernotify" }
 artefacts.website = { goatcounter = "supernotify" }
 
 [autoarm]
+name = "Auto Arm"
 line = "homeassistant"
 significance = "major"
 artefacts.homeassistant_marketplace_integration = { asset = "autoarm.zip", domain = "autoarm" }
 artefacts.website = { goatcounter = "autoarm" }
 
 [remote_logger]
+name = "Remote Logger"
 line = "homeassistant"
 significance = "major"
 artefacts.homeassistant_marketplace_integration = { asset = "remote_logger.zip", domain = "remote_logger" }
 artefacts.website = { goatcounter = "remote-logger" }
 
 [appliance_autonotify]
+name = "Appliance AutoNotify"
 line = "homeassistant"
 significance = "major"
 artefacts.website = { goatcounter = "appliance-autonotify" }
@@ -54,12 +60,14 @@ domain = "appliance_autonotify"
 formerly = { asset = "appliances_autonotify.zip" }
 
 [camera_autonotify]
+name = "Camera AutoNotify"
 line = "homeassistant"
 significance = "major"
 artefacts.homeassistant_marketplace_integration = { asset = "camera_autonotify.zip", domain = "camera_autonotify" }
 artefacts.website = { goatcounter = "camera-autonotify" }
 
 [homeassistant-repl]
+name = "Home Assistant REPL"
 line = "homeassistant"
 artefacts.pypi = "homeassistant-repl"
 artefacts.homeassistant_marketplace_integration = { asset = "ha_repl_server.zip", domain = "ha_repl_server" }
@@ -68,45 +76,54 @@ artefacts.website = { goatcounter = "homeassistant-repl" }
 # --- SignalK --------------------------------------------------------------------------------------------------
 
 [signalk-einklabel-plugin]
+name = "eInk Label Displays"
 line = "signalk"
 significance = "major"
 artefacts.npm = "@rhizomatics/signalk-einklabel-plugin"
 artefacts.website = { goatcounter = "signalk-einklabel" }
 
 [signalk-einklabel-genai-plugin]
+name = "eInk Label GenAI Templates"
 line = "signalk"
 artefacts.npm = "@rhizomatics/signalk-einklabel-genai-plugin"
 
 [signalk-datalab-plugin]
+name = "Data Lab"
 line = "signalk"
 significance = "major"
 artefacts.npm = "@rhizomatics/signalk-datalab-plugin"
 artefacts.website = { goatcounter = "signalk-datalab" }
 
 [signalk-teltonika-sms-plugin]
+name = "Teltonika SMS Notifications"
 line = "signalk"
 artefacts.npm = "@rhizomatics/signalk-teltonika-sms-plugin"
 
 [signalk-bluetti-plugin]
+name = "Bluetti Monitoring"
 line = "signalk"
 significance = "major"
 artefacts.npm = "@rhizomatics/signalk-bluetti-plugin"
 
 [signalk-delta-squelch-plugin]
+name = "Delta Squelch"
 line = "signalk"
 artefacts.npm = "@rhizomatics/signalk-delta-squelch-plugin"
 artefacts.website = { goatcounter = "signalk-delta-squelch" }
 
 [signalk-ble-sensors-plugin]
+name = "BLE Sensors"
 line = "signalk"
 artefacts.npm = "@rhizomatics/signalk-ble-sensors-plugin"
 
 [signalk-cli]
+name = "SignalK CLI"
 line = "signalk"
 artefacts.pypi = "signalk-cli"
 artefacts.website = { goatcounter = "signalk-cli" }
 
 [boat-tech-directory]
+name = "Boat Tech Directory"
 line = "signalk"
 significance = "major"
 artefacts.npm = "@rhizomatics/signalk-boat-tech-directory-plugin"
@@ -115,16 +132,19 @@ artefacts.website = { goatcounter = "boat-tech-directory" }
 # --- Picoware -------------------------------------------------------------------------------------------------
 
 [pico-ais-reporter]
+name = "Pico AIS Reporter"
 line = "picoware"
 platform = "linux"
 
 [pico-ble-proxy]
+name = "Pico BLE Proxy"
 line = "picoware"
 platform = ["esp32", "linux"]   # firmware and daemon; each becomes an artefact once released
 
 # --- MQTT -----------------------------------------------------------------------------------------------------
 
 [updates2mqtt]
+name = "Updates2MQTT"
 line = "mqtt"
 significance = "major"
 artefacts.pypi = "updates2mqtt"
@@ -132,6 +152,7 @@ artefacts.ghcr = "updates2mqtt"
 artefacts.website = { goatcounter = "updates2mqtt" }
 
 [anpr2mqtt]
+name = "ANPR2MQTT"
 line = "mqtt"
 artefacts.pypi = "anpr2mqtt"
 artefacts.ghcr = "anpr2mqtt"
@@ -140,6 +161,7 @@ artefacts.website = { goatcounter = "anpr2mqtt" }
 # --- HQ -------------------------------------------------------------------------------------------------------
 
 [hq-stats]
+name = "hq-stats"
 line = "hq"
 artefacts.npm = "@rhizomatics/hq-stats"
 

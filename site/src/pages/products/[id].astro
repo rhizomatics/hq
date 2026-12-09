@@ -17,6 +17,8 @@ const k = p.usage?.kpis;
 // The product's logo (build-design.mjs), switching with light and dark mode when it has a dark one.
 const logo = p.logo;
 const srcset = (one: string, two: string | null) => (two ? `${one} 1x, ${two} 2x` : undefined);
+// Until it has one, a placeholder: its initials on a tile in the site's accent colours.
+const initials = (p.name as string).split(/[\s_-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 const rfcs = p.design ? [...p.design.open, ...p.design.drafts, ...p.design.closed] : [];
 const STAGE: Record<string, string> = { open: 'In review', draft: 'Draft', closed: 'Closed' };
 const issueTypes = p.issues ? Object.entries(p.issues.counts as Record<string, number>).sort((a, b) => b[1] - a[1]) : [];// The sections this page shows, for Starlight's "On this page".
@@ -32,14 +34,21 @@ const headings = [
   .filter(([, , shown]) => shown)
   .map(([slug, text]) => ({ depth: 2, slug: slug as string, text: text as string }));
 ---
-<StarlightPage frontmatter={{ title: p.id, description: p.description || `${p.id}, a ${lineLabel(p.line)} product`, tableOfContents: true }} headings={headings}>
-  {logo && (
-    <p class="product-logo not-content">
-      <img src={logo.light} srcset={srcset(logo.light, logo.light2x)} alt="" width="128" height="128"
-        class:list={{ 'dark:sl-hidden': Boolean(logo.dark) }} />
-      {logo.dark && <img src={logo.dark} srcset={srcset(logo.dark, logo.dark2x)} alt="" width="128" height="128" class="light:sl-hidden" />}
-    </p>
-  )}
+<StarlightPage frontmatter={{ title: p.name, description: p.description || `${p.name}, a ${lineLabel(p.line)} product`, tableOfContents: true }} headings={headings}>
+  <p class="product-logo not-content">
+    {logo ? (
+      <>
+        <img src={logo.light} srcset={srcset(logo.light, logo.light2x)} alt="" width="128" height="128"
+          class:list={{ 'dark:sl-hidden': Boolean(logo.dark) }} />
+        {logo.dark && <img src={logo.dark} srcset={srcset(logo.dark, logo.dark2x)} alt="" width="128" height="128" class="light:sl-hidden" />}
+      </>
+    ) : (
+      <svg class="product-logo__placeholder" viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
+        <rect width="128" height="128" rx="28" />
+        <text x="64" y="66" text-anchor="middle" dominant-baseline="middle">{initials}</text>
+      </svg>
+    )}
+  </p>
   <p>
     {p.description}
   </p>
@@ -175,7 +184,7 @@ const headings = [
   {p.community.length > 0 && (
     <>
       <h2 id="community">Community</h2>
-      <p>Other people's projects built on {p.id}, or recommended to use with it (see <a href="/community/">Community</a>):</p>
+      <p>Other people's projects built on {p.name}, or recommended to use with it (see <a href="/community/">Community</a>):</p>
       <ul>
         {p.community.map((c) => (
           <li>

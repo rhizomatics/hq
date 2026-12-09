@@ -42,7 +42,7 @@ dark); an org with no logo of its own gets an `operated by hq` card.
 
 A product's page on the HQ site shows its own icon at the top, found in its repo at each daily build: a Home Assistant
 component's `brand/icon.png`, otherwise the first `icon.svg`, `icon.png`, `logo.svg` or `logo.png` (under `docs/`
-first), with the `dark_` and `@2x` files beside it. A product with none shows no logo.
+first), with the `dark_` and `@2x` files beside it. A product with none has a placeholder, its initials on a tile.
 
 Follow Platform branding rules
 

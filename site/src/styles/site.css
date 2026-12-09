@@ -106,6 +106,10 @@ body:has(.hq-list-page) { --sl-content-width: 72rem; }
 /* A product page's logo (pages/products/[id].astro), above its description. */
 .product-logo { margin: 0 0 1rem; line-height: 0; }
 .product-logo img { width: auto; height: 8rem; max-width: 100%; object-fit: contain; }
+/* A product with no logo yet: its initials, cream on navy in dark mode and navy on cream in light. */
+.product-logo__placeholder { width: 8rem; height: 8rem; }
+.product-logo__placeholder rect { fill: var(--sl-color-accent-low); stroke: var(--sl-color-hairline); stroke-width: 2; }
+.product-logo__placeholder text { fill: var(--sl-color-accent-high); font: 600 52px var(--sl-font, sans-serif); letter-spacing: 0.02em; }
 
 /* A project page's labels line (sync-content.mjs). */
 .hq-labels {
