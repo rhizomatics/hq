@@ -33,6 +33,7 @@ implementation for all properdocs sites, kept in hq's `admin/templates/properdoc
 | `docs_hooks/external_links.py` | Marks links that leave `site_url`, apart from those around an image only |
 | `docs_hooks/serve_link_check.py` | Turns `htmlproofer` off for `properdocs serve`, so checking external links on every save doesn't get it throttled and the next `build` failing |
 | `docs_hooks/root_includes.py` | Puts `README.md` or `CHANGELOG.md` in place of its `--8<--` snippet line, with its `docs/` links made relative to the page |
+| `docs_hooks/translation_fallback.py` | On a site with translations (`extra.alternate`), points a translated page's link to a page that isn't translated yet at the English page; for sites with translations only |
 | `docs/assets/stylesheets/shared.css` | Styles for both; a site's own styles stay in `extra.css` |
 
 A site uses them by listing the hooks under `hooks:` and `assets/stylesheets/shared.css` under `extra_css:` in

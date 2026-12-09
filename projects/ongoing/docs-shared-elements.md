@@ -88,3 +88,8 @@ for this alone. `mise run repo-health` notes the sites still to move.
   `docs/` links made relative to the page (step 6). The include and the copier were split about evenly: the copier in
   appliance_autonotify, camera_autonotify, homeassistant-repl and signalk-cli, the include in the other five. Only
   appliance_autonotify had any rewriting of the README's links, in a hook of its own. Started in appliance_autonotify.
+- 2026-12-09: a fifth shared hook, `docs_hooks/translation_fallback.py`, for sites with translations only: a link from a
+  translated page to a page with no translation goes to the English page, so a translated README can link as the
+  English one does. Started in updates2mqtt, where every translated home page linked to English pages that resolved
+  inside its own folder; supernotify lists it too, with nothing to rewrite yet. Not in repo-health's list, which every
+  site is expected to use.
