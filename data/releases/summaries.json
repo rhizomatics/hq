@@ -743,5 +743,10 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Each log destination can link to its own search page, and System information shows whether destinations are reachable. Home Assistant 2026.12 is now tested; 2026.5 no longer is."
+ },
+ "homeassistant-repl@v1.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A dashboard for the Live Server, listed under Community dashboards, shows the past week's usage, who is connected and what they last ran, and has the Stop running code and Expose switches."
  }
 }
