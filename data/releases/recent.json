@@ -1,5 +1,15 @@
 [
  {
+  "key": "anpr2mqtt@v1.4.3",
+  "repo": "anpr2mqtt",
+  "line": "mqtt",
+  "tag": "v1.4.3",
+  "name": "v1.4.3",
+  "date": "2026-12-09T15:37:12Z",
+  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.4.3",
+  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
+ },
+ {
   "key": "homeassistant-repl@v1.3.0",
   "repo": "homeassistant-repl",
   "line": "homeassistant",
@@ -848,35 +858,5 @@
   "date": "2026-11-08T21:57:45Z",
   "url": "https://github.com/rhizomatics/signalk-delta-squelch-plugin/releases/tag/v0.5.0",
   "repoUrl": "https://github.com/rhizomatics/signalk-delta-squelch-plugin"
- },
- {
-  "key": "supernotify@v2.18.0",
-  "repo": "supernotify",
-  "line": "homeassistant",
-  "tag": "v2.18.0",
-  "name": "v2.18.0",
-  "date": "2026-11-08T17:40:01Z",
-  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.18.0",
-  "repoUrl": "https://github.com/rhizomatics/supernotify"
- },
- {
-  "key": "supernotify@v2.17.1",
-  "repo": "supernotify",
-  "line": "homeassistant",
-  "tag": "v2.17.1",
-  "name": "v2.17.1",
-  "date": "2026-11-08T16:41:56Z",
-  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.17.1",
-  "repoUrl": "https://github.com/rhizomatics/supernotify"
- },
- {
-  "key": "updates2mqtt@v1.17.2",
-  "repo": "updates2mqtt",
-  "line": "mqtt",
-  "tag": "v1.17.2",
-  "name": "v1.17.2",
-  "date": "2026-11-08T11:13:24Z",
-  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.2",
-  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
  }
 ]
