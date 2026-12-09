@@ -143,6 +143,7 @@ function entry(p) {
     description: usage?.description || d?.description || p.description || '',
     repos: repos.map((r) => ({ name: r, url: `https://github.com/${ORG.github}/${r}` })),
     homepage,
+    logo: d?.logo ?? null,
     // Websites last: where to read about it comes after where to get it.
     artefacts: [...p.artefacts]
       .sort((a, b) => Number(a.distribution === 'website') - Number(b.distribution === 'website'))

@@ -40,6 +40,10 @@ Two places can't switch. The iOS home-screen icon is always HQ's. The social pre
 org's logo on a plain background with `operated by hq` at the lower right, in the mode `[org] social_mode` names (Rhizomatics:
 dark); an org with no logo of its own gets an `operated by hq` card.
 
+A product's page on the HQ site shows its own icon at the top, found in its repo at each daily build: a Home Assistant
+component's `brand/icon.png`, otherwise the first `icon.svg`, `icon.png`, `logo.svg` or `logo.png` (under `docs/`
+first), with the `dark_` and `@2x` files beside it. A product with none shows no logo.
+
 Follow Platform branding rules
 
 - https://contributors.home-assistant.io/core/integrations/brands

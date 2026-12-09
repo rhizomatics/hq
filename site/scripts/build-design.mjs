@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds src/data/design.json for the Design Process page (per product: roadmap, design principles,
-// RFCs, GitHub discussions and issues) and the RFCs page (open and recently closed RFCs). Platform ratings
+// RFCs, GitHub discussions and issues, and the logo the product pages show) and the RFCs page (open and recently closed RFCs). Platform ratings
 // (quality scale, registry score) come from hq-stats, not from here.
 //
 // Products are the public repos of products in products.toml, less those on an org line, non-public,
@@ -98,6 +98,37 @@ function headerDate(text) {
 const discussionRe = new RegExp(`https://github\\.com/${ORG.github}/[\\w.-]+/discussions/\\d+`);
 const discussionOf = (text) => text.match(discussionRe)?.[0] ?? null;
 
+// The product's own logo, for the top of its catalogue page (policies/branding.md). A Home Assistant component's
+// `brand/icon.png` (its `logo.png` there is the org's); otherwise the first icon.svg, icon.png, logo.svg or logo.png
+// in the repo, docs/ first, which is also where a SignalK plugin's appIcon points. With the `dark_` and `@2x`
+// files beside it, when there are. Raw URLs on the default branch, so a new logo shows at the next daily build.
+const LOGO_NAMES = ['icon.svg', 'icon.png', 'logo.svg', 'logo.png'];
+const NOT_LOGO = /(^|\/)(node_modules|site|tests?|\.[^/]+)\//;
+
+export function findLogo(repo, blobs) {
+  const have = new Set(blobs);
+  const raw = (p) => `https://raw.githubusercontent.com/${repo}/HEAD/${p}`;
+  const at = (p) => {
+    const dir = path.posix.dirname(p);
+    const base = path.posix.basename(p);
+    const beside = (name) => {
+      const q = dir === '.' ? name : `${dir}/${name}`;
+      return have.has(q) ? raw(q) : null;
+    };
+    const hi = (name) => (name.endsWith('.png') ? beside(name.replace(/\.png$/, '@2x.png')) : null);
+    const dark = beside(`dark_${base}`);
+    return { light: raw(p), light2x: hi(base), dark, dark2x: dark ? hi(`dark_${base}`) : null };
+  };
+  const brand = blobs.find((p) => /^custom_components\/[^/]+\/brand\/icon\.png$/.test(p));
+  if (brand) return at(brand);
+  const docsFirst = (a, b) => Number(!a.startsWith('docs/')) - Number(!b.startsWith('docs/')) || a.length - b.length;
+  for (const name of LOGO_NAMES) {
+    const found = blobs.filter((p) => path.posix.basename(p) === name && !NOT_LOGO.test(p)).sort(docsFirst);
+    if (found.length) return at(found[0]);
+  }
+  return null;
+}
+
 const docLink = (repo, paths, file) => {
   const p = paths.find((x) => x.toLowerCase().startsWith('docs/') && path.basename(x).toLowerCase() === file);
   return p ? `https://github.com/${repo}/blob/HEAD/${p}` : null;
@@ -114,6 +145,7 @@ async function repoDesign(org, name) {
     url: `https://github.com/${repo}`,
     description: settings.description ?? null,
     homepage: settings.homepage || null,
+    logo: findLogo(repo, blobs),
     roadmap: docLink(repo, blobs, 'roadmap.md'),
     principles: docLink(repo, blobs, 'design_principles.md'),
     rfcs: rfcDir ? `https://github.com/${repo}/tree/HEAD/${rfcDir}` : null,

@@ -14,6 +14,9 @@ const STATE: Record<State, string> = { red: 'Broken', flapping: 'Flapping', reco
 const fmt = (n: number | null | undefined) => (n == null ? '–' : Math.round(n).toLocaleString('en-GB'));
 const day = (t: string | null) => (t ? t.slice(0, 10) : '');
 const k = p.usage?.kpis;
+// The product's logo (build-design.mjs), switching with light and dark mode when it has a dark one.
+const logo = p.logo;
+const srcset = (one: string, two: string | null) => (two ? `${one} 1x, ${two} 2x` : undefined);
 const rfcs = p.design ? [...p.design.open, ...p.design.drafts, ...p.design.closed] : [];
 const STAGE: Record<string, string> = { open: 'In review', draft: 'Draft', closed: 'Closed' };
 const issueTypes = p.issues ? Object.entries(p.issues.counts as Record<string, number>).sort((a, b) => b[1] - a[1]) : [];// The sections this page shows, for Starlight's "On this page".
@@ -30,6 +33,13 @@ const headings = [
   .map(([slug, text]) => ({ depth: 2, slug: slug as string, text: text as string }));
 ---
 <StarlightPage frontmatter={{ title: p.id, description: p.description || `${p.id}, a ${lineLabel(p.line)} product`, tableOfContents: true }} headings={headings}>
+  {logo && (
+    <p class="product-logo not-content">
+      <img src={logo.light} srcset={srcset(logo.light, logo.light2x)} alt="" width="128" height="128"
+        class:list={{ 'dark:sl-hidden': Boolean(logo.dark) }} />
+      {logo.dark && <img src={logo.dark} srcset={srcset(logo.dark, logo.dark2x)} alt="" width="128" height="128" class="light:sl-hidden" />}
+    </p>
+  )}
   <p>
     {p.description}
   </p>
