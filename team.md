@@ -91,9 +91,9 @@ An item is **picked up** when a later report (or a later version of the same `cu
 under its handoffs picked up, or the fix is evident (the file, setting or snapshot now shows it done). An item marked
 resolved in the report itself is done.
 
-A maintainer decision that already names its persona, by the label on the hq issue it was left on, skips this
-grace period: the daily `/decision-check` (project-assistant) hands it to that persona the same day, rather than
-waiting to be read off a report.
+A maintainer decision that needs another persona's judgement skips this grace period: the daily `/decision-check`
+(project-assistant) hands it to that persona the same day as an unassigned hq issue it checks for on its own next
+run, rather than waiting to be read off a report ("Handing off to a persona" in `AGENTS.md`).
 
 | From | Finding | To |
 |---|---|---|

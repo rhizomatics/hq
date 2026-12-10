@@ -1,6 +1,6 @@
 ---
 name: decision-check
-description: Daily check of hq issues for new maintainer decisions (approvals, choices) left as comments; carries out what's project-assistant's to do, hands the rest straight to the persona whose label owns the issue.
+description: Daily check of hq issues for new maintainer decisions (approvals, choices) left as comments; carries out anything procedural or small directly, hands the rest straight to the persona whose judgement the issue's label calls for.
 context: fork
 agent: project-assistant
 ---
@@ -24,19 +24,18 @@ maintainer answers hq issues by commenting on them.
 
 ## Act, or hand over
 
-Each hq issue carries one source label (`[labels].sources` in `hq.toml`) naming the process that
-filed it; that process's skill names its `agent:` (`team.md`) — that persona owns the decision.
-
-- **project-assistant's own labels (`project`, `support`, `prs`), or a plain approval/choice any
-  persona could carry out within `AGENTS.md`'s rules:** carry it out directly. Changes to product
-  repos are PRs, one repo and one theme each, review requested from the maintainer. Where an open
-  agent PR already covers that theme in that repo, push to its branch instead of opening a new one.
-  Policy wording the decision settles goes into `policies/` in `hq` in the same run.
-- **Another persona's label:** don't act in their place. Hand it over now rather than waiting for
-  `team.md`'s stale-handoff rule (that's for undirected findings, not an approval already waiting
-  on someone): comment on the issue saying it's been handed to `<persona>`, then file an hq issue
-  for them (or comment on one already open covering it) labelled for the persona's area, body
-  starting `<!-- hq:handoff hq-private#<n> <persona> -->`.
+- **Procedural or a small, mechanical task** (the fix is plain from the decision itself: link this,
+  drop that, tick these, open a PR doing exactly what was approved): carry it out directly, whoever's
+  label the issue carries. Changes to product repos are PRs, one repo and one theme each, review
+  requested from the maintainer. Where an open agent PR already covers that theme in that repo, push
+  to its branch instead of opening a new one. Policy wording the decision settles goes into
+  `policies/` in `hq` in the same run.
+- **Needs that persona's own judgement** (a design call, a priority or scope trade-off, anything
+  where the right answer depends on the expertise a label's owning persona brings — see each
+  source label's skill and its `agent:` in `team.md`): don't act in their place. Hand it over per
+  "Handing off to a persona" in `AGENTS.md`: comment on the issue saying it's been handed to
+  `<persona>`, then file an hq issue for them (or comment on one already open covering it),
+  unassigned, body starting `<!-- hq:handoff hq-private#<n> <persona> -->`.
 - **Unclear or conflicting answer:** don't guess. Post a short question with
   `<!-- hq:needs-action -->` so it pings.
 - **Too big for one run:** do what fits, list the rest in the follow-up comment, and leave those
