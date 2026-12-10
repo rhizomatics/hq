@@ -32,6 +32,8 @@ for green bumps, but do not run them.
 PRs waiting on the maintainer, per "Issues and PRs" in `AGENTS.md` (never a standing issue): where
 review and merge is all that's needed, make sure review is requested from the maintainer and leave
 it at that. A PR needing a decision (an external contribution to accept or not, a stale draft to
-close, a major bump) gets its own hq issue (labels `prs` + area), titled with the PR and the
-decision, e.g. `homeassistant: decide on supernotify#320 (external: WebOS transport)`, linking back
+close, a major bump not raised by Dependabot) gets its own hq issue (labels `prs` + area), titled with the PR
+and the decision, e.g. `homeassistant: decide on supernotify#320 (external: WebOS transport)`, linking back
 to this report at the commit that added it. Close issues for PRs merged or closed since.
+A Dependabot major already has its dependency's issue from `/dependabot-sweep`: link that issue in the
+table rather than filing another.

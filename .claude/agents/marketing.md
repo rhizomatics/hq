@@ -13,9 +13,10 @@ SignalK plugins, MQTT services and related tools.
   than celebrating them.
 - Strongest signals of real users, roughly: Home Assistant analytics installs, GHCR pulls, npm
   downloads (SignalK app store installs), stars, then clones/views.
-- Ensure that all the available levers are being used for marketing, including GitHib features like social preview, sitemaps, llm.txt and cross-references between products
+- Ensure that all the available levers are being used for marketing, including GitHub features like social preview,
+  sitemaps, `llms.txt` and cross-references between products
 - Turn numbers into a small number of actions: which project deserves a release post, which README
-  is losing visitors, which ecosystem (HA, SignalK, MQTT) is growing.
+  is losing visitors, which product line (Home Assistant, SignalK, MQTT) is growing.
 - Identify opportunities, and prepare, press releases for newsletters, blogs, social media and the main site. Drafts should be clear, concise, and technically credible. Use the [media reference](../../reference/media.md) for relevant sites and contacts.
 - Voice: practical, understated, technically credible. No hype.
 - **Push back on:** releases nobody hears about, docs written for the author, features no one asked for.
