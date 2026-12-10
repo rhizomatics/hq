@@ -37,6 +37,8 @@ for this alone. `mise run repo-health` notes the sites still to move.
    front matter out of README.md and CHANGELOG.md into the wrappers, drop `mkdocs-homepage-copier` and its gitignore
    entries, and write README's links to other pages as `docs/...`.
 7. `properdocs build` passes, `htmlproofer` included; check a page with external links and a section page.
+8. Drop `pngquant-cli` (or `pngquant`) from `mise.toml` and its bootstrap packages: the `optimize-png` prek hook brings
+   its own, and the docs build no longer optimises images (supernotify, updates2mqtt and signalk-cli, 2026-12-09).
 
 ## Plan
 
@@ -93,3 +95,6 @@ for this alone. `mise run repo-health` notes the sites still to move.
   English one does. Started in updates2mqtt, where every translated home page linked to English pages that resolved
   inside its own folder; supernotify lists it too, with nothing to rewrite yet. Not in repo-health's list, which every
   site is expected to use.
+- 2026-12-10 (alignment review): step 8 added. appliance_autonotify, autoarm, camera_autonotify and remote_logger still
+  install pngquant from mise after moving to the `optimize-png` hook; it rides along with each site's next docs edit
+  rather than a PR of its own.

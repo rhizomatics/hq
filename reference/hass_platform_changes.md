@@ -4,7 +4,9 @@ Moved from `policies/hass-alignment.md` (policy review, hq-private#110): these a
 The platform review adds to this list and the alignment review spreads the fixes; remove an item once every
 repo has caught up.
 
-- Support the HA change to the new Contributors site by updating URLs that point to the old developer or data sites
+- Support the HA change to the new Contributors site by updating URLs that point to the old developer or data sites.
+  The old addresses redirect (301) to their new pages (checked 2026-12-10), so nothing is broken: update them as files
+  are next touched, and leave the links in released changelog entries as they are
 - HACS moving into Home Assistant as Marketplace (project: `projects/done/ha_marketplace.md`)
   - https://github.com/home-assistant/home-assistant.io/blob/7896394058b9b9576692cf990cbb36dcfbef1c8a/source/_integrations/marketplace.markdown
 - `pytest-homeassistant-custom-component` is deprecated in favour of HA's own `pytest-homeassistant` from HA 2026.11.
