@@ -81,7 +81,9 @@ The version numbers are the first level headings
 ## 📚 Documentation
 ## 📝 Other changes
 ## 🚧 Work in Progress
+## 🔬 Preview features
 ## 🧪 Experimental
+## 🤝 Contributors
 ```
 
 A `hero` type entry to announce relevant Rhizomatics news may be added to the top of the changelog with
