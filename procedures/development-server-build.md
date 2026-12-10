@@ -18,18 +18,12 @@ version of this (real hostnames, IPs, fingerprints) in a private note, not here.
 
 ## 2. code-server, not VS Code Remote-SSH
 
-The point of this setup is that *nothing* touches the laptop — no VS Code install, no Remote-SSH
-extension, no local language runtime. Remote-SSH's local extension still runs locally on the client
-machine; code-server needs only a browser.
+The point of this setup is that *nothing* touches the laptop — no VS Code install, no Remote-SSH extension, no local language runtime. Remote-SSH's local extension still runs locally on the client machine; code-server needs only a browser.
 
-Install the official release directly (`.deb` from the project's GitHub releases, or the equivalent
-for your distro) rather than piping the install script to a shell — some agent permission systems
-(including Claude Code's) block `curl | sh` and "add a new apt/yum repository" as a single pattern,
-regardless of the target, because both change what the system trusts. Downloading the plain release
-artifact and inspecting it first avoids that, and is just as fast.
+Install the official release directly (`.deb` from the project's GitHub releases, or the equivalent for your distro) rather than piping the install script to a shell — some agent permission systems
+(including Claude Code's) block `curl | sh` and "add a new apt/yum repository" as a single pattern, regardless of the target, because both change what the system trusts. Downloading the plain release artifact and inspecting it first avoids that, and is just as fast.
 
-Bind code-server to `127.0.0.1` inside the container only; don't expose it directly on all
-interfaces. Use an Incus **proxy device** to forward the host's own address/port into the container:
+Bind code-server to `127.0.0.1` inside the container only; don't expose it directly on all interfaces. Use an Incus **proxy device** to forward the host's own address/port into the container:
 
 ```
 incus config device add <container> code-server-proxy proxy \
@@ -38,9 +32,7 @@ incus config device add <container> code-server-proxy proxy \
 
 ### Webviews need a secure context
 
-code-server's webviews (markdown preview, and any extension's custom panel — including editor-integrated
-AI assistant sidebars) silently render **blank** over plain HTTP from a non-`localhost` address: the
-browser refuses to register the service worker they depend on unless the origin is HTTPS or
+code-server's webviews (markdown preview, and any extension's custom panel — including editor-integrated AI assistant sidebars) silently render **blank** over plain HTTP from a non-`localhost` address: the browser refuses to register the service worker they depend on unless the origin is HTTPS or
 `localhost`. Two fixes, in order of effort:
 
 - Quick: reach it via an SSH tunnel (`ssh -L <port>:127.0.0.1:<port> ...`) and browse `localhost`.
@@ -50,19 +42,14 @@ browser refuses to register the service worker they depend on unless the origin 
 
 ## 3. mise for consistent tooling
 
-Use [mise](https://mise.jdx.dev) inside the container for anything you'd normally keep version-pinned
-across dev hosts (a CLI like `gh`, an agent CLI, language runtimes) — same tool, same config shape, as
-every other dev host.
+Use [mise](https://mise.jdx.dev) inside the container for anything you'd normally keep version-pinned across dev hosts (a CLI like `gh`, an agent CLI, language runtimes) — same tool, same config shape, as every other dev host.
 
-If an agent's permission system blocks mise's own `curl | sh` installer and its apt-repo variant (same
-reasoning as above), fall back to the plain release tarball: download it from the project's GitHub
-releases, inspect its contents, and extract the binary by hand into `~/.local/bin`. No piped script,
+If an agent's permission system blocks mise's own `curl | sh` installer and its apt-repo variant (same reasoning as above), fall back to the plain release tarball: download it from the project's GitHub releases, inspect its contents, and extract the binary by hand into `~/.local/bin`. No piped script,
 no new package source, same end result.
 
 ## 4. A headless browser, for an agent to drive
 
-If an agent in this environment needs to exercise a web app under test (navigate, click, read the
-page), it needs its own browser — there's no desktop Chrome it could attach to the way a desktop
+If an agent in this environment needs to exercise a web app under test (navigate, click, read the page), it needs its own browser — there's no desktop Chrome it could attach to the way a desktop
 agent session can.
 
 - Install [Playwright](https://playwright.dev) and a **named browser channel**
@@ -73,38 +60,25 @@ agent session can.
   ```
   claude mcp add playwright --scope user -- npx -y @playwright/mcp@latest --headless --isolated
   ```
-- This gives the agent a fresh, signed-out browser profile — fine for an app under active
-  development, not a substitute for a real logged-in session if a test needs one.
-- A person watching the same app doesn't need this browser at all: open the app's own port from a
-  normal browser (via another proxy device, as in step 2), and let the agent drive its separate
-  headless copy blind.
+- This gives the agent a fresh, signed-out browser profile — fine for an app under active development, not a substitute for a real logged-in session if a test needs one.
+- A person watching the same app doesn't need this browser at all: open the app's own port from a normal browser (via another proxy device, as in step 2), and let the agent drive its separate headless copy blind.
 
 ## 5. A terminal multiplexer/session server (optional)
 
-A server-backed terminal multiplexer (sessions persist across disconnects and reattach from any
-device) is a useful addition for long-running or agent-orchestrated terminal sessions, separate from
+A server-backed terminal multiplexer (sessions persist across disconnects and reattach from any device) is a useful addition for long-running or agent-orchestrated terminal sessions, separate from
 code-server's own integrated terminal. If you add one:
 
-- Prefer its plain binary/tarball release over a piped installer, for the same trust-store reasons as
-  above.
-- Decide deliberately which remote-access path it gets. Some of these tools bundle more than one
-  (their own SSH-style access, a built-in mesh-VPN option) — pick one rather than enabling everything
-  the installer defaults to, and keep whichever you don't use off by not passing its enabling flag,
-  rather than hunting for a "disable" switch that may not exist.
-- If it needs SSH and the host doesn't already run one on the container, install `openssh-server`
-  there and harden it immediately: key-only auth, no root login, `AllowUsers` restricted to the one
-  account that needs it. Expose it on its own proxied host port, distinct from code-server's.
+- Prefer its plain binary/tarball release over a piped installer, for the same trust-store reasons as above.
+- Decide deliberately which remote-access path it gets. Some of these tools bundle more than one (their own SSH-style access, a built-in mesh-VPN option) — pick one rather than enabling everything the installer defaults to, and keep whichever you don't use off by not passing its enabling flag, rather than hunting for a "disable" switch that may not exist.
+- If it needs SSH and the host doesn't already run one on the container, install `openssh-server` there and harden it immediately: key-only auth, no root login, `AllowUsers` restricted to the one account that needs it. Expose it on its own proxied host port, distinct from code-server's.
 
 ## Gotchas worth knowing before you hit them
 
-- **Incus client trust is fingerprint-pinned, not CA-validated**, for the Incus API itself
-  (`core.https_address`, port 8443 by default). If you ever replace the *Incus daemon's own* TLS cert
-  (as opposed to a service running inside a container), every other machine with an existing
-  `https://` remote pointed at that host will get a certificate-mismatch error until it re-trusts the
-  new fingerprint. Worth doing deliberately, not as a side effect of tidying up certs.
-- **OCI (Docker-image) Incus instances and disk-device file mounts don't always mix.** Bind-mounting a
-  host path onto a path the image's own entrypoint reads at startup (a single file, or a whole
-  directory) can make the instance fail to start with no usable log — the app container's one process
+- **Incus client trust is fingerprint-pinned, not CA-validated**, for the Incus API itself (`core.https_address`, port 8443 by default). If you ever replace the *Incus daemon's own* TLS cert (as opposed to a service running inside a container), every other machine with an existing `https://` remote pointed at that host will get a certificate-mismatch error until it re-trusts the new fingerprint. Worth doing deliberately, not as a side effect of tidying up certs.
+- **The container's own `incus` client needs to match the host's, not just Debian's default package, if anything inside it will create Incus OCI (Docker-image) instances of its own** — a
+  common need once the dev environment is also used to spin up throwaway test/preview environments. A distro-packaged `incus-client` can be noticeably older than the host's own install and simply lack OCI-remote support (no `--protocol oci` for `remote add` at all), failing with "remote doesn't exist" on any `incus launch <registry>:<image>`. Match the host's own package source (whatever that is for your Incus install) rather than falling back to the distro default, and add the registry remotes you need (`incus remote add <name> <url> --protocol oci --public`) the same way the host has them. Day-to-day use of an *already-created* instance (`start`/`stop`/`exec`/`restart`) doesn't need this — only creating one from a registry image does.
+
+- **OCI (Docker-image) Incus instances and disk-device file mounts don't always mix.** Bind-mounting a host path onto a path the image's own entrypoint reads at startup (a single file, or a whole directory) can make the instance fail to start with no usable log — the app container's one process
   exits immediately and the instance goes straight to `STOPPED`. If that happens, skip the disk device
   entirely: start the instance with its stock config, then `incus file push` your config/certs
   directly into the running container (which persists in its own writable layer across restarts,

@@ -15,16 +15,13 @@ Phase 2 of [environment separation](env-separation.md), on Incus dev server. Eve
 
 ## Goal
 
-Two kinds of environment, each created and destroyed by one command:
+Three kinds of environment, each created and destroyed by one command:
 
-1. **Shared stack:** a connected Home Assistant, SignalK server and MQTT broker that run together, for previews
-   and end-to-end testing across products. Long-running, but thrown away and recreated on a schedule, so its
-   config is always what the definitions say.
+1. **Shared stack:** a connected Home Assistant, SignalK server and MQTT broker that run together, for previews and end-to-end testing across products. Long-running, but thrown away and recreated on a schedule, so its config is always what the definitions say.
 2. **Ephemeral environments:** created for one purpose and disposed of after, in two flavours:
-   - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch), so every run
-     starts from the same place. For automated test suites, and previews of an app for visual feedback.
-   - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with
-     no approval needed, and cleaned up automatically if nobody does it by hand.
+   - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch), so every run starts from the same place. For automated test suites, and previews of an app for visual feedback.
+   - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with no approval needed, and cleaned up automatically if nobody does it by hand.
+3. **Infra** - `code-server`, `home-page` etc
 
 ## Context
 
@@ -69,6 +66,9 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   with no lease, from the environment's `dev-*` fnox profile.
 - **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip).
+
+## Outcomes
+- Build procedure - [development-server-build](../../procedures/development-server-build.md)
 
 ## Questions
 
