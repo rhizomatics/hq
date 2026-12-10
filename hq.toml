@@ -247,7 +247,10 @@ providers = [{ kind = "hq", ref = "policy-review" }]
 providers = [{ kind = "hq", ref = "process-audit" }]
 
 [capabilities.projects]
-providers = [{ kind = "hq", ref = "project-review" }]
+providers = [
+  { kind = "hq", ref = "decision-check", note = "daily: picks up the maintainer's decisions on hq issues" },
+  { kind = "hq", ref = "project-review" },
+]
 
 [capabilities.project-refinement]
 providers = [{ kind = "hq", ref = "project-refinement" }]

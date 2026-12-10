@@ -33,9 +33,20 @@
   SignalK. Standing approval from the maintainer, within [Dependabot merges](../policies/dependabot_merges.md); everything
   else waits for the PR report.
 
-## Support sweep — `/support-sweep`
+## Decision check — `/decision-check`
 - **Who:** project-assistant
 - **When:** 06:00 UTC
+- **Routine:** `hq: project-assistant - daily`
+- **Output:** `hq-private/reports/decisions/current.md`
+- **Report:** public; rolling
+- Acts on the maintainer's decisions left as comments on hq issues (approvals, choices) — directly
+  within `AGENTS.md`'s rules, or handed straight to the persona whose label owns the issue, per
+  "Handoffs" in `team.md`. Ask in a session for anything more urgent than a day.
+
+## Support sweep — `/support-sweep`
+- **Who:** project-assistant
+- **When:** 06:00 UTC, after the decision check
+- **Routine:** `hq: project-assistant - daily`
 - **Output:** `hq-private/reports/support-sweep/current.md`
 - **Report:** private; rolling
 - Issues and discussions waiting on a maintainer reply, ranked, with draft replies.
