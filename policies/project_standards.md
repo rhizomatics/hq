@@ -30,8 +30,8 @@ Expectations of Rhizomatics projects
     and YAML, and look identical in review. A recurring problem across repos (found again in hq, 2026-11-15)
   - `gitleaks` in every repo for secrets scanning
   - `check-yaml` for YAML linting
-  - `codespell` for spell check of codes and docs (non-English support TBD)
-  - `bandit` for security checks
+  - `codespell` for spell check of code and docs (non-English support TBD)
+  - `bandit` for security checks of Python code
   - `optimize-png` in every repo with a properdocs site: compresses PNGs under `docs/` as they're committed,
     so the docs build needs no `pngquant` ([Documentation Toolchain](./docs_toolchain.md))
 - Linting configured using standard linters for all code and available config
@@ -40,7 +40,7 @@ Expectations of Rhizomatics projects
   - Linters to be identified for GitHub Actions, shellscript, Dockerfile, C and YAML
 - Dependency locks used
   - `uv.lock` for Python
-  - `npm.lock` for JavaScript
+  - `package-lock.json` for JavaScript
   - pre-commit checks on locks
 - Page views on every website the org publishes (docs sites, the HQ site, www) are counted with
   GoatCounter, cookieless, so no site needs a consent banner. No Google Analytics or other cookie-setting
@@ -61,7 +61,7 @@ Expectations of Rhizomatics projects
   - Every repo in `products.toml` except `hq`, `.github` and non-public ones shows the "managed by hq" badge,
     linking to the HQ site:
     `[![managed by hq](https://raw.githubusercontent.com/rhizomatics/hq/main/assets/badge-managed-by-hq.svg)](https://hq.rhizomatics.org.uk/)`
-  - Sailing projects listed in the boat tech directory also show its badge:
+  - Projects listed in the boat tech directory also show its badge:
     `[![boat tech directory](https://boat-tech-directory.rhizomatics.org.uk/images/badge.svg)](https://boat-tech-directory.rhizomatics.org.uk)`
 - `mise` used for tooling definition and installation plus development tasks
   - Tasks that HQ shares or other repos could take are files in `.mise/tasks/`, one each; `mise.toml` has tools, settings and one-off tasks

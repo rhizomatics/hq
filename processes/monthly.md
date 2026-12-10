@@ -65,5 +65,5 @@
 - **Output:** `hq-private/reports/reputation/YYYY-MM.md`
 - **Report:** private; snapshot
 - Mentions and sentiment trends, search visibility, listings, competitors. Files an hq issue for a manual check only when there's a specific reason to look.
-- Reviews the main site, www.rhizomatics.org.uk (source in `docs/` of the `.github` repo): products covered and
+- Reviews the org's main website (the `homepage` product in `products.toml`, source in `docs/` of the `.github` repo): products covered and
   current, positioning for newcomers, discoverability. Fixes as a PR on `.github`.

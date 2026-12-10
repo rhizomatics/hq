@@ -28,7 +28,7 @@ agent: marketing
    users prefer, gaps we could fill or should acknowledge. Refresh the Alternatives column in
    `reference/topic_terms.md` with them.
 5. **Our own presence** — last announcement per product vs last release; releases that were never announced. References to other products where relevant, or in the footer of README.md.
-6. **The org's main site** — www.rhizomatics.org.uk, built with Zensical from `docs/` in `<org>/.github`
+6. **The org's main site** — the `homepage` product's website in `products.toml`, built with Zensical from `docs/` in `<org>/.github`
    (`index.md`, `home-automation.md`, `sailing.md`, `zensical.toml`), served from its `gh-pages` branch.
    Read the live pages and the source, and check:
    - **Coverage and accuracy**: every product in `products.toml` (not on the `org` line, `public = false`, `experimental` or
@@ -38,7 +38,7 @@ agent: marketing
      (practical, understated, technically credible)? Recent notable releases, the HQ site, the Community page
      and blogs linked where they help.
    - **Discoverability**: title and description per page, sitemap, `robots.txt`, IndexNow still running
-     (`.github/workflows/indexnow.yml`), indexed (`site:www.rhizomatics.org.uk`), and how it ranks for the
+     (`.github/workflows/indexnow.yml`), indexed (`site:<its domain>`), and how it ranks for the
      org's name and its main product names compared with the repos.
    Fixes are a PR on `<org>/.github` (one theme, review from the maintainer); positioning choices are an hq
    issue.

@@ -50,4 +50,5 @@ The minimum Node version is the `engines.node` of the oldest supported `signalk-
 Find the oldest supported release with
 `gh api "repos/SignalK/signalk-server/releases?per_page=60"` (skip prereleases), then read its Node
 minimum from `package.json` at that tag:
-`gh api "repos/SignalK/signalk-server/contents/package.json?ref=<tag>"`.
+`gh api "repos/SignalK/signalk-server/contents/package.json?ref=<tag>"`. In a cloud routine `gh api` reaches only the
+org's repos, so read the same from the github.com releases page and the tag's `package.json` with WebFetch.

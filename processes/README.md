@@ -11,7 +11,7 @@ Recurring routines, one file per cadence:
 Each agent process is a Claude Code skill in `.claude/skills/<name>/SKILL.md` (runnable by hand as
 `/<name>`) that runs as a persona from `.claude/agents/`. The cadence files say *when* and *who*; the skill says *how*.
 
-Process outputs are focused on *actionable results* rather than reports. Primary output of each process are PRs for identified changes and Issues for open questions, raised on the target repository. A report is written only where there's a case for one: an audit trail that the process ran and what it found (security escalation is the one known case), or memory the agent needs for its next run. Otherwise nobody reads it, so it isn't written (see "Reports only when there's a case for one" in `AGENTS.md`).
+Process outputs are focused on *actionable results* rather than reports. The primary outputs are PRs for changes an agent can build, and hq issues (in `hq-private`) for decisions and anything else only the maintainer can do, as "Issues and PRs" in `AGENTS.md` says. A report is written only where there's a case for one: an audit trail that the process ran and what it found (security escalation is the one known case), or memory the agent needs for its next run. Otherwise nobody reads it, so it isn't written (see "Reports only when there's a case for one" in `AGENTS.md`).
 
 ## Report Accessibility
 
@@ -69,7 +69,7 @@ These respond to events rather than a schedule, so they have no cadence entry. T
 
 ## Adding a process
 
-1. Write `.claude/skills/<name>/SKILL.md` with `agent: <persona>` and a fixed output path.
+1. Write `.claude/skills/<name>/SKILL.md` with `agent: <persona>` and its outputs: PRs, hq issues, and a report path only where there's a case for one.
 2. Add a section to the cadence file with **Who:**, **When:** (UTC), **Output:** and **Report:**.
    `mise run check-hq` says if anything is missing or disagrees with the skill.
 3. Run it by hand twice and tune before scheduling it as a routine like the others.

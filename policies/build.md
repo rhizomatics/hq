@@ -11,7 +11,7 @@ summary: "GitHub Actions for build and release: ci and ci-ok gates, pinned actio
   - A `ci` workflow that runs on every push and PR
     - Workflow will lint, auto-format and test the code
   - A `ci-ok` step that is used to gate deployment workflows
-  - All actions MUST be pinned by immutable tags or commit hashes
+  - All actions MUST be pinned by commit hash (see [GitHub Actions Workflows](#github-actions-workflows))
   - A `release` workflow (`release.yml`) that builds and publishes the artefact
     - Only where a project releases more than one kind of artefact (e.g. a Docker image and a
       PyPI library) use one `release-xxxx` workflow per artefact, where `xxxx` refers to the type
