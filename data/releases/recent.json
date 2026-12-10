@@ -1,5 +1,25 @@
 [
  {
+  "key": "supernotify@v2.20.1",
+  "repo": "supernotify",
+  "line": "homeassistant",
+  "tag": "v2.20.1",
+  "name": "v2.20.1",
+  "date": "2026-12-10T00:24:30Z",
+  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.20.1",
+  "repoUrl": "https://github.com/rhizomatics/supernotify"
+ },
+ {
+  "key": "updates2mqtt@v1.21.0",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.21.0",
+  "name": "v1.21.0",
+  "date": "2026-12-09T19:50:16Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.21.0",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
   "key": "anpr2mqtt@v1.4.3",
   "repo": "anpr2mqtt",
   "line": "mqtt",
@@ -818,45 +838,5 @@
   "date": "2026-11-09T09:40:57Z",
   "url": "https://github.com/rhizomatics/signalk-einklabel-genai-plugin/releases/tag/v0.3.2",
   "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-genai-plugin"
- },
- {
-  "key": "signalk-einklabel-plugin@v1.3.2",
-  "repo": "signalk-einklabel-plugin",
-  "line": "signalk",
-  "tag": "v1.3.2",
-  "name": "v1.3.2",
-  "date": "2026-11-08T22:33:59Z",
-  "url": "https://github.com/rhizomatics/signalk-einklabel-plugin/releases/tag/v1.3.2",
-  "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-plugin"
- },
- {
-  "key": "signalk-bluetti-plugin@v2.2.3",
-  "repo": "signalk-bluetti-plugin",
-  "line": "signalk",
-  "tag": "v2.2.3",
-  "name": "v2.2.3",
-  "date": "2026-11-08T22:24:22Z",
-  "url": "https://github.com/rhizomatics/signalk-bluetti-plugin/releases/tag/v2.2.3",
-  "repoUrl": "https://github.com/rhizomatics/signalk-bluetti-plugin"
- },
- {
-  "key": "signalk-bluetti-plugin@v2.2.2",
-  "repo": "signalk-bluetti-plugin",
-  "line": "signalk",
-  "tag": "v2.2.2",
-  "name": "v2.2.2",
-  "date": "2026-11-08T22:08:50Z",
-  "url": "https://github.com/rhizomatics/signalk-bluetti-plugin/releases/tag/v2.2.2",
-  "repoUrl": "https://github.com/rhizomatics/signalk-bluetti-plugin"
- },
- {
-  "key": "signalk-delta-squelch-plugin@v0.5.0",
-  "repo": "signalk-delta-squelch-plugin",
-  "line": "signalk",
-  "tag": "v0.5.0",
-  "name": "v0.5.0",
-  "date": "2026-11-08T21:57:45Z",
-  "url": "https://github.com/rhizomatics/signalk-delta-squelch-plugin/releases/tag/v0.5.0",
-  "repoUrl": "https://github.com/rhizomatics/signalk-delta-squelch-plugin"
  }
 ]
