@@ -25,7 +25,7 @@ Reference implementation: `signalk-ble-sensors-plugin` `.github/workflows/releas
 
 ## Bluetooth Low Energy (BLE) Usage
 
-- All plugins will support the SignalK BLE API and Manager
+- All plugins that use Bluetooth will support the SignalK BLE API and Manager
 - All BLE using plugins will be able to use and test BLE Manager.
 - As BLE Manager improves, it will be the default for all BLE interaction
 - Eventually, perhaps, non-BLE Manager access will be removed.

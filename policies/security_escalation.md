@@ -33,14 +33,14 @@ Escalate only what needs a human soon. Several reports of one finding are merged
    - Development laptops and servers, where uv and/or mise installed
      -  (`mise upgrade uv`, not `uv self update`).
    Escalate under the area of the repos or images it affects, or `org` if none do.
-7. A released Node.js fix rated critical/high on a supported line. CI uses `node-version: "22"`
-   (major only), so it picks up the patch by itself. What stays exposed:
+7. A released Node.js fix rated critical/high on a supported line. CI names Node by major version only
+   (the minimum and the current LTS, `policies/signalk_versions.md`), so it picks up the patch by itself. What stays exposed:
    - SignalK users: plugins run on the user's signalk-server and its Node, which we can't patch.
      Escalate under `signalk` only when the flaw is in something our plugins use (http/TLS,
      `fetch`/undici, child processes, file system), so the maintainer can decide whether to tell
      users or raise `engines.node`. If the floor in `policies/signalk_versions.md` now permits a
      Node line that won't get the fix, say so.
-   - Any PCs or  servers where Node is installed with mise (`mise upgrade node`).
+   - Any PCs or servers where Node is installed with mise (`mise upgrade node`).
      Escalate under `org`.
 8. A new platform advisory that has `kev_added` set, or is critical/high and affects a release our
    users can still be running. Severity labels overstate some of these, so read the description

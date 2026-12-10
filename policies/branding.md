@@ -63,4 +63,4 @@ All websites will have:
 - Apple Touch Icon
 - robots.txt, allowing search
 - 'Managed by HQ' badge with link to hq.rhizomatics.org.uk (the HQ site itself has 'operated by HQ' instead)
-- Products in Sailing line will have a Boat Tech Directory badge
+- Products listed in the boat tech directory will have its badge (exact markdown in `project_standards.md`)

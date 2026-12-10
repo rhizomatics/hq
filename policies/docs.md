@@ -49,7 +49,7 @@ First level heading will be in format `<product name> - <strap line>`
 - Managed by HQ standard shield
 - The distribution - npmjs, pypi, Marketplace etc
 - Language quality score
-- Security score, default CodeQL and Depenabot
+- Security score, default CodeQL and Dependabot
 - Test coverage and passing
 - CI health
 

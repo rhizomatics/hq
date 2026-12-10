@@ -23,7 +23,7 @@ Anything outside these rules is left open for the weekly PR report. The shared a
 - oxc: `oxlint`, `oxfmt`, `oxlint-tsgolint`.
 
 **Inherited** (close without merging), only in repos whose product's platform in `products.toml` (usually from its line) is that platform:
-- `homeassistant`: `homeassistant`, `pytest-homeassistant-custom-component`, and any package Home
+- `homeassistant`: `homeassistant`, `pytest-homeassistant`, `pytest-homeassistant-custom-component`, and any package Home
   Assistant or the test harness pins: `homeassistant/package_constraints.txt` and `pyproject.toml`
   `dependencies` in `home-assistant/core` at the latest release, and `requirements_test.txt` in
   `MatthewFlamm/pytest-homeassistant-custom-component`. Examples:

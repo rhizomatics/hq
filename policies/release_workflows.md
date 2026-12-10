@@ -89,7 +89,7 @@ still going.
 
 Distributions such as PyPI, npm may name the workflow file and environment that may publish. Changing either is a registry setting only the maintainer can change, so existing file names stay as they are even where they don't match the `release-xxxx` naming in Build.
 
- Scorecard is the shared `scorecard.yml` (also in
+Scorecard is the shared `scorecard.yml` (also in
 `workflows-optional`), as its results can only be published from a workflow in the repo itself.
 
 ## Distributions

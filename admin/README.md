@@ -1,11 +1,11 @@
 # Repo admin workflows
 
-Shared GitHub admin automation for rhizomatics repos. Moved here from the `.github` repo, which now holds only the main website and the org-wide profile and SECURITY.md.
+Shared GitHub admin automation for the org's repos. Moved here from the `.github` repo, which now holds only the main website and the org-wide profile and SECURITY.md.
 
 | Caller (in each repo) | Reusable workflow (in `.github/workflows/`) | What it does |
 |---|---|---|
-| `admin-auto-assign-issues.yml` | `reusable-auto-assign-issues.yml` | Assigns new/reopened issues to `jeyrb`, with no access to pull requests |
-| `admin-auto-assign-prs.yml` | `reusable-auto-assign-prs.yml` | Assigns new/reopened PRs (including fork PRs, not bots') to `jeyrb`; `pull_request_target` |
+| `admin-auto-assign-issues.yml` | `reusable-auto-assign-issues.yml` | Assigns new/reopened issues to the maintainer, with no access to pull requests |
+| `admin-auto-assign-prs.yml` | `reusable-auto-assign-prs.yml` | Assigns new/reopened PRs (including fork PRs, not bots') to the maintainer; `pull_request_target` |
 | `admin-labels.yml` | `reusable-labels.yml` | Weekly sync of [`labels.yml`](labels.yml) into the repo; repo-only labels are kept |
 | `admin-dependency-review.yml` | `reusable-dependency-review.yml` | Flags known-vulnerable dependencies on PRs, commenting only when it fails |
 | `admin-dependabot-automerge.yml` | `reusable-dependabot-automerge.yml` | Squash-merges Dependabot PRs touching only trusted deps (`TRUSTED` regex) once every other check passes |
@@ -52,7 +52,7 @@ time, so label changes take effect everywhere on the next run.
 ## Adding or updating repos
 
 ```sh
-mise run sync-admin -- --check   # list rhizomatics repos under $HQ_WORKSPACE (default ~/Projects) that are out of date
+mise run sync-admin -- --check   # list the org's repos under $HQ_WORKSPACE (default ~/Projects) that are out of date
 mise run sync-admin              # copy callers in, remove the per-repo workflows they replace
 ```
 
@@ -88,8 +88,8 @@ A file task shadows a `mise.toml` task of the same name, so a repo that needs it
 
 The rules these templates implement (cooldowns, the Dependabot shape, dependency floors, `prek`
 over `pre-commit`) are kept in
-[`policies/project_standards.md`](https://github.com/rhizomatics/hq/blob/main/policies/project_standards.md)
-in `rhizomatics/hq`. This file only covers how the shared files work.
+[`policies/project_standards.md`](../policies/project_standards.md)
+in `hq`. This file only covers how the shared files work.
 
 `dependabot.yml` can't be shared, so each repo keeps its own (the Home Assistant starting point is
 `templates/hass-github/dependabot.yml`). When you change one, keep its `astral` group in step with
