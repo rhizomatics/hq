@@ -19,3 +19,7 @@ repo has caught up.
 - Config entry `async_setup_entry`, `async_unload_entry` and `async_migrate_entry` should return `None`, not a boolean
   (HA 2026.11). Custom integrations returning `True` are still accepted silently. `None` is only accepted from 2026.11,
   so switch once the oldest supported release reaches 2026.11 (from May 2027)
+- Repair issues can be tied to their config entry (`config_entry_id` on `async_create_issue`), so they're deleted with
+  the entry and can be refreshed ([post](https://contributors.home-assistant.io/blog/2026/10/28/issue-registry-refresh/),
+  HA 2026.11). Every Home Assistant product raises repair issues. Adopt with the `None` returns above, once the oldest
+  supported release reaches 2026.11 (from May 2027); a version gate before then isn't worth it
