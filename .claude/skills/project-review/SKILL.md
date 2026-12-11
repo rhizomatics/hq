@@ -1,32 +1,31 @@
 ---
 name: project-review
-description: Weekly review of everything in projects/ — chasing stale handoffs and branches without PRs, then progress, status and next steps for each project. Picking up the maintainer's decisions on hq issues is the daily /decision-check. The monthly refinement of the projects themselves is /project-refinement.
+description: Weekly review of everything in projects/ — chasing stuck handoffs and branches without PRs, then progress, status and next steps for each project. Picking up the maintainer's decisions on hq issues is the daily /decision-check. The monthly refinement of the projects themselves is /project-refinement.
 agent: project-assistant
 ---
 
 # Project review
 
 Runs every Monday. It tracks; it doesn't reshape. Whether a project is still the right goal, size and
-priority is pm's monthly `/project-refinement`: put anything you find on that under **For other roles** in the report, for pm,
-rather than proposing it here.
+priority is pm's monthly `/project-refinement`: hand anything you find on that to pm per "Handing off to a persona"
+in `AGENTS.md`, rather than proposing it here.
 
 Active projects are `projects/active/*.md`, background ones `projects/ongoing/`, stuck ones `projects/blocked/` (with `blocked:` and `blocked_by:` in frontmatter); drafted projects waiting to start are in `projects/ready/`, ideas not yet started in `projects/proposed/`. Project files
 are the maintainer's own documents and vary in shape, from a one-line idea to the fuller template
 in `projects/README.md`, whose "Reviews" section says how they're reviewed: read it first.
 
-## First: chase stale handoffs and branches
+## First: chase stuck handoffs and branches
 
-Make sure no handoff (**For other roles** in a report, see "Handoffs" in `team.md`) just waits.
-Decisions the maintainer has already left as comments on hq issues are the daily `/decision-check`'s
-job, not this review's.
+Every handoff is already an hq issue the moment a persona finds it (see "Handoffs" in `team.md`); this is the
+backstop, not the mechanism, for the rare case a persona's own per-run check of its `handoff` issues was missed.
 
-1. Read the **For other roles** sections of reports in `hq-private/reports/` written in the last
-   six weeks: the dated snapshots, and for rolling reports their `current.md` history
-   (`git log -p --since=<6 weeks ago> -- reports/*/current.md`).
-2. File an hq issue for each item that "Handoffs" in `team.md` says needs one. One issue per
-   item, unassigned, labelled `handoff` plus the persona's area, its body linking the report section (at the commit
-   that added it) and starting with `<!-- hq:handoff <report path> <persona> -->`. Search open and closed issues for
-   that marker first and don't file twice. Items addressed to project-assistant are worked here, not filed.
+1. List open `handoff`-labelled issues (`gh api "repos/<org>/hq-private/issues?state=open&labels=handoff&per_page=100"`)
+   and read each one's `<!-- hq:handoff <source> <persona> -->` marker for who it names.
+2. Flag any more than 7 days old whose named persona has no scheduled run (per **Who:** and **When:** in
+   `processes/`) in the next 14 days: comment on it naming the persona and noting why, and say so in the report.
+   Items naming project-assistant are worked here directly, not just flagged. If an issue was already flagged this
+   way last week and is still open, something's wrong with the handoff itself (not just timing): reassign it to the
+   maintainer, drop the `handoff` label, and add `<!-- hq:needs-action -->` so it pings as a real hq issue.
 3. Look for branches without PRs and apply "Branches" in `policies/project_standards.md`.
 
 ## Weekly: RFCs
@@ -62,9 +61,10 @@ moving a file between folders is the whole change. Add a `summary:` to any proje
 
 ## Output
 
-Rewrite `hq-private/reports/projects/current.md` (see "Rolling reports" in `AGENTS.md`): a **Handoffs chased** line (issue links filed this run, or "none"; no item detail, since
-handoffs can come from private reports), one section per project (status, moved, next steps, flags), then **For other roles**: for pm, questions of goal, scope or
-priority for the next `/project-refinement`, each with its evidence (or "none").
+Rewrite `hq-private/reports/projects/current.md` (see "Rolling reports" in `AGENTS.md`): a **Stuck handoffs** line
+(issue links flagged or escalated this run, or "none"; no item detail, since handoffs can name anything in a
+private report), one section per project (status, moved, next steps, flags), then **Handed to pm**: issue links
+filed this run for questions of goal, scope or priority for the next `/project-refinement` (or "none").
 
 Every `@human` next step and flag (blocked on the maintainer, stalled) needing a decision
 must be in an hq issue (label `project` + area, one per project, per "Issues and PRs" in
