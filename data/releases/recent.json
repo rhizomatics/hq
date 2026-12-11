@@ -788,45 +788,5 @@
   "date": "2026-11-10T11:45:03Z",
   "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.4",
   "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
- },
- {
-  "key": "remote_logger@v2.11.0",
-  "repo": "remote_logger",
-  "line": "homeassistant",
-  "tag": "v2.11.0",
-  "name": "v2.11.0",
-  "date": "2026-11-10T00:46:01Z",
-  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.11.0",
-  "repoUrl": "https://github.com/rhizomatics/remote_logger"
- },
- {
-  "key": "signalk-datalab-plugin@v0.7.0",
-  "repo": "signalk-datalab-plugin",
-  "line": "signalk",
-  "tag": "v0.7.0",
-  "name": "v0.7.0",
-  "date": "2026-11-09T20:02:33Z",
-  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.7.0",
-  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
- },
- {
-  "key": "signalk-datalab-plugin@v0.6.0",
-  "repo": "signalk-datalab-plugin",
-  "line": "signalk",
-  "tag": "v0.6.0",
-  "name": "v0.6.0",
-  "date": "2026-11-09T16:47:56Z",
-  "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.6.0",
-  "repoUrl": "https://github.com/rhizomatics/signalk-datalab-plugin"
- },
- {
-  "key": "signalk-teltonika-sms-plugin@v0.3.2",
-  "repo": "signalk-teltonika-sms-plugin",
-  "line": "signalk",
-  "tag": "v0.3.2",
-  "name": "v0.3.2",
-  "date": "2026-11-09T16:13:25Z",
-  "url": "https://github.com/rhizomatics/signalk-teltonika-sms-plugin/releases/tag/v0.3.2",
-  "repoUrl": "https://github.com/rhizomatics/signalk-teltonika-sms-plugin"
  }
 ]
