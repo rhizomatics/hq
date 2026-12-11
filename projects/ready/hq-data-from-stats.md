@@ -11,6 +11,24 @@ hq-stats does the scanning and collecting; HQ works only from what it captures, 
 That keeps one collector with one schedule and one history, and leaves the HQ site build reading files rather than
 APIs, which is cheaper on the API allowance and what a seeded HQ would inherit.
 
+## Slim down hq-private
+
+`hq-private` has several scripts, which could move into `hq` since they mostly handle public data. This requires removing private repos as collection targets, and moving the results into `hq`. This includes cyber security data, however is already openly available from GitHub.  
+
+End goal is no scripts, and only reports or data in `hq-private` which is exceptional, e.g. internal rhizomatics infra on maintainers own environments, cyber related info that genuinely should not be public for the sake of users.
+
+hq-stats defines stats as private or public, using what's known of public access as a basis. a hq-stats collection can include/exclude private or be private only. This means *all* of the HQ collection logic can sit inside it, and hq can choose to persist the private data only in `hq-private`. An instance of HQ can choose where each private data set goes - for Rhizomatics traffic will be public and security scan results private (the reason for this is that the information is not available from public github, and exposing this without providing fixes increases exposure of users, plus much of it is noisy as HA and SignalK as platforms have giant dependencies.)
+
+## Stats scope
+
+`hq-stats` should not assume its being run once per day. This entails a few things:
+
+- re-runs always replace daily stats not incorrectly accumulate
+- some stats are intended to be collected more often
+- some stats are primarily daily and others are primarily current state ('issues open') with a daily total as a secondary benefit for trending
+
+This means `hq-stats` could be run on an intraday mode and not waste time and API calls on daily stats.
+
 ## What HQ still scans itself
 
 | Script | What it gathers | Fits hq-stats? |

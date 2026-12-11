@@ -95,9 +95,16 @@ For Supernotify, the `data` part of the scenario is needed, not a yes/no or prio
 
 One thing scenario doesn't handle well is modifying an existing action data section - it can only supply or overlay, and the most complicated things (like wildcards, or a blank `enabled:` line are a consequence of this). One simple example is an Xmas override, where the simplest solution would be a match/replace for chime sound, rather than being aware of how other scenarios/deliveries are structured. The other example is Alexa Whispering recipe, which is able to work around that with use of templates and `notification.message` and title variables.
 
-An engine could provide a `data` block back to its caller as an action response, or it could make an action call itself with the block - this approach is more in line with efficient async handling. In the Supernotify case, the data might end up being supplied to multiple services, or be only a fragment to be overlaid with other data, so the data block response required.
+#### Outcome options:
 
-Alternatively, `data` blocks or fragments are never inside the rules domain, and remain in their host integrations, e.g. as 'pre-sets' in Supernotify.
+- Provide a `data` block back to its caller as an action response
+  - In the Supernotify case, the data might end up being supplied to multiple services, or be only a fragment to be overlaid with other data, so this approach required.
+- Make an action call itself with the block
+  - More in line with efficient async handling.
+- `data` blocks or fragments are never inside the rules domain, and remain in their host integrations, e.g. as 'pre-sets' in Supernotify.
+- Decisions return some more complex object, which might be composed of multiple things to be done
+  - For supernotify, this could be data section overlay, find/replace rules for data, force enabling or disabling some deliveries, conditional data section overlay (apply this change to email, but only if already selected), data section overlay with metadata (such as only if enabled, force enabled etc)
+    - These might be tricky to be cross-domain, albeit every Home Assistant automation boils down to manipulating a `data` section
 
 ### Migration 
 
@@ -119,11 +126,8 @@ Supernotify decided to keep YAML for scenarios for same model as Automations, ba
 - Undelegated only
 - HA Condition rules only
 - Supernotify only
-- Outcomes in scope, not deferred to Workable UI: a decision alone doesn't reduce complexity if it can't
-  also carry the literal `data` most scenarios actually need — see Migration Estimate below
-- **Blocker:** a workable outcome design — at minimum, literal `data` overlay plus a default-decision /
-  explicit-per-channel-override shape that covers the "disable everything else" scenarios without full
-  wildcard matching — has to exist before MVP build starts, not be worked out partway through
+- Outcomes in scope, not deferred to Workable UI: a decision alone doesn't reduce complexity if it can't also carry the literal `data` most scenarios actually need — see Migration Estimate below
+- **Blocker:** a workable outcome design — at minimum, literal `data` overlay plus a default-decision / explicit-per-channel-override shape that covers the "disable everything else" scenarios without full wildcard matching — has to exist before MVP build starts, albeit may be refined or replaced during build-out
 
 ### Workable UI
 
