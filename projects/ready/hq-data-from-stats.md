@@ -35,7 +35,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 
 | Script | What it gathers | Fits hq-stats? |
 | --- | --- | --- |
-| `site/scripts/build-issues.mjs` | open issues per repo, by type | **Yes**: counts, and history would show trends; hq-stats already snapshots `open_issues_and_prs` |
+| `site/scripts/build-issues.mjs` | open issues per repo, by type | **Yes**: counts, and history would show trends; hq-stats already snapshots `open_issues_and_prs`; by-type collection is in [hq-stats#21](https://github.com/rhizomatics/hq-stats/pull/21), open |
 | `site/scripts/build-security.mjs` | public security settings, published advisories | **Yes**, as ratings beside `health`; OpenSSF Scorecard scores (public API) would fit there too |
 | `site/scripts/build-actions.mjs` | Actions state per workflow (failures, flapping) | **Yes**: hq-stats gains a lighter, more frequent `collect` for it, so the Deployments page keeps today's freshness (decided 2026-12-11) |
 | `site/scripts/build-releases.mjs` | the last month's releases | **Partly**: the release list and dates move into hq-stats (`release_assets`); HQ's script shrinks to joining its own one-line summaries (decided 2026-12-11) |
@@ -45,8 +45,9 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 
 ## Tasks
 
-- [ ] @agent hq-stats: open issues per repo by type into the snapshots; the Support and Design pages read them
-      from `stats.json`, and `build-issues.mjs` goes
+- [ ] @agent hq-stats: open issues per repo by type into the snapshots — opened as
+      [hq-stats#21](https://github.com/rhizomatics/hq-stats/pull/21); once it's released, wire the Support and
+      Design pages to read `issueTypes` from `stats.json` and retire `build-issues.mjs`
 - [ ] @agent hq-stats: public security posture (private reporting, CodeQL, Dependabot, own policy, published
       advisories) and OpenSSF Scorecard score as ratings; the Security page reads them, and `build-security.mjs`
       goes
@@ -87,3 +88,8 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 - 2026-12-11: Maintainer answered all three `@pair` gates (Actions state freshness, Releases, and the
   `collect_github.py` split) — see Decisions. Tasks and the table above updated to match; no `@pair` tasks
   remain in this project.
+- 2026-12-11: Started on what's independent of hq-stats#19 and #20 (both open, both reshaping `stats.json` and
+  the release/download pipeline — the Releases task, the public/private flag, and one-file-per-domain wait on
+  them). Opened [hq-stats#21](https://github.com/rhizomatics/hq-stats/pull/21): `issue_types`/`issueTypes` per
+  GitHub issue type, tested (45 passing), linted and documented. The hq-side half (retiring `build-issues.mjs`)
+  is a follow-up once it's released.
