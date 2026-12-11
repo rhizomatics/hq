@@ -24,9 +24,9 @@ job, not this review's.
    six weeks: the dated snapshots, and for rolling reports their `current.md` history
    (`git log -p --since=<6 weeks ago> -- reports/*/current.md`).
 2. File an hq issue for each item that "Handoffs" in `team.md` says needs one. One issue per
-   item, labelled for the persona's area, its body linking the report section (at the commit that added it) and starting with
-   `<!-- hq:handoff <report path> <persona> -->`. Search open and closed issues for that marker
-   first and don't file twice. Items addressed to project-assistant are worked here, not filed.
+   item, unassigned, labelled `handoff` plus the persona's area, its body linking the report section (at the commit
+   that added it) and starting with `<!-- hq:handoff <report path> <persona> -->`. Search open and closed issues for
+   that marker first and don't file twice. Items addressed to project-assistant are worked here, not filed.
 3. Look for branches without PRs and apply "Branches" in `policies/project_standards.md`.
 
 ## Weekly: RFCs
