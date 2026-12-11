@@ -35,7 +35,9 @@ maintainer answers hq issues by commenting on them.
   source label's skill and its `agent:` in `team.md`): don't act in their place. Hand it over per
   "Handing off to a persona" in `AGENTS.md`: comment on the issue saying it's been handed to
   `<persona>`, then file an hq issue for them (or comment on one already open covering it),
-  unassigned, body starting `<!-- hq:handoff hq-private#<n> <persona> -->`.
+  unassigned, labelled `handoff` plus the original's source and area labels, body starting
+  `<!-- hq:handoff hq-private#<n> <persona> -->`. Close the source issue (hq-private#<n>) in the
+  same run: the decision is captured, and the remaining work now lives only in the handoff.
 - **Unclear or conflicting answer:** don't guess. Post a short question with
   `<!-- hq:needs-action -->` so it pings.
 - **Too big for one run:** do what fits, list the rest in the follow-up comment, and leave those
@@ -44,7 +46,9 @@ maintainer answers hq issues by commenting on them.
 Then post one follow-up comment per issue acted on or handed over. It starts with
 `<!-- hq:followup -->`, says what was done (PR links, commits) or who it was handed to, and ticks
 the items now done in the body. Add `<!-- hq:needs-action -->` only if it asks for something new.
-Close the issue when every item is done or handed to a PR the maintainer only has to merge.
+Close the issue once the decision itself is captured, whichever path it took: done directly,
+handed to a PR the maintainer only has to merge, or handed to a persona in a new issue. Don't leave
+a decided issue open waiting for that follow-on work — it belongs only in the PR or the handoff, never in both.
 
 ## Output
 
