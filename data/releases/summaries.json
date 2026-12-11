@@ -54,6 +54,11 @@
   "kind": "enhancement",
   "summary": "Upload sensors now show how many files are in the watched directory and their size in bytes, and count files removed, so a directory no longer looks empty after a restart."
  },
+ "anpr2mqtt@v1.4.3": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Startup problems with missing or invalid settings now say which ones and how to set each, and an unreachable MQTT broker is logged as one clear line. Stack traces and settings errors no longer expose the MQTT password or DVLA API key in the log."
+ },
  "appliance_autonotify@v0.10.0": {
   "include": true,
   "kind": "enhancement",
@@ -163,6 +168,11 @@
   "include": false,
   "kind": "maintenance",
   "summary": "pre-release; final release gets its own entry"
+ },
+ "autoarm@v2.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A Schedule can now stand in for a Times of the Day sensor to set bedtime, for example later at weekends, with a Repairs warning if it goes over 24 hours without a bedtime. Self-assessed Platinum on the Home Assistant Quality Scale, with translated errors and action names."
  },
  "boat-tech-directory@v1.3.0": {
   "include": true,
@@ -334,6 +344,11 @@
   "kind": "critical-fix",
   "summary": "A plate seen only a few times is no longer reported as 'at an unusual time'; that is now judged only after 5 sightings. Health notifications name Frigate rather than its address, and spoken ones say how long, such as 'over 5 minutes'."
  },
+ "camera_autonotify@v1.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "With Supernotify v2.20.0 or later, e-mail can include a close-up of an unknown number plate that Frigate is unsure of, after the snapshot, so the read can be checked. Needs a Frigate model with `license_plate` as an attribute, such as Frigate+."
+ },
  "homeassistant-repl@v0.14.0": {
   "include": true,
   "kind": "enhancement",
@@ -358,6 +373,36 @@
   "include": true,
   "kind": "enhancement",
   "summary": "The Live Server reaches Platinum on the Integration Quality Scale (self-assessed), adding diagnostics and a repair issue when `sql` can't load. Fixes root-level `obj.values()`/`obj.items()` lookups and error reporting for exceptions whose message can't be built."
+ },
+ "homeassistant-repl@v1.0.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The Event Catalogue has an RSS feed listing events that are new, removed, changed or coming on Home Assistant's dev branch. Code that runs more than 30 seconds without printing is now waited for instead of the connection being dropped and remade."
+ },
+ "homeassistant-repl@v1.0.3": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A function that takes a `hass` or `obj` parameter now runs inside Home Assistant in live and exec modes, so it can reach Home Assistant's own files, where before the call was refused unless the body happened to use them. Client only; the server component is unchanged."
+ },
+ "homeassistant-repl@v1.1.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Debug console helpers (ent_reg, dev_reg, help, source), richer completion and entity-id lookup in obj.find(); tested against Home Assistant 2026.12. Client and server both change, so update both."
+ },
+ "homeassistant-repl@v1.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Sensors show who is connected and what they last ran, switches turn hass and sql access on or off, and the log level for remote commands is now choosable. Commands now log at info by default, so only failures show in Home Assistant's default log."
+ },
+ "homeassistant-repl@v1.2.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "New sensors count commands received and bytes in and out, per client too. Last command's command attribute is renamed command_type."
+ },
+ "homeassistant-repl@v1.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A dashboard for the Live Server, listed under Community dashboards, shows the past week's usage, who is connected and what they last ran, and has the Stop running code and Expose switches."
  },
  "hq-stats@v0.1.0": {
   "include": true,
@@ -404,6 +449,11 @@
   "kind": "enhancement",
   "summary": "Collects platform ratings daily: the Home Assistant Integration Quality Scale level each integration declares and earns, and each SignalK plugin's registry score."
  },
+ "hq-stats@v0.5.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Counts downloads of rolling GitHub releases, whose assets are replaced on each upload, by keeping running totals in a download-stats.json asset and reporting them as a \"Release downloads\" channel."
+ },
  "hq@v1.0.0": {
   "include": false,
   "kind": "maintenance",
@@ -443,6 +493,11 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Now meets the Platinum level of the Home Assistant Integration Quality Scale, adds downloadable diagnostics, and logs one warning rather than one per send while the collector is unreachable. Fixes Syslog send failures being counted as successes, and adds Configuration and Troubleshooting docs pages."
+ },
+ "remote_logger@v2.14.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Each log destination can link to its own search page, and System information shows whether destinations are reachable. Home Assistant 2026.12 is now tested; 2026.5 no longer is."
  },
  "signalk-ble-sensors-plugin@v0.1.5": {
   "include": false,
@@ -498,6 +553,11 @@
   "include": true,
   "kind": "critical-fix",
   "summary": "Fixes the DuckDB notebook crashing in Safari, and two notebooks failing to install their Python package in 0.7.0."
+ },
+ "signalk-datalab-plugin@v0.7.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "small SQL upload filename fix, bandit check"
  },
  "signalk-delta-squelch-plugin@v0.5.0": {
   "include": true,
@@ -604,6 +664,16 @@
   "kind": "enhancement",
   "summary": "Mobile devices nobody is using (a sleeping Mac, a watch off the wrist) are now left out of a notification unless it's critical, and direct email can reuse the connection of the Email Notifier integration. `enquire_archive` with daily verbosity is several times quicker on a large archive."
  },
+ "supernotify@v2.20.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Notifications can carry several images (all attached to email) and a cropped close-up, a Mobile Push can fall back to another delivery such as an Alexa announcement when the phone never confirms receipt, and websocket commands support a delivery editor. Home Assistant 2026.12 is now tested and 2026.5 dropped; the integration is self-assessed at Platinum on the Quality Scale."
+ },
+ "supernotify@v2.20.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "small chime and delivery fixes; archive field cleanup"
+ },
  "updates2mqtt@v1.14.0": {
   "include": true,
   "kind": "enhancement",
@@ -679,79 +749,24 @@
   "kind": "enhancement",
   "summary": "Security hardening of container settings, local git builds, MQTT commands and the Docker image. Breaking: settings from an image's own labels or environment are now ignored unless listed in `trust_image_settings`, and `mosquitto-clients` and `jq` are gone from the image."
  },
- "updates2mqtt@v1.19.1-beta1": {
-  "include": false,
-  "kind": "maintenance",
-  "summary": "pre-release"
- },
- "signalk-datalab-plugin@v0.7.2": {
-  "include": false,
-  "kind": "maintenance",
-  "summary": "small SQL upload filename fix, bandit check"
- },
  "updates2mqtt@v1.19.1": {
   "include": true,
   "kind": "enhancement",
   "summary": "A new `strict` registry option, on by default, refuses image digests that can't be verified against the manifest the registry serves, so an image failing the check shows no update. Locally built images from common packages now get the package's logo and release notes, and no longer report their base image's version as their own."
  },
- "camera_autonotify@v1.3.0": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "With Supernotify v2.20.0 or later, e-mail can include a close-up of an unknown number plate that Frigate is unsure of, after the snapshot, so the read can be checked. Needs a Frigate model with `license_plate` as an attribute, such as Frigate+."
- },
- "homeassistant-repl@v1.0.1": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "The Event Catalogue has an RSS feed listing events that are new, removed, changed or coming on Home Assistant's dev branch. Code that runs more than 30 seconds without printing is now waited for instead of the connection being dropped and remade."
- },
- "autoarm@v2.3.0": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "A Schedule can now stand in for a Times of the Day sensor to set bedtime, for example later at weekends, with a Repairs warning if it goes over 24 hours without a bedtime. Self-assessed Platinum on the Home Assistant Quality Scale, with translated errors and action names."
- },
- "supernotify@v2.20.0": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "Notifications can carry several images (all attached to email) and a cropped close-up, a Mobile Push can fall back to another delivery such as an Alexa announcement when the phone never confirms receipt, and websocket commands support a delivery editor. Home Assistant 2026.12 is now tested and 2026.5 dropped; the integration is self-assessed at Platinum on the Quality Scale."
- },
- "homeassistant-repl@v1.0.3": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "A function that takes a `hass` or `obj` parameter now runs inside Home Assistant in live and exec modes, so it can reach Home Assistant's own files, where before the call was refused unless the body happened to use them. Client only; the server component is unchanged."
+ "updates2mqtt@v1.19.1-beta1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "pre-release"
  },
  "updates2mqtt@v1.20.0": {
   "include": true,
   "kind": "enhancement",
   "summary": "Rootful Podman hosts are now checked and updated through the Docker integration (beta; rootless isn't supported yet). The app also keeps running with a clear warning when no Docker daemon can be reached, instead of exiting with a stack trace."
  },
- "homeassistant-repl@v1.1.0": {
+ "updates2mqtt@v1.21.0": {
   "include": true,
   "kind": "enhancement",
-  "summary": "Debug console helpers (ent_reg, dev_reg, help, source), richer completion and entity-id lookup in obj.find(); tested against Home Assistant 2026.12. Client and server both change, so update both."
- },
- "homeassistant-repl@v1.2.0": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "Sensors show who is connected and what they last ran, switches turn hass and sql access on or off, and the log level for remote commands is now choosable. Commands now log at info by default, so only failures show in Home Assistant's default log."
- },
- "homeassistant-repl@v1.2.1": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "New sensors count commands received and bytes in and out, per client too. Last command's command attribute is renamed command_type."
- },
- "remote_logger@v2.14.0": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "Each log destination can link to its own search page, and System information shows whether destinations are reachable. Home Assistant 2026.12 is now tested; 2026.5 no longer is."
- },
- "homeassistant-repl@v1.3.0": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "A dashboard for the Live Server, listed under Community dashboards, shows the past week's usage, who is connected and what they last ran, and has the Stop running code and Expose switches."
- },
- "anpr2mqtt@v1.4.3": {
-  "include": true,
-  "kind": "enhancement",
-  "summary": "Startup problems with missing or invalid settings now say which ones and how to set each, and an unreachable MQTT broker is logged as one clear line. Stack traces and settings errors no longer expose the MQTT password or DVLA API key in the log."
+  "summary": "Containers pinned to a version tag or digest can now be told of newer releases (off by default, set with pinned_releases), shown in Home Assistant but never installed. A refused MQTT command subscription is now logged, retried and flagged unhealthy instead of silently ignoring update commands."
  }
 }
