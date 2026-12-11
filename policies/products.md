@@ -21,6 +21,9 @@ Products marked `lifecycle = "experimental"` there aren't shown publicly, and no
 
 - Product repos will all have Actions, Issues, Pull Requests and Discussions enabled
   - Wiki and Projects will be disabled
+  - This covers every counted product, `hq-stats` included. The `org` line (`.github`, `hq`, `agent-plugins`) is exempt, and so is any `experimental` product
+- Releases are immutable (the repo's immutable releases setting is on)
+- Auto-delete of head branches on merge is on in every repo (a weekly workflow in `hq` also deletes branches already merged into the default branch)
 - All available, free of charge, code quality and security tooling will be enabled
 - Social Preview will be enabled for all products, using Rhizomatics branding customized for the product
 

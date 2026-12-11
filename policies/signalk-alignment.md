@@ -7,7 +7,7 @@ summary: "SignalK plugins as exemplary citizens: TypeScript, npm release convent
 
 Plugins will be exemplary citizens of the `npm` and `SignalK` ecosystems. Once at v1.0.0, they should have reached and maintain a Registry Score of 100, as computed by the SignalK plugin registry.
 
-Plugins will be in typescript.
+New plugins will be in TypeScript. Existing JavaScript plugins (`signalk-bluetti-plugin`, `signalk-delta-squelch-plugin`, `signalk-ble-sensors-plugin`, which have no build step by design) stay as they are unless rewritten; there's no conversion project.
 
 Plugins will be automatically tested across a 6 month rolling version range (see `signalk_versions.md`).
 

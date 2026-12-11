@@ -13,22 +13,23 @@ They're checked by HQ processes: RFCs by the weekly project review, roadmaps by 
 
 ## RFC Process
 
-Major changes, such as new features and extensive refactoring, will be planned using Request for Comment (RFC) documents, stored in `docs/developer/rfcs/`, one file per RFC named `NNNN-short_title.md`.
+Major changes, such as new features and extensive refactoring, will be planned using Request for Comment (RFC) documents, stored in `docs/developer/rfcs/`, one file per RFC numbered `NNNN` (usually `NNNN-short_title.md`).
 
-RFCs *may* be accompanied by a GitHub discussion, where there's a likelihood of someone noticing and contributing.
+RFCs can be accompanied by a GitHub discussion where one would help, such as a likelihood of someone noticing and contributing. It's optional.
 
-RFCs start as `draft`, then move to `ready for review` and `in progress`, and end as `complete`, `partially complete` or `cancelled`. A superseded RFC is `cancelled`, naming the one that replaced it.
-
-If an RFC has been `partially complete` for over 4 weeks, raise a PR to close it and open a new RFC for the remaining work.
-
-The status goes near the top of the file, on its own line or as a table row, followed by any detail:
+Every RFC opens with a table of its key facts, followed by any detail:
 
 ```markdown
-**Status**: in progress, phases 0 and 1 released in 1.18.0
-**Created**: 2026-11-14
+| Raised | Status | Closed | Implementation |
+|---|---|---|---|
+| 2026-11-14 | Partially Implemented | | Phases 0 and 1 in 1.18.0 |
 ```
 
-The HQ site's [RFCs page](https://hq.rhizomatics.org.uk/rfcs/) reads these lines, so an RFC with no status line is listed as a draft.
+Status is one of this small set, so the HQ reports are usable: `Idea`, `Draft`, `Ready for Review`, `Implemented`, `Partially Implemented`, `Shelved`, `Withdrawn`. A superseded RFC is `Withdrawn`, naming the one that replaced it. `Closed` is the date an RFC became `Implemented`, `Shelved` or `Withdrawn`.
+
+If an RFC has been `Partially Implemented` for over 4 weeks, raise a PR to close it and open a new RFC for the remaining work.
+
+The HQ site's [RFCs page](https://hq.rhizomatics.org.uk/rfcs/) reads the status, so an RFC with no status is listed as a draft; every RFC must have one.
 
 ## Design Principles
 
