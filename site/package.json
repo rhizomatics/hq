@@ -17,9 +17,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.1",
-    "@rhizomatics/hq-stats": "^0.4.0",
-    "astro": "^7.4.7",
+    "@astrojs/starlight": "^0.43.2",
+    "@rhizomatics/hq-stats": "^0.5.1",
+    "astro": "^7.4.14",
     "chart.js": "^4.6.1",
     "sharp": "^0.35.5"
   }

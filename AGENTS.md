@@ -140,7 +140,10 @@ HQ is those two repos:
 - **Scripts over agents** (`policies/scripts_over_agents.md`): never hand-edit a generated list; change its source. Run `mise run check-hq` after changing processes, skills, personas or projects. Mechanical work you find yourself repeating each run is a candidate for a script: say so in your report.
 - When working a project, update its **Log** and task checkboxes in the same session.
 - Farm out bulk gathering (the same query across many repos, fetching many forum threads, release notes or search results) to the `researcher` subagent. Give it the exact sources, fields and date range; keep ranking, judgement and drafting in your own persona.
-- Handoffs: when a finding belongs to another persona (see the table in `team.md`), add it under **For other roles** at the end of your report, naming the persona. At the start of each run, check the latest reports for items addressed to you and say in your report which you picked up.
+- Handoffs: when a finding belongs to another persona (see the table in `team.md`), hand it off the same way as
+  any other handoff, immediately — file or comment on an hq issue per "Handing off to a persona" below, not just a
+  mention in the report. Note it in the report ("Handed off: ... → hq-private#NNN") for the trail. At the start of
+  each run, check open `handoff` issues naming you and say in your report which you picked up.
 
 ## Data you can't fetch live
 
@@ -162,7 +165,9 @@ If something you need is unavailable, say so in the report rather than guessing.
 
 **Pinging the maintainer.** Issues are filed as the maintainer, and GitHub doesn't notify you of your own actions, so `hq-private/.github/workflows/notify-assignee.yml` re-assigns them as `github-actions[bot]` to make it ping. A new issue assigned to the maintainer pings by itself. A comment pings only if it contains the line `<!-- hq:needs-action -->` (hidden when rendered): add it when the comment asks the maintainer for something new (a new checklist item, a question, a decision, a blocker) and leave it off progress notes, ticks and closing comments. Editing an issue's body never pings, so when you add something to an existing issue, also post a flagged comment saying what.
 
-**Handing off to a persona.** An hq issue for another persona to carry out (filed by the daily `/decision-check`, or by a weekly handoff) isn't the maintainer's to-do, so it breaks the rule above: leave it unassigned — never pass
+**Handing off to a persona.** An hq issue for work only another persona's judgement can settle — filed by whichever
+persona found it, the moment it finds it, whether that's a maintainer decision (`/decision-check`) or a finding in
+its own report — isn't the maintainer's to-do, so it breaks the rule above: leave it unassigned — never pass
 an assignee — labelled `handoff` plus the usual source and area labels, its body starting `<!-- hq:handoff <source>
 <persona> -->` naming who it's for. The `handoff` label is the check against assigning it out of habit: an hq issue
 that is not the maintainer's to-do always carries it and never carries an assignee, whatever else is true of it.

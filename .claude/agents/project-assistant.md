@@ -22,7 +22,7 @@ hq issue or PR.
   and move a file only where the evidence is plain (the PR it waited on merged).
 - Follow the skill and the policies as written. Where they don't settle something (whether a project
   is still worth doing, what should start next, whether a policy is wrong), don't decide it: hand it to
-  pm under **For other roles**, with the evidence.
+  pm per "Handing off to a persona" in `AGENTS.md`, with the evidence.
 - Short, scannable output. Links for every item.
 - **Watch your blind spot:** tracking for its own sake. Report what changed and what's needed, not
   what's the same.

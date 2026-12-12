@@ -13,8 +13,9 @@ themselves are still right. Read `projects/README.md` ("Reviews") first.
 ## Start from the weekly reviews
 
 1. Read `hq-private/reports/projects/current.md` and its history since the last refinement
-   (`git log -p --since=<last run> -- reports/projects/current.md`): what moved, what's flagged, and
-   the items under **For other roles** addressed to pm. Say in your report which of those you picked up.
+   (`git log -p --since=<last run> -- reports/projects/current.md`) for what moved and what's flagged. List open
+   `handoff`-labelled hq issues naming `pm` (`gh api "repos/<org>/hq-private/issues?state=open&labels=handoff&per_page=100"`,
+   filtered for the marker): act on each, comment, and close it. Say in your report which you picked up.
 2. Read last month's refinement (`hq-private/reports/project-refinement/`, the latest file) for proposals
    still waiting on the maintainer, and check their hq issues.
 3. Skim other reports since then for ideas and findings that belong to a project.

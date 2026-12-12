@@ -79,21 +79,18 @@ One human maintainer and seven agent personas, plus a researcher they farm gathe
 
 ## Handoffs
 
-Findings that belong to another persona go into the report under **For other roles**, naming
-the persona; that persona picks them up on its next run (by reading the latest reports). Some personas run rarely
-(tech-writer's only process is quarterly), so the project-assistant's weekly project review files an hq issue for a handoff that:
+A finding that belongs to another persona is filed immediately as an hq issue — not left for the next persona to
+find by reading a report ("Handing off to a persona" in `AGENTS.md`): unassigned, labelled `handoff`, naming the
+persona in its `<!-- hq:handoff <source> <persona> -->` marker. This is the one mechanism for every row below,
+whether the finding came from another persona's own report or from a maintainer decision on an hq issue
+(`/decision-check`): one way for agents to hand work to agents, since two ways is two ways to fail. Every persona
+checks for `handoff` issues naming it at the start of each run, before its own work. The report still notes it
+("Handed off: ... → hq-private#NNN") for the trail, but closing the issue is what counts as **picked up** — not a
+mention in a later report.
 
-- is not picked up, is more than 7 days old, and whose persona has no scheduled run (per **Who:** and **When:** in
-  `processes/`) in the next 14 days; or
-- is carried forward as "still open" in two or more reports, regardless of the persona's schedule.
-
-An item is **picked up** when a later report (or a later version of the same `current.md`) by the named persona lists it
-under its handoffs picked up, or the fix is evident (the file, setting or snapshot now shows it done). An item marked
-resolved in the report itself is done.
-
-A maintainer decision that needs another persona's judgement skips this grace period: the daily `/decision-check`
-(project-assistant) hands it to that persona the same day as an unassigned hq issue it checks for on its own next
-run, rather than waiting to be read off a report ("Handing off to a persona" in `AGENTS.md`).
+The weekly `/project-review` is the backstop, not the mechanism: it flags any open `handoff` issue more than 7 days
+old whose named persona has no scheduled run (per **Who:** and **When:** in `processes/`) in the next 14 days, in
+case a persona's own per-run check was missed.
 
 | From | Finding | To |
 |---|---|---|

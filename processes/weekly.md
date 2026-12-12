@@ -31,10 +31,10 @@
 - **Output:** `hq-private/reports/projects/current.md`; factual updates to `projects/`
 - **Report:** public; rolling
 - Progress and next steps for every project, mark work that's done; challenges stalled and long-blocked ones ([Reviews](../projects/README.md#reviews)).
-- Chases handoffs nobody has picked up ([Handoffs](../team.md#handoffs)) and branches without a PR ([Branches](../policies/project_standards.md#branches)).
+- Chases handoffs stuck longer than expected ([Handoffs](../team.md#handoffs)) and branches without a PR ([Branches](../policies/project_standards.md#branches)).
 - Check open RFCs and their status and template usage, flag up drafts open for more than 2 weeks, RFCs with no status, and statuses outside the policy's set; `Ready for Review` ones need a GitHub discussion only where one would help. Identify where work can be identified to move them to closed.
 - Ensure responsibility either clear or status is unscheduled.
-- Whether projects are still the right shape and priority is pm's monthly project refinement (see [monthly.md](monthly.md)); this review hands it questions under **For other roles**.
+- Whether projects are still the right shape and priority is pm's monthly project refinement (see [monthly.md](monthly.md)); this review hands it questions as an hq issue, per [Handing off to a persona](../AGENTS.md#issues-and-prs).
 - Roll up anything in other reports produced that week which didn't generate an issue or PR but should have attention of maintainer
 
 ## Any day (human)
