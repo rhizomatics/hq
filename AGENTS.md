@@ -80,7 +80,6 @@ HQ is those two repos:
   `site/src/lib/hq-config.mjs`. `scripts/sync-content.mjs` publishes docs and reports and fails on
   anything that looks private;
   `scripts/build-actions.mjs` fetches each public repo's Actions state for the Operations › Deployments page;
-  `scripts/build-issues.mjs` counts open issues by type for the Support and Design Process pages;
   `scripts/build-design.mjs` gathers RFCs, roadmaps and design principles for the Design Process and RFCs pages;
   `scripts/build-community.mjs` reads the community blogs' feeds for the Community page (its projects and their figures come from hq-stats' `stats.json`);
   `scripts/build-releases.mjs` builds the Releases page from the last month's releases and the daily digest's summaries.

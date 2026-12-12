@@ -33,7 +33,6 @@ const script = (name, ...args) => [process.execPath, [path.join('scripts', name)
 
 const JOBS = {
   actions: { every: 'intraday', run: script('build-actions.mjs'), out: 'actions.json' },
-  issues: { every: 'intraday', run: script('build-issues.mjs'), out: 'issues.json' },
   releases: { every: 'intraday', run: script('build-releases.mjs', '--fetch') },
   design: { every: 'daily', run: script('build-design.mjs'), out: 'design.json' },
   stats: {

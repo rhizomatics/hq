@@ -4,17 +4,17 @@
 
 import actions from '../data/actions.json';
 import design from '../data/design.json';
-import issues from '../data/issues.json';
 import releases from '../data/releases.json';
 import stats from '../data/stats.json';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG, HQ_ROOT, LINES, ORG, PRODUCTS, isProduct } from './hq-config.mjs';
+import { ISSUES } from './issues.mjs';
 import { SECURITY } from './security.mjs';
 
 const byRepo = (list) => Object.fromEntries((list ?? []).map((r) => [r.id, r]));
 const designByRepo = byRepo(design.products);
-const issuesByRepo = byRepo(issues.repos);
+const issuesByRepo = ISSUES.byRepo;
 const actionsByRepo = byRepo(actions.repos);
 const securityByRepo = byRepo(SECURITY.repos);
 const usageById = byRepo(stats.components);
@@ -132,8 +132,7 @@ function entry(p) {
   const usage = usageById[p.id] ?? null;
   const homepage = d?.homepage ?? null;
   const inRepos = (list) => (list ?? []).filter((x) => p.repos.includes(x.repo));
-  const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
-  const issueRows = repos.map((r) => issuesByRepo[r]).filter(Boolean);
+  const issueRow = ISSUES.byProduct[p.id];
   return {
     id: p.id,
     name: p.name ?? p.id,
@@ -164,9 +163,7 @@ function entry(p) {
           closed: inRepos(design.closed),
         }
       : null,
-    issues: issueRows.length
-      ? { url: issueRows[0].url, total: sum(issueRows, (r) => r.total ?? 0), counts: issueRows.reduce((c, r) => { for (const [k, v] of Object.entries(r.counts ?? {})) c[k] = (c[k] ?? 0) + v; return c; }, {}) }
-      : null,
+    issues: issueRow?.enabled ? { url: issueRow.url, total: issueRow.total, counts: issueRow.counts } : null,
     actions: repos.map((r) => actionsByRepo[r]).filter(Boolean),
     security: repos.map((r) => securityByRepo[r]).filter(Boolean),
     community: COMMUNITY_PROJECTS.filter((c) => c.extends === p.id),
@@ -200,6 +197,6 @@ export const DATA_AS_OF = {
   usage: stats.snapshotDate,
   releases: releases.generatedAt,
   design: design.available ? design.generatedAt : null,
-  issues: issues.available ? issues.generatedAt : null,
+  issues: ISSUES.available ? ISSUES.asOf : null,
   windowDays: releases.windowDays,
 };
