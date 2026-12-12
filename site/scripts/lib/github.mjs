@@ -65,15 +65,23 @@ export async function ghAll(route) {
   }
 }
 
-// Public, unarchived repos from products.toml; visibility and archive state come from the latest private snapshot.
-// Each has its product's `line`, and `product` per policies/products.md (hq-config's isProduct).
+// Public, unarchived repos from products.toml; visibility and archive state come from the org's public repos as
+// hq-stats lists them (`org_repos` in the latest daily snapshot that has the list). Each has its product's `line`,
+// and `product` per policies/products.md (hq-config's isProduct).
 export async function publicRepos() {
-  const dir = path.join(privateRoot, 'data', 'github');
-  const latest = (await readdir(dir)).filter((f) => f.endsWith('.json')).sort().at(-1);
-  const orgRepos = Object.fromEntries(JSON.parse(await readFile(path.join(dir, latest), 'utf8')).org_repos.map((r) => [r.name, r]));
+  const dir = path.join(hqRoot, 'data', 'stats');
+  let orgRepos = null;
+  for (const file of (await readdir(dir)).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse()) {
+    const list = JSON.parse(await readFile(path.join(dir, file), 'utf8')).org_repos;
+    if (Array.isArray(list)) {
+      orgRepos = Object.fromEntries(list.map((r) => [r.name, r]));
+      break;
+    }
+  }
+  if (!orgRepos) throw new Error(`no snapshot in ${dir} lists the org's repos (org_repos, from hq-stats 0.5.1)`);
   return {
     org: ORG.github,
-    repos: REPOS.filter((r) => !r.archived && orgRepos[r.name]?.visibility === 'public' && !orgRepos[r.name].archived).map(
+    repos: REPOS.filter((r) => !r.archived && orgRepos[r.name] && !orgRepos[r.name].archived).map(
       ({ name, line, product, productId }) => ({ name, line, product, productId }),
     ),
   };

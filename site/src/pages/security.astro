@@ -1,8 +1,8 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Kpi from '../components/Kpi.astro';
-import security from '../data/security.json';
 import { LINES, ORG, ORG_LINES, githubUrl } from '../lib/hq-config.mjs';
+import { SECURITY as security } from '../lib/security.mjs';
 
 type Repo = {
   id: string;
@@ -14,6 +14,7 @@ type Repo = {
   dependabot: boolean;
   advisories: number;
   lastAdvisory: string | null;
+  scorecard: number | null;
 };
 
 const repos = security.repos as Repo[];
@@ -21,7 +22,7 @@ const groups = [...LINES, ...ORG_LINES]
   .map(([line, label]) => [label, repos.filter((r) => r.line === line).sort((a, b) => a.id.localeCompare(b.id))] as const)
   .filter(([, list]) => list.length);
 const count = (f: (r: Repo) => boolean) => `${repos.filter(f).length} of ${repos.length}`;
-const asOf = security.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
+const asOf = security.asOf;
 ---
 <StarlightPage frontmatter={{ title: 'Security', description: `Security measures in place on each public ${ORG.name} repo, and the advisories published, updated daily.`, tableOfContents: false }}>
   <p>
@@ -33,6 +34,7 @@ const asOf = security.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
     <li><strong>CodeQL</strong>: GitHub code scanning runs on the code.</li>
     <li><strong>Dependabot</strong>: Dependabot opens pull requests to keep dependencies up to date.</li>
     <li><strong>Advisories</strong>: security advisories published for the repo once a fix is out.</li>
+    <li><strong>Scorecard</strong>: the <a href="https://scorecard.dev/">OpenSSF Scorecard</a> score out of 10, from its own weekly scan of public repos.</li>
   </ul>
   <p class="ci-meta">
     Open security alerts aren't shown here: unfixed findings are followed up privately.
@@ -59,6 +61,7 @@ const asOf = security.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
                 <th scope="col">CodeQL</th>
                 <th scope="col">Dependabot</th>
                 <th scope="col">Advisories</th>
+                <th scope="col" class="num">Scorecard</th>
               </tr>
             </thead>
             <tbody>
@@ -78,6 +81,11 @@ const asOf = security.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
                       ? <><a href={`${r.url}/advisories`}>{r.advisories}</a> <span class="ci-meta">last {r.lastAdvisory?.slice(0, 10)}</span></>
                       : <span class="ci-meta">None</span>}
                   </td>
+                  <td class="num">
+                    {r.scorecard != null
+                      ? <a href={`https://scorecard.dev/viewer/?uri=github.com/${ORG.github}/${r.id}`}>{r.scorecard.toFixed(1)}</a>
+                      : <span class="ci-meta">–</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -89,9 +97,7 @@ const asOf = security.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
     <p>Security settings weren't available at the last build.</p>
   )}
 
-  {security.notes.length > 0 && (
-    <ul class="usage-notes">
-      {security.notes.map((n) => <li>{n}</li>)}
-    </ul>
-  )}
+  <ul class="usage-notes">
+    <li>Collected daily by <a href="https://github.com/rhizomatics/hq-stats">hq-stats</a> with the usage figures, as of the snapshot of {asOf}.</li>
+  </ul>
 </StarlightPage>

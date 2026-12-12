@@ -36,7 +36,6 @@ const JOBS = {
   issues: { every: 'intraday', run: script('build-issues.mjs'), out: 'issues.json' },
   releases: { every: 'intraday', run: script('build-releases.mjs', '--fetch') },
   design: { every: 'daily', run: script('build-design.mjs'), out: 'design.json' },
-  security: { every: 'daily', run: script('build-security.mjs'), out: 'security.json' },
   stats: {
     every: 'daily',
     notBefore: 4, // UTC hour: registries publish yesterday's figures overnight
