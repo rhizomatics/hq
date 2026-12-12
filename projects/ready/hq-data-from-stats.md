@@ -36,36 +36,43 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 | Script | What it gathers | Fits hq-stats? |
 | --- | --- | --- |
 | `site/scripts/build-issues.mjs` | open issues per repo, by type | **Yes**: counts, and history would show trends; hq-stats already snapshots `open_issues_and_prs`; by type from hq-stats 0.5.1 ([hq-stats#21](https://github.com/rhizomatics/hq-stats/pull/21), merged, not yet released) |
-| `site/scripts/build-security.mjs` | public security settings, published advisories | **Yes**, with OpenSSF Scorecard: [hq-stats#22](https://github.com/rhizomatics/hq-stats/pull/22), open |
+| `site/scripts/build-security.mjs` | public security settings, published advisories | **Done** in hq-stats 0.5.1 (with OpenSSF Scorecard); the Security page and catalogue read it, and the script goes, in the `site-security-from-stats` PR |
 | `site/scripts/build-actions.mjs` | Actions state per workflow (failures, flapping) | **Yes**: hq-stats gains a lighter, more frequent `collect` for it, so the Deployments page keeps today's freshness (decided 2026-12-11) |
 | `site/scripts/build-releases.mjs` | the last month's releases | **Partly**: the release list and dates move into hq-stats (`release_assets`); HQ's script shrinks to joining its own one-line summaries (decided 2026-12-11) |
 | `site/scripts/build-design.mjs` | RFCs, roadmaps, design principles | **No**: documents, not stats (decided 2026-11-25) |
 | `site/scripts/build-community.mjs` | blog feeds | **No**: content; community projects' stats are already hq-stats' (decided 2026-11-25) |
-| `hq-private/scripts/collect_github.py` | security alerts, traffic referrers, org repo list, discussions | **Yes, split**: traffic, org repo list and discussions move in as public stats; security alerts move in private-flagged, persisted only in `hq-private` (decided 2026-12-11). Org repo list and discussions: [hq-stats#23](https://github.com/rhizomatics/hq-stats/pull/23), open |
+| `hq-private/scripts/collect_github.py` | security alerts, traffic referrers, org repo list, discussions | **Yes, split**: traffic, org repo list and discussions move in as public stats; security alerts move in private-flagged, persisted only in `hq-private` (decided 2026-12-11). Org repo list and discussions in hq-stats 0.5.1; referrers and paths opt-in in 0.5.2 ([hq-stats#25](https://github.com/rhizomatics/hq-stats/pull/25)) |
 
 ## Tasks
 
 - [x] @agent hq-stats: open issues per repo by type into the snapshots
       ([hq-stats#21](https://github.com/rhizomatics/hq-stats/pull/21), merged 2026-12-12)
-- [ ] @agent hq: once hq-stats 0.5.1 is released, the Support and Design pages read `issueTypes` from
-      `stats.json` and `build-issues.mjs` goes
-- [ ] @agent hq-stats: public security posture (private reporting, CodeQL, Dependabot, own policy, published
-      advisories) and OpenSSF Scorecard score — [hq-stats#22](https://github.com/rhizomatics/hq-stats/pull/22);
-      then the Security page reads `security` from `stats.json` and `build-security.mjs` goes
+- [x] @agent hq-stats: oldest open issue per type, so the Support page keeps its Oldest columns
+      ([hq-stats#24](https://github.com/rhizomatics/hq-stats/pull/24), merged)
+- [ ] @agent hq: once hq-stats 0.5.2 is released, the Support and Design pages and the catalogue read
+      `issueTypes` and `issueOldest` from `stats.json`, and `build-issues.mjs` goes
+- [x] @agent hq-stats: public security posture (private reporting, CodeQL, Dependabot, own policy, published
+      advisories) and OpenSSF Scorecard score ([hq-stats#22](https://github.com/rhizomatics/hq-stats/pull/22), 0.5.1)
+- [ ] @agent hq: the Security page and catalogue read `security` from `stats.json`, `build-security.mjs` goes
+      (PR from `site-security-from-stats`)
 - [ ] @agent hq-stats: a lighter, more frequent `collect` mode for Actions state (failures, flapping per
       workflow), so the Deployments page keeps today's freshness; `build-actions.mjs` goes. Waits with the
       intraday-mode task below: it's that mode's first user, so design them together
 - [ ] @agent hq-stats: the release list and dates (`release_assets`); `build-releases.mjs` shrinks to joining
       HQ's own one-line summaries to it
 - [ ] @agent With each move, check the site build makes fewer API calls (measured 2026-11-25: ~410 per full build)
-- [ ] @agent hq-stats: take on `collect_github.py`'s org repo list and discussions (last commenter) as public
-      stats — [hq-stats#23](https://github.com/rhizomatics/hq-stats/pull/23), stacked on #22; then HQ's
-      `publicRepos()` and the support sweep read them from hq-stats
+- [x] @agent hq-stats: take on `collect_github.py`'s org repo list and discussions (last commenter) as public
+      stats ([hq-stats#23](https://github.com/rhizomatics/hq-stats/pull/23), 0.5.1)
+- [ ] @agent hq: the site's `publicRepos()` reads `org_repos` from `data/stats` (in the
+      `site-security-from-stats` PR); `AGENTS.md`/`CLAUDE.md` point routines at `data/stats` for public data
+- [ ] @agent hq-private: drop the org repo list's public half and discussions from `collect_github.py` once
+      the support sweep and registry check read `data/stats` (the registry check still needs private repos)
 - [ ] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
       public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional
-- [ ] @human Traffic referrers and popular paths: the 2026-12-11 decision makes traffic public, but `AGENTS.md`
-      still lists referrers as never-public in `hq`. Confirm referrers are included, and the rule gets updated,
-      before they move
+- [x] @human Traffic referrers and popular paths: public for Rhizomatics (2026-12-12, see Decisions)
+- [ ] @agent hq: once hq-stats 0.5.2 is released, `[stats] traffic_sources = true` in `hq.toml`; `AGENTS.md`
+      drops traffic referrers from what never goes public, and `sync-content.mjs` its referrer check; then
+      `collect_github.py` drops referrers and paths
 - [ ] @agent hq-stats: flag each stat public or private, and let a collection run include/exclude private or
       be private-only, so an instance can choose per data set where the private half is persisted
 - [ ] @agent hq-stats: re-runs replace a day's stats rather than accumulating, and gain an intraday mode for
@@ -82,6 +89,9 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   one-line summaries.
 - 2026-12-11 (jeyrb): `collect_github.py`'s org repo list and discussions move into hq-stats as public stats,
   alongside traffic (public); security alerts stay private-flagged, persisted only in `hq-private`.
+
+- 2026-12-12 (jeyrb): Traffic referrers and popular paths are public for Rhizomatics; other users of HQ may
+  choose differently, so hq-stats makes them opt-in (`[stats] traffic_sources`).
 
 ## Log
 
@@ -107,3 +117,9 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   bumping the version. Both smoke-tested live. A trial merge shows neither adds a conflict for #19 or #20 beyond
   the CHANGELOG/version one they already have with `main`. Held back: Actions state (designed with intraday
   mode), security alerts (need the public/private flag), traffic referrers (rule conflict, see Tasks).
+- 2026-12-12: 0.5.1 released with #21–#23. Opened and merged [hq-stats#24](https://github.com/rhizomatics/hq-stats/pull/24)
+  (`issue_oldest`, so the Support page keeps its Oldest columns) and [#25](https://github.com/rhizomatics/hq-stats/pull/25)
+  (referrers and popular paths, opt-in, only published while on); both in 0.5.2, not yet released. In `hq`: the
+  Security page and catalogue read `security` from `stats.json` (adds a Scorecard column), `build-security.mjs`
+  goes, and `publicRepos()` reads `org_repos` from `data/stats` (same 24 repos as the private snapshot gave).
+  Waiting on 0.5.2: the Issues move and turning on traffic sources. #19 and #20 still unchanged since feedback.

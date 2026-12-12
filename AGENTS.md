@@ -80,7 +80,6 @@ HQ is those two repos:
   anything that looks private;
   `scripts/build-actions.mjs` fetches each public repo's Actions state for the Operations › Deployments page;
   `scripts/build-issues.mjs` counts open issues by type for the Support and Design Process pages;
-  `scripts/build-security.mjs` gathers public security settings and published advisories (never alerts) for the Security page;
   `scripts/build-design.mjs` gathers RFCs, roadmaps and design principles for the Design Process and RFCs pages;
   `scripts/build-community.mjs` reads the community blogs' feeds for the Community page (its projects and their figures come from hq-stats' `stats.json`);
   `scripts/build-releases.mjs` builds the Releases page from the last month's releases and the daily digest's summaries.
@@ -88,7 +87,10 @@ HQ is those two repos:
   `scripts/fingerprint.mjs` decides whether there's anything to build. Run the site locally with
   `mise run preview-site`.
 - `data/stats/` — daily usage snapshots, public data only, written by `hq-stats collect` from
-  `.github/workflows/collect.yml` (committed; GitHub traffic is lost after 14 days otherwise).
+  `.github/workflows/collect.yml` (committed; GitHub traffic is lost after 14 days otherwise). Besides usage, each
+  holds the org's public repos (`org_repos`) and, per repo, open issues by type, open discussions (who last spoke,
+  as their association with the repo) and public security posture (`security`, never alerts); the format is
+  hq-stats' `docs/data-format.md`.
 - `data/releases/recent.json` — the last month's releases, from the same workflow; what `/release-digest` works from.
 - `data/releases/summaries.json`, `data/community/feeds.json` — written by `/release-digest`: its summary of each release, and
   saved copies of the community blogs' feeds, for the Releases and Community pages.
@@ -149,8 +151,11 @@ HQ is those two repos:
 
 Some data needs credentials or APIs that scheduled runs don't have. A daily GitHub Actions job
 (`hq-private/scripts/collect_github.py`) snapshots it to `hq-private/data/github/YYYY-MM-DD.json`:
-security alerts, traffic referrers and paths, the org's repo list, discussions with their last commenter.
-Read the latest snapshot and say which date you used. Download stats are in `hq/data/stats/`.
+security alerts, traffic referrers and paths, the org's repo list (private repos too), discussions with their last
+commenter. Read the latest snapshot and say which date you used. The org's public repos, open discussions and
+security posture are also in the latest `hq/data/stats/` snapshot, from hq-stats, and download stats are there;
+prefer it for public data. `collect_github.py` is shrinking to what has to stay private
+(`projects/ready/hq-data-from-stats.md`).
 If something you need is unavailable, say so in the report rather than guessing.
 
 ## Issues and PRs

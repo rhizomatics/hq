@@ -21,8 +21,9 @@ A process whose output is a PR on `hq` (policy review, process audit) opens the 
 What doesn't, and what to use instead:
 
 - **GraphQL** (`gh pr list`, `gh issue list`, `gh search`, discussions API) → use `gh api repos/...` REST.
-- **Security alerts, traffic referrers/paths, org repo list, discussions with last-commenter**
-  → the daily snapshot (see "Data you can't fetch live" in `AGENTS.md`).
+- **Org's public repos, open discussions, security posture** → the latest `hq/data/stats/` snapshot (hq-stats).
+- **Security alerts, traffic referrers/paths, private repos** → the daily private snapshot (see "Data you can't
+  fetch live" in `AGENTS.md`).
 - **Repos outside the org** (upstream platforms, other projects) → WebFetch their github.com pages.
 - **Direct downloads** (`curl` to package registries, forums) → WebFetch the URL; download stats are already in `hq/data/stats/`.
 

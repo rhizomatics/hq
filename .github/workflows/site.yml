@@ -2,8 +2,8 @@ name: Site
 
 # Builds the public HQ site (site/) and deploys it to GitHub Pages: hq's docs, the reports that
 # processes declare public, the Usage pages from the daily snapshots in data/stats (@rhizomatics/hq-stats), and each public
-# repo's Actions state, open issue counts and public security settings (read with this run's token;
-# actions: read). Security alerts are never read or published.
+# repo's Actions state and open issue counts (read with this run's token; actions: read), and public security
+# settings from the snapshots. Security alerts are never read or published.
 # Runs on doc, config and site changes, and whenever collect.yml has run (it starts this one). It builds and deploys
 # only if what it would build from differs from the live site (site/scripts/fingerprint.mjs); run it by hand with
 # `force` to build anyway.
@@ -78,7 +78,6 @@ jobs:
             site/src/data/actions.json
             site/src/data/design.json
             site/src/data/issues.json
-            site/src/data/security.json
             site/src/data/collected.json
           key: site-collected-
           restore-keys: site-collected-
