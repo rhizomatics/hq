@@ -47,7 +47,8 @@ HQ is those two repos:
 
 - **`hq`** (this repo, public): the static docs — processes, skills, personas, policies, reference,
   projects and the repo registry. Anything here is published; never put security findings,
-  alert details, traffic referrers, support triage notes or personal infrastructure in it.
+  alert details, support triage notes or personal infrastructure in it. (Traffic referrers and popular paths are
+  public for this org: hq-stats publishes them, `[stats] traffic_sources` in `hq.toml`.)
 - **`hq-private`** (`../hq-private`, private): everything updated frequently or sensitive — reports,
   private data snapshots and the script and workflow that collect them, private reference notes, and the
   **issues** that are the maintainer's to-do list. "hq issue" always means an issue in `<org>/hq-private`.
@@ -88,8 +89,9 @@ HQ is those two repos:
   `mise run preview-site`.
 - `data/stats/` — daily usage snapshots, public data only, written by `hq-stats collect` from
   `.github/workflows/collect.yml` (committed; GitHub traffic is lost after 14 days otherwise). Besides usage, each
-  holds the org's public repos (`org_repos`) and, per repo, open issues by type, open discussions (who last spoke,
-  as their association with the repo) and public security posture (`security`, never alerts); the format is
+  holds the org's public repos (`org_repos`) and, per repo, open issues by type and the oldest of each, open
+  discussions (who last spoke, as their association with the repo), top referrers and popular paths
+  (`traffic_sources`) and public security posture (`security`, never alerts); the format is
   hq-stats' `docs/data-format.md`.
 - `data/releases/recent.json` — the last month's releases, from the same workflow; what `/release-digest` works from.
 - `data/releases/summaries.json`, `data/community/feeds.json` — written by `/release-digest`: its summary of each release, and
@@ -121,7 +123,7 @@ HQ is those two repos:
   in its cadence file (`- **Report:**`). The site publishes public and private-by-exception reports
   dated from 2026-11-14. Write those for a public reader. In a private-by-exception report, add
   `visibility: private` to its YAML frontmatter whenever it holds anything that must not be published:
-  unfixed security findings, alert details, traffic referrers, personal infrastructure, support triage
+  unfixed security findings, alert details, personal infrastructure, support triage
   of named users, unposted drafts. When unsure, mark it private. Public reports never hold those;
   put such detail in the hq issue instead.
 - **Rolling reports.** A process whose `- **Report:**` line says `rolling` keeps one file,
@@ -152,9 +154,9 @@ HQ is those two repos:
 Some data needs credentials or APIs that scheduled runs don't have. A daily GitHub Actions job
 (`hq-private/scripts/collect_github.py`) snapshots it to `hq-private/data/github/YYYY-MM-DD.json`:
 security alerts, traffic referrers and paths, the org's repo list (private repos too), discussions with their last
-commenter. Read the latest snapshot and say which date you used. The org's public repos, open discussions and
-security posture are also in the latest `hq/data/stats/` snapshot, from hq-stats, and download stats are there;
-prefer it for public data. `collect_github.py` is shrinking to what has to stay private
+commenter. Read the latest snapshot and say which date you used. The org's public repos, open discussions,
+security posture and traffic referrers and paths (`github.traffic_sources`, from hq-stats 0.5.2) are also in the
+latest `hq/data/stats/` snapshot, from hq-stats, and download stats are there; prefer it for public data. `collect_github.py` is shrinking to what has to stay private
 (`projects/ready/hq-data-from-stats.md`).
 If something you need is unavailable, say so in the report rather than guessing.
 

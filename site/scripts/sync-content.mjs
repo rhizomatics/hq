@@ -41,7 +41,6 @@ const CADENCE_ORDER = { index: 0, 'how-it-works': 1, daily: 2, weekly: 3, fortni
 const PRIVATE_PATTERNS = [
   [/\b(?:10|127)\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b/, 'private IP address'],
   [/\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[a-z]{2,}\b/, 'email address'],
-  [/\breferr\w*\b[^\n]{0,80}\b[\w-]+\.(?:com|org|net|io|dev|co\.uk)\b[^\n]{0,30}\d/i, 'traffic referrer counts'],
   [/\b(?:ghp|gho|github_pat|sk-ant|xox[bp]|AKIA)[A-Za-z0-9_-]{8,}/, 'credential-like token'],
 ];
 
