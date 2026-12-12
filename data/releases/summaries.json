@@ -768,5 +768,10 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Containers pinned to a version tag or digest can now be told of newer releases (off by default, set with pinned_releases), shown in Home Assistant but never installed. A refused MQTT command subscription is now logged, retried and flagged unhealthy instead of silently ignoring update commands."
+ },
+ "hq-stats@v0.5.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Snapshots now also record open issues by type, open and unanswered discussions per repo, and each public repo's security posture (never alerts), plus a list of the org's public repos so new ones can be spotted."
  }
 }
