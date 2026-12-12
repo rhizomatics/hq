@@ -1,5 +1,15 @@
 [
  {
+  "key": "remote_logger@v2.14.1",
+  "repo": "remote_logger",
+  "line": "homeassistant",
+  "tag": "v2.14.1",
+  "name": "v2.14.1",
+  "date": "2026-12-12T11:18:58Z",
+  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.14.1",
+  "repoUrl": "https://github.com/rhizomatics/remote_logger"
+ },
+ {
   "key": "hq-stats@v0.5.1",
   "repo": "hq-stats",
   "line": "hq",
