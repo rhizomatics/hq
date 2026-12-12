@@ -21,7 +21,7 @@ Three kinds of environment, each created and destroyed by one command:
 2. **Ephemeral environments:** created for one purpose and disposed of after, in two flavours:
    - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch), so every run starts from the same place. For automated test suites, and previews of an app for visual feedback.
    - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with no approval needed, and cleaned up automatically if nobody does it by hand.
-3. **Infra** - `code-server`, `home-page` etc
+3. **Infra:** long running services the other two kinds depend on or sit beside, not themselves disposable — `codeserver`, `homer` — kept in their own `services` Incus project.
 
 ## Context
 
@@ -48,10 +48,18 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   credentials are generated when an environment is created and written to its `dev-*` profile.
 - **Isolation:** one Incus project per environment, with its own bridge network. Deleting the project removes
   everything in it.
-- **Who may touch what:** the maintainer marks instances to leave alone with the `keep` Incus profile
-  (`user.keep=true`, plus Incus's delete protection). Everything else on dev infra product agents may change and
-  HQ may clean up or rebuild. The rule is in the maintainer's global agent instructions, so every repo's agents
-  see it.
+- **Who may touch what:** two Incus projects are the maintainer's: `services` (long running infra —
+  `codeserver`, `homer`) and `experiments` (one-off, hand-made instances that don't fit a standardized
+  pattern). Neither is touched by `devenv.py` or agents. Everything else, including Incus's own `default`
+  project, is dev: product agents may change it and HQ may clean it up or rebuild it. Replaces the earlier
+  `keep` profile, which needed marking instances one at a time; a project boundary needs no per-instance
+  bookkeeping, and each environment's project is named for what it is (a product line, an environment type,
+  or both — `previews` for the standardized preview pattern once it's built). The rule is in the
+  maintainer's global agent instructions, so every repo's agents see it.
+- **Ephemeral:** devenv1 has 16GB and an N100, so a stopped instance sitting on disk costs real headroom. A
+  definition can set `ephemeral = true`; `devenv.py` then launches every instance ephemeral, so Incus
+  deletes it the moment it stops. The default for controlled environments (previews, integration test
+  suites), which are rebuilt per run anyway; the shared stack stays non-ephemeral since it's long running.
 - **Agent rights:** a restricted Incus certificate for agents, limited to the environments' projects, so agents
   can't touch the instances made by hand. The maintainer's certificate stays admin.
 - **Previews** are controlled ephemeral environments: each runs the product's own preview definition (e.g.
@@ -67,7 +75,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip).
 
-## Outcomes
+## Outcomes
 - Build procedure - [development-server-build](../../procedures/development-server-build.md)
 
 ## Questions
@@ -122,6 +130,12 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - 2026-12-06: definition tooling is Incus YAML and a script for now, the cheaper of the two options, since
   [AWS Account Segregation](aws-migration.md) hasn't chosen its IaC tool yet. Revisit if it picks OpenTofu, which
   has an Incus provider.
+- 2026-12-12 jeyrb: replaced the `keep` profile with two Incus projects, `services` and `experiments`, made by
+  hand; simpler than marking instances one at a time, and needs no per-instance bookkeeping. Projects besides
+  those two line up with product line and environment type and are fair game to tear down and rebuild; a
+  standardized pattern (previews, integration tests) gets its own project, not `experiments`, which is only for
+  one-off hand-made instances. `ephemeral` instances (Incus deletes on stop) are the default to use once
+  controlled (preview, integration test) environments are built, given devenv1's 16GB/N100 headroom.
 
 ## Log
 
@@ -145,3 +159,11 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - 2026-12-07: the maintainer suggested HA's new installer as closer to how HA test. Looked at: it installs HAOS on
   hardware, Proxmox or UTM from a desktop app, so it doesn't fit Incus; proposed a HAOS VM flavour instead
   (**Questions**).
+- 2026-12-12: the maintainer moved `codeserver`, `homer` and `homer-tls` by hand into a new `services` Incus
+  project, and made an `experiments` project for one-off instances. Agent work: dropped the `keep` profile from
+  `devenv.py`'s `inventory` and `destroy` in favour of a project-name check (`services`/`experiments` are
+  refused outright), added an `ephemeral` definition field, and moved the leftover hand-made instances in
+  `default` (`openobserve`, `remote-logger-preview`, `signalk-preview`, `supernotify-preview`) out of it: the
+  standardized preview trio into a new `previews` project, and the one-off `openobserve` trial into
+  `experiments`. `default` now holds no instances. Updated hq-private `environments/README.md`, `devenv.py` and
+  `reference/diagnostics.md`, and this file's Design, to match.
