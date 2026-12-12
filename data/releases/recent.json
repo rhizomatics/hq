@@ -758,35 +758,5 @@
   "date": "2026-11-11T15:53:08Z",
   "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.5.0",
   "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
- },
- {
-  "key": "signalk-einklabel-plugin@v1.3.3",
-  "repo": "signalk-einklabel-plugin",
-  "line": "signalk",
-  "tag": "v1.3.3",
-  "name": "v1.3.3",
-  "date": "2026-11-10T16:19:30Z",
-  "url": "https://github.com/rhizomatics/signalk-einklabel-plugin/releases/tag/v1.3.3",
-  "repoUrl": "https://github.com/rhizomatics/signalk-einklabel-plugin"
- },
- {
-  "key": "anpr2mqtt@v1.2.2",
-  "repo": "anpr2mqtt",
-  "line": "mqtt",
-  "tag": "v1.2.2",
-  "name": "v1.2.2",
-  "date": "2026-11-10T12:49:24Z",
-  "url": "https://github.com/rhizomatics/anpr2mqtt/releases/tag/v1.2.2",
-  "repoUrl": "https://github.com/rhizomatics/anpr2mqtt"
- },
- {
-  "key": "updates2mqtt@v1.17.4",
-  "repo": "updates2mqtt",
-  "line": "mqtt",
-  "tag": "v1.17.4",
-  "name": "v1.17.4",
-  "date": "2026-11-10T11:45:03Z",
-  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.4",
-  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
  }
 ]
