@@ -35,7 +35,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 
 | Script | What it gathers | Fits hq-stats? |
 | --- | --- | --- |
-| `site/scripts/build-issues.mjs` | open issues per repo, by type | **Yes**: counts, and history would show trends; hq-stats already snapshots `open_issues_and_prs`; **Done**: counts (0.5.1) and oldest per type (0.5.2) from hq-stats; the pages read `stats.json` and the script goes in the `site-issues-from-stats` PR |
+| `site/scripts/build-issues.mjs` | open issues per repo, by type | **Yes**: counts, and history would show trends; hq-stats already snapshots `open_issues_and_prs`; **Done**: counts (0.5.1) and oldest per type (0.5.2) from hq-stats; the pages read `stats.json` and the script is gone ([hq#69](https://github.com/rhizomatics/hq/pull/69)) |
 | `site/scripts/build-security.mjs` | public security settings, published advisories | **Done** in hq-stats 0.5.1 (with OpenSSF Scorecard); the Security page and catalogue read it, and the script goes, in the `site-security-from-stats` PR |
 | `site/scripts/build-actions.mjs` | Actions state per workflow (failures, flapping) | **Yes**: hq-stats gains a lighter, more frequent `collect` for it, so the Deployments page keeps today's freshness (decided 2026-12-11) |
 | `site/scripts/build-releases.mjs` | the last month's releases | **Partly**: the release list and dates move into hq-stats (`release_assets`); HQ's script shrinks to joining its own one-line summaries (decided 2026-12-11) |
@@ -49,8 +49,8 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
       ([hq-stats#21](https://github.com/rhizomatics/hq-stats/pull/21), merged 2026-12-12)
 - [x] @agent hq-stats: oldest open issue per type, so the Support page keeps its Oldest columns
       ([hq-stats#24](https://github.com/rhizomatics/hq-stats/pull/24), merged)
-- [ ] @agent hq: the Support and Design pages and the catalogue read `issueTypes` and `issueOldest` from
-      `stats.json`, and `build-issues.mjs` goes (PR from `site-issues-from-stats`, stacked on hq#68)
+- [x] @agent hq: the Support and Design pages and the catalogue read `issueTypes` and `issueOldest` from
+      `stats.json`, and `build-issues.mjs` goes ([hq#69](https://github.com/rhizomatics/hq/pull/69))
 - [x] @agent hq-stats: public security posture (private reporting, CodeQL, Dependabot, own policy, published
       advisories) and OpenSSF Scorecard score ([hq-stats#22](https://github.com/rhizomatics/hq-stats/pull/22), 0.5.1)
 - [x] @agent hq: the Security page and catalogue read `security` from `stats.json`, `build-security.mjs` goes
@@ -71,7 +71,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 - [ ] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
       public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional
 - [x] @human Traffic referrers and popular paths: public for Rhizomatics (2026-12-12, see Decisions)
-- [ ] @agent hq: `[stats] traffic_sources = true` in `hq.toml`; `AGENTS.md` drops traffic referrers from what
+- [x] @agent hq: `[stats] traffic_sources = true` in `hq.toml`; `AGENTS.md` drops traffic referrers from what
       never goes public, and `sync-content.mjs` its referrer check ([hq#68](https://github.com/rhizomatics/hq/pull/68))
 - [ ] @agent hq-private: once a committed snapshot has `traffic_sources`, `collect_github.py` drops referrers
       and paths
@@ -130,3 +130,6 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   (0.5.2, traffic sources on, referrers no longer private in the docs or the check) and, stacked on it, the issues
   move: Support, Design and catalogue read `issueTypes`/`issueOldest`, `build-issues.mjs` goes. Same 20 products
   and counts as `issues.json`; the Oldest columns fill from the first 0.5.2 snapshot (checked with a scratch collect).
+- 2026-12-12: hq#68 and hq#69 merged; Site builds green. Of HQ's own scanning, only `build-actions.mjs` and
+  `build-releases.mjs --fetch` are left, both waiting with hq-stats#19/#20. Next without them: trim
+  `collect_github.py` once a committed snapshot has `traffic_sources` (from the 2026-12-13 collect).
