@@ -71,6 +71,7 @@ social_mode = "dark"
 data_dir = "data/stats"
 legacy_hacs = "data/legacy/hacs-downloads-history.json"
 out = "site/src/data/stats.json"
+traffic_sources = true # GitHub's top referrers and popular paths are public for this org (decided 2026-12-12)
 
 [lines.homeassistant]
 name = "Home Assistant"

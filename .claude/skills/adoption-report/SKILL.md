@@ -31,8 +31,8 @@ Rewrite `hq-private/reports/adoption/current.md` (see "Rolling reports" in `AGEN
 1. Three-line headline: what moved and why (link to releases in the window — `gh api repos/<org>/<repo>/releases`).
 2. Per product line (`[lines]` in `hq.toml`: Home Assistant, SignalK, MQTT, HQ, ...) a table:
    `Project | Real-use signal | Δ wk | Downloads/pulls | Δ wk | Clones (uniq) | Stars Δ`.
-3. Anomalies (spikes from CI, mirrors, a blog/forum mention — check referrers in
-   the latest `hq-private/data/github/` snapshot; the API refuses cloud routines).
+3. Anomalies (spikes from CI, mirrors, a blog/forum mention — check referrers and
+   popular paths in `github.traffic_sources` of the latest `hq/data/stats/` snapshot; the API refuses cloud routines).
 4. Up to three suggested actions (release post, README fix, forum reply…). Each one the maintainer
    must do or approve is an hq issue (labels `adoption` + area) linking back here, per "Issues and
    PRs" in `AGENTS.md`; list the issue links, not just the suggestions.
