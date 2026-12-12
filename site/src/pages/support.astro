@@ -1,13 +1,12 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Kpi from '../components/Kpi.astro';
-import issues from '../data/issues.json';
 import { LINES, ORG } from '../lib/hq-config.mjs';
+import { ISSUES as issues } from '../lib/issues.mjs';
 
 type Repo = {
   id: string;
   line: string;
-  product: boolean;
   url: string;
   enabled: boolean;
   total?: number;
@@ -15,20 +14,20 @@ type Repo = {
   oldest: Record<string, string>;
 };
 
-const repos = (issues.repos as Repo[]).filter((r) => r.product);
+const repos = issues.rows as Repo[];
 const groups = LINES.map(([line, label]) => [label, repos.filter((r) => r.line === line).sort((a, b) => a.id.localeCompare(b.id))] as const).filter(
   ([, list]) => list.length,
 );
 const n = (r: Repo, t: string) => r.counts[t] ?? 0;
 const sum = (t: string) => repos.reduce((s, r) => s + n(r, t), 0);
 const search = (r: Repo, q: string) => `${r.url}?q=${encodeURIComponent(`is:issue is:open ${q}`)}`;
-const now = Date.parse(issues.generatedAt);
+const now = Date.parse(issues.asOf);
 const age = (t?: string) => (t ? `${Math.max(0, Math.floor((now - Date.parse(t)) / 86_400_000))} days` : '');
 const inProducts = (t: string) => {
   const k = repos.filter((r) => n(r, t)).length;
   return `open, in ${k} product${k === 1 ? '' : 's'}`;
 };
-const asOf = issues.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
+const asOf = issues.asOf;
 ---
 <StarlightPage frontmatter={{ title: 'Support', description: `Open bug reports and unclassified issues for each ${ORG.name} product, updated daily.`, tableOfContents: false }}>
   <p>
@@ -91,7 +90,7 @@ const asOf = issues.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
   )}
 
   <ul class="usage-notes">
-    <li>Pull requests aren't counted. Experimental and internal repos aren't listed.</li>
-    {issues.notes.map((note) => <li>{note}</li>)}
+    <li>Pull requests aren't counted. Experimental and internal repos aren't listed. A product of several repos is counted across them, and its links go to its first repo.</li>
+    <li>Collected daily by <a href="https://github.com/rhizomatics/hq-stats">hq-stats</a>, as of the snapshot of {asOf}.</li>
   </ul>
 </StarlightPage>

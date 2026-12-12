@@ -5,7 +5,7 @@ name: Collect
 # succeeded: GitHub starts scheduled runs hours late and drops some, so the next run catches up.
 #   - usage stats, by @rhizomatics/hq-stats: daily, committed to data/stats/ (GitHub traffic is lost after 14 days)
 #   - recent releases: every run, committed to data/releases/ when they change; the release digest reads them
-#   - Actions state, issue counts, design documents: saved to the Actions cache
+#   - Actions state, design documents: saved to the Actions cache
 # Private data (alerts, referrers) is collect-github.yml's, in hq-private. Release summaries and community blog feeds
 # are the release digest's (data/releases/summaries.json, data/community/feeds.json): Substack refuses GitHub's servers.
 #
@@ -65,7 +65,6 @@ jobs:
           path: |
             site/src/data/actions.json
             site/src/data/design.json
-            site/src/data/issues.json
             site/src/data/collected.json
           key: site-collected-
           restore-keys: site-collected-
@@ -89,7 +88,6 @@ jobs:
           path: |
             site/src/data/actions.json
             site/src/data/design.json
-            site/src/data/issues.json
             site/src/data/collected.json
           key: site-collected-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Commit

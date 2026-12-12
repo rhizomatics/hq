@@ -1,7 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import design from '../data/design.json';
-import issues from '../data/issues.json';
+import { ISSUES as issues } from '../lib/issues.mjs';
 import { LINES, ORG } from '../lib/hq-config.mjs';
 
 type Product = {
@@ -20,7 +20,7 @@ const products = design.products as Product[];
 const groups = LINES.map(([line, label]) => [label, products.filter((p) => p.line === line).sort((a, b) => a.id.localeCompare(b.id))] as const).filter(
   ([, list]) => list.length,
 );
-const features = Object.fromEntries((issues.repos as { id: string; counts: Record<string, number> }[]).map((r) => [r.id, r.counts.feature ?? 0]));
+const features = Object.fromEntries(Object.entries(issues.byRepo).map(([repo, r]) => [repo, r.counts.feature ?? 0]));
 const search = (url: string, q: string) => `${url}/issues?q=${encodeURIComponent(q)}`;
 const asOf = design.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
 ---
