@@ -41,7 +41,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 | `site/scripts/build-releases.mjs` | the last month's releases | **Partly**: the release list and dates move into hq-stats (`release_assets`); HQ's script shrinks to joining its own one-line summaries (decided 2026-12-11) |
 | `site/scripts/build-design.mjs` | RFCs, roadmaps, design principles | **No**: documents, not stats (decided 2026-11-25) |
 | `site/scripts/build-community.mjs` | blog feeds | **No**: content; community projects' stats are already hq-stats' (decided 2026-11-25) |
-| `hq-private/scripts/collect_github.py` | security alerts, traffic referrers, org repo list, discussions | **Yes, split**: traffic, org repo list and discussions move in as public stats; security alerts move in private-flagged, persisted only in `hq-private` (decided 2026-12-11). Org repo list and discussions in hq-stats 0.5.1; referrers and paths opt-in in 0.5.2 ([hq-stats#25](https://github.com/rhizomatics/hq-stats/pull/25)) |
+| `hq-private/scripts/collect_github.py` | security alerts, traffic referrers, org repo list, discussions | **Yes, split**: traffic, org repo list and discussions move in as public stats; security alerts move in private-flagged, persisted only in `hq-private` (decided 2026-12-11). Org repo list and discussions in hq-stats 0.5.1; referrers and paths opt-in in 0.5.2 (hq-stats#25) |
 
 ## Tasks
 
