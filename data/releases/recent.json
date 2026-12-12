@@ -1,5 +1,15 @@
 [
  {
+  "key": "hq-stats@v0.5.1",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.5.1",
+  "name": "v0.5.1",
+  "date": "2026-12-12T01:44:13Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.5.1",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
   "key": "hq-stats@v0.5.0",
   "repo": "hq-stats",
   "line": "hq",
