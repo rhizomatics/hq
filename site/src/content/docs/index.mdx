@@ -35,12 +35,12 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <CardGrid>
   <Card title="Products" icon="puzzle">
-    A page per product line, with every product in it: what it does and where to get it. Each product has a page
+    A page per product line, with every product: what it does and where to get it. Each product has a page
     with its usage, releases, design documents, support and builds. [Home Assistant](/lines/homeassistant/),
     [SignalK](/lines/signalk/), [Picoware](/lines/picoware/), [MQTT](/lines/mqtt/) and [HQ](/lines/hq/).
   </Card>
   <Card title="Releases" icon="rocket">
-    What's new across the products over the last month: new features and important fixes, each in a line or two.
+    What's new across products over the last month: new features and important fixes, with a short summary.
     [See releases](/releases/).
   </Card>
   <Card title="Usage" icon="seti:graphql">
@@ -48,11 +48,10 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
     SignalK plugins, pyPI and NPM libraries, MQTT services and command line tools. See the recent [Downloads](/usage/) and [Page Views](/usage/page-views/).
   </Card>
   <Card title="Community" icon="heart">
-    Projects other people have built on our products, such as plugins and dashboard cards, grouped by the
-    product they extend, and blogs about them. [Meet the community](/community/).
+    Projects other people have built on our products, and related blogs. [Community](/community/).
   </Card>
   <Card title="Operations" icon="setting">
-    Updated daily for every product: open bugs and unsorted issues ([support](/support/)),
+    Updated daily: open bugs and unsorted issues ([support](/support/)),
     the GitHub Actions state, including what's broken, flapping or recently recovered ([deployments](/deployments/)),
     and the security measures in place ([security](/security/)).
   </Card>
