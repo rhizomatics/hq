@@ -718,45 +718,5 @@
   "date": "2026-11-13T13:49:57Z",
   "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.8.0",
   "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
- },
- {
-  "key": "remote_logger@v2.11.1",
-  "repo": "remote_logger",
-  "line": "homeassistant",
-  "tag": "v2.11.1",
-  "name": "v2.11.1",
-  "date": "2026-11-11T23:41:20Z",
-  "url": "https://github.com/rhizomatics/remote_logger/releases/tag/v2.11.1",
-  "repoUrl": "https://github.com/rhizomatics/remote_logger"
- },
- {
-  "key": "camera_autonotify@v0.7.2",
-  "repo": "camera_autonotify",
-  "line": "homeassistant",
-  "tag": "v0.7.2",
-  "name": "v0.7.2",
-  "date": "2026-11-11T23:10:57Z",
-  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.7.2",
-  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
- },
- {
-  "key": "camera_autonotify@v0.7.1",
-  "repo": "camera_autonotify",
-  "line": "homeassistant",
-  "tag": "v0.7.1",
-  "name": "v0.7.1",
-  "date": "2026-11-11T22:27:04Z",
-  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.7.1",
-  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
- },
- {
-  "key": "camera_autonotify@v0.7.0",
-  "repo": "camera_autonotify",
-  "line": "homeassistant",
-  "tag": "v0.7.0",
-  "name": "v0.7.0",
-  "date": "2026-11-11T22:07:23Z",
-  "url": "https://github.com/rhizomatics/camera_autonotify/releases/tag/v0.7.0",
-  "repoUrl": "https://github.com/rhizomatics/camera_autonotify"
  }
 ]
