@@ -91,7 +91,7 @@ For example, AutoArm could build its default rules at install time, execute them
 
 ### Outcomes
 
-For Supernotify, the `data` part of the scenario is needed, not a yes/no or priority selection decision. This also has to be created and edited by user. It is effectively like a *pre-set* from [RFC0014](https://supernotify.rhizomatics.org.uk/latest/developer/design/rfcs/0014-presets/). These could be built in the UI by re-using the schema from the original integration, either using selecting an integration or its pre-set by the context, e.g. a link from Supernotify.
+For Supernotify, the `data` part of the scenario is needed, not a yes/no or priority selection decision. This also has to be created and edited by user. It is effectively like a *pre-set* from [RFC0014](https://supernotify.rhizomatics.org.uk/latest/developer/design/rfcs/0014-presets/). These could be built in the UI by reusing the schema from the original integration, either using selecting an integration or its pre-set by the context, e.g. a link from Supernotify.
 
 One thing scenario doesn't handle well is modifying an existing action data section - it can only supply or overlay, and the most complicated things (like wildcards, or a blank `enabled:` line are a consequence of this). One simple example is an Xmas override, where the simplest solution would be a match/replace for chime sound, rather than being aware of how other scenarios/deliveries are structured. The other example is Alexa Whispering recipe, which is able to work around that with use of templates and `notification.message` and title variables.
 
