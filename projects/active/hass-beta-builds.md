@@ -69,8 +69,8 @@ Before the 2027.1 beta (~2026-12-30):
   separate platform beta line on product pages (2026-12-14)
 - [x] @pair Policy (`policies/hass-alignment.md`, Platform betas), daily process `/ha-beta-check` (architect), and
   the monthly platform review's check that the runs happened and their issues were followed up (2026-12-14)
-- [ ] @human Review and merge the hq PR, then tag the hq release that includes `reusable-ha-beta.yml`
-- [ ] @agent Move the template pins to that release
+- [x] @human Review and merge the hq PR, then tag the hq release that includes `reusable-ha-beta.yml` (hq#73, v1.3.0, 2026-12-14)
+- [x] @agent Move the template pins to that release (2026-12-14)
 - [ ] @pair Add `ha-beta.yml` to supernotify first and dispatch it against 2026.12.0b7, then the other five
   products (one PR per repo)
 - [ ] @human Merge the product PRs before the 2027.1 beta
