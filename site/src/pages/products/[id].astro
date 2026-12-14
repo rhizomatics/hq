@@ -165,7 +165,12 @@ const headings = [
       <h2 id="operations">Builds and security</h2>
       <ul>
         {p.actions.map((a) => (
-          <li><a href={a.url}>{a.id}</a> builds: <span class={`ci-status ci-status--${a.state}`}>{STATE[a.state as State] ?? a.state}</span></li>
+          <li>
+            <a href={a.url}>{a.id}</a> builds: <span class={`ci-status ci-status--${a.state}`}>{STATE[a.state as State] ?? a.state}</span>
+            {a.beta && a.beta !== 'none' && (
+              <> · <a href="/deployments/#platform-betas">platform beta</a>: <span class={`ci-status ci-status--${a.beta}`}>{STATE[a.beta as State] ?? a.beta}</span></>
+            )}
+          </li>
         ))}
         {p.security.map((s) => (
           <li>

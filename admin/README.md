@@ -16,7 +16,7 @@ each has a policy of its own: anyone may trigger `admin-auto-assign-issues.yml`,
 requests; `admin-auto-assign-prs.yml` runs on `pull_request_target`, which GitHub blocks in public repos unless a
 policy allows it, limited to the actors that policy names.
 
-Alongside the callers, `sync-admin.sh` keeps three more files in step
+Alongside the callers, `sync-admin.sh` keeps four more files in step
 ([policies/release_workflows.md](../policies/release_workflows.md) says how they're used):
 
 | File (in each repo) | Template | Copied to |
@@ -24,6 +24,7 @@ Alongside the callers, `sync-admin.sh` keeps three more files in step
 | `.github/zizmor.yml` | `templates/zizmor.yml` | every repo; turns off zizmor's style-only `self-repository` audit |
 | `.github/workflows/github-release.yml` | `templates/workflows-optional/` | repos that already have it; the release workflow calls it to publish the GitHub release with its notes and files |
 | `.github/workflows/scorecard.yml` | `templates/workflows-optional/` | repos that already have it (Scorecard can't publish results from a reusable workflow) |
+| `.github/workflows/ha-beta.yml` | `templates/workflows-optional/` | Home Assistant components that already have it; calls `reusable-ha-beta.yml` daily to test against the newest Home Assistant, beta included, ahead of `uv.lock` ([policies/hass-alignment.md](../policies/hass-alignment.md)) |
 
 A new repo copies the optional workflows in once by hand; from then on `sync-admin.sh` updates them.
 

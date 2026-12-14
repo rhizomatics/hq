@@ -57,39 +57,43 @@ be detected and users who move early supported, without additional exposure.
 
 Before the 2027.1 beta (~2026-12-30):
 
-- [ ] @pair Reusable workflow in hq, `.github/workflows/reusable-ha-beta.yml`: find the newest HA pre-release on
-  PyPI newer than the latest stable; if none, exit green. Otherwise install `homeassistant` and
-  `pytest-homeassistant` at that version over the locked environment and run the repo's tests. Inputs for the
-  test command and any extra system packages (supernotify needs `libturbojpeg0`)
-- [ ] @pair Caller template in `admin/templates/workflows-optional/ha-beta.yml`: daily cron plus
-  `workflow_dispatch`, pinned to an hq release like the other admin workflows; synced by `sync-admin`
-- [ ] @human Decide how a failing beta run surfaces (see **Questions**)
-- [ ] @pair Add it to supernotify first and run it by hand against 2026.12.0b7 to prove the workflow, then the
-  other five products (one PR per repo)
-- [ ] @human Merge the PRs before the 2027.1 beta
+- [x] @pair Reusable workflow in hq, `.github/workflows/reusable-ha-beta.yml`: tests against the newest
+  `homeassistant` on PyPI, beta included, when it's newer than `uv.lock`'s, installing it and the matching
+  `pytest-homeassistant` over the locked environment; opens, comments on and closes the repo's `ha-beta` issue
+  (2026-12-14, on the hq branch `ha-beta-builds`). Tried locally: the version picker in all three cases, and
+  supernotify's suite on 2026.12.0b7 (3137 passed)
+- [x] @pair Caller template `admin/templates/workflows-optional/ha-beta.yml`: daily at 07:23 UTC plus
+  `workflow_dispatch` with an optional version; `ha-beta` in the shared `labels.yml` (2026-12-14)
+- [x] @human Decide how a failing beta run surfaces (2026-12-14, see **Decisions**)
+- [x] @pair Deployments page: beta runs in a section of their own, never counted in a repo's build state; a
+  separate platform beta line on product pages (2026-12-14)
+- [x] @pair Policy (`policies/hass-alignment.md`, Platform betas), daily process `/ha-beta-check` (architect), and
+  the monthly platform review's check that the runs happened and their issues were followed up (2026-12-14)
+- [ ] @human Review and merge the hq PR, then tag the hq release that includes `reusable-ha-beta.yml`
+- [ ] @agent Move the template pins to that release
+- [ ] @pair Add `ha-beta.yml` to supernotify first and dispatch it against 2026.12.0b7, then the other five
+  products (one PR per repo)
+- [ ] @human Merge the product PRs before the 2027.1 beta
+- [ ] @human Create the `hq: architect - daily` cloud routine for `/ha-beta-check`, 08:40 UTC (claude.ai/code/routines)
+- [ ] @agent Check the first real beta run in each repo (2027.1.0b0, ~2026-12-30)
 
-After it's running:
+Later:
 
-- [ ] @pair The daily check picks up failing beta runs and files the issue or opens the fix PR
-- [ ] @pair `policies/hass-alignment.md`: products are tested against each beta, breakage fixed before release
-  (extends "New HA Features ... supported within the month")
-- [ ] @agent `/platform-review` and `/alignment-review` check the beta runs ran for the month's beta and their
-  failures were followed up
 - [ ] @pair Lookahead from merged HA PRs, beta release notes and approved architecture decisions: a process
   between daily and monthly (scope item above)
-- [ ] @pair Optional: keep running against the new release for a post-release cooldown
 - [ ] @pair Optional: end-to-end run on the HA `beta` container in a controlled devenv1 environment
 
-## Questions
+The post-release cooldown came for free: the workflow tests the newest release whether beta or stable, so a new
+stable release is tested until the lock catches up with it.
 
-- **Where does a beta failure go?** Options: (a) the existing daily `/support-sweep` or `/security-escalation`
-  routine reads each repo's latest beta run and files an hq issue; (b) the workflow itself opens or updates one
-  issue in the product repo, labelled `ha-beta`, closed by the next green run. (b) needs no agent to notice and
-  keeps the trail with the code; (a) keeps the product repos' issue lists for users. Proposed: (b) for the
-  failure, plus the daily check turning it into a fix PR where the cause is clear.
-- **Which daily process owns it?** Support sweep is about users waiting; a platform break is closer to the
-  architect's platform review. Proposed: a short daily step under the architect, or an extra check in
-  `/dependabot-sweep`, which already reads CI state across the repos.
+## Decisions
+
+- 2026-12-14 jeyrb: a failing beta run opens one `ha-beta` issue in the product repo, opened by the workflow
+  itself and closed by its next green run.
+- 2026-12-14 jeyrb: the daily follow-up is the architect's, with a one-off guard: act only once an issue has had
+  more than two red runs.
+- 2026-12-14 jeyrb: beta runs are shown apart from builds on the HQ site, as they can be expected to break
+  sometimes and don't mean anything is wrong with the current product.
 
 ## Log
 
@@ -97,3 +101,6 @@ After it's running:
 - 2026-12-14: moved to `active/` for Home Assistant, aiming to run for the 2027.1 beta; SignalK split out to
   `proposed/signalk-beta-builds.md`. Checked PyPI: `homeassistant` and `pytest-homeassistant` both publish every
   beta at matching versions.
+- 2026-12-14: built the workflow, caller template, site split, policy and the `/ha-beta-check` process on the hq
+  branch `ha-beta-builds`. Issues opened by the workflow's token don't trigger the auto-assign workflow, so a one-off
+  pings nobody; runs dispatched on a branch (to prove a fix) never touch the issue.
