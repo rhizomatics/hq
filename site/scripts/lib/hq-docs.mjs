@@ -28,6 +28,7 @@ export const PROJECT_GROUPS = [
   ['active', 'Active'],
   ['ongoing', 'Ongoing'],
   ['blocked', 'Blocked'],
+  ['hold', 'On hold'],
   ['ready', 'Ready'],
   ['proposed', 'Proposed'],
   ['done', 'Done'],
@@ -204,6 +205,8 @@ function dateColumns(dir, p) {
       return [['Started', started], ['Last work', lastWork]];
     case 'blocked':
       return [['Blocked since', h.entered.blocked ?? null]];
+    case 'hold':
+      return [['Started', started], ['On hold since', h.entered.hold ?? null]];
     case 'ready':
       return [['Proposed', h.created], ['Ready', h.entered.ready ?? null]];
     case 'proposed':

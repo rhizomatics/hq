@@ -40,6 +40,7 @@ themselves are still right. Read `projects/README.md` ("Reviews") first.
 - Proposed projects: is any now drafted enough to be ready (move to `projects/ready/`), or better shelved?
 - Ready projects that should start given capacity (propose moving to `projects/active/`).
 - Ongoing projects: still worth carrying?
+- On-hold projects (`projects/hold/`): time to restart one (propose `projects/active/`), or better shelved?
 - Shelved projects: has anything changed (platform, demand) that makes one worth reviving?
 
 Apply what's plainly right without a decision (a missing `summary:`, a fuller shape the maintainer already
