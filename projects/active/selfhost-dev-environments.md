@@ -17,26 +17,19 @@ Phase 2 of [environment separation](env-separation.md), on Incus dev server. Eve
 
 Three kinds of environment, each created and destroyed by one command:
 
-1. **Shared stack:** a connected Home Assistant, SignalK server and MQTT broker that run together, for previews and end-to-end testing across products. Long-running, but thrown away and recreated on a schedule, so its config is always what the definitions say.
+1. **Shared stack:** Longer running end to end environment, although still disposed and recreated on a schedule, so its config is always what the definitions say. Emulates a user environment using any or all of the products, including cross-platform usage like SignalK->Home Assistant.
 2. **Ephemeral environments:** created for one purpose and disposed of after, in two flavours:
-   - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch), so every run starts from the same place. For automated test suites, and previews of an app for visual feedback.
+   - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch) for both the container or VM and the application, so every run starts from the same place. For automated test suites, and previews of an app for visual feedback.
    - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with no approval needed, and cleaned up automatically if nobody does it by hand.
-3. **Infra:** long running services the other two kinds depend on or sit beside, not themselves disposable — `codeserver`, `homer` — kept in their own `services` Incus project.
+3. **Services:** long running services the other two kinds depend on or sit beside, not themselves disposable — `codeserver`, `homer` — kept in their own `services` Incus project.
 
 ## Context
-
-What's there now was made by hand on 2026-12-06 and is the starting point, not the design. Details are in
-hq-private's `reference/diagnostics.md`:
-
-- An EMQX broker in an app container, with its credentials in `dev-*` fnox profiles.
-- The supernotify preview in a Debian system container, running the repo's own `preview/compose.sh` under podman.
-- A few instances made by hand for other work, some of them connected to the home LAN.
 
 The dev machine's Incus client certificate has full admin rights, including those instances.
 
 [AWS Environments](../proposed/aws-environments.md) lists similar environments in AWS. Self hosted is simpler, cheaper and
 needs no AWS accounts; that project then decides what, if anything, moves or is duplicated in AWS.
-[Platform beta builds](../proposed/platform-beta-builds.md) could use a controlled environment pinned to a
+[Home Assistant beta builds](hass-beta-builds.md) could use a controlled environment pinned to a
 platform beta.
 
 ## Design
@@ -74,19 +67,24 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   with no lease, from the environment's `dev-*` fnox profile.
 - **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip).
+- **Ephmeral Containers:**
+  - Platforms
+    - Home Assistant
+    - SignalK
+  - Infra
+    - MQTT Broker
+    - Log Server
+- **Stack**
+  - SignalK
+  - Home Assistant OS
+    - Running Mosquitto MQTT broker as app
+    - NOTE: HA's new installer ([home-assistant/installer](https://github.com/home-assistant/installer)) was looked at and
+  doesn't fit: it's a desktop app that writes HAOS to hardware or makes Proxmox or UTM VMs, and its mock backend
+  stands in for those to test the installer itself, not to give a running Home Assistant.
 
 ## Outcomes
 - Build procedure - [development-server-build](../../procedures/development-server-build.md)
 
-## Questions
-
-- **A Home Assistant OS flavour?** Environments run HA as its container image: quick to build, and what HA's own
-  container install is. Most users run Home Assistant OS, with the Supervisor and add-ons (the Mosquitto add-on is
-  the broker most of them have), and Incus runs the HAOS image as a VM. Proposed: let a controlled environment choose `haos` or `container`, so a preview or test can look like a
-  typical user's install when that matters, at the cost of a slower build and onboarding through the Supervisor.
-  HA's new installer ([home-assistant/installer](https://github.com/home-assistant/installer)) was looked at and
-  doesn't fit: it's a desktop app that writes HAOS to hardware or makes Proxmox or UTM VMs, and its mock backend
-  stands in for those to test the installer itself, not to give a running Home Assistant.
 
 ## Plan
 

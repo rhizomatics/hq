@@ -7,6 +7,8 @@ even ISO weeks) | monthly (1st). `How to search` tells the agent which access me
 |---|---|---|---|
 | SignalK server discussions | https://github.com/SignalK/signalk/discussions | daily | read `SignalK/signalk` discussions through WebFetch since GraphQL not available in cloud env |
 | Panbo forum: Network your boat | https://panbo.com/marineelectronicsforum/network-your-boat/ | fortnightly | wpForo RSS: `<url>?type=rss2&forum=network-your-boat` (recent topics); search: `https://panbo.com/marineelectronicsforum/?wpfs=<terms>&wpfin=entire-posts&wpfob=date` |
+| SignalK Discord - Community Discussion| https://discord.com/channels/1170433917761892493/1260687401735553105 | daily | |
+| SignalK Discord - Product Showcase | https://discord.com/channels/1170433917761892493/1209146693099065375 | weekly | |
 
 ## Manual checks
 
