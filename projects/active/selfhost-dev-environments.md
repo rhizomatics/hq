@@ -70,7 +70,13 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - **ha-repl:** every environment with Home Assistant runs ha-repl's server component, so agents can work inside it
   with no lease, from the environment's `dev-*` fnox profile.
 - **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
-  stream, MQTT publish/subscribe round trip).
+  stream, MQTT publish/subscribe round trip). Image versions pinned in a definition (`stack.toml`, a preview's
+  own compose file) are meant to track the latest public release, not just the version first typed in; the
+  weekly rebuild is where that bump should happen, same cooldown as everywhere else (2 days for Home Assistant,
+  `policies/project_standards.md`), not a separate by-hand edit.
+- **Beta:** an on-demand environment pinned to the latest HA beta/rc container tag, for the rare case a
+  container-level check is actually needed (most beta breakage is caught by [HA beta
+  builds](hass-beta-builds.md)'s package-level CI). Not part of the regular rebuild cadence.
 - **Ephmeral Containers:**
   - Platforms
     - Home Assistant
@@ -97,7 +103,11 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   Assistant OS rather than the `home-assistant/home-assistant` container; more faithful to a user's install,
   heavier to launch. HA's own installer doesn't fit Incus (it targets hardware, Proxmox or UTM). Decide once
   a controlled environment actually needs OS-level fidelity (e.g. add-ons, supervisor behaviour) rather than
-  just the core container.
+  just the core container. Note it wouldn't fit the "pull to latest on rebuild" pattern above the same way:
+  HAOS updates its own OS, supervisor and core from inside itself, on its own schedule, rather than being
+  pinned to an externally-chosen version like the container's image tag — so a VM flavour needs its own
+  answer for version control (let it self-update and accept drift between rebuilds, or hold it back some other
+  way) before it fits the regular rebuild cadence.
 - **Does the tech detail of self-hosted envs belong in `hq`/`hq-private` at all?** HQ's job is product
   management; this project and hq-private's `environments/` are infrastructure build detail one level down
   from that. Keep it here (it's small, and `infra-lead` already owns it), or split it into its own repo once
@@ -135,7 +145,11 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   needed, since it already works from those two variables, ephemeral environments included
 - [ ] @pair Decide whether controlled environments may be a Home Assistant OS VM as well as the HA container (see
   **Questions**)
-- [ ] @pair Scheduled weekly rebuild with the smoke check
+- [ ] @pair Scheduled weekly rebuild with the smoke check, pulling `stack` and preview images up to the latest
+  public release on each run (2-day cooldown), not just redeploying the version already pinned
+- [ ] @pair On-demand environment pinned to the latest HA beta/rc image, for the occasional container-level
+  check; infrequent by design, so not on the weekly schedule (see [HA beta builds](hass-beta-builds.md), which
+  already covers the regular package-level beta testing)
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
 - [ ] @pair Exploratory ephemeral environment command, with an expiry label and a cleanup timer on dev servers
@@ -236,3 +250,9 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   `~/.config/ha-repl/config.toml`'s `prod` entry, since that needs a lease open to read `HASS_URL` and
   bootstrap can't open one; added to **Plan** as its own fix (bootstrap should degrade, not block, when no
   lease is open yet).
+- 2026-12-14: the maintainer asked for regular image pulls so `stack` and previews track the latest public
+  Home Assistant, plus a separate, infrequent on-demand environment pinned to the latest beta. Folded the
+  first into the existing weekly-rebuild task (pull to latest at the same cooldown as everywhere else, not a
+  separate manual version bump) and added the beta environment as its own task, cross-referenced with [HA
+  beta builds](hass-beta-builds.md), which already covers the regular package-level beta testing this doesn't
+  need to duplicate.
