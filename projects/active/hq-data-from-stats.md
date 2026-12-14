@@ -68,15 +68,15 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
       routines at `data/stats` for public data ([hq#65](https://github.com/rhizomatics/hq/pull/65))
 - [x] @agent hq: the support sweep, support review and registry check read discussions and public repos from
       `data/stats`; the site stops reading `hq-private/data/github` ([hq#71](https://github.com/rhizomatics/hq/pull/71))
-- [ ] @agent hq-private: drop the org repo list's public half and discussions from `collect_github.py` once
+- [x] @agent hq-private: drop the org repo list's public half and discussions from `collect_github.py` once
       the support sweep and registry check read `data/stats` (the registry check still needs private repos)
-      ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), to merge after hq#71)
+      ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), merged after hq#71)
 - [ ] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
       public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional
 - [x] @human Traffic referrers and popular paths: public for Rhizomatics (2026-12-12, see Decisions)
 - [x] @agent hq: `[stats] traffic_sources = true` in `hq.toml`; `AGENTS.md` drops traffic referrers from what
       never goes public, and `sync-content.mjs` its referrer check ([hq#68](https://github.com/rhizomatics/hq/pull/68))
-- [ ] @agent hq-private: once a committed snapshot has `traffic_sources`, `collect_github.py` drops referrers
+- [x] @agent hq-private: once a committed snapshot has `traffic_sources`, `collect_github.py` drops referrers
       and paths ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217))
 - [ ] @agent hq-stats: flag each stat public or private, and let a collection run include/exclude private or
       be private-only, so an instance can choose per data set where the private half is persisted
@@ -144,3 +144,5 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   to security alerts and private repos, which ends its GraphQL call. Trade-off: the sweep's discussions are now up
   to a day old instead of about 4 hours; the intraday mode would bring that back. All that's left waits on
   hq-stats#19 and #20.
+- 2026-12-14: hq#71 and hq-private#217 merged, in that order; Site build green. `collect_github.py` now collects only
+  security alerts and private repos. Everything left waits on hq-stats#19 and #20.
