@@ -783,5 +783,20 @@
   "include": true,
   "kind": "critical-fix",
   "summary": "Fixes syslog timestamps that were malformed on whole seconds (such as \"+00:00Z\") and could be rejected by receivers. Timestamps now always carry six fractional digits, and UTC is sent as Z."
+ },
+ "boat-tech-directory@v1.3.3": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "New Plugins, What's New, What's Hot and Top 50 pages for SignalK plugins, with registry scores, RSS feeds and a form to suggest a listing. The plugin's listings now refresh monthly through the Appstore."
+ },
+ "boat-tech-directory@v1.3.4": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "build fix only"
+ },
+ "boat-tech-directory@v1.3.5": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "tests and redirect fix only"
  }
 }
