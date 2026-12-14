@@ -71,9 +71,11 @@ Before the 2027.1 beta (~2026-12-30):
   the monthly platform review's check that the runs happened and their issues were followed up (2026-12-14)
 - [x] @human Review and merge the hq PR, then tag the hq release that includes `reusable-ha-beta.yml` (hq#73, v1.3.0, 2026-12-14)
 - [x] @agent Move the template pins to that release (2026-12-14)
-- [ ] @pair Add `ha-beta.yml` to supernotify first and dispatch it against 2026.12.0b7, then the other five
-  products (one PR per repo)
+- [x] @pair Add `ha-beta.yml` to the six products, one PR each (2026-12-14): supernotify#390, autoarm#178,
+  remote_logger#174, appliance_autonotify#103, camera_autonotify#77, homeassistant-repl#101. Each suite passed
+  locally against 2026.12.0b7 with the workflow's own steps
 - [ ] @human Merge the product PRs before the 2027.1 beta
+- [ ] @agent After merge, dispatch `ha-beta` on supernotify against 2026.12.0b7 to prove it end to end on GitHub
 - [ ] @human Create the `hq: architect - daily` cloud routine for `/ha-beta-check`, 08:40 UTC (claude.ai/code/routines)
 - [ ] @agent Check the first real beta run in each repo (2027.1.0b0, ~2026-12-30)
 
@@ -104,3 +106,6 @@ stable release is tested until the lock catches up with it.
 - 2026-12-14: built the workflow, caller template, site split, policy and the `/ha-beta-check` process on the hq
   branch `ha-beta-builds`. Issues opened by the workflow's token don't trigger the auto-assign workflow, so a one-off
   pings nobody; runs dispatched on a branch (to prove a fix) never touch the issue.
+- 2026-12-14: hq v1.3.0 tagged with the workflow (hq#73), templates pinned to it (hq#74), and PRs opened in all six
+  Home Assistant repos. Every suite passes on 2026.12.0b7. Nothing runs for real until the 2027.1 beta, as every lock
+  already has the newest release.
