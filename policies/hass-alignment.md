@@ -23,6 +23,22 @@ Exceptions: Supernotify scenarios/deliveries; AutoArm rules engine.
 
 New features and other changes introduced in monthly Home Assistant releases will be supported within the month, without prejudicing ongoing support for older versions.
 
+## Platform betas
+
+Breakage from the next Home Assistant release is found and fixed before that release reaches users.
+
+- Every component runs the shared `ha-beta` workflow (`admin/templates/workflows-optional/ha-beta.yml`): daily, it
+  tests against the newest Home Assistant on PyPI, beta included, whenever that is newer than the one in `uv.lock`.
+  It's kept out of CI, so a beta that breaks never fails a build or a release, and the HQ site's Deployments page
+  shows it apart from the build state.
+- A failing run opens one issue labelled `ha-beta` in the product repo, or comments on the open one with the count
+  of red runs; the next green run closes it. The issue is left unassigned.
+- One-off guard: a beta failure is acted on once its issue has had more than two red runs, so a flaky test or a
+  beta fixed the next day costs nobody anything. Then the cause is fixed in a PR to the product repo when it's
+  clear and the fix keeps working on the supported Home Assistant versions; otherwise it goes to the maintainer
+  as an hq issue (a breaking change, a decision, a platform bug to report upstream).
+- Aim: no open `ha-beta` issue on the day of the release (the first Wednesday of the month).
+
 ## Translations
 
 Custom components don't use `strings.json`: it's for core integrations only

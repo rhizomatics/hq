@@ -61,6 +61,16 @@
 - What is escalated, and what is the platform's to fix: [Security escalation](../policies/security_escalation.md). Excludes purely
   transitive vulnerabilities from Home Assistant / SignalK.
 
+## Home Assistant beta check — `/ha-beta-check`
+- **Who:** architect
+- **When:** 08:40 UTC, after the product repos' daily `ha-beta` runs (07:23 UTC)
+- **Routine:** `hq: architect - daily`
+- **Output:** fix PRs in product repos; hq issues for what only the maintainer can decide
+- **Report:** none (its output is PRs and hq issues; the red-run count is kept on each repo's `ha-beta` issue)
+- Acts on the Home Assistant components' `ha-beta` issues once they've had more than two red runs, per
+  [Platform betas](../policies/hass-alignment.md#platform-betas); a one-off failure is left alone. Silence is the
+  expected outcome most days.
+
 ## Forum watch — `/forum-watch`
 - **Who:** marketing
 - **When:** 06:40 UTC

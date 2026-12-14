@@ -31,6 +31,7 @@
 - **Output:** `hq-private/reports/platform/YYYY-MM.md`
 - **Report:** public; snapshot
 - Home Assistant and SignalK releases and upcoming changes: threats and opportunities. The 10th is always after HA's release on the first Wednesday of the month.
+- Whether every Home Assistant component's `ha-beta` workflow ran against the month's beta, and each `ha-beta` issue it opened was fixed or raised before the release ([Platform betas](../policies/hass-alignment.md#platform-betas)).
 - Other dependencies that are worth upgrading for feature, performance or security reasons and safe to do so
 
 ## 10th — Agent accessibility — `/agent-accessibility-review`

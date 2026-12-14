@@ -241,6 +241,12 @@ providers = [{ kind = "hq", ref = "architecture-review" }]
 [capabilities.platforms]
 providers = [{ kind = "hq", ref = "platform-review" }]
 
+[capabilities.platform-betas]
+providers = [
+  { kind = "action", ref = "rhizomatics/hq/.github/workflows/reusable-ha-beta.yml", where = "admin", note = "daily tests against the newest Home Assistant, beta included; opens the ha-beta issue" },
+  { kind = "hq", ref = "ha-beta-check", note = "acts on ha-beta issues after more than two red runs" },
+]
+
 [capabilities.policies]
 providers = [{ kind = "hq", ref = "policy-review" }]
 

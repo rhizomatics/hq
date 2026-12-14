@@ -5,7 +5,7 @@ import actions from '../data/actions.json';
 import { LINES, ORG, ORG_LINES, githubUrl } from '../lib/hq-config.mjs';
 
 type State = 'red' | 'flapping' | 'recovered' | 'green' | 'none';
-type Kind = 'build' | 'quality' | 'admin';
+type Kind = 'build' | 'quality' | 'admin' | 'beta';
 type Repo = {
   id: string;
   line: string;
@@ -13,6 +13,7 @@ type Repo = {
   state: State;
   quality: State;
   admin: State;
+  beta?: State;
   workflows: { name: string; kind: Kind; state: Exclude<State, 'none'>; conclusion: string; lastRun: string; url: string; failures24h: number; streaks7d: number }[];
   dependabot: { job: string; since: string; url: string }[];
 };
@@ -23,8 +24,13 @@ const LABEL: Record<State, string> = { red: 'Broken', flapping: 'Flapping', reco
 const groups = [...LINES, ...ORG_LINES]
   .map(([line, label]) => [label, repos.filter((r) => r.line === line).sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.id.localeCompare(b.id))] as const)
   .filter(([, list]) => list.length);
-const count = (s: State, key: 'state' | 'quality' | 'admin' = 'state') => repos.filter((r) => r[key] === s).length;
+const count = (s: State, key: 'state' | 'quality' | 'admin' | 'beta' = 'state') => repos.filter((r) => r[key] === s).length;
 const ofKind = (r: Repo, kind: Kind) => r.workflows.filter((w) => w.kind === kind);
+// Repos with a platform beta build, shown in their own section: a beta can break without anything being wrong
+// with the product, so these never count towards a repo's state.
+const betas = repos
+  .filter((r) => ofKind(r, 'beta').length)
+  .sort((a, b) => ORDER[a.beta ?? 'none'] - ORDER[b.beta ?? 'none'] || a.id.localeCompare(b.id));
 const asOf = actions.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
 const day = (t: string) => t.slice(0, 10);
 const detail = (w: Repo['workflows'][number]) =>
@@ -44,8 +50,11 @@ const detail = (w: Repo['workflows'][number]) =>
     <li><strong>Builds</strong>: CI, tests, releases, publishing and docs deploys. A repo takes the state of its worst build.</li>
     <li><strong>Quality</strong>: security and dependency checks (CodeQL, Scorecard, zizmor, dependency review, Dependabot updates).</li>
     <li><strong>Admin</strong>: upkeep such as auto assign and label sync.</li>
+    <li><strong>Platform betas</strong>: tests against the platform's next release, ahead of what the product is
+      built with (<a href="#platform-betas">below</a>). These can be expected to break sometimes, and a failure is
+      a heads-up about the platform, not a problem with the released product.</li>
   </ul>
-  <p>Quality and admin failures are listed apart and never mark a build as broken. Each workflow is:</p>
+  <p>Quality, admin and platform beta failures are listed apart and never mark a build as broken. Each workflow is:</p>
   <ul class="ci-legend">
     <li><span class="ci-status ci-status--red">Broken</span> the workflow's latest run failed.</li>
     <li><span class="ci-status ci-status--flapping">Flapping</span> passing now, but it has failed and recovered three or more times in the last 7 days, most recently within the last day.</li>
@@ -66,6 +75,7 @@ const detail = (w: Repo['workflows'][number]) =>
         <Kpi label="Passing" value={String(count('green'))} note="repos" />
         <Kpi label="Quality checks failing" value={String(count('red', 'quality'))} note="repos" />
         <Kpi label="Admin jobs failing" value={String(count('red', 'admin'))} note="repos" />
+        {betas.length > 0 && <Kpi label="Platform betas failing" value={String(count('red', 'beta'))} note="repos" />}
       </div>
 
       {groups.map(([label, list]) => (
@@ -118,6 +128,42 @@ const detail = (w: Repo['workflows'][number]) =>
           </table>
         </>
       ))}
+
+      {betas.length > 0 && (
+        <>
+          <h2 id="platform-betas">Platform betas</h2>
+          <p>
+            Tests against the newest platform release, betas included, whenever it is newer than the release the
+            product is built with. A failure opens an issue in the repo, to be fixed before that release reaches
+            users; users of the current release are not affected.
+          </p>
+          <table class="usage-table ci-table">
+            <thead>
+              <tr>
+                <th scope="col">Repo</th>
+                <th scope="col">State</th>
+                <th scope="col">Workflow</th>
+              </tr>
+            </thead>
+            <tbody>
+              {betas.map((r) => (
+                <tr>
+                  <th scope="row"><a href={r.url}>{r.id}</a></th>
+                  <td><span class={`ci-status ci-status--${r.beta ?? 'none'}`}>{LABEL[r.beta ?? 'none']}</span></td>
+                  <td>
+                    {ofKind(r, 'beta').map((w) => (
+                      <div>
+                        <a href={w.url}>{w.name}</a>{' '}
+                        <span class="ci-meta">{w.state === 'green' ? `last run ${day(w.lastRun)}` : detail(w)}</span>
+                      </div>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
     </>
   ) : (
     <p>Deployment states weren't available at the last build.</p>
