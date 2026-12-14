@@ -1,0 +1,191 @@
+# Reusable: test a Home Assistant custom component against the newest Home Assistant on PyPI, beta included, ahead
+# of the release the repo has locked, so platform breakage is found before the monthly release reaches users.
+#
+# - Finds the newest `homeassistant` on PyPI. If it's no newer than the one in uv.lock, the regular CI already covers
+#   it and nothing runs. If Home Assistant's test package, `pytest-homeassistant`, isn't out yet at the same version,
+#   it waits for the next run.
+# - Otherwise installs both at that version over the locked environment (never into the lock: lock files hold
+#   stable releases only, policies/project_standards.md) and runs the tests.
+# - A failure opens one issue labelled `ha-beta` in the repo, or comments on the open one, counting red runs; the
+#   next green run closes it, as does the lock catching up with the version (the regular CI then covers it). The
+#   issue isn't assigned: the architect's daily check acts once there have been more than two red runs, so a
+#   one-off doesn't ping anyone. Issues opened with the workflow's token don't trigger the auto-assign workflow.
+#
+# Kept apart from CI on purpose: a beta can be expected to break sometimes, and that must never fail `ci-ok`, a
+# release or the repo's build state on the HQ site's Deployments page, which lists these runs separately.
+name: Home Assistant beta (shared)
+
+on:
+  workflow_call:
+    inputs:
+      ha-version:
+        description: Test this Home Assistant version instead of the newest (e.g. 2027.1.0b0)
+        type: string
+        default: ""
+      sync-args:
+        description: Arguments to uv sync for the locked environment
+        type: string
+        default: "--all-extras"
+      apt-packages:
+        description: System packages to install first (libturbojpeg0 is needed by Home Assistant's camera and image code)
+        type: string
+        default: "libturbojpeg0"
+      test-command:
+        description: The test command, run in the environment without re-syncing
+        type: string
+        default: "uv run --no-sync pytest"
+
+# Nothing by default; each job grants only what it needs (OpenSSF Scorecard Token-Permissions).
+permissions: {}
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.pick.outputs.version }}
+      locked: ${{ steps.pick.outputs.locked }}
+      state: ${{ steps.pick.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: uv.lock
+          sparse-checkout-cone-mode: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      # state: test (version to test), current (the lock has the newest already) or waiting (no test package yet)
+      - name: Pick the Home Assistant version
+        id: pick
+        env:
+          FORCED: ${{ inputs.ha-version }}
+        run: |
+          uv run --no-project --with packaging python - <<'EOF'
+          import json, os, tomllib, urllib.request
+          from packaging.version import Version
+
+          def released(package):
+              with urllib.request.urlopen(f"https://pypi.org/pypi/{package}/json", timeout=30) as r:
+                  releases = json.load(r)["releases"]
+              return {v for v, files in releases.items() if files and not all(f.get("yanked") for f in files)}
+
+          with open("uv.lock", "rb") as f:
+              locked = next(p["version"] for p in tomllib.load(f)["package"] if p["name"] == "homeassistant")
+          ha = released("homeassistant")
+          forced = os.environ["FORCED"].strip()
+          if forced:
+              if forced not in ha:
+                  raise SystemExit(f"::error::homeassistant {forced} isn't on PyPI")
+              version, state = forced, "test"
+          else:
+              version = max((v for v in ha if not Version(v).is_devrelease), key=Version)
+              state = "test" if Version(version) > Version(locked) else "current"
+          if state == "test" and version not in released("pytest-homeassistant"):
+              print(f"::notice::pytest-homeassistant {version} isn't on PyPI yet; trying again next run")
+              state = "waiting"
+          message = {
+              "test": f"Testing Home Assistant {version} (locked: {locked})",
+              "current": f"uv.lock already has the newest Home Assistant, {locked}: the regular CI covers it",
+              "waiting": f"Home Assistant {version} is out, but its test package isn't yet",
+          }[state]
+          print(message)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"version={version if state == 'test' else ''}\nlocked={locked}\nstate={state}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(message + "\n")
+          EOF
+
+  test:
+    needs: detect
+    if: needs.detect.outputs.state == 'test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      HA_VERSION: ${{ needs.detect.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: System packages
+        if: inputs.apt-packages != ''
+        env:
+          APT_PACKAGES: ${{ inputs.apt-packages }}
+        run: |
+          # shellcheck disable=SC2086 # word splitting wanted: a list of packages
+          sudo apt-get install -y $APT_PACKAGES
+
+      - name: Install the locked environment
+        env:
+          SYNC_ARGS: ${{ inputs.sync-args }}
+        run: |
+          # shellcheck disable=SC2086 # word splitting wanted: a list of arguments
+          uv sync $SYNC_ARGS
+
+      # --no-config: otherwise the project's settings (prerelease = "disallow", overrides) keep the locked
+      # homeassistant. The test package is built against one Home Assistant release, so it moves with it.
+      - name: Install Home Assistant ${{ env.HA_VERSION }}
+        run: |
+          uv pip uninstall pytest-homeassistant pytest-homeassistant-custom-component
+          uv pip install --no-config "homeassistant==$HA_VERSION" "pytest-homeassistant==$HA_VERSION"
+          uv run --no-sync python -c "import os, homeassistant.const as c; v = c.__version__; print('Home Assistant', v); assert v == os.environ['HA_VERSION'], v"
+
+      - name: Test
+        env:
+          TEST_COMMAND: ${{ inputs.test-command }}
+        run: eval "$TEST_COMMAND"
+
+  # Only main's runs open or close the issue: a run dispatched on a branch is proving a fix, and its result says
+  # nothing about main.
+  report:
+    needs: [detect, test]
+    if: always() && needs.detect.result == 'success' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.test.result }}
+      STATE: ${{ needs.detect.outputs.state }}
+      HA_VERSION: ${{ needs.detect.outputs.version }}
+      LOCKED: ${{ needs.detect.outputs.locked }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    # REST only: `gh issue` goes through GraphQL, which has failed runs before (reusable-auto-assign-issues.yml)
+    steps:
+      - name: Open, update or close the ha-beta issue
+        run: |
+          open=$(gh api "repos/$GH_REPO/issues?state=open&labels=ha-beta&per_page=1" --jq '.[0].number // empty')
+          marker='<!-- ha-beta:red -->'
+          if [ "$RESULT" = failure ]; then
+            if [ -z "$open" ]; then
+              gh api "repos/$GH_REPO/labels/ha-beta" --silent 2>/dev/null \
+                || gh api --method POST "repos/$GH_REPO/labels" -f name=ha-beta -f color=fbca04 \
+                     -f description="Tests fail on the newest Home Assistant, ahead of its release" --silent
+              # shellcheck disable=SC2016 # the backticks are Markdown
+              body=$(printf '%s\nTests fail on Home Assistant %s (locked: %s): %s\n\nRed run 1. Opened by the shared `ha-beta` workflow; it comments on each red run and closes this on the next green one. This tests the next Home Assistant release ahead of time; users on the current release are not affected.\n' \
+                "$marker" "$HA_VERSION" "$LOCKED" "$RUN_URL")
+              gh api --method POST "repos/$GH_REPO/issues" -f title="Tests fail on Home Assistant $HA_VERSION" \
+                -f "labels[]=ha-beta" -f body="$body" --jq '.html_url'
+            else
+              reds=$(gh api --paginate "repos/$GH_REPO/issues/$open/comments" --jq "[.[] | select(.body | contains(\"$marker\"))] | length" \
+                | awk '{n += $1} END {print n + 2}')
+              body=$(printf '%s\nRed run %s: tests fail on Home Assistant %s (locked: %s): %s\n' "$marker" "$reds" "$HA_VERSION" "$LOCKED" "$RUN_URL")
+              gh api --method POST "repos/$GH_REPO/issues/$open/comments" -f body="$body" --jq '.html_url'
+            fi
+          elif [ -n "$open" ] && { [ "$RESULT" = success ] || [ "$STATE" = current ]; }; then
+            if [ "$RESULT" = success ]; then
+              body="Passing on Home Assistant $HA_VERSION: $RUN_URL"
+            else
+              body="uv.lock now has Home Assistant $LOCKED, the newest, so the regular CI covers it from here: $RUN_URL"
+            fi
+            gh api --method POST "repos/$GH_REPO/issues/$open/comments" -f body="$body" --silent
+            gh api --method PATCH "repos/$GH_REPO/issues/$open" -f state=closed -f state_reason=completed --jq '.html_url'
+          else
+            echo "Nothing to report (test: ${RESULT:-not run}, state: $STATE)"
+          fi

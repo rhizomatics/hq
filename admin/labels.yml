@@ -35,6 +35,9 @@
 - name: good first issue
   description: 'Good for newcomers'
   color: "7057ff"
+- name: ha-beta
+  description: 'Tests fail on the newest Home Assistant, ahead of its release'
+  color: "fbca04"
 - name: help wanted
   description: 'Extra attention is needed'
   color: "008672"

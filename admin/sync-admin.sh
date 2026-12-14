@@ -67,7 +67,8 @@ while IFS= read -r gitdir; do
     $check || { mkdir -p "$(dirname "$dest")"; cp "$tpl" "$dest"; }
   done
   # Optional workflows are kept in step only where the repo already has them: scorecard.yml in public repos
-  # with releases, github-release.yml in repos whose release workflow calls it. A new repo copies them in once.
+  # with releases, github-release.yml in repos whose release workflow calls it, ha-beta.yml in Home Assistant
+  # components. A new repo copies them in once.
   for tpl in "$here"/templates/workflows-optional/*.yml; do
     dest=$repo/.github/workflows/$(basename "$tpl")
     [[ -e $dest ]] || continue

@@ -17,9 +17,10 @@
 //                            flapping but has had no failures for 24 hours or more
 //                green     = passing, no failures in the last day and not flapping this week
 // Each workflow is also sorted by what it's for (KINDS below): a build (CI, tests, releases, publishing,
-// docs deploys), a quality check (security and dependency scans) or an admin job (auto assign, label sync).
-// A repo's `state` is its worst build's; its quality checks and admin jobs get a state of their own, so a
-// failed label sync never shows as a broken build. Dependabot's update jobs are quality checks, judged
+// docs deploys), a quality check (security and dependency scans), an admin job (auto assign, label sync) or a
+// platform beta build (tests against the platform's next release, ahead of the lock).
+// A repo's `state` is its worst build's; its quality checks, admin jobs and beta builds get a state of their own,
+// so a failed label sync never shows as a broken build, nor a beta that breaks as a problem with the product. Dependabot's update jobs are quality checks, judged
 // per ecosystem: a failing one makes the repo's quality state red.
 
 import path from 'node:path';
@@ -43,9 +44,11 @@ const FLAPPING_STREAKS = 3; // separate failure streaks in 7 days
 const KINDS = {
   quality: ['admin-dependency-review.yml', 'reusable-dependency-review.yml', 'admin-zizmor.yml', 'reusable-zizmor.yml',
     'scorecard.yml', 'codeql.yml', 'image-scan.yml', 'codeql', 'update-graph', 'dependabot-updates'],
-  admin: ['admin-auto-assign.yml', 'reusable-auto-assign.yml', 'admin-auto-assign-issues.yml', 'reusable-auto-assign-issues.yml',
+  admin: ['admin-auto-assign.yml', 'admin-auto-assign-issues.yml', 'reusable-auto-assign-issues.yml',
     'admin-auto-assign-prs.yml', 'reusable-auto-assign-prs.yml', 'admin-dependabot-automerge.yml', 'reusable-dependabot-automerge.yml',
     'admin-labels.yml', 'reusable-labels.yml', 'housekeeping.yaml', 'indexnow.yml', 'prune-docs.yml', 'collect.yml'],
+  // expected to break sometimes: a red one is a heads-up about the platform's next release, not a broken product
+  beta: ['ha-beta.yml', 'reusable-ha-beta.yml'],
 };
 const kindOf = (wf) => Object.keys(KINDS).find((k) => KINDS[k].includes(wf.path.split('/').at(-1))) ?? 'build';
 const worst = (states) => states.reduce((s, x) => (RANK[x] > RANK[s] ? x : s), 'none');
@@ -162,6 +165,7 @@ async function repoHealth(org, name, now) {
     state: stateOf('build'),
     quality: dependabot.length ? 'red' : stateOf('quality'),
     admin: stateOf('admin'),
+    beta: stateOf('beta'),
     workflows: list,
     dependabot,
   };
@@ -198,7 +202,8 @@ async function main() {
   await writeJson(outPath, { generatedAt: new Date(now).toISOString(), available: Boolean(token), notes, repos });
   const count = (s, key = 'state') => repos.filter((r) => r[key] === s).length;
   console.log(`actions: ${repos.length} repos, builds ${count('red')} red, ${count('flapping')} flapping, ${count('recovered')} recovered; `
-    + `quality ${count('red', 'quality')} red; admin ${count('red', 'admin')} red${notes.length ? `; ${notes.length} gaps` : ''}`);
+    + `quality ${count('red', 'quality')} red; admin ${count('red', 'admin')} red; `
+    + `platform beta ${count('red', 'beta')} red${notes.length ? `; ${notes.length} gaps` : ''}`);
   for (const n of notes) console.warn(`  ${n}`);
 }
 

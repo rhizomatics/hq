@@ -2,6 +2,24 @@
 title: What's New
 ---
 
+# 1.3.0
+
+## Shared admin workflows
+
+- New `reusable-ha-beta.yml`, called by the optional `ha-beta.yml` template: daily, tests a Home Assistant
+  component against the newest Home Assistant on PyPI, beta included, whenever it's newer than `uv.lock`'s. Kept out
+  of CI, so a beta that breaks never fails a build or a release. A failure on `main` opens one `ha-beta` issue in the
+  repo (unassigned), later failures comment on it, and the next green run closes it
+  ([Platform betas](policies/hass-alignment.md#platform-betas)).
+- New shared label `ha-beta`.
+- `reusable-auto-assign.yml` is removed, as 1.2.0 said it would be: every repo calls
+  `reusable-auto-assign-issues.yml` and `reusable-auto-assign-prs.yml` now.
+
+## Shared docs site files
+
+- `docs_hooks/translation_fallback.py`: a docstring in the imperative mood, for repos whose ruff checks it (D401,
+  anpr2mqtt). Reaches each repo with the next `sync-admin.sh`.
+
 # 1.2.0
 
 ## Shared admin workflows

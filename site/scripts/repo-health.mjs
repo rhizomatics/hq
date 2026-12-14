@@ -289,7 +289,9 @@ async function checkPolicy(r, dir, config, out) {
       'assets/stylesheets/shared.css',
     ];
     const unused = shared.filter((f) => !properdocs.includes(f));
-    if (unused.length) out.note(`properdocs.yml doesn't use the shared ${unused.join(', ')} (${project})`);
+    // sync-admin copies these files in but never edits properdocs.yml, so running it again won't clear this.
+    if (unused.length)
+      out.note(`properdocs.yml doesn't use the shared ${unused.join(', ')}: list it under hooks:/extra_css: (sync-admin copies the files, never wires them in; ${project})`);
     if (has('docs/developer/design')) out.note(`docs/developer/design/ still there (policies/design.md; ${project})`);
   }
 

@@ -40,6 +40,12 @@ For each relevant change: which of our repos, and is it a
   should comment on to steer it. Rank opportunities by fit with the product line's strategy
   (`strategies/<line>.md`).
 
+**Beta builds** (the monthly line in `processes/monthly.md`): per Home Assistant repo, the `ha-beta` workflow's runs
+since the last review (`gh api 'repos/<org>/<repo>/actions/workflows/ha-beta.yml/runs?created=>=<date>'`; a repo
+without the workflow is a gap) and `ha-beta` issues closed or still open
+(`gh api 'repos/<org>/<repo>/issues?state=all&labels=ha-beta&since=<date>'`). Flag any that were open on release
+day, or that reached three red runs with no fix PR or hq issue from `/ha-beta-check`.
+
 Also check our `hacs.json` `homeassistant` minimum versions and SignalK server version ranges
 against what's now current.
 
