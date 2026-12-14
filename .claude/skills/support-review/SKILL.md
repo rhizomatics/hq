@@ -13,8 +13,8 @@ The daily sweep answers people; this review stops the same questions recurring.
 
 - Issues and discussions opened or active in the month for each repo in `products.toml`
   (`gh api 'repos/<org>/<repo>/issues?state=all&since=YYYY-MM-01T00:00:00Z&per_page=100' --paginate`, skipping items
-  with `pull_request`; in a cloud routine discussions come from the month's `hq-private/data/github/` snapshots, as
-  GraphQL doesn't work there).
+  with `pull_request`; in a cloud routine discussions come from `github.discussions` in the month's `hq/data/stats/` snapshots, as
+  GraphQL doesn't work there; WebFetch a thread for its title and content).
 - The month's daily reports: the history of `hq-private/reports/support-sweep/current.md` and
   `hq-private/reports/forums/current.md` (`git log -p --since=<a month ago>`), plus any dated files from the month.
 - Time-to-first-response and time-to-close per repo, from the issue timelines.

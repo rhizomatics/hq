@@ -152,11 +152,10 @@ HQ is those two repos:
 
 Some data needs credentials or APIs that scheduled runs don't have. A daily GitHub Actions job
 (`hq-private/scripts/collect_github.py`) snapshots it to `hq-private/data/github/YYYY-MM-DD.json`:
-security alerts, traffic referrers and paths, the org's repo list (private repos too), discussions with their last
-commenter. Read the latest snapshot and say which date you used. The org's public repos, open discussions,
-security posture and traffic referrers and paths (`github.traffic_sources`, from hq-stats 0.5.2) are also in the
-latest `hq/data/stats/` snapshot, from hq-stats, and download stats are there; prefer it for public data. `collect_github.py` is shrinking to what has to stay private
-(`projects/ready/hq-data-from-stats.md`).
+security alerts (with the advisories they cite) and the org's private repos. Read the latest snapshot and say which
+date you used. Everything public is in the latest `hq/data/stats/` snapshot, from hq-stats: the org's public repos
+(`org_repos`), open discussions, security posture, traffic referrers and paths, and download stats.
+`collect_github.py` is shrinking to what has to stay private (`projects/active/hq-data-from-stats.md`).
 If something you need is unavailable, say so in the report rather than guessing.
 
 ## Issues and PRs

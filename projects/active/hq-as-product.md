@@ -155,7 +155,8 @@ as possible (decided 2026-11-29). Today's is the default home for reports, data 
 - **Reports:** in `hq` unless the report holds something that must not be published. A process whose reports are
   public has no reason to write to the private repo.
 - **Data:** public data in `hq`, beside `data/stats/` and `data/releases/`: the release summaries and saved blog
-  feeds moved there 2026-12-02, as the site already published them. Alerts and traffic referrers stay private.
+  feeds moved there 2026-12-02, as the site already published them. Alerts stay private; traffic referrers are
+  public only where the org opts in (hq-stats' `[stats] traffic_sources`, on for this org from 2026-12-12).
 - **An individual developer's environment** (machines, test set-ups, cloud accounts, local sandbox settings) isn't
   HQ's at all: it belongs with that developer, outside either repo.
 - **Scripts:** none of them are private in themselves; where they live is an open decision below.

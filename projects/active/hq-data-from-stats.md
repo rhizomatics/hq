@@ -41,7 +41,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 | `site/scripts/build-releases.mjs` | the last month's releases | **Partly**: the release list and dates move into hq-stats (`release_assets`); HQ's script shrinks to joining its own one-line summaries (decided 2026-12-11) |
 | `site/scripts/build-design.mjs` | RFCs, roadmaps, design principles | **No**: documents, not stats (decided 2026-11-25) |
 | `site/scripts/build-community.mjs` | blog feeds | **No**: content; community projects' stats are already hq-stats' (decided 2026-11-25) |
-| `hq-private/scripts/collect_github.py` | security alerts, traffic referrers, org repo list, discussions | **Yes, split**: traffic, org repo list and discussions move in as public stats; security alerts move in private-flagged, persisted only in `hq-private` (decided 2026-12-11). Org repo list and discussions in hq-stats 0.5.1; referrers and paths opt-in in 0.5.2 (hq-stats#25) |
+| `hq-private/scripts/collect_github.py` | security alerts, traffic referrers, org repo list, discussions | **Yes, split**: traffic, org repo list and discussions move in as public stats; security alerts move in private-flagged, persisted only in `hq-private` (decided 2026-12-11). Org repo list and discussions in hq-stats 0.5.1; referrers and paths opt-in in 0.5.2 (hq-stats#25); the script keeps only alerts and private repos ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217)) |
 
 ## Tasks
 
@@ -66,15 +66,18 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
       stats ([hq-stats#23](https://github.com/rhizomatics/hq-stats/pull/23), 0.5.1)
 - [x] @agent hq: the site's `publicRepos()` reads `org_repos` from `data/stats`; `AGENTS.md`/`CLAUDE.md` point
       routines at `data/stats` for public data ([hq#65](https://github.com/rhizomatics/hq/pull/65))
+- [x] @agent hq: the support sweep, support review and registry check read discussions and public repos from
+      `data/stats`; the site stops reading `hq-private/data/github` ([hq#71](https://github.com/rhizomatics/hq/pull/71))
 - [ ] @agent hq-private: drop the org repo list's public half and discussions from `collect_github.py` once
       the support sweep and registry check read `data/stats` (the registry check still needs private repos)
+      ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), to merge after hq#71)
 - [ ] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
       public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional
 - [x] @human Traffic referrers and popular paths: public for Rhizomatics (2026-12-12, see Decisions)
 - [x] @agent hq: `[stats] traffic_sources = true` in `hq.toml`; `AGENTS.md` drops traffic referrers from what
       never goes public, and `sync-content.mjs` its referrer check ([hq#68](https://github.com/rhizomatics/hq/pull/68))
 - [ ] @agent hq-private: once a committed snapshot has `traffic_sources`, `collect_github.py` drops referrers
-      and paths
+      and paths ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217))
 - [ ] @agent hq-stats: flag each stat public or private, and let a collection run include/exclude private or
       be private-only, so an instance can choose per data set where the private half is persisted
 - [ ] @agent hq-stats: re-runs replace a day's stats rather than accumulating, and gain an intraday mode for
@@ -134,3 +137,10 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   `build-releases.mjs --fetch` are left, both waiting with hq-stats#19/#20. Next without them: trim
   `collect_github.py` once a committed snapshot has `traffic_sources` (from the 2026-12-13 collect).
 - 2026-12-14 — project-review: moved from `ready/` to `active/`: work started 2026-12-11 and has merged hq-stats#21 to #25 and hq#65, #68 and #69. The remaining tasks wait on hq-stats#19 and #20 (changes requested 2026-12-11, no reply from the author, both now conflict with `main`) and on the 2026-12-13 snapshot's `traffic_sources` for trimming `collect_github.py`.
+- 2026-12-14: The 2026-12-13 snapshot has `traffic_sources` and `issue_oldest` on all 24 repos, and the same open
+  discussions as the private snapshot. [hq#71](https://github.com/rhizomatics/hq/pull/71) points the support sweep, support review and registry check at
+  `data/stats` and takes `hq-private/data/github` out of the site's workflows (nothing there read it since hq#65).
+  [hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), to merge after it, trims `collect_github.py`
+  to security alerts and private repos, which ends its GraphQL call. Trade-off: the sweep's discussions are now up
+  to a day old instead of about 4 hours; the intraday mode would bring that back. All that's left waits on
+  hq-stats#19 and #20.

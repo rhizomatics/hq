@@ -10,8 +10,9 @@ agent: project-assistant
 `products.toml` (with `hq.toml` and `community.toml`) is the source of truth for every other process, so
 drift there means silent gaps.
 
-1. The org's repos: `org_repos` in the latest `hq-private/data/github/YYYY-MM-DD.json` (in a cloud routine the
-   org endpoint is blocked), or `gh repo list <org> --limit 200 --json name,isArchived,isFork,visibility,createdAt,description` locally.
+1. The org's repos (in a cloud routine the org endpoint is blocked): the public ones are `org_repos` in the latest
+   `hq/data/stats/` snapshot, and the private ones `org_repos` in the latest `hq-private/data/github/YYYY-MM-DD.json`.
+   Locally, `gh repo list <org> --limit 200 --json name,isArchived,isFork,visibility,createdAt,description`.
    A brand-new repo may not be attached to the routine; inspect it via WebFetch of its github.com page.
 2. Compare with the repos of every product in `products.toml` (`repos`, default the product's slug). Every org
    repo should be in exactly one product's `repos`; `mise run check-hq` already fails on a repo listed twice.

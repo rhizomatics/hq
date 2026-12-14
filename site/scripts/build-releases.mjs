@@ -12,7 +12,7 @@
 // Only --fetch calls GitHub. The other two read files, so the digest's cloud routine needs no token.
 //
 // Sources, all read-only:
-//   - products.toml + hq-private/data/github/<latest>   --fetch: which repos are public products (lib/github.mjs)
+//   - products.toml + data/stats/<latest>            --fetch: which repos are public products (lib/github.mjs)
 //   - GitHub REST API                                --fetch: each product's releases (drafts and pre-releases left
 //                                                    out: flagged on GitHub, or tagged like -beta4, b1, rc2)
 //   - hq/data/releases/recent.json                   the releases fetched, newest first; committed when they change
