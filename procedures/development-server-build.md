@@ -74,6 +74,17 @@ code-server's own integrated terminal. If you add one:
 
 ## Gotchas worth knowing before you hit them
 
+- **`/tmp` is tmpfs by default inside the container** (systemd's `tmp.mount`, sized at 50% of RAM), and
+  nothing prunes it on its own. An agent working inside the container — building venvs, git worktrees, or
+  anything else it treats as scratch space — fills it over days, and that counts straight against the
+  instance's memory limit rather than disk, until the container grinds to a halt. In one case this looked
+  like a memory leak and the limit was raised repeatedly chasing it, when the fix was giving `/tmp` its own
+  disk: a dedicated custom volume sized independently of root, attached as a disk device at `/tmp`
+  (`incus config device add <instance> tmp-disk disk pool=<pool> source=<instance>-tmp path=/tmp`), with
+  `tmp.mount` masked (`systemctl mask tmp.mount`) so nothing remounts tmpfs over it, and `/tmp`'s mode put
+  back to `1777 root:root` after attaching. Pair it with a scheduled cleanup job inside the instance (a
+  script per systemd timer, or cron) that prunes what accumulates there — an agent's scratch directories
+  older than a day or two is the common case — so the fix doesn't just delay the same problem.
 - **Incus client trust is fingerprint-pinned, not CA-validated**, for the Incus API itself (`core.https_address`, port 8443 by default). If you ever replace the *Incus daemon's own* TLS cert (as opposed to a service running inside a container), every other machine with an existing `https://` remote pointed at that host will get a certificate-mismatch error until it re-trusts the new fingerprint. Worth doing deliberately, not as a side effect of tidying up certs.
 - **The container's own `incus` client needs to match the host's, not just Debian's default package, if anything inside it will create Incus OCI (Docker-image) instances of its own** — a
   common need once the dev environment is also used to spin up throwaway test/preview environments. A distro-packaged `incus-client` can be noticeably older than the host's own install and simply lack OCI-remote support (no `--protocol oci` for `remote add` at all), failing with "remote doesn't exist" on any `incus launch <registry>:<image>`. Match the host's own package source (whatever that is for your Incus install) rather than falling back to the distro default, and add the registry remotes you need (`incus remote add <name> <url> --protocol oci --public`) the same way the host has them. Day-to-day use of an *already-created* instance (`start`/`stop`/`exec`/`restart`) doesn't need this — only creating one from a registry image does.

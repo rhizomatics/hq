@@ -13,6 +13,10 @@ labels: infra, testing
 
 Phase 2 of [environment separation](env-separation.md), on Incus dev server. Everything on it is dev: it can be changed, broken, removed and recreated at will. The goal is that nothing on it is precious, because every environment can be rebuilt from definitions kept in git, and config can't drift because environments are rebuilt regularly.
 
+**Acceptance test:** devenv1 itself is disposable. If it had to be wiped (a cyber incident) or replaced with a
+devenv2, every environment it hosts comes back from what's in git and fnox, with nothing lost but uptime. Not
+proven yet; not ready to try it either, but the gaps below are mostly what's in the way.
+
 ## Goal
 
 Three kinds of environment, each created and destroyed by one command:
@@ -85,6 +89,34 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 ## Outcomes
 - Build procedure - [development-server-build](../../procedures/development-server-build.md)
 
+## Questions
+
+For the maintainer to decide; the notes are trade-offs, not answers.
+
+- **HAOS VM as well as the HA container?** (carried over from 2026-12-07) A VM would run the real Home
+  Assistant OS rather than the `home-assistant/home-assistant` container; more faithful to a user's install,
+  heavier to launch. HA's own installer doesn't fit Incus (it targets hardware, Proxmox or UTM). Decide once
+  a controlled environment actually needs OS-level fidelity (e.g. add-ons, supervisor behaviour) rather than
+  just the core container.
+- **Does the tech detail of self-hosted envs belong in `hq`/`hq-private` at all?** HQ's job is product
+  management; this project and hq-private's `environments/` are infrastructure build detail one level down
+  from that. Keep it here (it's small, and `infra-lead` already owns it), or split it into its own repo once
+  it grows past "a script and some TOML"? Affects where points 2–5 below get solved.
+- **Devcontainers instead of (or on top of) bespoke Incus YAML + script?** `devenv.py` currently conflates
+  two layers in one script: standing up the Incus instance (OS-level: image, resources, network) and
+  installing/configuring the platform inside it (Home Assistant, SignalK, add-ons). A devcontainer spec
+  (`devcontainer.json` + a Dockerfile/Compose) is a standard way to describe the second layer and is well
+  supported by tooling (VS Code, `devcontainer` CLI, Coder, DevPod); worth adopting for the config layer, or
+  for the controlled/exploratory environments specifically, rather than growing `devenv.py`'s own config
+  handling further. The shared stack's own multi-service wiring (broker users, HA↔MQTT↔SignalK) may still need
+  bespoke code either way.
+- **Does fnox fit ephemeral environments at all?** Point 4/7 below: hand-managing fnox already feels
+  unsustainable, and every ephemeral environment creating and deleting its own `dev-*` profile makes that
+  worse, not better, while gaining little (nobody needs those credentials once the environment is gone).
+  Options: keep fnox only for the shared stack and anything longer-lived (`services`), and give ephemeral
+  environments disposable credentials that never touch fnox (e.g. written only to the instance, or to a
+  short-lived local file); or invest in fnox tooling that makes profile churn safe and visible. Either way,
+  fnox itself needs a clearer lifecycle story before more is piled onto it by hand.
 
 ## Plan
 
@@ -109,6 +141,31 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - [ ] @pair Exploratory ephemeral environment command, with an expiry label and a cleanup timer on dev servers
 - [ ] @human Restricted Incus certificate for agents; keep the admin one for the maintainer
 - [ ] @agent Write the reusable preview pattern for other HA repos (an open item in `reference/diagnostics.md`)
+- [ ] @pair Standalone SignalK and Home Assistant environment definitions (controlled and exploratory), not
+  just as part of `stack`: each platform alone has no constructor today outside the shared stack
+- [ ] @agent Document the OS-level/config-layer split `devenv.py` already straddles (instance creation vs.
+  platform install and app config), so it's clear where a change belongs before deciding on devcontainers
+  (see **Questions**)
+- [ ] @pair A human-facing index of running environments: clickable URL and login info per environment,
+  without reading fnox by hand. `homer`, already running in `services`, is the obvious place; check whether
+  `devenv.py inventory`/`status` can feed it directly
+- [ ] @pair Decide fnox's role for ephemeral environments (see **Questions**), then bring environment
+  lifecycle and fnox profile lifecycle into line so a new or destroyed environment can't leave a stale profile
+- [ ] @pair General housekeeping beyond per-environment `ephemeral`: a garbage collector for instances that
+  accumulate on devenv1 regardless of project (memory is tight), and a documented, tested procedure for
+  rebuilding the whole stack end to end — the basis for the acceptance test above
+- [ ] @agent Before building more bespoke tooling, check for standard OSS with good Incus synergy for each
+  gap above (devcontainers/DevPod/Coder for the config layer and ephemeral workspaces, an idle/GC tool for
+  housekeeping, anything `homer` already does for the environment index) and say what fits, in this project
+- [x] @agent Generalize the `/tmp`-on-tmpfs fix and cleanup-job pattern (applied to `codeserver` 2026-12-14,
+  `reference/diagnostics.md`) into `procedures/development-server-build.md`'s Gotchas, so any new instance
+  gets it from the start (2026-12-14). Still open: sweeping it onto other existing instances agents already
+  build inside
+- [ ] @pair Fix mise bootstrap on a new dev host: rendering `~/.config/ha-repl/config.toml`'s `prod` entry
+  needs `prod-hass`'s `HASS_URL`, which needs a lease, which bootstrap can't open — so a brand-new host fails
+  with "no fnox lease open, and no url in the file yet" instead of finishing setup. The dev/`stack` server
+  entry doesn't have this problem (its profile needs no lease); the `prod` entry should degrade the same way
+  (write what it can, leave the rest for the first `lease-start`) rather than blocking the rest of bootstrap
 
 ## Decisions
 
@@ -165,3 +222,17 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   standardized preview trio into a new `previews` project, and the one-off `openobserve` trial into
   `experiments`. `default` now holds no instances. Updated hq-private `environments/README.md`, `devenv.py` and
   `reference/diagnostics.md`, and this file's Design, to match.
+- 2026-12-14: the maintainer reviewed a week's use of the dev environments and raised nine problems. One
+  confirms a design choice rather than changing it: the Incus-project-per-environment split (replacing the old
+  `keep` profile) is working — services are now clearly separated. The rest became the **Questions** above
+  (tech-detail scope, HAOS VM, devcontainers, fnox for ephemeral environments) and new **Plan** tasks: a
+  standalone SignalK/HA constructor outside the stack, documenting the OS/config layering `devenv.py` already
+  straddles, a human-facing index of environments and their logins (likely via `homer`), bringing fnox
+  lifecycle in line with environment lifecycle, a general instance garbage collector plus a tested full-rebuild
+  procedure (the basis of the acceptance test added above), a check for standard OSS tooling before building
+  more bespoke scripts, and generalizing the `/tmp`-on-tmpfs fix already applied to `codeserver` (it, not
+  code-server's own resource use, was ~95% of the performance problem seen when agents built dev environments
+  on it). A tenth, found right after: a brand-new dev host's mise bootstrap fails writing
+  `~/.config/ha-repl/config.toml`'s `prod` entry, since that needs a lease open to read `HASS_URL` and
+  bootstrap can't open one; added to **Plan** as its own fix (bootstrap should degrade, not block, when no
+  lease is open yet).
