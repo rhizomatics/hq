@@ -3,7 +3,7 @@
 //
 // Sources, all read-only:
 //   - products.toml                     which repos to cover (archived products are left out)
-//   - hq-private/data/github/<latest>   only for repo visibility and archive state (lib/github.mjs)
+//   - data/stats/<latest>               the org's public repos and their archive state (lib/github.mjs)
 //   - GitHub REST API                   workflows and workflow runs of each public repo
 //
 // Only public repos are covered, and everything written comes from their public Actions history.

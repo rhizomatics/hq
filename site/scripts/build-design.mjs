@@ -9,7 +9,7 @@
 //
 // Sources, all read-only:
 //   - products.toml                     which repos to cover (archived products are left out)
-//   - hq-private/data/github/<latest>   only for repo visibility and archive state (lib/github.mjs)
+//   - data/stats/<latest>               the org's public repos and their archive state (lib/github.mjs)
 //   - GitHub REST API                   each public repo's settings, tree, RFC files and their last commit
 //
 // An RFC is any Markdown file in a directory named `rfcs` (policies/design.md), apart from index,

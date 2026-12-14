@@ -14,8 +14,11 @@ maintainer. Maintainers are listed in `hq.toml` under `[org].maintainers`.
 
 - Issues: `gh api 'repos/<org>/<repo>/issues?state=open&per_page=100'` (skip items with
   `pull_request`), and `gh api repos/<org>/<repo>/issues/<n>/comments` for the last commenter.
-- Discussions: in a cloud routine read `discussions` per repo from the latest `hq-private/data/github/` snapshot
-  (open discussions with last commenter), then WebFetch a thread if you need its content. Locally, GraphQL:
+- Discussions: in a cloud routine read `github.discussions` per repo from the latest `hq/data/stats/` snapshot
+  (open discussions: number, url, category, answered, and who opened and last commented as their association with
+  the repo, `OWNER`/`MEMBER`/`COLLABORATOR` being a maintainer; no titles or logins), then WebFetch the thread for
+  its title, author and content. The snapshot is daily, so say its date: a discussion started since then shows up
+  the next day. Locally, GraphQL:
   ```
   gh api graphql -f query='query($o:String!,$r:String!){repository(owner:$o,name:$r){discussions(first:50,states:OPEN,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{number title url createdAt author{login} answer{id} category{name} comments(last:1){nodes{author{login} createdAt}}}}}}' -f o=<org> -f r=<repo>
   ```
