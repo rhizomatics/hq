@@ -44,7 +44,7 @@ const FLAPPING_STREAKS = 3; // separate failure streaks in 7 days
 const KINDS = {
   quality: ['admin-dependency-review.yml', 'reusable-dependency-review.yml', 'admin-zizmor.yml', 'reusable-zizmor.yml',
     'scorecard.yml', 'codeql.yml', 'image-scan.yml', 'codeql', 'update-graph', 'dependabot-updates'],
-  admin: ['admin-auto-assign.yml', 'reusable-auto-assign.yml', 'admin-auto-assign-issues.yml', 'reusable-auto-assign-issues.yml',
+  admin: ['admin-auto-assign.yml', 'admin-auto-assign-issues.yml', 'reusable-auto-assign-issues.yml',
     'admin-auto-assign-prs.yml', 'reusable-auto-assign-prs.yml', 'admin-dependabot-automerge.yml', 'reusable-dependabot-automerge.yml',
     'admin-labels.yml', 'reusable-labels.yml', 'housekeeping.yaml', 'indexnow.yml', 'prune-docs.yml', 'collect.yml'],
   // expected to break sometimes: a red one is a heads-up about the platform's next release, not a broken product
