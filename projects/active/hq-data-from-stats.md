@@ -133,3 +133,4 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 - 2026-12-12: hq#68 and hq#69 merged; Site builds green. Of HQ's own scanning, only `build-actions.mjs` and
   `build-releases.mjs --fetch` are left, both waiting with hq-stats#19/#20. Next without them: trim
   `collect_github.py` once a committed snapshot has `traffic_sources` (from the 2026-12-13 collect).
+- 2026-12-14 — project-review: moved from `ready/` to `active/`: work started 2026-12-11 and has merged hq-stats#21 to #25 and hq#65, #68 and #69. The remaining tasks wait on hq-stats#19 and #20 (changes requested 2026-12-11, no reply from the author, both now conflict with `main`) and on the 2026-12-13 snapshot's `traffic_sources` for trimming `collect_github.py`.
