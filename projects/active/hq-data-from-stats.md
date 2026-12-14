@@ -67,10 +67,10 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 - [x] @agent hq: the site's `publicRepos()` reads `org_repos` from `data/stats`; `AGENTS.md`/`CLAUDE.md` point
       routines at `data/stats` for public data ([hq#65](https://github.com/rhizomatics/hq/pull/65))
 - [x] @agent hq: the support sweep, support review and registry check read discussions and public repos from
-      `data/stats`; the site stops reading `hq-private/data/github` (HQPR)
+      `data/stats`; the site stops reading `hq-private/data/github` ([hq#71](https://github.com/rhizomatics/hq/pull/71))
 - [ ] @agent hq-private: drop the org repo list's public half and discussions from `collect_github.py` once
       the support sweep and registry check read `data/stats` (the registry check still needs private repos)
-      ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), to merge after HQPR)
+      ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), to merge after hq#71)
 - [ ] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
       public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional
 - [x] @human Traffic referrers and popular paths: public for Rhizomatics (2026-12-12, see Decisions)
@@ -138,7 +138,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   `collect_github.py` once a committed snapshot has `traffic_sources` (from the 2026-12-13 collect).
 - 2026-12-14 — project-review: moved from `ready/` to `active/`: work started 2026-12-11 and has merged hq-stats#21 to #25 and hq#65, #68 and #69. The remaining tasks wait on hq-stats#19 and #20 (changes requested 2026-12-11, no reply from the author, both now conflict with `main`) and on the 2026-12-13 snapshot's `traffic_sources` for trimming `collect_github.py`.
 - 2026-12-14: The 2026-12-13 snapshot has `traffic_sources` and `issue_oldest` on all 24 repos, and the same open
-  discussions as the private snapshot. HQPR points the support sweep, support review and registry check at
+  discussions as the private snapshot. [hq#71](https://github.com/rhizomatics/hq/pull/71) points the support sweep, support review and registry check at
   `data/stats` and takes `hq-private/data/github` out of the site's workflows (nothing there read it since hq#65).
   [hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), to merge after it, trims `collect_github.py`
   to security alerts and private repos, which ends its GraphQL call. Trade-off: the sweep's discussions are now up
