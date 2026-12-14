@@ -261,10 +261,9 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   `2026.12.2` (hq-private `environments/stack.toml`) and the running instance stopped as an immediate
   mitigation (not deleted: non-ephemeral, so nothing is lost). Two things stopped a full recreate in this
   session: `launch()` never swaps an existing instance's image, only its config (confirms the weekly-rebuild
-  task above needs to actually delete-and-recreate, not just re-run `create`), and this session's
-  this session's fnox config has no `dev-*` profiles or `dev` provider at all — only `prod-*` — even though a
-  dev key exists on the host, outside fnox's expected config location. Recreating blind here risked onboarding
-  `stack-admin` with a different password than whatever's already in the maintainer's own working fnox,
-  breaking its `HASS_TOKEN` everywhere else without a way to fix it from this session. Left for the maintainer:
-  run `environments/devenv.py create stack` from a host with working `dev-*` fnox to re-onboard with the
-  existing credentials and bring Home Assistant back up on `2026.12.2`.
+  task above needs to actually delete-and-recreate, not just re-run `create`), and this session's fnox config
+  had no `dev-*` profiles or `dev` provider at all — only `prod-*` — even though a dev key existed on the host,
+  outside fnox's expected config location. The maintainer fixed the fnox config the same day; with `dev-*`
+  profiles then present, `homeassistant` was deleted and `environments/devenv.py create stack` re-ran: it
+  reused the existing `stack-admin` credentials from fnox (no onboarding mismatch), rebuilt on `2026.12.2`,
+  and the full smoke check passed.
