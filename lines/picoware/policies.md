@@ -35,6 +35,8 @@ These are the ones that apply to Picoware products.
   privilege, scanned-clean.
 - [Secrets][11]: No plaintext secrets; agents reach production only through a short lease a human opens.
 - [Security escalation][12]: Which security alerts reach the maintainer, and which are the platform's to fix.
+- [Translations][13]: Where an app's translations live, keeping languages in step, and spell checking without flagging
+  other languages.
 
 [policies]: https://hq.rhizomatics.org.uk/policies/
 [1]: https://hq.rhizomatics.org.uk/policies/branding/
@@ -49,3 +51,4 @@ These are the ones that apply to Picoware products.
 [10]: https://hq.rhizomatics.org.uk/policies/release_workflows/
 [11]: https://hq.rhizomatics.org.uk/policies/secrets/
 [12]: https://hq.rhizomatics.org.uk/policies/security_escalation/
+[13]: https://hq.rhizomatics.org.uk/policies/translations/

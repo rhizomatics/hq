@@ -40,10 +40,12 @@ These are the ones that apply to HQ products.
   privilege, scanned-clean.
 - [Secrets][13]: No plaintext secrets; agents reach production only through a short lease a human opens.
 - [Security escalation][14]: Which security alerts reach the maintainer, and which are the platform's to fix.
+- [Translations][15]: Where an app's translations live, keeping languages in step, and spell checking without flagging
+  other languages.
 
 ## How it is delivered
 
-- [npm][15]: Node packages in the org's npm namespace, staged by CI and approved by hand on npmjs.com.
+- [npm][16]: Node packages in the org's npm namespace, staged by CI and approved by hand on npmjs.com.
 
 [policies]: https://hq.rhizomatics.org.uk/policies/
 [1]: https://hq.rhizomatics.org.uk/policies/scripts_over_agents/
@@ -60,4 +62,5 @@ These are the ones that apply to HQ products.
 [12]: https://hq.rhizomatics.org.uk/policies/release_workflows/
 [13]: https://hq.rhizomatics.org.uk/policies/secrets/
 [14]: https://hq.rhizomatics.org.uk/policies/security_escalation/
-[15]: https://hq.rhizomatics.org.uk/policies/distributions/npm/
+[15]: https://hq.rhizomatics.org.uk/policies/translations/
+[16]: https://hq.rhizomatics.org.uk/policies/distributions/npm/

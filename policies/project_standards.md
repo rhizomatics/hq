@@ -30,7 +30,8 @@ Expectations of Rhizomatics projects
     and YAML, and look identical in review. A recurring problem across repos (found again in hq, 2026-11-15)
   - `gitleaks` in every repo for secrets scanning
   - `check-yaml` for YAML linting
-  - `codespell` for spell check of code and docs (non-English support TBD)
+  - `codespell` for spell check of code and docs, in English only: see [Translations](./translations.md#spell-checking)
+    for texts in other languages
   - `bandit` for security checks of Python code
   - `optimize-png` in every repo with a properdocs site: compresses PNGs under `docs/` as they're committed,
     so the docs build needs no `pngquant` ([Documentation Toolchain](./docs_toolchain.md))
@@ -197,7 +198,7 @@ They have a design principles page and a roadmap, where `design.md` puts them.
 
 ## Other Home Assistant standards
 
-- Translation
+- Translation, as well as [Translations](./translations.md)
   - https://contributors.home-assistant.io/translate/
     - Exception is use of `lokalise`
   - https://contributors.home-assistant.io/core/integrations/translations/

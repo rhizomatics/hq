@@ -43,6 +43,8 @@ Breakage from the next Home Assistant release is found and fixed before that rel
 
 Custom components don't use `strings.json`: it's for core integrations only
 ([translations](https://contributors.home-assistant.io/core/integrations/translations/)).
+Their source is `translations/en.json`. Keeping languages in step and spell checking are in
+[Translations](./translations.md).
 
 ## Platform changes
 
