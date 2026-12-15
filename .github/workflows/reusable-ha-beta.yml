@@ -54,7 +54,7 @@ jobs:
           sparse-checkout: uv.lock
           sparse-checkout-cone-mode: false
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       # state: test (version to test), current (the lock has the newest already) or waiting (no test package yet)
       - name: Pick the Home Assistant version
@@ -110,7 +110,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: System packages
         if: inputs.apt-packages != ''
