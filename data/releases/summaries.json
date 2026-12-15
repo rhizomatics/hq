@@ -798,5 +798,30 @@
   "include": false,
   "kind": "maintenance",
   "summary": "tests and redirect fix only"
+ },
+ "autoarm@v2.4.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds an automation trigger that fires when Auto Arm changes the alarm state, a dashboard for everyone in the house, and an offer to create an alarm panel during setup. Notifications and the logbook now follow Home Assistant's language; needs Home Assistant 2026.12 for the dashboard."
+ },
+ "appliance_autonotify@v1.3.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Live Activities now go through Supernotify's live actions (Supernotify 2.21.0 or later), and there is a new appliance dashboard with a tab for each appliance, from Home Assistant 2026.12. Tapping a notification opens that appliance's own tab."
+ },
+ "appliance_autonotify@v1.3.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The appliance dashboard gains status badges on each tab, a Vacuum Card for robot vacuums and a layout that matches the device page."
+ },
+ "supernotify@v2.21.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "New live_start, live_update, live_end and live_status actions for Live Activities on iPhone and Live Updates on Android, usable from any automation. Breaking: images are now attached for Discord, Gotify, HTML5, Kodi, Matrix, ntfy, Pushover and Telegram; set `<transport>_attach_image: false` to turn them off."
+ },
+ "homeassistant-repl@v1.4.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Who is connected is now visible to admins only, on a new dashboard card, rather than in attributes every user can read; automations reading the old `users` or `clients` attributes need changing. Large `sql` results no longer hold up Home Assistant."
  }
 }
