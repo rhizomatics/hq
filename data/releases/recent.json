@@ -1,5 +1,55 @@
 [
  {
+  "key": "appliance_autonotify@v1.4.2",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.4.2",
+  "name": "v1.4.2",
+  "date": "2026-12-15T17:46:30Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.4.2",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "appliance_autonotify@v1.4.1",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.4.1",
+  "name": "v1.4.1",
+  "date": "2026-12-15T13:06:09Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.4.1",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "appliance_autonotify@v1.4.0",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.4.0",
+  "name": "v1.4.0",
+  "date": "2026-12-15T12:23:50Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.4.0",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "updates2mqtt@v1.21.2",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.21.2",
+  "name": "v1.21.2",
+  "date": "2026-12-15T12:00:32Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.21.2",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
+  "key": "updates2mqtt@v1.21.1",
+  "repo": "updates2mqtt",
+  "line": "mqtt",
+  "tag": "v1.21.1",
+  "name": "v1.21.1",
+  "date": "2026-12-15T11:43:53Z",
+  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.21.1",
+  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
+ },
+ {
   "key": "autoarm@v2.4.0",
   "repo": "autoarm",
   "line": "homeassistant",
@@ -728,45 +778,5 @@
   "date": "2026-11-14T22:01:13Z",
   "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.1",
   "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
- },
- {
-  "key": "updates2mqtt@v1.18.0",
-  "repo": "updates2mqtt",
-  "line": "mqtt",
-  "tag": "v1.18.0",
-  "name": "v1.18.0",
-  "date": "2026-11-14T15:13:33Z",
-  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.18.0",
-  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
- },
- {
-  "key": "updates2mqtt@v1.17.6",
-  "repo": "updates2mqtt",
-  "line": "mqtt",
-  "tag": "v1.17.6",
-  "name": "v1.17.6",
-  "date": "2026-11-14T12:32:11Z",
-  "url": "https://github.com/rhizomatics/updates2mqtt/releases/tag/v1.17.6",
-  "repoUrl": "https://github.com/rhizomatics/updates2mqtt"
- },
- {
-  "key": "appliance_autonotify@v0.14.0",
-  "repo": "appliance_autonotify",
-  "line": "homeassistant",
-  "tag": "v0.14.0",
-  "name": "v0.14.0",
-  "date": "2026-11-13T22:13:13Z",
-  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.0",
-  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
- },
- {
-  "key": "supernotify@v2.18.1",
-  "repo": "supernotify",
-  "line": "homeassistant",
-  "tag": "v2.18.1",
-  "name": "v2.18.1",
-  "date": "2026-11-13T22:09:33Z",
-  "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.18.1",
-  "repoUrl": "https://github.com/rhizomatics/supernotify"
  }
 ]
