@@ -1,5 +1,45 @@
 [
  {
+  "key": "signalk-ble-sensors-plugin@v1.0.3",
+  "repo": "signalk-ble-sensors-plugin",
+  "line": "signalk",
+  "tag": "v1.0.3",
+  "name": "v1.0.3",
+  "date": "2026-12-16T15:58:29Z",
+  "url": "https://github.com/rhizomatics/signalk-ble-sensors-plugin/releases/tag/v1.0.3",
+  "repoUrl": "https://github.com/rhizomatics/signalk-ble-sensors-plugin"
+ },
+ {
+  "key": "appliance_autonotify@v1.5.1",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.5.1",
+  "name": "v1.5.1",
+  "date": "2026-12-16T15:40:39Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.5.1",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
+  "key": "pico-ais-reporter@v0.2.0",
+  "repo": "pico-ais-reporter",
+  "line": "picoware",
+  "tag": "v0.2.0",
+  "name": "v0.2.0",
+  "date": "2026-12-16T15:30:25Z",
+  "url": "https://github.com/rhizomatics/pico-ais-reporter/releases/tag/v0.2.0",
+  "repoUrl": "https://github.com/rhizomatics/pico-ais-reporter"
+ },
+ {
+  "key": "appliance_autonotify@v1.5.0",
+  "repo": "appliance_autonotify",
+  "line": "homeassistant",
+  "tag": "v1.5.0",
+  "name": "v1.5.0",
+  "date": "2026-12-16T10:50:06Z",
+  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v1.5.0",
+  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
+ },
+ {
   "key": "appliance_autonotify@v1.4.2",
   "repo": "appliance_autonotify",
   "line": "homeassistant",
