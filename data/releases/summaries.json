@@ -823,5 +823,30 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Who is connected is now visible to admins only, on a new dashboard card, rather than in attributes every user can read; automations reading the old `users` or `clients` attributes need changing. Large `sql` results no longer hold up Home Assistant."
+ },
+ "appliance_autonotify@v1.4.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Long cycles use far fewer Live Activity pushes, so a 6-hour washer no longer risks the phone's daily limit (about 45 updates rather than 390), with a new setting for how often the progress bar moves. Robot vacuums that return to their dock mid-clean are no longer taken as finished, and each appliance shows how well it is supported."
+ },
+ "appliance_autonotify@v1.4.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A robot vacuum is no longer expected to go back out just because its dock empties the dustbin, so it ends its cleaning sooner. Each appliance's settings now say what is known about it, and progress steps are offered for vacuums that report progress."
+ },
+ "appliance_autonotify@v1.4.2": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A Roomba through Roomba+ now shows its mission progress and estimated finish on its Live Activity, and a vacuum with its own progress sensor no longer ends early on an unrelated sensor reaching 100%."
+ },
+ "updates2mqtt@v1.21.1": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Docker base image change and dependency updates"
+ },
+ "updates2mqtt@v1.21.2": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Removes uv from the Docker image to clear scanner advisories"
  }
 }
