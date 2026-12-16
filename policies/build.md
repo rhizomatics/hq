@@ -33,3 +33,5 @@ summary: "GitHub Actions for build and release: ci and ci-ok gates, pinned actio
   is `permissions: {}`
 - How these rules are applied: [Release workflows](./release_workflows.md), and for each kind of artefact its
   [distribution policy](distributions/)
+- Platform standard CI workflows will be used where available
+  - For SignalK, this is `SignalK/signalk-server/.github/workflows/plugin-ci.yml` 

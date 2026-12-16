@@ -92,6 +92,7 @@ Distributions such as PyPI, npm may name the workflow file and environment that 
 Scorecard is the shared `scorecard.yml` (also in
 `workflows-optional`), as its results can only be published from a workflow in the repo itself.
 
+
 ## Distributions
 
 The `build` and `publish` jobs for each kind of artefact, such as PyPI or the Home Assistant Marketplace, are in its

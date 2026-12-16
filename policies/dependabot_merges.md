@@ -17,6 +17,7 @@ Anything outside these rules is left open for the weekly PR report. The shared a
 **Trusted** (merge):
 - GitHub-owned actions: `actions/*`.
 - Home Assistant validation actions: `home-assistant/actions/hassfest`, `hacs/action`.
+- SignalK CI workflow: `SignalK/signalk-server/.github/workflows/plugin-ci.yml`
 - Shared admin workflows from `<org>/hq` (`uses: <org>/hq/.github/workflows/reusable-...`); before
   2026-11-15 they came from `<org>/.github`, so bumps of either are trusted.
 - Astral: `uv`, `uv_build`, `ruff`, `ty` and `astral-sh/*` actions.
