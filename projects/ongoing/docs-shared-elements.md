@@ -19,26 +19,26 @@ for this alone. `mise run repo-health` notes the sites still to move.
 
 ## The change, per repo
 
-1. `mise run sync-admin` in hq copies the shared hooks and stylesheet in; commit them with the rest.
+1. `mise run sync-admin` in hq copies the shared hooks and stylesheet in; commit them with the rest. [DONE]
 2. In `properdocs.yml`, add `docs_hooks/child_pills.py`, `docs_hooks/external_links.py` and
    `docs_hooks/serve_link_check.py` under `hooks:` and
    `assets/stylesheets/shared.css` under `extra_css:` (before `extra.css`, so the site's own styles win). Remove any
-   copy of the pill styles from `extra.css`.
+   copy of the pill styles from `extra.css`. [DONE]
 3. Put `{{ child_pills }}` on each section's `index.md`, and give every page in a section `icon` and `description`
    front matter. With the `llmstxt` plugin, make its preprocess drop the marker (remote_logger's
    `docs_hooks/llmstxt_preprocess.py`).
 4. Move `docs/developer/design/roadmap.md` (or `docs/developer/roadmap.md`) to `docs/help/roadmap.md`, and
    `design_principles.md` and `rfcs/` up from `docs/developer/design/` to `docs/developer/`. Add a `redirects` entry
-   for each old address, and fix links to them, including README's absolute ones and `llmstxt` sections.
+   for each old address, and fix links to them, including README's absolute ones and `llmstxt` sections. [DONE]
 5. Check the policies page sync-admin copied to `docs/developer/policies.md` shows under Developer (a site with an
-   explicit `nav:`, such as signalk-cli, lists it there).
+   explicit `nav:`, such as signalk-cli, lists it there). [DONE]
 6. Home page and changelog as `docs/index.md` and `docs/changelog.md` wrappers around `--8<-- "README.md"` and
    `--8<-- "CHANGELOG.md"`, with `docs_hooks/root_includes.py` under `hooks:` and both files under `watch:`. Move any
    front matter out of README.md and CHANGELOG.md into the wrappers, drop `mkdocs-homepage-copier` and its gitignore
    entries, and write README's links to other pages as `docs/...`.
 7. `properdocs build` passes, `htmlproofer` included; check a page with external links and a section page.
 8. Drop `pngquant-cli` (or `pngquant`) from `mise.toml` and its bootstrap packages: the `optimize-png` prek hook brings
-   its own, and the docs build no longer optimises images (supernotify, updates2mqtt and signalk-cli, 2026-12-09).
+   its own, and the docs build no longer optimises images (DONE).
 
 ## Plan
 
