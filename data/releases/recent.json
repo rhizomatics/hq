@@ -758,25 +758,5 @@
   "date": "2026-11-16T13:46:09Z",
   "url": "https://github.com/rhizomatics/supernotify/releases/tag/v2.18.2",
   "repoUrl": "https://github.com/rhizomatics/supernotify"
- },
- {
-  "key": "appliance_autonotify@v0.14.2",
-  "repo": "appliance_autonotify",
-  "line": "homeassistant",
-  "tag": "v0.14.2",
-  "name": "v0.14.2",
-  "date": "2026-11-15T00:13:42Z",
-  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.2",
-  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
- },
- {
-  "key": "appliance_autonotify@v0.14.1",
-  "repo": "appliance_autonotify",
-  "line": "homeassistant",
-  "tag": "v0.14.1",
-  "name": "v0.14.1",
-  "date": "2026-11-14T22:01:13Z",
-  "url": "https://github.com/rhizomatics/appliance_autonotify/releases/tag/v0.14.1",
-  "repoUrl": "https://github.com/rhizomatics/appliance_autonotify"
  }
 ]
