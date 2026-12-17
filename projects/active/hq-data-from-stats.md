@@ -56,8 +56,9 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 - [x] @agent hq: the Security page and catalogue read `security` from `stats.json`, `build-security.mjs` goes
       ([hq#65](https://github.com/rhizomatics/hq/pull/65))
 - [ ] @agent hq-stats: a lighter, more frequent `collect` mode for Actions state (failures, flapping per
-      workflow), so the Deployments page keeps today's freshness; `build-actions.mjs` goes. Waits with the
-      intraday-mode task below: it's that mode's first user, so design them together
+      workflow), so the Deployments page keeps today's freshness; `build-actions.mjs` goes. Designed with the
+      intraday mode in RFC 0001 ([hq-stats#30](https://github.com/rhizomatics/hq-stats/pull/30)), built in
+      [hq-stats#31](https://github.com/rhizomatics/hq-stats/pull/31) (0.7.0); HQ's switch follows its release
 - [ ] @agent hq-stats: the release list and dates (`release_assets`); `build-releases.mjs` shrinks to joining
       HQ's own one-line summaries to it
 - [ ] @agent With each move, check the site build makes fewer API calls (measured 2026-11-25: ~410 per full build;
@@ -159,3 +160,12 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   the maintainer. Measured: `build-actions.mjs` makes 198 GitHub calls every 4 hours (~1,190 a day); collecting
   incrementally would make ~24 a run. Only Actions state needs refreshing more than daily: the support sweep and the
   release digest both run after the daily snapshot.
+- 2026-12-17: Maintainer took all three RFC 0001 recommendations (Actions cache for `current/`, kinds in config,
+  a failed run keeps the last good data), and asked that kinds not tie hq-stats to HQ: `[stats.actions]` is
+  optional and the domain is opt-in (`[stats] current`). Built in
+  [hq-stats#31](https://github.com/rhizomatics/hq-stats/pull/31), stacked on #30. Live against `build-actions.mjs`:
+  same state for every repo and workflow, on both a first and an incremental run. 198 calls the first time, then
+  ~37 counted (24 more were free 304s). A failed run that decides a state is read again in case it was re-run;
+  only the link for a passing workflow changes (the week's last failure, not an older one). Next: release 0.7.0,
+  then HQ's switch (`collect.mjs`, cache path, Deployments page and catalogue reading `stats.json`, kinds into
+  `hq.toml`, `build-actions.mjs` goes).
