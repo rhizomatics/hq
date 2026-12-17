@@ -48,8 +48,8 @@ export default defineConfig({
 });
 ```
 
-If the site also runs behind code-server's port proxy (`SITE_BASE=/absproxy/<port>`), requests arrive
-with code-server's host name, so allow every host in that case only:
+If the site also runs behind code-server's port preview (step 3), requests arrive with code-server's host
+name, so allow every host in that case only:
 
 ```js
 vite: { server: { allowedHosts: BASE === "/" ? allowedHosts() : true } },
@@ -85,6 +85,38 @@ the page:
 curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: <dev-host>:4321' http://localhost:4321/
 ```
 
+## 3a. code-server's port preview
+
+code-server's port preview opens the dev server at `/proxy/<port>/`. The proxy drops that prefix before
+passing a request on, but the browser keeps it in the address bar. A dev server started with
+`npm run docs:dev` renders the home page, but every link and script then points at code-server's root, so
+other pages come back "not found". Setting `base` isn't enough on its own:
+
+- Astro only handles requests that include the base. Through `/proxy/`, requests arrive without it.
+- Astro writes its dev-server URLs (`/@vite/client`, `/@id/...`, `/@fs/...`, `/node_modules/...`) into
+  pages, and Vite writes them into modules, without the base.
+- Setting Vite's own `base` makes every request fail, because Astro's base handling runs first.
+- Vite's live-reload websocket is opened at the server root.
+
+Copy datalab's `site/proxy-base.mjs`, a Vite plugin for `astro dev` only, and add it to the config:
+
+```js
+import proxyBase from "./proxy-base.mjs";
+// ...
+vite: { plugins: [proxyBase(BASE)], server: { allowedHosts: BASE === "/" ? allowedHosts() : true } },
+```
+
+It adds the base back to requests that arrive without it. It runs ahead of Astro's own base handling:
+Astro puts that at the front of the middleware stack after every plugin's `configureServer` has run, so the
+plugin does the same from the function `configureServer` returns. It also adds the base to dev-server URLs in
+HTML, JavaScript and CSS responses, and sets `server.hmr.path` so live reload goes through the proxy. Requests
+through `/absproxy/<port>/` already carry the base and pass through unchanged. Builds never use it.
+
+In `site/package.json`, `"dev:proxy": "SITE_BASE=/proxy/4321 astro dev --host 0.0.0.0 --port 4321"`. At the
+root, `"docs:dev:proxy": "npm --prefix site run dev:proxy"`. Open `/proxy/4321/` from the editor's Ports
+view. Hero action links in front matter (a 404 page's button) don't get the base from Starlight, so add it
+in the content loader where pages are parsed, as datalab's `site/src/content.config.ts` does.
+
 ## 4. A product's own preview server (optional)
 
 Some products have their own preview server as well as the docs site, such as an Express script behind
@@ -117,5 +149,5 @@ const server = web.listen(port, (err) => {
 });
 ```
 
-signalk-datalab-plugin has a working copy of all four steps (`site/astro.config.mjs`, `scripts/preview.js`,
-`scripts/preview-stop.js`).
+signalk-datalab-plugin has a working copy of every step (`site/astro.config.mjs`, `site/proxy-base.mjs`,
+`site/src/content.config.ts`, `scripts/preview.js`, `scripts/preview-stop.js`).

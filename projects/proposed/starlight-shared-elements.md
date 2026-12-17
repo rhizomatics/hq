@@ -117,7 +117,8 @@ must for CHANGELOG.md anyway.
   repo-health notes sites not yet moved
 - [ ] @agent `policies/docs_toolchain.md`: a "JavaScript Projects" section like the properdocs one
 - [ ] @agent Give every Starlight site the root `docs:*` scripts and `DOCS_ALLOWED_HOSTS` from
-  [starlight-dev-server](../../procedures/starlight-dev-server.md), and have `plugin.mjs` set `allowedHosts`
+  [starlight-dev-server](../../procedures/starlight-dev-server.md), with `proxy-base.mjs` in `templates/starlight/`,
+  and have `plugin.mjs` set `allowedHosts`
 - [ ] @pair signalk-einklabel-plugin: drop `sync-docs.mjs`, move onto the shared loader
 - [ ] @pair signalk-delta-squelch-plugin: same, then decide whether it's a basic site (README only) or needs `docs/`
 - [ ] @human Tick the Starlight item in [docs-shared-elements](../ongoing/docs-shared-elements.md)
@@ -129,4 +130,6 @@ must for CHANGELOG.md anyway.
   `renderMarkdown`. That is a supported API, but image handling needs checking first.
 - Starlight's edit links come from each entry's `filePath`. Pages from `../docs/` need checking to see that the
   link lands on `docs/...` in the repo.
-- Astro's dev scripts ignore `base`, so a preview behind code-server's `/absproxy/` has no live reload.
+- Astro's dev server doesn't handle a base it's given by a proxy. Datalab's `site/proxy-base.mjs` works around
+  it with Vite middleware, which depends on Astro's middleware order and could break on an Astro upgrade
+  ([starlight-dev-server](../../procedures/starlight-dev-server.md)).
