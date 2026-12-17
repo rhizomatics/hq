@@ -146,3 +146,10 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   hq-stats#19 and #20.
 - 2026-12-14: hq#71 and hq-private#217 merged, in that order; Site build green. `collect_github.py` now collects only
   security alerts and private repos. Everything left waits on hq-stats#19 and #20.
+- 2026-12-17: Maintainer merged hq-stats#19 and #20 as they were. Main was merged into each branch to resolve the
+  version/CHANGELOG conflicts (#19 → 0.5.3, #20 → 0.6.0, both unreleased). The review points are follow-up PRs:
+  [hq-stats#27](https://github.com/rhizomatics/hq-stats/pull/27) (#20's: spike clamp, data-table order, caption
+  rounding, plus a `tsconfig.json` so the oxlint hook passes on `usage.ts`) and
+  [hq-stats#28](https://github.com/rhizomatics/hq-stats/pull/28) (#19's: `kpis.downloadsPending`, "–" and `*` in
+  the Downloads table, org/community totals that say what's not counted, community test). Nothing waits on #19/#20
+  now: next are `release_assets` (the Releases move) and the design of the intraday mode with Actions state.
