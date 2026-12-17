@@ -116,6 +116,8 @@ must for CHANGELOG.md anyway.
 - [ ] @agent sync-admin: copy `templates/starlight/` and the policies page where there's a `site/astro.config.mjs`;
   repo-health notes sites not yet moved
 - [ ] @agent `policies/docs_toolchain.md`: a "JavaScript Projects" section like the properdocs one
+- [ ] @agent Give every Starlight site the root `docs:*` scripts and `DOCS_ALLOWED_HOSTS` from
+  [starlight-dev-server](../../procedures/starlight-dev-server.md), and have `plugin.mjs` set `allowedHosts`
 - [ ] @pair signalk-einklabel-plugin: drop `sync-docs.mjs`, move onto the shared loader
 - [ ] @pair signalk-delta-squelch-plugin: same, then decide whether it's a basic site (README only) or needs `docs/`
 - [ ] @human Tick the Starlight item in [docs-shared-elements](../ongoing/docs-shared-elements.md)
