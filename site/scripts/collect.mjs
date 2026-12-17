@@ -4,8 +4,9 @@
 //
 //   node scripts/collect.mjs                   runs what's due (the scheduled runs)
 //   node scripts/collect.mjs all               runs everything
-//   node scripts/collect.mjs daily releases    runs a cadence, named jobs, or both
-//   node scripts/collect.mjs site              runs the jobs whose data isn't in git (src/data), for local builds
+//   node scripts/collect.mjs daily design      runs a cadence, named jobs, or both
+//   node scripts/collect.mjs site              runs the jobs whose data isn't in git (Actions state, design), for local
+//                                              builds
 //   node scripts/collect.mjs missing           runs the ones of those with no data yet, or with data written by an
 //                                              older version of their script (the site build's fallback)
 //
@@ -32,9 +33,14 @@ import { hqRoot, readCollected, recordCollected, siteRoot } from './lib/github.m
 const script = (name, ...args) => [process.execPath, [path.join('scripts', name), ...args]];
 
 const JOBS = {
-  actions: { every: 'intraday', run: script('build-actions.mjs'), out: 'actions.json' },
-  releases: { every: 'intraday', run: script('build-releases.mjs', '--fetch') },
-  design: { every: 'daily', run: script('build-design.mjs'), out: 'design.json' },
+  // hq-stats' Actions state (`[stats] current` in hq.toml): only what's new since the last run, from the file the
+  // Actions cache keeps between runs.
+  actions: {
+    every: 'intraday',
+    run: ['npx', ['--no-install', 'hq-stats', 'collect', '--current', '--config', '..']],
+    out: 'data/stats/current/actions.json',
+  },
+  design: { every: 'daily', run: script('build-design.mjs'), out: 'site/src/data/design.json' },
   stats: {
     every: 'daily',
     notBefore: 4, // UTC hour: registries publish yesterday's figures overnight
@@ -47,7 +53,7 @@ const CADENCES = ['intraday', 'daily', 'weekly'];
 const day = (d) => d.toISOString().slice(0, 10);
 const monday = (d) => day(new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86_400_000));
 
-const outFile = (name) => path.join(siteRoot, 'src', 'data', JOBS[name].out);
+const outFile = (name) => path.join(hqRoot, JOBS[name].out);
 
 // The hash of the script that writes a job's data, for the jobs run from scripts/.
 function scriptHash(name) {

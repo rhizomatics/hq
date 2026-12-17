@@ -79,10 +79,11 @@ HQ is those two repos:
   from the snapshots in `data/stats/` (the pages are [@rhizomatics/hq-stats](https://github.com/rhizomatics/hq-stats)'s, configured by `[stats]`). Org name, URLs and product line headings come from `hq.toml` and `products.toml` via
   `site/src/lib/hq-config.mjs`. `scripts/sync-content.mjs` publishes docs and reports and fails on
   anything that looks private;
-  `scripts/build-actions.mjs` fetches each public repo's Actions state for the Operations › Deployments page;
   `scripts/build-design.mjs` gathers RFCs, roadmaps and design principles for the Design Process and RFCs pages;
   `scripts/build-community.mjs` reads the community blogs' feeds for the Community page (its projects and their figures come from hq-stats' `stats.json`);
   `scripts/build-releases.mjs` builds the Releases page from the last month's releases and the daily digest's summaries.
+  the Operations › Deployments page reads each public repo's Actions state from hq-stats (`actions` in `stats.json`,
+  workflow kinds in `hq.toml`'s `[stats.actions]`);
   `scripts/collect.mjs` runs the ones that call APIs, from `.github/workflows/collect.yml` (add a new one to its `JOBS`), and
   `scripts/fingerprint.mjs` decides whether there's anything to build. Run the site locally with
   `mise run preview-site`.
@@ -90,9 +91,9 @@ HQ is those two repos:
   `.github/workflows/collect.yml` (committed; GitHub traffic is lost after 14 days otherwise). Besides usage, each
   holds the org's public repos (`org_repos`) and, per repo, open issues by type and the oldest of each, open
   discussions (who last spoke, as their association with the repo), top referrers and popular paths
-  (`traffic_sources`) and public security posture (`security`, never alerts); the format is
+  (`traffic_sources`), public security posture (`security`, never alerts) and the last month's releases
+  (`releases`, what `/release-digest` works from); the format is
   hq-stats' `docs/data-format.md`.
-- `data/releases/recent.json` — the last month's releases, from the same workflow; what `/release-digest` works from.
 - `data/releases/summaries.json`, `data/community/feeds.json` — written by `/release-digest`: its summary of each release, and
   saved copies of the community blogs' feeds, for the Releases and Community pages.
 - `data/legacy/` — frozen HACS download history from before the snapshots began, used by the site.

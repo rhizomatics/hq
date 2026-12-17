@@ -73,7 +73,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            site/src/data/actions.json
+            data/stats/current
             site/src/data/design.json
             site/src/data/collected.json
           key: site-collected-

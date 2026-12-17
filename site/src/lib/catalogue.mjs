@@ -2,12 +2,12 @@
 // non-public ones), put together from what the other pages already build per repo: usage (stats.json),
 // releases, design documents, issues, Actions and security. A product of several repos gathers all of theirs.
 
-import actions from '../data/actions.json';
 import design from '../data/design.json';
 import releases from '../data/releases.json';
 import stats from '../data/stats.json';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { ACTIONS as actions } from './actions.mjs';
 import { CONFIG, HQ_ROOT, LINES, ORG, PRODUCTS, isProduct } from './hq-config.mjs';
 import { ISSUES } from './issues.mjs';
 import { SECURITY } from './security.mjs';
