@@ -2,30 +2,27 @@
 // Releases page data: the last WINDOW_DAYS days of releases across the public products, with the
 // summaries the daily release digest (/release-digest) writes.
 //
-//   node scripts/build-releases.mjs --fetch    reads the releases from GitHub into hq/data/releases/recent.json
-//                                              (run by scripts/collect.mjs; needs GITHUB_TOKEN or GH_TOKEN)
 //   node scripts/build-releases.mjs            writes src/data/releases.json for the Releases page
 //                                              (same-day releases of a product rolled up into one entry)
 //   node scripts/build-releases.mjs --pending  lists releases in the window that have no summary yet, as JSON
 //                                              (what the digest works from; nothing is written)
 //
-// Only --fetch calls GitHub. The other two read files, so the digest's cloud routine needs no token.
+// Both read committed files only, so neither needs a token.
 //
 // Sources, all read-only:
-//   - products.toml + data/stats/<latest>            --fetch: which repos are public products (lib/github.mjs)
-//   - GitHub REST API                                --fetch: each product's releases (drafts and pre-releases left
-//                                                    out: flagged on GitHub, or tagged like -beta4, b1, rc2)
-//   - hq/data/releases/recent.json                   the releases fetched, newest first; committed when they change
+//   - products.toml + data/stats/<latest>            which repos are public products (lib/github.mjs), and each repo's
+//                                                    releases since 31 days before the snapshot (`github.releases`,
+//                                                    from hq-stats 0.6.0's daily collect; no drafts). Pre-releases are
+//                                                    left out here: flagged on GitHub, or tagged like -beta4, b1, rc2
 //   - hq/data/releases/summaries.json                the digest's judgement per release, keyed "<repo>@<tag>":
 //       { "include": bool, "kind": "enhancement" | "critical-fix" | "maintenance", "summary": "..." }
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { gh, hqRoot, inBatches, publicRepos, readCollected, siteRoot, token, writeJson } from './lib/github.mjs';
+import { hqRoot, latestSnapshot, publicRepos, siteRoot, writeJson } from './lib/github.mjs';
 
 const WINDOW_DAYS = 31;
 const outPath = path.join(siteRoot, 'src', 'data', 'releases.json');
-const recentPath = path.join(hqRoot, 'data', 'releases', 'recent.json');
 const summariesPath = path.join(hqRoot, 'data', 'releases', 'summaries.json');
 
 async function readSummaries() {
@@ -38,25 +35,37 @@ async function readSummaries() {
 
 // Pre-releases never appear, not even rolled up under a final release: GitHub's flag isn't always set, so the tag counts too.
 const PRERELEASE_TAG = /\d[-.]?(?:alpha|beta|a|b|rc|dev|pre)\.?\d*$/i;
-const isPrerelease = (rel) => rel.prerelease || PRERELEASE_TAG.test(rel.tag_name);
+const isPrerelease = (rel) => rel.prerelease || PRERELEASE_TAG.test(rel.tag);
 
-async function recentReleases(org, repos, since) {
-  const lists = await inBatches(repos, async (r) => {
-    const items = (await gh(`repos/${org}/${r.name}/releases?per_page=50`)) ?? [];
-    return items
-      .filter((rel) => !rel.draft && !isPrerelease(rel) && rel.published_at >= since)
-      .map((rel) => ({
-        key: `${r.name}@${rel.tag_name}`,
-        repo: r.name,
-        line: r.line,
-        tag: rel.tag_name,
-        name: rel.name || rel.tag_name,
-        date: rel.published_at,
-        url: rel.html_url,
-        repoUrl: `https://github.com/${org}/${r.name}`,
-      }));
-  });
-  return lists.flat().sort((a, b) => b.date.localeCompare(a.date));
+// The public products' releases since `since`, newest first, from the latest snapshot that lists releases; null when
+// none does (a snapshot from before hq-stats 0.6.0).
+async function recentReleases(since) {
+  const found = await latestSnapshot((s) => Object.values(s.repos ?? {}).some((e) => Array.isArray(e?.github?.releases)));
+  if (!found) return null;
+  const { org, repos } = await publicRepos();
+  const releases = repos
+    .filter((r) => r.product)
+    .flatMap((r) => {
+      const list = found.snapshot.repos[r.name]?.github?.releases;
+      if (!Array.isArray(list)) {
+        console.warn(`releases: no list for ${r.name} in the ${found.date} snapshot`);
+        return [];
+      }
+      return list
+        .filter((rel) => !isPrerelease(rel) && rel.date >= since)
+        .map((rel) => ({
+          key: `${r.name}@${rel.tag}`,
+          repo: r.name,
+          line: r.line,
+          tag: rel.tag,
+          name: rel.name || rel.tag,
+          date: rel.date,
+          url: rel.url,
+          repoUrl: `https://github.com/${org}/${r.name}`,
+        }));
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return { releases, collectedAt: found.snapshot.collected_at ?? `${found.date}T00:00:00Z` };
 }
 
 // Several releases of one product on the same (UTC) day make one entry, rolled up to the latest of them: its tag,
@@ -81,43 +90,24 @@ function rollUpByDay(releases, summaries) {
   });
 }
 
-async function readRecent() {
-  try {
-    return JSON.parse(await readFile(recentPath, 'utf8'));
-  } catch (err) {
-    if (err.code === 'ENOENT') return null;
-    throw err;
-  }
-}
-
-async function fetchReleases(since) {
-  if (!token) throw new Error('--fetch needs GITHUB_TOKEN (or GH_TOKEN)');
-  const { org, repos } = await publicRepos();
-  const releases = await recentReleases(org, repos.filter((r) => r.product), since);
-  await writeJson(recentPath, releases, 1);
-  console.log(`releases: ${releases.length} in ${WINDOW_DAYS} days fetched`);
-}
-
 async function main() {
   const since = new Date(Date.now() - WINDOW_DAYS * 86_400_000).toISOString();
-  if (process.argv.includes('--fetch')) return fetchReleases(since);
-
-  const recent = await readRecent();
-  const releases = (recent ?? []).filter((r) => r.date >= since);
+  const recent = await recentReleases(since);
+  const releases = recent?.releases ?? [];
   const summaries = await readSummaries();
 
   if (process.argv.includes('--pending')) {
-    if (!recent) throw new Error(`no ${recentPath}; run the Collect workflow`);
+    if (!recent) throw new Error('no snapshot in data/stats lists releases (github.releases, from hq-stats 0.6.0)');
     const pending = releases.filter((r) => !summaries[r.key]).map(({ key, repo, tag, date, url }) => ({ key, repo, tag, date, url }));
     console.log(JSON.stringify(pending, null, 1));
     return;
   }
 
-  if (!recent) console.warn('releases: no data/releases/recent.json; writing an empty list');
+  if (!recent) console.warn('releases: no snapshot in data/stats lists releases; writing an empty list');
   const shown = rollUpByDay(releases, summaries);
   const leftOut = releases.filter((r) => summaries[r.key] && !summaries[r.key].include).length;
   const pending = releases.filter((r) => !summaries[r.key]).length;
-  const generatedAt = (await readCollected()).releases ?? new Date().toISOString();
+  const generatedAt = recent?.collectedAt ?? new Date().toISOString();
   await writeJson(outPath, { generatedAt, available: Boolean(recent), windowDays: WINDOW_DAYS, total: releases.length, leftOut, pending, releases: shown });
   console.log(`releases: ${releases.length} in ${WINDOW_DAYS} days, ${shown.length} shown, ${leftOut} maintenance only, ${pending} not yet summarised`);
 }

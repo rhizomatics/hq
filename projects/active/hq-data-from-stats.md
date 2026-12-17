@@ -154,6 +154,14 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   [hq-stats#28](https://github.com/rhizomatics/hq-stats/pull/28) (#19's: `kpis.downloadsPending`, "–" and `*` in
   the Downloads table, org/community totals that say what's not counted, community test). Nothing waits on #19/#20
   now: next are `release_assets` (the Releases move) and the design of the intraday mode with Actions state.
+- 2026-12-17: Commented on hq-stats#19/#20 pointing to #27/#28 (both merged). Releases move:
+  [hq-stats#29](https://github.com/rhizomatics/hq-stats/pull/29) adds each repo's last 31 days of releases to the
+  snapshot (`github.releases`) and `stats.json`, from the call `release_assets` already makes (no extra API calls).
+  A live collect matched `recent.json` exactly (80 releases). The hq side, draft
+  [hq#79](https://github.com/rhizomatics/hq/pull/79): `build-releases.mjs` reads the latest snapshot, and `--fetch`, `recent.json` and the
+  intraday `releases` collect job go. Same output on the live snapshot (80 / 47 shown / 4 pending). The digest
+  runs at 06:40 UTC, after the daily snapshot, so it loses no freshness. To merge after hq-stats 0.6.0 is
+  released and a snapshot taken with it is committed.
 - 2026-12-17: hq-stats 0.6.0 released; [hq#80](https://github.com/rhizomatics/hq/pull/80) moved the site onto it, so
   snapshots from 2026-12-18 carry `releases` and hq#79 can merge after the first one. Intraday mode designed with
   Actions state: [hq-stats#30](https://github.com/rhizomatics/hq-stats/pull/30) (RFC 0001), with three questions for

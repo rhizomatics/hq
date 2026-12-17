@@ -90,9 +90,9 @@ HQ is those two repos:
   `.github/workflows/collect.yml` (committed; GitHub traffic is lost after 14 days otherwise). Besides usage, each
   holds the org's public repos (`org_repos`) and, per repo, open issues by type and the oldest of each, open
   discussions (who last spoke, as their association with the repo), top referrers and popular paths
-  (`traffic_sources`) and public security posture (`security`, never alerts); the format is
+  (`traffic_sources`), public security posture (`security`, never alerts) and the last month's releases
+  (`releases`, what `/release-digest` works from); the format is
   hq-stats' `docs/data-format.md`.
-- `data/releases/recent.json` — the last month's releases, from the same workflow; what `/release-digest` works from.
 - `data/releases/summaries.json`, `data/community/feeds.json` — written by `/release-digest`: its summary of each release, and
   saved copies of the community blogs' feeds, for the Releases and Community pages.
 - `data/legacy/` — frozen HACS download history from before the snapshots began, used by the site.

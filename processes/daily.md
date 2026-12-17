@@ -3,8 +3,9 @@
 ## Data collection
 - **When:** every 4 hours from 00:23 UTC; each run does what's due (GitHub often starts runs hours late, so the next one catches up)
 - **Who:** GitHub Actions (`.github/workflows/collect.yml`, running `site/scripts/collect.mjs`)
-- **Output:** every run: recent releases (`data/releases/recent.json`), Actions state and issue counts. Daily: design
-  documents, public security settings, and the usage snapshot `data/stats/YYYY-MM-DD.json` (after 04:00 UTC), by
+- **Output:** every run: Actions state. Daily: design documents, and the usage snapshot
+  `data/stats/YYYY-MM-DD.json` (after 04:00 UTC; it also holds issue counts, public security settings and recent
+  releases), by
   `hq-stats collect` from [@rhizomatics/hq-stats](https://github.com/rhizomatics/hq-stats). Public data only; what isn't
   committed is kept in the Actions cache
 - **Report:** public (raw data)

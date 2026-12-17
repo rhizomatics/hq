@@ -3,8 +3,8 @@ name: Collect
 # Gathers everything HQ reads from APIs on a schedule (site/scripts/collect.mjs), then starts the site build
 # (site.yml), which deploys only if something changed. What runs when is set in collect.mjs, by when each job last
 # succeeded: GitHub starts scheduled runs hours late and drops some, so the next run catches up.
-#   - usage stats, by @rhizomatics/hq-stats: daily, committed to data/stats/ (GitHub traffic is lost after 14 days)
-#   - recent releases: every run, committed to data/releases/ when they change; the release digest reads them
+#   - usage stats, by @rhizomatics/hq-stats: daily, committed to data/stats/ (GitHub traffic is lost after 14 days);
+#     each repo's recent releases are in them, for the release digest and the Releases page
 #   - Actions state, design documents: saved to the Actions cache
 # Private data (security alerts, private repos) is collect-github.yml's, in hq-private. Release summaries and
 # community blog feeds are the release digest's (data/releases/summaries.json, data/community/feeds.json): Substack
@@ -89,10 +89,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          for data in stats releases; do
-            [ -d "data/$data" ] && git add "data/$data"
-            git diff --cached --quiet || git commit -m "$data: $(date -u +%F)"
-          done
+          git add data/stats
+          git diff --cached --quiet || git commit -m "stats: $(date -u +%F)"
           [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] && exit 0
           remote="https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # Agents and the maintainer push to main too; only this workflow writes these files, so rebasing never
