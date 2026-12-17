@@ -22,7 +22,7 @@ import { ORG } from '../src/lib/hq-config.mjs';
 // Tracked files the build reads; the docs it publishes are hashed as generated, below.
 const TRACKED = ['site', 'hq.toml', 'products.toml', 'community.toml', 'assets', ORG.brandDir];
 const GENERATED = ['src/content/docs', 'src/data'];
-const VOLATILE = new Set(['generatedAt', 'fetchedAt', 'asOf']);
+const VOLATILE = new Set(['generatedAt', 'fetchedAt', 'asOf', 'collectedAt']);
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
@@ -42,8 +42,11 @@ function canonical(value) {
 
 function dataContent(file, text) {
   const data = JSON.parse(text);
-  if (path.basename(file) === 'actions.json') {
-    for (const r of data.repos) r.workflows = r.workflows.map((w) => (w.state === 'green' ? { state: w.state, kind: w.kind } : w));
+  // A passing workflow's last run changes with every run; only a change of state is worth a rebuild.
+  if (path.basename(file) === 'stats.json' && data.actions) {
+    for (const r of Object.values(data.actions.repos ?? {})) {
+      r.workflows = r.workflows.map((w) => (w.state === 'green' ? { state: w.state, kind: w.kind } : w));
+    }
   }
   return canonical(data);
 }

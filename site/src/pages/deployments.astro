@@ -1,7 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Kpi from '../components/Kpi.astro';
-import actions from '../data/actions.json';
+import { ACTIONS as actions } from '../lib/actions.mjs';
 import { LINES, ORG, ORG_LINES, githubUrl } from '../lib/hq-config.mjs';
 
 type State = 'red' | 'flapping' | 'recovered' | 'green' | 'none';
