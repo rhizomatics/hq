@@ -207,3 +207,6 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   repos and 22 advisory texts as the script and refused a folder inside `data/stats`. hq-private: `collect-github.yml`
   runs it and `collect_github.py` is deleted; hq: site on ^0.8.0, `[stats] private_dir`, docs no longer name the
   script. With both merged and one scheduled run green, every task here is done.
+- 2026-12-17: hq-private#223 and hq#82 merged. The first `collect-github.yml` run on hq-stats 0.8.0 passed and gave the
+  same file as the script's run at 06:07, apart from the time, repos' `pushed_at`, the error wording and alerts raised
+  in between. Done: HQ's only scanning of its own is now design documents, which stays in HQ (decided 2026-11-25).
