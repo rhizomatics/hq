@@ -41,7 +41,7 @@
 # [labels]:        hq issue labels; an issue gets one source and one area (the areas are the line slugs)
 #
 # security_watch: platform packages our users run but we don't patch, so Dependabot's alerts don't
-# reach the decision that matters. Advisories for them are snapshotted by collect_github.py.
+# reach the decision that matters. Advisories for them are snapshotted by `hq-stats collect --private`.
 # ecosystem is the GitHub advisory API's name (pip, npm); area is the hq issue label.
 #
 # [capabilities.<id>]: who provides each recurring capability, so an HQ skill can be swapped for a better one
@@ -73,6 +73,7 @@ legacy_hacs = "data/legacy/hacs-downloads-history.json"
 out = "site/src/data/stats.json"
 traffic_sources = true # GitHub's top referrers and popular paths are public for this org (decided 2026-12-12)
 current = ["actions"] # GitHub Actions state per repo, refreshed every Collect run (hq-stats RFC 0001)
+private_dir = "../hq-private/data/github" # collect --private: security alerts, private repos (hq-stats RFC 0002)
 
 # What each workflow is for, by file name: the Deployments page shows a red one of these apart from broken builds.
 # Any workflow not listed is a build. admin-* and reusable-* are the shared admin workflows (admin/ and the reusable

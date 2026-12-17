@@ -13,8 +13,8 @@
 
 ## GitHub snapshot
 - **When:** every 4 hours from 00:23 UTC; each run refreshes the day's file (GitHub often starts runs hours late or drops them, so early routines may still read the day before's)
-- **Who:** GitHub Actions (`hq-private/.github/workflows/collect-github.yml`, running `hq-private/scripts/collect_github.py`)
-- **Output:** `hq-private/data/github/YYYY-MM-DD.json`: security alerts and the org's private repos
+- **Who:** GitHub Actions (`hq-private/.github/workflows/collect-github.yml`, running `hq-stats collect --private`)
+- **Output:** `hq-private/data/github/YYYY-MM-DD.json`: security alerts, watched advisories and the org's private repos
 - **Report:** private (raw data)
 
 ## Site build

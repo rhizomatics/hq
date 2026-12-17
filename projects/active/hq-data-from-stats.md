@@ -76,10 +76,10 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 - [x] @agent hq-private: drop the org repo list's public half and discussions from `collect_github.py` once
       the support sweep and registry check read `data/stats` (the registry check still needs private repos)
       ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), merged after hq#71)
-- [ ] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
+- [x] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
       public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional.
       `hq-stats collect --private` in 0.8.0 ([hq-stats#32](https://github.com/rhizomatics/hq-stats/pull/32)), same
-      format as the script; after release, `collect-github.yml` runs it and `collect_github.py` is deleted
+      format as the script; `collect-github.yml` runs it from 0.8.0 and `collect_github.py` is deleted (hq-private PR, hq PR for the docs)
 - [x] @human Traffic referrers and popular paths: public for Rhizomatics (2026-12-12, see Decisions)
 - [x] @agent hq: `[stats] traffic_sources = true` in `hq.toml`; `AGENTS.md` drops traffic referrers from what
       never goes public, and `sync-content.mjs` its referrer check ([hq#68](https://github.com/rhizomatics/hq/pull/68))
@@ -203,3 +203,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   today except time and error wording, and paging past 100 (the script didn't). Re-runs tested and ticked. One file
   per domain dropped, with the numbers in Tasks. Left: release 0.8.0, then switch `collect-github.yml` and delete
   the script.
+- 2026-12-17: hq-stats 0.8.0 published. The published package, run as the workflow will run it, wrote the same 26
+  repos and 22 advisory texts as the script and refused a folder inside `data/stats`. hq-private: `collect-github.yml`
+  runs it and `collect_github.py` is deleted; hq: site on ^0.8.0, `[stats] private_dir`, docs no longer name the
+  script. With both merged and one scheduled run green, every task here is done.
