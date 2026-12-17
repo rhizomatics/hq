@@ -177,3 +177,9 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   only the link for a passing workflow changes (the week's last failure, not an older one). Next: release 0.7.0,
   then HQ's switch (`collect.mjs`, cache path, Deployments page and catalogue reading `stats.json`, kinds into
   `hq.toml`, `build-actions.mjs` goes).
+- 2026-12-17: hq-stats#30/#31 merged and 0.7.0 released. [hq#81](https://github.com/rhizomatics/hq/pull/81): the
+  Collect run's `actions` job is `hq-stats collect --current`, `current/` kept in the Actions cache, kinds in
+  `hq.toml`, and the Deployments page and catalogue read `stats.json` through `lib/actions.mjs`; `build-actions.mjs`
+  goes. The built Deployments page's text matched the live page's exactly. hq#79 came out of draft: the committed
+  2026-12-17 snapshot lists releases for all 24 repos, and it gives the same Releases data as main (81 / 51 shown).
+  #81 is rebased on #79, so merge #79 first. With both in, HQ's only GitHub scanning of its own is design documents.
