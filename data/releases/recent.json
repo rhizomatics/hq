@@ -1,5 +1,15 @@
 [
  {
+  "key": "hq-stats@v0.6.0",
+  "repo": "hq-stats",
+  "line": "hq",
+  "tag": "v0.6.0",
+  "name": "v0.6.0",
+  "date": "2026-12-17T00:35:15Z",
+  "url": "https://github.com/rhizomatics/hq-stats/releases/tag/v0.6.0",
+  "repoUrl": "https://github.com/rhizomatics/hq-stats"
+ },
+ {
   "key": "signalk-ble-sensors-plugin@v1.0.3",
   "repo": "signalk-ble-sensors-plugin",
   "line": "signalk",
