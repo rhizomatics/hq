@@ -29,7 +29,8 @@ hq-stats defines stats as private or public, using what's known of public access
 
 This means `hq-stats` could be run on an intraday mode and not waste time and API calls on daily stats.
 
-JSON data should be one file per domain, e.g. traffic (multiple sites in one json), npmjs downloads.
+JSON data should be one file per domain, e.g. traffic (multiple sites in one json), npmjs downloads. Checked
+2026-12-17 and dropped (see Tasks): the split that matters is by visibility, not domain.
 
 ## What HQ still scans itself
 
@@ -76,19 +77,27 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
       the support sweep and registry check read `data/stats` (the registry check still needs private repos)
       ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217), merged after hq#71)
 - [ ] @agent hq-stats: security alerts private-flagged, persisted only in `hq-private`; waits on the
-      public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional
+      public/private flag below. Then `collect_github.py` goes except what's genuinely exceptional.
+      `hq-stats collect --private` in 0.8.0 ([hq-stats#32](https://github.com/rhizomatics/hq-stats/pull/32)), same
+      format as the script; after release, `collect-github.yml` runs it and `collect_github.py` is deleted
 - [x] @human Traffic referrers and popular paths: public for Rhizomatics (2026-12-12, see Decisions)
 - [x] @agent hq: `[stats] traffic_sources = true` in `hq.toml`; `AGENTS.md` drops traffic referrers from what
       never goes public, and `sync-content.mjs` its referrer check ([hq#68](https://github.com/rhizomatics/hq/pull/68))
 - [x] @agent hq-private: once a committed snapshot has `traffic_sources`, `collect_github.py` drops referrers
       and paths ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217))
-- [ ] @agent hq-stats: flag each stat public or private, and let a collection run include/exclude private or
-      be private-only, so an instance can choose per data set where the private half is persisted
-- [ ] @agent hq-stats: re-runs replace a day's stats rather than accumulating, and gain an intraday mode for
+- [x] @agent hq-stats: flag each stat public or private, and let a collection run include/exclude private or
+      be private-only, so an instance can choose per data set where the private half is persisted. Done as two
+      runs rather than a flag per stat: `collect` is public-only, `collect --private` private-only, into a directory
+      of the caller's choice that can't be in or under the public one (RFC 0002, hq-stats#32)
+- [x] @agent hq-stats: re-runs replace a day's stats rather than accumulating, and gain an intraday mode for
       stats that are primarily current-state (e.g. open issues) so they're not re-collected and billed against
-      the API allowance only once a day
-- [ ] @agent hq-stats: one JSON file per domain (e.g. traffic across sites, npm downloads) instead of one file
-      per day covering every domain
+      the API allowance only once a day. Re-runs always replaced the day's file (now tested, hq-stats#32); intraday
+      mode is `collect --current` (RFC 0001, 0.7.0)
+- [x] ~~@agent hq-stats: one JSON file per domain (e.g. traffic across sites, npm downloads) instead of one file
+      per day covering every domain~~ Dropped 2026-12-17: not worth it. 64 snapshots are 6.6 MB on disk and
+      0.3 MB packed in git; a day's file is ~200 KB; `build --offline` reads them all in 0.5 s. Intraday data
+      already has its own files (`current/`), and private data its own directory. A split would break every reader
+      of `data/stats` (6 skills, the site's scripts) for no gain at this size
 
 ## Decisions
 
@@ -190,3 +199,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   documents (142 calls a day), which stays in HQ (decided 2026-11-25). Left in this project: security alerts
   private-flagged into hq-stats (needs the public/private flag), re-runs replacing a day's stats, and one JSON file
   per domain.
+- 2026-12-17: hq-stats#32 (0.8.0): `collect --private` replaces `collect_github.py`, matching its output for the org
+  today except time and error wording, and paging past 100 (the script didn't). Re-runs tested and ticked. One file
+  per domain dropped, with the numbers in Tasks. Left: release 0.8.0, then switch `collect-github.yml` and delete
+  the script.
