@@ -153,3 +153,9 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   [hq-stats#28](https://github.com/rhizomatics/hq-stats/pull/28) (#19's: `kpis.downloadsPending`, "–" and `*` in
   the Downloads table, org/community totals that say what's not counted, community test). Nothing waits on #19/#20
   now: next are `release_assets` (the Releases move) and the design of the intraday mode with Actions state.
+- 2026-12-17: hq-stats 0.6.0 released; [hq#80](https://github.com/rhizomatics/hq/pull/80) moved the site onto it, so
+  snapshots from 2026-12-18 carry `releases` and hq#79 can merge after the first one. Intraday mode designed with
+  Actions state: [hq-stats#30](https://github.com/rhizomatics/hq-stats/pull/30) (RFC 0001), with three questions for
+  the maintainer. Measured: `build-actions.mjs` makes 198 GitHub calls every 4 hours (~1,190 a day); collecting
+  incrementally would make ~24 a run. Only Actions state needs refreshing more than daily: the support sweep and the
+  release digest both run after the daily snapshot.
