@@ -74,10 +74,10 @@ Before the 2027.1 beta (~2026-12-30):
 - [x] @pair Add `ha-beta.yml` to the six products, one PR each (2026-12-14): supernotify#390, autoarm#178,
   remote_logger#174, appliance_autonotify#103, camera_autonotify#77, homeassistant-repl#101. Each suite passed
   locally against 2026.12.0b7 with the workflow's own steps
-- [ ] @human Merge the product PRs before the 2027.1 beta
+- [X] @human Merge the product PRs before the 2027.1 beta
 - [ ] @agent After merge, dispatch `ha-beta` on supernotify against 2026.12.0b7 to prove it end to end on GitHub
-- [ ] @human Create the `hq: architect - daily` cloud routine for `/ha-beta-check`, 08:40 UTC (claude.ai/code/routines)
-- [ ] @agent Check the first real beta run in each repo (2027.1.0b0, ~2026-12-30)
+- [X] @human Create the `hq: architect - daily` cloud routine for `/ha-beta-check`, 08:40 UTC (claude.ai/code/routines)
+- [] @agent Check the first real beta run in each repo (2027.1.0b0, ~2026-12-30)
 
 Later:
 
