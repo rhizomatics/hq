@@ -1,0 +1,66 @@
+---
+title: Standalone READMEs
+summary: README.md as a short shop window for GitHub, npm and app stores that points at the docs site, with the site's home page written for the site
+lead: tech-writer
+owner: jeyrb
+labels: docs
+---
+
+## Goal
+
+On a product with a docs site, README.md is a standalone introduction. It has a brief summary, one enticing
+screenshot, and links to the docs site. The site's home page, `docs/index.md`, is written for the site and no longer
+includes README.md. Products without a site keep a full README.md, as `policies/docs.md` describes for basic sites.
+
+## Why
+
+Today README.md is also the site's home page (`policies/docs.md`, Site Structure). One file serves four audiences:
+
+- GitHub;
+- npm and PyPI;
+- the SignalK App Store and HACS;
+- the docs site.
+
+Each wants different things:
+
+- Links: relative `docs/...` links work on GitHub and on the site (`root_includes.py` rewrites them), but not on npm
+  or in the App Store.
+- Images: relative paths don't show off GitHub.
+- Length: the site home page wants depth, while a store listing wants a pitch and a picture. READMEs grow towards
+  the site (datalab's is 192 lines) and read poorly in the stores.
+
+A standalone README uses absolute URLs throughout, so it reads the same everywhere. The home page is free to be a
+proper landing page.
+
+Cost: the summary is written twice, once in README and once on the home page. Keeping README short keeps that
+duplication to a paragraph and a feature list.
+
+## The change, per repo
+
+**Opportunistic**: each product moves when its docs are next edited, as with
+[docs-shared-elements](../ongoing/docs-shared-elements.md).
+
+1. Write `docs/index.md` as the home page, from the README's content, in place of the `--8<-- "README.md"` wrapper.
+2. Cut README.md down to the policy's elements:
+   - icon, `<name> - <strap line>` and shields;
+   - the strap line as the first `##`;
+   - a short summary and key features;
+   - one screenshot, by absolute URL;
+   - a prominent link to the site's Quick Start, then the docs home;
+   - the related-products footer.
+
+   Every link and image uses an absolute URL.
+3. Move the rest of README into `docs/` pages, and redirect any old README anchors that releases' changelogs link to.
+4. The site builds and its link check passes. README reads right on GitHub, and on npm or PyPI after the next release.
+
+## Plan
+
+- [ ] @human Approve the policy change
+- [ ] @pair `policies/docs.md`: rewrite Common Elements › README.md and Site Structure's home page rule, and settle
+  the README link rule on absolute site URLs (it currently says both `docs/...` and absolute)
+- [ ] @pair `policies/docs_toolchain.md`: Home Page and Changelog keeps the CHANGELOG wrapper; README included only
+  until a product moves
+- [ ] @agent repo-health notes sites whose `docs/index.md` still includes README.md
+- [ ] @pair signalk-datalab-plugin first, alongside [starlight-shared-elements](starlight-shared-elements.md)
+- [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
+  once the policy is changed
