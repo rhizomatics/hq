@@ -848,5 +848,30 @@
   "include": false,
   "kind": "maintenance",
   "summary": "Removes uv from the Docker image to clear scanner advisories"
+ },
+ "hq-stats@v0.6.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Product pages gain a chart of release downloads by file, with all-time, 365, 30, 7 and 1 day views. The 7- and 30-day totals now show a dash instead of looking complete while a channel has no figures yet."
+ },
+ "signalk-ble-sensors-plugin@v1.0.3": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds support for the SwitchBot Water Leak Detector over BLE."
+ },
+ "appliance_autonotify@v1.5.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Robot vacuums with an error-type problem sensor, such as the Narwal's, now tell you about faults by name. A Roborock without Cleaning or fault sensors is Supported again rather than Known with gaps."
+ },
+ "pico-ais-reporter@v0.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds alerting for a missing or stale GPS fix by SMS or health-check URL, and reinstalls socat after a firmware upgrade. Reports are now AIS Type 18 (Class B) rather than Type 1."
+ },
+ "appliance_autonotify@v1.5.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "A robot vacuum's support level now follows what it actually offers, and its integration's quirks can be switched off in settings. Roomba+ is now known, and Live Activities opened before an upgrade are cleared properly."
  }
 }
