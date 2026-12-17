@@ -37,8 +37,8 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
 | --- | --- | --- |
 | `site/scripts/build-issues.mjs` | open issues per repo, by type | **Yes**: counts, and history would show trends; hq-stats already snapshots `open_issues_and_prs`; **Done**: counts (0.5.1) and oldest per type (0.5.2) from hq-stats; the pages read `stats.json` and the script is gone ([hq#69](https://github.com/rhizomatics/hq/pull/69)) |
 | `site/scripts/build-security.mjs` | public security settings, published advisories | **Done** in hq-stats 0.5.1 (with OpenSSF Scorecard); the Security page and catalogue read it, and the script goes, in the `site-security-from-stats` PR |
-| `site/scripts/build-actions.mjs` | Actions state per workflow (failures, flapping) | **Yes**: hq-stats gains a lighter, more frequent `collect` for it, so the Deployments page keeps today's freshness (decided 2026-12-11) |
-| `site/scripts/build-releases.mjs` | the last month's releases | **Partly**: the release list and dates move into hq-stats (`release_assets`); HQ's script shrinks to joining its own one-line summaries (decided 2026-12-11) |
+| `site/scripts/build-actions.mjs` | Actions state per workflow (failures, flapping) | **Done**: hq-stats 0.7.0's `collect --current` (RFC 0001), every Collect run; the Deployments page and catalogue read `actions` from `stats.json` and the script is gone ([hq#81](https://github.com/rhizomatics/hq/pull/81)) |
+| `site/scripts/build-releases.mjs` | the last month's releases | **Done**: the list comes from hq-stats 0.6.0's `releases` in the daily snapshot; the script only joins HQ's summaries to it, with no API calls ([hq#79](https://github.com/rhizomatics/hq/pull/79)) |
 | `site/scripts/build-design.mjs` | RFCs, roadmaps, design principles | **No**: documents, not stats (decided 2026-11-25) |
 | `site/scripts/build-community.mjs` | blog feeds | **No**: content; community projects' stats are already hq-stats' (decided 2026-11-25) |
 | `hq-private/scripts/collect_github.py` | security alerts, traffic referrers, org repo list, discussions | **Yes, split**: traffic, org repo list and discussions move in as public stats; security alerts move in private-flagged, persisted only in `hq-private` (decided 2026-12-11). Org repo list and discussions in hq-stats 0.5.1; referrers and paths opt-in in 0.5.2 (hq-stats#25); the script keeps only alerts and private repos ([hq-private#217](https://github.com/rhizomatics/hq-private/pull/217)) |
@@ -55,14 +55,17 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
       advisories) and OpenSSF Scorecard score ([hq-stats#22](https://github.com/rhizomatics/hq-stats/pull/22), 0.5.1)
 - [x] @agent hq: the Security page and catalogue read `security` from `stats.json`, `build-security.mjs` goes
       ([hq#65](https://github.com/rhizomatics/hq/pull/65))
-- [ ] @agent hq-stats: a lighter, more frequent `collect` mode for Actions state (failures, flapping per
-      workflow), so the Deployments page keeps today's freshness; `build-actions.mjs` goes. Designed with the
-      intraday mode in RFC 0001 ([hq-stats#30](https://github.com/rhizomatics/hq-stats/pull/30)), built in
-      [hq-stats#31](https://github.com/rhizomatics/hq-stats/pull/31) (0.7.0); HQ's switch follows its release
-- [ ] @agent hq-stats: the release list and dates (`release_assets`); `build-releases.mjs` shrinks to joining
-      HQ's own one-line summaries to it
-- [ ] @agent With each move, check the site build makes fewer API calls (measured 2026-11-25: ~410 per full build;
-      2026-12-12, after the security move: 228 for the site's collect jobs, actions, issues and design)
+- [x] @agent hq-stats: a lighter, more frequent `collect` mode for Actions state (failures, flapping per
+      workflow), so the Deployments page keeps today's freshness; `build-actions.mjs` goes. RFC 0001
+      ([hq-stats#30](https://github.com/rhizomatics/hq-stats/pull/30)), built in
+      [hq-stats#31](https://github.com/rhizomatics/hq-stats/pull/31) (0.7.0), HQ's switch in
+      [hq#81](https://github.com/rhizomatics/hq/pull/81)
+- [x] @agent hq-stats: the release list and dates; `build-releases.mjs` shrinks to joining HQ's own one-line
+      summaries to it ([hq-stats#29](https://github.com/rhizomatics/hq-stats/pull/29), [hq#79](https://github.com/rhizomatics/hq/pull/79))
+- [x] @agent With each move, check the site build makes fewer API calls (measured 2026-11-25: ~410 per full build;
+      2026-12-12, after the security move: 228 for the site's collect jobs, actions, issues and design; 2026-12-17,
+      after the Actions and releases moves: design 142 a day, Actions ~37 counted a Collect run, ~360 a day in all
+      against ~1,330 before them)
 - [x] @agent hq-stats: take on `collect_github.py`'s org repo list and discussions (last commenter) as public
       stats ([hq-stats#23](https://github.com/rhizomatics/hq-stats/pull/23), 0.5.1)
 - [x] @agent hq: the site's `publicRepos()` reads `org_repos` from `data/stats`; `AGENTS.md`/`CLAUDE.md` point
@@ -183,3 +186,7 @@ JSON data should be one file per domain, e.g. traffic (multiple sites in one jso
   goes. The built Deployments page's text matched the live page's exactly. hq#79 came out of draft: the committed
   2026-12-17 snapshot lists releases for all 24 repos, and it gives the same Releases data as main (81 / 51 shown).
   #81 is rebased on #79, so merge #79 first. With both in, HQ's only GitHub scanning of its own is design documents.
+- 2026-12-17: hq#79 and hq#81 merged (via #81, which included #79's commit). HQ's own scanning is now only design
+  documents (142 calls a day), which stays in HQ (decided 2026-11-25). Left in this project: security alerts
+  private-flagged into hq-stats (needs the public/private flag), re-runs replacing a day's stats, and one JSON file
+  per domain.
