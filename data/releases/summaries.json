@@ -873,5 +873,25 @@
   "include": true,
   "kind": "enhancement",
   "summary": "A robot vacuum's support level now follows what it actually offers, and its integration's quirks can be switched off in settings. Roomba+ is now known, and Live Activities opened before an upgrade are cleared properly."
+ },
+ "anpr2mqtt@v1.4.5": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Invalid settings no longer send a container with a restart policy into a restart loop: it logs the problem once, waits for the config to change and exits with code 78. Stopping the container is now a clean shutdown, with entities marked unavailable at once."
+ },
+ "anpr2mqtt@v1.4.4": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Every sighting and event now carries an `event_id` (a ULID), so Camera Auto Notify notifications and the Supernotify archive can find it again."
+ },
+ "hq-stats@v0.8.0": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Private collection of security alerts for the org's own use; not user-facing."
+ },
+ "hq-stats@v0.7.0": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "Org-internal GitHub Actions state collection; not user-facing."
  }
 }
