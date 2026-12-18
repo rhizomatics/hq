@@ -11,6 +11,17 @@ New plugins will be in TypeScript. Existing JavaScript plugins (`signalk-bluetti
 
 Plugins will be automatically tested across a 6 month rolling version range (see `signalk_versions.md`).
 
+## Registry score
+
+Checked monthly by the alignment review, from the score and badges hq-stats collects for each plugin.
+
+- The score doesn't slip and no badge is lost, below v1.0.0 too: a drop is a finding, with its cause (a new
+  registry penalty, a failing test run).
+- New registry checks or penalties are noted as they're announced, with the plugins they'll hit before they're
+  rescored.
+- A cheap move up is taken when found: a missing badge with a known small fix (screenshots, the plugin-ci
+  workflow, a runnable test suite). Bigger gaps go to the project or roadmap that owns them.
+
 ## npm Releases
 
 Scope: All SignalK plugins (products on the `signalk` line in `products.toml` with an `npm` artefact)
