@@ -14,8 +14,8 @@ shared-convention files, e.g.:
 `gh api "repos/<org>/<repo>/commits?since=<date>&per_page=100"` then inspect the diffs of
 commits touching: `pyproject.toml`, `.pre-commit-config.yaml`, `mise.toml`, `properdocs.yml`,
 `zensical.toml`, `docs_hooks/`, `docgen/`, `.github/ISSUE_TEMPLATE`,
-`renovate.json`, `package.json` scripts, `tsconfig.json`, `.oxlintrc.json`, `.oxfmtrc.json`,
-`SECURITY.md`, `CLAUDE.md`/`AGENTS.md`, `refresh-deps.sh`.
+`package.json` scripts, `tsconfig.json`, `.oxlintrc.json`, `.oxfmtrc.json`,
+`SECURITY.md`, `CLAUDE.md`/`AGENTS.md`, `.mise/tasks/`.
 
 Shallow-clone into the scratchpad when diffing many files is easier than the API.
 
