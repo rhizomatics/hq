@@ -42,36 +42,24 @@ config, Python version, hook versions, docs plugins and theme, lint/format tooli
 
 ## 2a. Platform ratings
 
-How each product rates on its platform's own measure, against the goals in `policies/hass-alignment.md`
-(Integration Quality Scale) and `policies/signalk-alignment.md` (SignalK plugin registry score). Read the goals
-there; don't restate them here.
+How each product rates on its platform's own measure, against [Quality Scale rating](../../../policies/hass-alignment.md#quality-scale-rating)
+and [Registry score](../../../policies/signalk-alignment.md#registry-score): policy met, not slipped, platform rules
+kept up with, cheap moves up. Read the rules there; don't restate them here.
 
 Data: `health` on each product in the latest `hq/data/stats/` snapshot (collected daily by hq-stats:
 `homeassistant` has `declared`, `assessed`, `next`; `signalk` has `score`, `badges`, `test_status`, `plugin_ci`,
-`version`), and the snapshot from about 35 days earlier. A product with no `health`, or `{ error }`, is a
-one-line data gap. A product's version is the registry's `version` for SignalK, its latest release
-(`gh api repos/<org>/<repo>/releases/latest`) for Home Assistant. The goals apply from v1.0.0.
+`version`), and the snapshot from about 35 days earlier to compare with. A product with no `health`, or `{ error }`,
+is a one-line data gap. A product's version is the registry's `version` for SignalK, its latest release
+(`gh api repos/<org>/<repo>/releases/latest`) for Home Assistant.
 
-a. **Policy met.** Each product at v1.0.0 or later meets its goal. For Home Assistant, check both levels:
-   a declared level above its own assessment is a claim the assessment doesn't back, and one below undersells
-   the work.
-b. **Not slipped.** Compare with the older snapshot: a drop in declared or assessed level or in score, or a lost
-   badge, is a finding, with its cause (a rule marked `todo`, a new hassfest rule, a new registry penalty, a
-   failing test run). This applies below v1.0.0 too.
-c. **Platform rules kept up with.**
-   - Home Assistant: compare each integration's `quality_scale.yaml` with hassfest's rule list
-     (`https://raw.githubusercontent.com/home-assistant/core/HEAD/script/hassfest/quality_scale.py`). A rule
-     missing from the YAML needs adding with a status. A rule in the YAML that hassfest no longer has needs
-     removing. Note rule changes to hassfest in the month; hand substantive ones to the architecture review.
-   - SignalK: read the registry's README changes in the month
-     (`gh api "repos/SignalK/signalk-plugin-registry/commits?path=README.md&since=<date>"`). Note new checks or
-     penalties, and which plugins they'll hit before they're rescored.
-d. **Cheap moves up.** A product short of the next level by little work:
-   - Home Assistant: `next.todo` of three rules or fewer, each small (docs rules, translations, a rule that's
-     really `exempt`).
-   - SignalK: a missing badge with a known small fix (screenshots, the plugin-ci workflow, a runnable test
-     suite).
-   List these only when the effort is S. Bigger gaps go to the project or roadmap that owns them, not here.
+- Home Assistant rules: hassfest's rule list is
+  `https://raw.githubusercontent.com/home-assistant/core/HEAD/script/hassfest/quality_scale.py`; compare each
+  integration's `quality_scale.yaml` with it. Note rule changes to hassfest in the month; hand substantive ones to
+  the architecture review.
+- SignalK rules: the registry's README changes in the month
+  (`gh api "repos/SignalK/signalk-plugin-registry/commits?path=README.md&since=<date>"`), and which plugins they'll
+  hit before they're rescored.
+- Cheap moves: list them only when the effort is S.
 
 Findings go in the recommendations like any other, theme "Platform ratings". Build the agent-ready ones as PRs:
 rule lists brought up to date, a status that is really `exempt`, the plugin-ci caller.

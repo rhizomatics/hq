@@ -16,6 +16,20 @@ Branding and image use will follow [Integration brands and images](https://contr
 
 This extends to documentation standards.
 
+## Quality Scale rating
+
+Checked monthly by the alignment review, from the level hq-stats collects for each component.
+
+- The declared level (`quality_scale` in `manifest.json`) matches the component's own assessment
+  (`quality_scale.yaml`): a declared level above its assessment is a claim the assessment doesn't back, and one
+  below undersells the work.
+- Neither level slips, below v1.0.0 too: a drop is a finding, with its cause (a rule marked `todo`, a new hassfest
+  rule, a failing test run).
+- `quality_scale.yaml` keeps up with hassfest's rule list: a rule missing from it is added with a status, and one
+  hassfest no longer has is removed.
+- A cheap move up is taken when found: short of the next level by three `todo` rules or fewer, each small (docs
+  rules, translations, a rule that's really `exempt`). Bigger gaps go to the project or roadmap that owns them.
+
 ## No YAML configuration
 
 Everything configurable is UI-driven (config flow). YAML is kept only for power-user content that is naturally text and round-trips with the UI. 
