@@ -5,7 +5,8 @@
 //
 // Each file is a saved response from the routines API (RemoteTrigger `list` or `get`); anything before the JSON is
 // skipped. Nothing is fetched or changed. Prints one line per problem, and names only: prompts aren't printed.
-// Exits 1 if there are problems or a listing was cut short, so a partial view never looks clean.
+// Exits 1 if there are problems, a listing was cut short or routines came without job_config, so a partial view
+// never looks clean.
 //
 // Checks enabled `hq:` routines against processes/README.md ("Scheduling") and their entries: name, persona, skills,
 // schedule, model, environment, attached repos, last run, and files the prompt names. Then that each entry has
@@ -85,12 +86,15 @@ function checkRoutine(r, entries, expectedRepos, environment, models) {
   }
   // A routine runs on its processes' model: a **Model:** override, else the persona's default (processes/README.md).
   // check-hq makes a shared routine's processes agree. Effort isn't in the routine's config, so only the model is checked.
-  const model = r.job_config?.ccr?.session_context?.model ?? '';
+  // The Claude_Code_Remote connector lists routines without job_config: the model is in derived_state, and the
+  // environment and attached repos aren't shown at all, so they're counted as not seen rather than as problems.
+  const model = r.job_config?.ccr?.session_context?.model ?? r.derived_state?.model ?? '';
   const own = entries.filter((e) => skills.includes(e.skill) && (e.fields.routine?.replace(/`/g, '') ?? routineName(e)) === r.name);
   const want = own.length ? processModel(own[0], models).model : models[persona]?.model;
   if (persona && !(persona in models)) out.push(`${persona} isn't a persona in .claude/agents/`);
   else if (want && !MODELS.includes(want)) out.push(`its processes run on ${want}, which isn't a Claude routine's model`);
   else if (want && !model.includes(want)) out.push(`model is ${model || 'not set'}; its processes run on ${want}`);
+  if (!r.job_config) return finish(r, out);
   if (r.job_config?.ccr?.environment_id !== environment) out.push('a different environment from most routines');
 
   const repos = reposOf(r);
@@ -99,6 +103,10 @@ function checkRoutine(r, entries, expectedRepos, environment, models) {
   if (missing.length) out.push(`repos not attached: ${missing.join(', ')}`);
   if (extra.length) out.push(`repos attached that aren't a current product's: ${extra.join(', ')}`);
 
+  return finish(r, out);
+}
+
+function finish(r, out) {
   for (const [, file] of promptOf(r).matchAll(/`?((?:\.\.\/)?[\w./-]+\.(?:md|toml))\b/g)) {
     if (file === 'SKILL.md') continue; // "read its SKILL.md"
     const at = file.replace(/^(\.\.\/)?hq-private\//, '');
@@ -119,7 +127,7 @@ async function main() {
   const expectedRepos = [...new Set(REPOS.filter((r) => !r.archived).map((r) => r.name).concat([ORG.hqRepo, ORG.privateRepo].filter(Boolean)).map((name) => `${ORG.github}/${name}`))];
   const hq = routines.filter((r) => r.name.startsWith('hq:'));
   const active = hq.filter((r) => r.enabled);
-  const byEnv = Object.groupBy(active, (r) => r.job_config?.ccr?.environment_id ?? '');
+  const byEnv = Object.groupBy(active.filter((r) => r.job_config), (r) => r.job_config.ccr?.environment_id ?? '');
   const environment = Object.entries(byEnv).sort((a, b) => b[1].length - a[1].length)[0]?.[0];
 
   const problems = [];
@@ -137,9 +145,11 @@ async function main() {
 
   for (const p of problems) console.log(p);
   if (notes.length) console.log(`\nDisabled hq: routines, possible orphans to delete:\n${notes.map((n) => `  ${n}`).join('\n')}`);
+  const blind = active.filter((r) => !r.job_config).length;
+  if (blind) console.log(`\nNot seen: environment and attached repos of ${blind} routine(s) listed without job_config (the Claude_Code_Remote connector doesn't return it)`);
   console.log(`\n${active.length} enabled hq: routines of ${hq.length} seen, ${new Set(entries.map((e) => e.skill)).size} skills in processes, ${problems.length} problem(s)`);
   if (!complete) console.log('INCOMPLETE: the listing was cut short, so routines may exist that were not checked');
-  process.exit(problems.length || !complete ? 1 : 0);
+  process.exit(problems.length || !complete || blind ? 1 : 0);
 }
 
 await main();
