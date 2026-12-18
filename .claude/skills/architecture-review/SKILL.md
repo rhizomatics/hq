@@ -45,8 +45,7 @@ Shallow-clone into the scratchpad. Cite `file:line` for every finding. Compare P
 
 **Home Assistant integrations**
 - **Quality Scale**: read `custom_components/<domain>/quality_scale.yaml` (create the proposal for
-  one if missing, following supernotify's format: header with date, HA version and checklist URL
-  verified against, plus a changelog of rule changes). For every rule, check the recorded
+  one if missing, in the format [Home Assistant Alignment](../../../policies/hass-alignment.md) sets). For every rule, check the recorded
   `status`/`comment` against the actual code: rules marked `done` that no longer hold, `todo`
   rules now met, `exempt` justifications still valid, new/renamed rules not yet in the file.
 - **Compatibility window** (`policies/project_standards.md`): the integration supports a rolling 6
@@ -67,9 +66,7 @@ Shallow-clone into the scratchpad. Cite `file:line` for every finding. Compare P
   subscriptions, timers, sockets), `schema`/`uiSchema`, delta emission (correct paths per the
   specification, SI units, `$source`, meta for units), resource providers vs ad-hoc routers,
   notifications and PUT handlers, v2 APIs (course, autopilot, notifications) where relevant.
-- App store readiness: `package.json` `keywords` (`signalk-node-server-plugin`, `signalk-webapp`,
-  category keywords), `signalk.displayName`/`appIcon`, server version range, no native deps that
-  break on Raspberry Pi/Victron Cerbo.
+- App store readiness, per [App store](../../../policies/signalk-alignment.md#app-store).
 - Security: no secrets in config defaults or logs, input validation on HTTP routes.
 
 **MQTT services**

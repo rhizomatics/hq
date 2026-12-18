@@ -29,3 +29,9 @@ Reference implementation: `signalk-ble-sensors-plugin` `.github/workflows/releas
 - All BLE using plugins will be able to use and test BLE Manager.
 - As BLE Manager improves, it will be the default for all BLE interaction
 - Eventually, perhaps, non-BLE Manager access will be removed.
+
+## App store
+
+Plugins are ready for the SignalK app store: `package.json` `keywords` (`signalk-node-server-plugin`,
+`signalk-webapp`, category keywords), `signalk.displayName` and `appIcon`, a server version range, and no native
+dependencies that break on a Raspberry Pi or Victron Cerbo.
