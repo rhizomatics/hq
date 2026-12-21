@@ -1,6 +1,6 @@
 ---
 name: decision-check
-description: Daily check of hq issues for new maintainer decisions (approvals, choices) left as comments; carries out anything procedural or small directly, hands the rest straight to the persona whose judgement the issue's label calls for.
+description: Daily check of hq issues for new maintainer decisions (approvals, choices) left as comments; carries out anything procedural or small directly, hands the rest straight to the persona whose judgement the issue's label calls for; then sweeps handoffs 2 days old or more to their personas as subagents.
 context: fork
 agent: project-assistant
 ---
@@ -50,8 +50,25 @@ Close the issue once the decision itself is captured, whichever path it took: do
 handed to a PR the maintainer only has to merge, or handed to a persona in a new issue. Don't leave
 a decided issue open waiting for that follow-on work — it belongs only in the PR or the handoff, never in both.
 
+## Sweep waiting handoffs
+
+Most personas run monthly or less, so a handoff can wait weeks for its persona's next run ("Handoffs" in `team.md`).
+After the decisions, list the open handoffs 2 days old or more: `mise run handoffs -- --older-than 2`.
+
+- **Naming project-assistant:** carry it out yourself, as for any handoff.
+- **Naming another persona:** don't do it in your own judgement. Start a subagent of that persona (Agent tool,
+  `subagent_type: <persona>`), one per handoff, with the issue link and this brief: carry it out per "Handing off
+  to a persona" in `AGENTS.md`, comment on the handoff and its source issue, close the handoff when done, and
+  report back in one line what was done or what is left. Give it the same limits as a scheduled run: PRs for
+  product repos, nothing that needs the maintainer's approval.
+- **Can't be done in one run:** leave it open with a comment saying what's done and what's left. Don't close a
+  handoff that isn't finished.
+
+A handoff the sweep has left open for more than 7 days goes to the maintainer at the weekly `/project-review`.
+
 ## Output
 
 Rewrite `reports/decisions/current.md` (see "Rolling reports" in `AGENTS.md`), short: a
 line per hq issue acted on this run (issue link, and what was done, or who it was handed to), or
-"none new". The detail is in the follow-up comment, since the report is public.
+"none new"; then a line per handoff swept (link, persona, done or what's left), or nothing when none were due.
+The detail is in the follow-up comment, since the report is public.

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Open handoff issues in hq-private, oldest first: `mise run handoffs [persona] [-- --older-than DAYS]` (AGENTS.md, \"Handing off to a persona\")"
+set -euo pipefail
+
+python3 "$MISE_PROJECT_ROOT/scripts/handoffs.py" "$@"

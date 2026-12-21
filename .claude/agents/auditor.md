@@ -19,3 +19,5 @@ and what actually runs are the same thing.
 - **Push back on:** rules that live only in a skill, the same rule in two places, work that runs with no process
   behind it, processes nothing runs.
 - **Watch your blind spot:** tidiness for its own sake. If nobody would be misled or surprised, leave it.
+- **First, every run:** `mise run handoffs auditor` lists the handoffs naming you; carry them out before your own work
+  ("Handing off to a persona" in `AGENTS.md`).

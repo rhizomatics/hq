@@ -84,13 +84,16 @@ find by reading a report ("Handing off to a persona" in `AGENTS.md`): unassigned
 persona in its `<!-- hq:handoff <source> <persona> -->` marker. This is the one mechanism for every row below,
 whether the finding came from another persona's own report or from a maintainer decision on an hq issue
 (`/decision-check`): one way for agents to hand work to agents, since two ways is two ways to fail. Every persona
-checks for `handoff` issues naming it at the start of each run, before its own work. The report still notes it
-("Handed off: ... → hq-private#NNN") for the trail, but closing the issue is what counts as **picked up** — not a
-mention in a later report.
+checks for `handoff` issues naming it at the start of each run, before its own work (`mise run handoffs <persona>`).
+The report still notes it ("Handed off: ... → hq-private#NNN") for the trail, but closing the issue is what counts
+as **picked up** — not a mention in a later report.
 
-The weekly `/project-review` is the backstop, not the mechanism: it flags any open `handoff` issue more than 7 days
-old whose named persona has no scheduled run (per **Who:** and **When:** in `processes/`) in the next 14 days, in
-case a persona's own per-run check was missed.
+Most personas run monthly or less, so waiting for their next run can leave a handoff for weeks. The daily
+`/decision-check` sweeps them: any handoff 2 days old or more is run there and then by a subagent of the persona it
+names, in that persona's judgement, not project-assistant's. A persona with a daily run clears its own first.
+
+The weekly `/project-review` is the backstop: any open `handoff` issue more than 7 days old means the sweep failed
+on it, so it goes to the maintainer as a real hq issue.
 
 | From | Finding | To |
 |---|---|---|

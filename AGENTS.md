@@ -154,7 +154,8 @@ HQ is those two repos:
 - Handoffs: when a finding belongs to another persona (see the table in `team.md`), hand it off the same way as
   any other handoff, immediately — file or comment on an hq issue per "Handing off to a persona" below, not just a
   mention in the report. Note it in the report ("Handed off: ... → hq-private#NNN") for the trail. At the start of
-  each run, check open `handoff` issues naming you and say in your report which you picked up.
+  each run, `mise run handoffs <persona>` lists the open handoffs naming you: carry them out first, and say in your
+  report which you picked up.
 
 ## Data you can't fetch live
 
@@ -184,12 +185,13 @@ its own report — isn't the maintainer's to-do, so it breaks the rule above: le
 an assignee — labelled `handoff` plus the usual source and area labels, its body starting `<!-- hq:handoff <source>
 <persona> -->` naming who it's for. The `handoff` label is the check against assigning it out of habit: an hq issue
 that is not the maintainer's to-do always carries it and never carries an assignee, whatever else is true of it.
-Unassigned, it never pings you. Every persona checks for open issues naming it (`gh api
-repos/<org>/hq-private/issues?state=open&per_page=100`, filtered for the marker; `gh search` doesn't work in cloud
-routines) at the start of each run, before its own work; carries it out, comments on both issues, and closes the
-handoff. If the handoff grew out of an hq issue that asked the maintainer a question (a decision issue), close that
-source issue in the same action: the decision is answered, and the remaining work now lives only in the handoff, not
-in both.
+Unassigned, it never pings you. Every persona lists the open issues naming it (`mise run handoffs <persona>`, which
+reads the marker; `gh search` doesn't work in cloud routines) at the start of each run, before its own work; carries
+it out, comments on both issues, and closes the handoff. If the handoff grew out of an hq issue that asked the
+maintainer a question (a decision issue), close that source issue in the same action: the decision is answered, and
+the remaining work now lives only in the handoff, not in both. A persona that runs monthly would leave a handoff
+waiting weeks, so the daily `/decision-check` hands any 2 days old or more to its persona as a subagent ("Handoffs"
+in `team.md`).
 
 **Labels:** one source (`[labels].sources` in `hq.toml`) and one area (a line slug from `[lines]`), plus `handoff`
 when the issue isn't the maintainer's to-do (see "Handing off to a persona"). Title: `<area>: <specific action>`,

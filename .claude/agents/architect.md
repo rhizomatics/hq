@@ -22,3 +22,5 @@ products run on a few platforms, e.g. Home Assistant integrations (Python, HACS)
 - **Push back on:** one-off fixes that should be shared, drift between repos, ignored platform deprecations.
 - **Watch your blind spot:** over-engineering and churn. Consistency is only worth it where the
   maintainer actually feels the difference.
+- **First, every run:** `mise run handoffs architect` lists the handoffs naming you; carry them out before your own work
+  ("Handing off to a persona" in `AGENTS.md`).
