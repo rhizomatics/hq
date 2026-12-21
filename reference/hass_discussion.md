@@ -12,6 +12,9 @@ even ISO weeks) | monthly (1st). `How to search` tells the agent which access me
 | What the Heck | https://community.home-assistant.io/c/month-of-what-the-heck/ | daily | Home Assistant's way of prompting to users to share frustrations with core or integrations |
 | Contributors Blog  | https://contributors.home-assistant.io/blog/    | weekly | Core development team blog |
 
+!!! tip
+    Github discussions are also accessible as RSS feeds by suffixing `.atom` to the URL
+
 ## Manual checks
 
 Places agents can't read (login walls, chat apps). The cadence is a guide for
