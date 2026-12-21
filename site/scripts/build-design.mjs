@@ -13,13 +13,20 @@
 //   - GitHub REST API                   each public repo's settings, tree, RFC files and their last commit
 //
 // An RFC is any Markdown file in a directory named `rfcs` (policies/design.md), apart from index,
-// README and template files. Its status is read from the first lines, in any of the forms in use:
+// README and template files. Its facts come from the key-facts table it opens with (policies/design.md):
+//   | Raised | Status | Closed | Implementation |
+// or, in RFCs not yet moved onto it, a status line in any of the older forms:
 //   `Status: x`, `**Status**: x`, `· Status: x` (byline) or a `| Status | x |` table row.
-// RFCs with no status count as drafts. The rest are:
-//   closed  done, complete, implemented, built, released, archived, cancelled, rejected, superseded
-//   open    everything else, including partly built ("phases 0 and 1 implemented", "in progress")
-// "Recently closed" means the file's last commit is within RECENT_DAYS. Created is the earlier of a date in
-// the header (`Created:`, `Date:` or the byline) and the file's first commit; changed is its last commit.
+// The status is read into the policy's set, by stage:
+//   draft   Idea, Draft (and an RFC with no status)
+//   open    Ready for Review, Partially Implemented
+//   closed  Implemented, Shelved, Withdrawn
+// Older wordings are mapped onto the set (done, complete, built → Implemented; cancelled, rejected, superseded →
+// Withdrawn; phases or in progress → Partially Implemented ...). A status that maps to none is kept as written,
+// counted as open and listed in `nonstandard`, for the weekly project review to PR onto the set.
+// "Recently closed" means closed (the table's Closed date, else the file's last commit) within RECENT_DAYS. Created
+// is the earliest of the table's Raised date, a date in the header (`Created:`, `Date:` or the byline) and the
+// file's first commit; changed is its last commit.
 // Needs GITHUB_TOKEN (or GH_TOKEN).
 
 import path from 'node:path';
@@ -53,7 +60,31 @@ async function gh(route) {
 const isRfc = (p) => /(^|\/)rfcs\/[^/]+\.md$/i.test(p) && !/\/(index|readme|[^/]*template[^/]*)\.md$/i.test(p);
 const plain = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').trim();
 
+const clean = (cell) => plain(cell ?? '').replace(/^[-–—]$/, '');
+
+// The key-facts table: a header row naming Status (and Raised, Closed, Implementation), then its separator and one
+// row of values.
+export function readFacts(text) {
+  const lines = text.split('\n').slice(0, 40);
+  const cells = (l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  for (let i = 0; i + 2 < lines.length; i += 1) {
+    if (!/^\s*\|/.test(lines[i]) || !/^\s*\|[\s:|-]+\|?\s*$/.test(lines[i + 1])) continue;
+    const head = cells(lines[i]).map((h) => plain(h).toLowerCase());
+    const col = head.indexOf('status');
+    if (col < 0) continue;
+    const row = cells(lines[i + 2]);
+    const at = (name) => {
+      const j = head.indexOf(name);
+      return j < 0 ? null : clean(row[j]) || null;
+    };
+    return { status: at('status'), raised: at('raised'), closed: at('closed'), implementation: at('implementation') };
+  }
+  return null;
+}
+
 export function readStatus(text) {
+  const facts = readFacts(text);
+  if (facts?.status) return facts.status;
   const lines = text.split('\n').slice(0, 40);
   for (const line of lines) {
     const m = line.match(/(?:^|·|\|)\s*\**status\**\s*(?:\||:)\s*\**\s*(.+)$/i);
@@ -68,15 +99,41 @@ export function readStatus(text) {
   return null;
 }
 
+// policies/design.md's statuses, and the stage each is listed under.
+export const STATUSES = {
+  Idea: 'draft',
+  Draft: 'draft',
+  'Ready for Review': 'open',
+  'Partially Implemented': 'open',
+  Implemented: 'closed',
+  Shelved: 'closed',
+  Withdrawn: 'closed',
+};
+
+// The policy's status for a status as written, or null when it maps to none of them.
+export function normalStatus(status) {
+  if (!status) return null;
+  const s = status.toLowerCase().replace(/not yet \w+/g, '');
+  const exact = Object.keys(STATUSES).find((k) => k.toLowerCase() === s.trim());
+  if (exact) return exact;
+  if (/^idea\b/.test(s)) return 'Idea';
+  if (/^draft\b/.test(s)) return 'Draft';
+  if (/\b(cancel+ed|rejected|withdrawn|superseded|abandoned|obsolete)\b/.test(s)) return 'Withdrawn';
+  if (/\b(shelved|postponed|deferred|on hold|parked|archived)\b/.test(s)) return 'Shelved';
+  if (/\b(partial|partially|partly|phases?|in progress)\b/.test(s)) return 'Partially Implemented';
+  if (/^ready\b/.test(s)) return 'Ready for Review';
+  if (/\b(ready for review|under review|in review|proposed|agreed|accepted|approved)\b/.test(s)) return 'Ready for Review';
+  if (/\b(done|complete|completed|implemented|built|released|shipped)\b/.test(s)) return 'Implemented';
+  return null;
+}
+
 export function stage(status) {
   if (!status) return 'draft';
-  const s = status.toLowerCase().replace(/not yet \w+/g, '');
-  if (/^draft\b/.test(s)) return 'draft';
-  if (/\b(cancel+ed|rejected|withdrawn|superseded|archived|abandoned)\b/.test(s)) return 'closed';
-  if (/\b(partial|partly|phases?|in progress|ready for review|under review)\b/.test(s)) return 'open';
-  if (/\b(done|complete|completed|implemented|built|released|shipped)\b/.test(s)) return 'closed';
-  return 'open';
+  const normal = normalStatus(status);
+  return normal ? STATUSES[normal] : 'open';
 }
+
+const isoDate = (s) => s?.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null;
 
 function readTitle(text, file) {
   const heading = text.split('\n').find((l) => /^#\s/.test(l));
@@ -160,13 +217,20 @@ async function repoDesign(org, name) {
         gh(`repos/${repo}/commits?path=${encodeURIComponent(f.path)}&per_page=100`),
       ]);
       const text = Buffer.from(blob.content, 'base64').toString('utf8');
-      const status = readStatus(text);
+      const facts = readFacts(text);
+      const written = readStatus(text);
+      const status = normalStatus(written) ?? written;
+      const firstCommit = commits.at(-1)?.commit.committer.date?.slice(0, 10);
       return {
         repo: name,
         ...readTitle(text, path.basename(f.path)),
         status,
-        stage: stage(status),
-        created: [headerDate(text), commits.at(-1)?.commit.committer.date?.slice(0, 10)].filter(Boolean).sort()[0] ?? null,
+        standard: !written || Boolean(normalStatus(written)),
+        stage: stage(written),
+        created: [isoDate(facts?.raised), headerDate(text), firstCommit].filter(Boolean).sort()[0] ?? null,
+        closed: isoDate(facts?.closed),
+        implementation: facts?.implementation ?? null,
+        table: Boolean(facts),
         updated: commits[0]?.commit.committer.date ?? null,
         url: `https://github.com/${repo}/blob/HEAD/${f.path}`,
         discussion: discussionOf(text),
@@ -209,11 +273,14 @@ async function main() {
 
   const byUpdated = (a, b) => (b.updated ?? '').localeCompare(a.updated ?? '') || a.repo.localeCompare(b.repo);
   const open = all.filter((r) => r.stage === 'open').sort(byUpdated);
-  const closed = all.filter((r) => r.stage === 'closed' && r.updated && Date.parse(r.updated) >= now - RECENT_DAYS * DAY).sort(byUpdated);
+  const closedOn = (r) => r.closed ?? r.updated;
+  const closed = all.filter((r) => r.stage === 'closed' && closedOn(r) && Date.parse(closedOn(r)) >= now - RECENT_DAYS * DAY).sort(byUpdated);
   const drafts = all.filter((r) => r.stage === 'draft').sort(byUpdated);
+  // RFCs not yet on the policy's statuses or key-facts table, for the weekly project review.
+  const nonstandard = all.filter((r) => !r.status || !r.standard || !r.table).map((r) => ({ repo: r.repo, number: r.number, url: r.url, status: r.status, table: r.table }));
 
-  await writeJson(outPath, { generatedAt: new Date(now).toISOString(), available: Boolean(token), recentDays: RECENT_DAYS, total: all.length, notes, drafts, products, open, closed });
-  console.log(`design: ${products.length} products, ${all.length} RFCs, ${open.length} open, ${closed.length} recently closed, ${drafts.length} drafts${notes.length ? `; ${notes.length} gaps` : ''}`);
+  await writeJson(outPath, { generatedAt: new Date(now).toISOString(), available: Boolean(token), recentDays: RECENT_DAYS, total: all.length, notes, drafts, products, open, closed, nonstandard });
+  console.log(`design: ${products.length} products, ${all.length} RFCs, ${open.length} open, ${closed.length} recently closed, ${drafts.length} drafts, ${nonstandard.length} not on the policy's form${notes.length ? `; ${notes.length} gaps` : ''}`);
   for (const n of notes) console.warn(`  ${n}`);
 }
 

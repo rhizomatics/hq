@@ -40,6 +40,15 @@ doesn't hold (the daily security run takes them as given).
 Within each platform (a product's `platform`, usually its line's), compare the current versions of those files side by side: ruff/mypy/pytest
 config, Python version, hook versions, docs plugins and theme, lint/format tooling. Note who is ahead and who is behind.
 
+Check the Python repos against [Python Versions](../../../policies/python_versions.md), not only against each other
+(its rules; don't restate them here), with its Home Assistant scope and exceptions:
+
+- PyPI packages: `requires-python` and the classifiers in `pyproject.toml` span 2 or 3 versions, the ones the policy
+  names for today's date.
+- Docker images: the `python` base image in each `Dockerfile` is on the newest version whose `x.y.1` is out, and on
+  its latest point release.
+- CI: the `ci` workflow's Python matrix tests every version in the package's range, each at its latest point release.
+
 ## 2a. Platform ratings
 
 How each product rates on its platform's own measure, against [Quality Scale rating](../../../policies/hass-alignment.md#quality-scale-rating)

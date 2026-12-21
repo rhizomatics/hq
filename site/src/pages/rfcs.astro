@@ -9,9 +9,9 @@ type Rfc = { repo: string; number: string | null; title: string; status: string 
 const asOf = rfcs.generatedAt.slice(0, 16).replace('T', ' ') + ' UTC';
 const day = (t: string | null) => (t ? t.slice(0, 10) : '–');
 const sections: [string, string, Rfc[], boolean][] = [
-  ['Ready for Review', 'Past draft and not finished: ready for review, agreed, or partly built.', rfcs.open as Rfc[], false],
-  ['Draft', 'Still being written. Comments are welcome, but the design may change a lot.', rfcs.drafts as Rfc[], true],
-  ['Recently closed', `Done, built, cancelled or archived, and changed in the last ${rfcs.recentDays} days.`, rfcs.closed as Rfc[], false],
+  ['Ready for Review', 'Ready for review, or partially implemented.', rfcs.open as Rfc[], false],
+  ['Draft', 'Ideas and drafts still being written. Comments are welcome, but the design may change a lot.', rfcs.drafts as Rfc[], true],
+  ['Recently closed', `Implemented, shelved or withdrawn in the last ${rfcs.recentDays} days.`, rfcs.closed as Rfc[], false],
 ];
 ---
 <StarlightPage frontmatter={{ title: 'RFCs', description: `Design proposals (RFCs) across the public ${ORG.name} repos: ready for review, draft and recently closed.`, tableOfContents: false }}>
@@ -58,6 +58,18 @@ const sections: [string, string, Rfc[], boolean][] = [
     ))
   ) : (
     <p>RFCs weren't available at the last build.</p>
+  )}
+
+  {rfcs.available && (rfcs.nonstandard ?? []).length > 0 && (
+    <>
+      <h2>Not yet on the policy's form</h2>
+      <p class="ci-meta">RFCs without the key-facts table, or with a status outside the design policy's set.</p>
+      <ul>
+        {(rfcs.nonstandard ?? []).map((r: { repo: string; number: string | null; url: string; status: string | null; table: boolean }) => (
+          <li><a href={r.url}>{r.repo} {r.number ?? ''}</a>: {[!r.table && 'no key-facts table', !r.status ? 'no status' : r.status].filter(Boolean).join(', ')}</li>
+        ))}
+      </ul>
+    </>
   )}
 
   <ul class="usage-notes">

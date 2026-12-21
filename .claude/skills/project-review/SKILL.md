@@ -29,7 +29,8 @@ days old or more (see "Handoffs" in `team.md`); this is the backstop for one the
 ## Weekly: RFCs
 
 Read the RFCs in each product's repos (where `policies/design.md` puts them, or any `rfcs/` folder under `docs/` in a
-repo not moved yet; the site's RFCs page lists the open ones)
+repo not moved yet; the site's RFCs page lists the open ones, and under "Not yet on the policy's form" those without
+the key-facts table or with a status outside the policy's set)
 against `policies/design.md` ("RFC Process") and what this process's entry in `processes/weekly.md` says to check and
 flag. Findings are flags in the report; PRs and issues as for a project.
 
