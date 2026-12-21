@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Delete branches already merged across the org's public repos: `mise run delete-merged-branches [-- --dry-run]` (run weekly by branches.yml)"
+set -euo pipefail
+
+python3 "$MISE_PROJECT_ROOT/scripts/delete_merged_branches.py" "$@"
