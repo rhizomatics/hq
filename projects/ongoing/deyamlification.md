@@ -12,14 +12,15 @@ All Home Assistant components will have either zero YAML, or a limited set neede
 - Remote Logger
 - Home Assistant REPL
 - Appliance Auto Notify
+- Supernotify
+  - Recipients
+  - Transports
 
 ## Residual Power User YAML
 - Auto Arm (from v2)
 
 ## In Progress
 - Supernotify
-  - Recipients
-  - Transports
   - Deliveries and Scenarios - with round trip
   - Cameras - TBD
   - Action Groups - TBD
