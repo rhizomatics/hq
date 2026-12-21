@@ -37,7 +37,7 @@ Read the rest too, but a skill unchanged since it was last found clean needs onl
 
 ## 3. Act
 
-- **PRs on `hq`**, review requested from the maintainer, one theme each:
+- **PRs on `hq`**, assigned to the maintainer, one theme each:
   - `process-audit/YYYY-MM`: drift where it's clear which side is right, dead references.
   - `process-audit/YYYY-MM-<skill>`: content moved out of a skill. **At most three skills a run**, those with the most to
     move first, so each can be reviewed properly. Move wording as it stands; change a rule only by

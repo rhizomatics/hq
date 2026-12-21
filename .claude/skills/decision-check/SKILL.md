@@ -26,8 +26,8 @@ maintainer answers hq issues by commenting on them.
 
 - **Procedural or a small, mechanical task** (the fix is plain from the decision itself: link this,
   drop that, tick these, open a PR doing exactly what was approved): carry it out directly, whoever's
-  label the issue carries. Changes to product repos are PRs, one repo and one theme each, review
-  requested from the maintainer. Where an open agent PR already covers that theme in that repo, push
+  label the issue carries. Changes to product repos are PRs, one repo and one theme each, assigned
+  to the maintainer. Where an open agent PR already covers that theme in that repo, push
   to its branch instead of opening a new one. Policy wording the decision settles goes into
   `policies/` in `hq` in the same run.
 - **Needs that persona's own judgement** (a design call, a priority or scope trade-off, anything

@@ -39,7 +39,7 @@ For each repo of a product on the `homeassistant` line in `products.toml` (its s
 
 - **Fix PR** when the cause is clear and the change works on every supported Home Assistant version (the floor in
   `hacs.json` up to the beta): branch from `main`, make the change, PR with `Fixes #<n>` and the evidence (failing
-  test, the HA change behind it), review requested from the maintainer. The PR's own CI covers the locked and
+  test, the HA change behind it), assigned to the maintainer. The PR's own CI covers the locked and
   older versions; prove it on the beta by dispatching the workflow on the branch:
   `gh api -X POST repos/<org>/<repo>/actions/workflows/ha-beta.yml/dispatches -f ref=<branch> -f 'inputs[ha-version]=<version>'`
   (runs on branches never touch the issue). Link the run in the PR.
