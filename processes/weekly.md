@@ -1,5 +1,16 @@
 # Weekly
 
+## Sunday
+
+### Merged branch cleanup
+- **Who:** GitHub Actions (`.github/workflows/branches.yml`, running `scripts/delete_merged_branches.py`)
+- **When:** 05:41 UTC
+- **Output:** branches deleted; the run's log lists them
+- **Report:** none (the Actions log)
+- Deletes branches in the org's public repos whose head is a merged pull request's or already in the default branch
+  ([GitHub](../policies/products.md#github)). Every other branch is left to Monday's project review
+  ([Branches](../policies/project_standards.md#branches)).
+
 ## Monday
 
 ### Adoption report — `/adoption-report`
