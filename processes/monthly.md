@@ -53,7 +53,7 @@
 ## 18th — Process audit — `/process-audit`
 - **Who:** auditor
 - **When:** 08:00 UTC
-- **Output:** PRs on `hq`, review requested from the maintainer; decisions and routine changes only the maintainer can make in one hq issue (`alignment`, `org`)
+- **Output:** PRs on `hq`, assigned to the maintainer; decisions and routine changes only the maintainer can make in one hq issue (`alignment`, `org`)
 - **Report:** none
 - Policies, processes, skills and personas agree, and each rule is in the right place ([Skills policy](../policies/skills.md)); content moves out of skills into policies and processes a few skills at a time.
 - Every process has a GitHub workflow or a Claude routine, and every workflow and routine has a process: none missing, disabled, duplicated or orphaned.

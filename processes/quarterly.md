@@ -29,7 +29,7 @@ Four reviews, each run every four months, the policy and roadmap ones together. 
 - **Who:** pm
 - **When:** 09:00 UTC on the 10th
 - **Routine:** `hq: pm - quarterly`
-- **Output:** a PR on `hq` with policy and process changes, review requested from the maintainer; decisions only the maintainer can make in one hq issue (`alignment`, `org`)
+- **Output:** a PR on `hq` with policy and process changes, assigned to the maintainer; decisions only the maintainer can make in one hq issue (`alignment`, `org`)
 - **Report:** none
 - Review HQ policies and processes for consistency, gaps and missed opportunities, and check policies against the repos where that's cheap (GitHub settings, design docs, releases).
 - How skills, workflows and routines match the processes is the monthly [process audit](monthly.md)'s.

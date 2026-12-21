@@ -61,7 +61,7 @@ Anything deeper belongs to the process that owns it (`/github-review`, `/alignme
 
 ## Output
 
-- **PR on `hq`**, branch `policy-review/YYYY-MM`, review requested from the maintainer: every change that
+- **PR on `hq`**, branch `policy-review/YYYY-MM`, assigned to the maintainer: every change that
   needs no decision (wording, typos, cross-references, stale facts).
   One theme per PR; the description says why each change was made.
 - **One hq issue** in `<org>/hq-private`, labels `alignment` + `org`, assigned to the maintainer, title
