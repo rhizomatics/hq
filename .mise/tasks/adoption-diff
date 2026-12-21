@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Week-on-week adoption figures from data/stats (stars, installs, downloads, clones and views), for /adoption-report"
+set -euo pipefail
+
+python3 "$MISE_PROJECT_ROOT/scripts/adoption_diff.py" "$@"

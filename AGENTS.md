@@ -50,7 +50,8 @@ HQ is those two repos:
   in it: security findings, alert details, data from private repos, or anything personally identifying. (Traffic referrers and popular paths are
   public for this org: hq-stats publishes them, `[stats] traffic_sources` in `hq.toml`.)
 - **`hq-private`** (`../hq-private`, private): only what is private data — the security report, private data
-  snapshots and the script and workflow that collect them, private reference notes, and the
+  snapshots (the last 30 days) and the workflow that collects them, private reference notes, the maintainer's own
+  dev environment, and the
   **issues** that are the maintainer's to-do list. "hq issue" always means an issue in `<org>/hq-private`.
 
 ## Layout
@@ -96,10 +97,14 @@ HQ is those two repos:
   hq-stats' `docs/data-format.md`.
 - `data/releases/summaries.json`, `data/community/feeds.json` — written by `/release-digest`: its summary of each release, and
   saved copies of the community blogs' feeds, for the Releases and Community pages.
-- `data/legacy/` — frozen HACS download history from before the snapshots began, used by the site.
+- `data/legacy/` — frozen history from before the snapshots held it: HACS downloads (used by the site) and GitHub
+  traffic referrers and paths, 2026-10-14 to 2026-12-12 (`traffic-sources-history.json`).
+- `scripts/` — HQ's scripts that aren't the site's (`adoption_diff.py`). Reusable code best shared goes in a public
+  package instead: HQ Ops (Python) or hq-stats (Node only).
 - `hq-private/commands/` — helper shell commands for the maintainer.
-- `hq-private/scripts/` — deterministic data collection (stdlib Python 3.11+, no deps), run by `hq-private/.github/workflows/collect-github.yml`.
 - `hq-private/reference/` — private reference notes (e.g. the real-world test environments).
+- `hq-private/environments/` — `devenv.py` (disposable dev environments on Incus) and the maintainer's own site,
+  `jeyrb/`.
 - `reports/<area>/` — process outputs, public: `current.md` for a rolling report (daily and weekly routines), dated files for a snapshot (`YYYY-MM.md` monthly, `YYYY-Qn/` quarterly; daily and weekly ones from before 2026-11-26 too). Moved from `hq-private` on 2026-12-21.
 - `hq-private/reports/<area>/` — the reports that are private data (security escalation's only).
 

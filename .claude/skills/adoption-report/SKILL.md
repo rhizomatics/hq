@@ -9,7 +9,7 @@ agent: marketing
 
 Data comes from the daily snapshots in `hq/data/stats/YYYY-MM-DD.json` written by `hq-stats collect`
 (`.github/workflows/collect.yml`; format in the package's `docs/data-format.md`). If today's snapshot is
-missing, say so and use the latest; `hq-private/scripts/adoption_diff.py` compares two of them.
+missing, say so and use the latest; `scripts/adoption_diff.py` (`mise run adoption-diff`) compares two of them.
 
 ## Compute (this week vs last week, and vs 4-week average)
 
@@ -22,7 +22,7 @@ missing, say so and use the latest; `hq-private/scripts/adoption_diff.py` compar
   week delta. **HACS**: delta of `release_assets[*][hacs_zip]` download counts ≈ HACS installs/updates.
 
 Write a small throwaway script in the scratchpad if that's easier than reasoning over JSON by eye;
-if it proves stable, propose adding it to `hq-private/scripts/`.
+if it proves stable, propose adding it to `scripts/`.
 
 ## Output
 

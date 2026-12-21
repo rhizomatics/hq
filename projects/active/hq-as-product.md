@@ -159,7 +159,8 @@ as possible (decided 2026-11-29). Today's is the default home for reports, data 
   public only where the org opts in (hq-stats' `[stats] traffic_sources`, on for this org from 2026-12-12).
 - **An individual developer's environment** (machines, test set-ups, cloud accounts, local sandbox settings) isn't
   HQ's at all: it belongs with that developer, outside either repo.
-- **Scripts:** none of them are private in themselves; where they live is an open decision below.
+- **Scripts:** none of them are private in themselves: reusable ones in a public package (HQ Ops, HQ Stats), the
+  rest in `hq` (decided 2026-12-21, below).
 - **Issues:** the to-do list is still the strongest reason for a private repo, since it links to private detail.
 
 ### Brand kit
@@ -232,8 +233,8 @@ a separate domain only once there are outside users.
 - [ ] @human Move the individual developer's environment details out of `hq-private` (agree where in the inventory issue)
 - [x] @agent `AGENTS.md`, `processes/README.md`: reports go to `hq` by default, `hq-private` by exception with the reason in the
       process's **Report:** line; `check-hq` checks it (2026-12-21)
-- [ ] @pair Decide where scripts live (Open decisions), then move them; [HQ Ops](../proposed/hq-ops.md) is the
-      package option
+- [x] @pair Decide where scripts live, then move them; [HQ Ops](../proposed/hq-ops.md) is the
+      package option (decided 2026-12-21; `adoption_diff.py` moved to `hq/scripts/`, the last of HQ's in `hq-private`)
 
 ### Phase 3: the seed
 
@@ -286,17 +287,11 @@ Decided:
 - 2026-11-30 — HQ the product and the owner of an HQ site have separate brands, starting with Rhizomatics: the main logo is
   the org's, HQ's is the fallback, and the site says "operated by hq", not "managed by" ([Brand kit](#brand-kit)).
 
-Open:
-
-- **Where HQ's scripts live** (raised by the maintainer, 2026-11-29), for the collectors, checks, audits and site builders now in
-  `hq/site/scripts/` and `hq-private/scripts/`:
-  - *In `hq-seed`*: each HQ forks them and an agent brings updates across (a soft update, like everything else in the seed).
-    Easy to change locally; every instance carries its own copy, and fixes arrive at the pace of its seed review.
-  - *In an `hq-ops` package* (Python or Node): instances pin a version and Dependabot updates it, as with
-    `@rhizomatics/hq-stats`. One copy of each fix and proper tests; local changes need an option or a contribution, and
-    it's another release to run. This would revisit the 2026-11-23 choice of no package for the seed.
-  - If a package, the language: most scripts are Node and read config through `@rhizomatics/hq-stats`; the private
-    collectors are stdlib Python with nothing to install.
+- 2026-12-21 — Where HQ's scripts live: code that is reusable as it is and best shared goes in a public package,
+  [HQ Ops](../proposed/hq-ops.md) (probably Python) or [HQ Stats](../done/hq-stats.md) (Node only, no Python). Every
+  other script lives in `hq` for now; in future its seed version is in [HQ Seed](hq-seed.md), and each HQ's agents may
+  change their local variant as needed. `hq-private` keeps no scripts of HQ's (its `sync_sandbox.py` is the
+  maintainer's own environment).
 
 ## Log
 
@@ -406,3 +401,10 @@ Open:
   `visibility:` frontmatter dropped, every report is published (no more 2026-11-14 cut-off), the site build no longer
   checks out `hq-private` and fails on a report that looks private, and `check-hq` wants a reason on a private
   **Report:** line and a public report's **Output:** in `hq`.
+- 2026-12-21 — Maintainer: scripts decided (Decisions). `hq-private` trimmed further: `adoption_diff.py` to
+  `hq/scripts/` (`mise run adoption-diff`); GitHub traffic referrers and paths from before hq-stats published them
+  (2026-10-14 to 2026-12-12) to `hq/data/legacy/traffic-sources-history.json`, public repos only, and stripped from the
+  private snapshots, which now keep 30 days (`collect-github.yml` prunes); the archived HA usage research deleted, to
+  come back as an hq-stats enhancement ([hq-stats#34](https://github.com/rhizomatics/hq-stats/issues/34)); the maintainer's dev environment made a named site
+  (`hq-private/environments/jeyrb/`), the start of separating it from an HQ dev environment capability
+  ([Self-hosted dev environments](selfhost-dev-environments.md)).

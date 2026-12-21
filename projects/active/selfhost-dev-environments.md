@@ -108,7 +108,9 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   pinned to an externally-chosen version like the container's image tag — so a VM flavour needs its own
   answer for version control (let it self-update and accept drift between rebuilds, or hold it back some other
   way) before it fits the regular rebuild cadence.
-- **Does the tech detail of self-hosted envs belong in `hq`/`hq-private` at all?** HQ's job is product
+- **Does the tech detail of self-hosted envs belong in `hq`/`hq-private` at all?** Partly answered 2026-12-21:
+  the tool is a dev environment capability HQ offers any developer, and each developer's set-up is their own
+  named site, outside HQ (see **Decisions**). Still open below: whether the capability needs its own repo. HQ's job is product
   management; this project and hq-private's `environments/` are infrastructure build detail one level down
   from that. Keep it here (it's small, and `infra-lead` already owns it), or split it into its own repo once
   it grows past "a script and some TOML"? Affects where points 2–5 below get solved.
@@ -175,6 +177,18 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   `reference/diagnostics.md`) into `procedures/development-server-build.md`'s Gotchas, so any new instance
   gets it from the start (2026-12-14). Still open: sweeping it onto other existing instances agents already
   build inside
+- [x] @agent Separate the maintainer's own set-up from the tool: a named site, hq-private `environments/jeyrb/`
+  (`site.toml`: server, fnox profile, protected projects, credential paths; `stack.toml`; its README), which
+  `devenv.py` reads (`--site`, `DEVENV_SITE`, else the only site). Commands unchanged (2026-12-21)
+- [ ] @agent Take out what's still the maintainer's in `devenv.py` and the generic README: defaults that assume
+  devenv1's fnox profile names (`dev-*`), the `stack` definition's place as the one shared stack, and the
+  remaining devenv1 wording in docstrings and messages, so a second site needs no code change
+- [ ] @pair Move the capability out of hq-private once the site interface has settled: `devenv.py` and the
+  generic README to `hq` (scripts) or [HQ Ops](../proposed/hq-ops.md) if it proves reusable as it is, with an
+  example site; `jeyrb/` stays the maintainer's own, outside HQ
+- [ ] @pair Move the rest of the maintainer's own environment into the site or out of hq-private: `sandbox/`
+  profiles and `sync_sandbox.py`, `reference/test_environments.md`, and the dev parts of
+  `reference/diagnostics.md` (the global agent instructions name its path, so change both together)
 - [ ] @pair Fix mise bootstrap on a new dev host: rendering `~/.config/ha-repl/config.toml`'s `prod` entry
   needs `prod-hass`'s `HASS_URL`, which needs a lease, which bootstrap can't open — so a brand-new host fails
   with "no fnox lease open, and no url in the file yet" instead of finishing setup. The dev/`stack` server
@@ -196,6 +210,8 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   agents and HQ. Existing names could be changed to fit the account pattern, as nothing there needed preserving.
 - 2026-12-07 jeyrb: Home Assistant dev environments get ha-repl, with no lease, so agents can poke about from
   the inside; homeassistant-repl may change if ephemeral environments need it.
+- 2026-12-21 jeyrb: separate the maintainer's dev environment from an HQ dev environment capability; for now
+  hq-private handles it as a named environment, `environments/jeyrb/`, not embedded in the tool.
 - 2026-12-06: definition tooling is Incus YAML and a script for now, the cheaper of the two options, since
   [AWS Account Segregation](aws-migration.md) hasn't chosen its IaC tool yet. Revisit if it picks OpenTofu, which
   has an Incus provider.
@@ -267,3 +283,8 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   profiles then present, `homeassistant` was deleted and `environments/devenv.py create stack` re-ran: it
   reused the existing `stack-admin` credentials from fnox (no onboarding mismatch), rebuilt on `2026.12.2`,
   and the full smoke check passed.
+- 2026-12-21: started separating the maintainer's set-up from the tool. `stack.toml` moved to hq-private
+  `environments/jeyrb/` with a new `site.toml` (devenv1, `dev-incus`, the `services` and `experiments`
+  projects, fnox and local credential paths) and a README of what's particular to devenv1 and devtop;
+  `devenv.py` reads the site instead of constants, and the generic README no longer names devenv1. Checked
+  read-only on devenv1: `status stack` and `inventory` work as before (the `stack` instances are all stopped).
