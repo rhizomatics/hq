@@ -1,46 +1,36 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-21
 ---
-# Project review - 2026-12-14
+# Project review - 2026-12-21
 
-**Decisions picked up:** none new; [#33](https://github.com/rhizomatics/hq-private/issues/33) is still unanswered. **Stuck handoffs:** none. The 14 open `handoff` issues were filed 12-10 and 12-11 (3 to 4 days old, none naming project-assistant), so none is past 7 days yet.
+**Decisions picked up:** none new (that's the daily `/decision-check`). **Stuck handoffs:** none flagged. 11 `handoff` issues are open, 10 to 11 days old ([#198](https://github.com/rhizomatics/hq-private/issues/198), [#199](https://github.com/rhizomatics/hq-private/issues/199), [#202](https://github.com/rhizomatics/hq-private/issues/202) to [#206](https://github.com/rhizomatics/hq-private/issues/206), [#209](https://github.com/rhizomatics/hq-private/issues/209) to [#212](https://github.com/rhizomatics/hq-private/issues/212)). None names project-assistant. pm's next run is the 4th, within 14 days. architect has a daily run (Home Assistant beta check), so the rule doesn't flag them. Even so, the three architect ones (#198, #199, #211) have sat untouched since 12-10/11 with no comment; if that's still true on 12-28, something is wrong with the handoff itself.
 
 ## For you
-1. AWS Phase 0 / park it: [#33](https://github.com/rhizomatics/hq-private/issues/33) (asked 11-13, 11-27; 35 days with no movement).
-2. [hq-stats#19](https://github.com/rhizomatics/hq-stats/pull/19) and [#20](https://github.com/rhizomatics/hq-stats/pull/20) are waiting on their author (changes asked 12-11), and they hold up the rest of hq-data-from-stats. Nothing for you to do yet; see the PR report.
+1. [hq-private#33](https://github.com/rhizomatics/hq-private/issues/33) is still open (asked 11-13, nothing since 11-27). aws-migration is now in `projects/hold/`, so it may just need closing or a reply saying so.
 
 ## Per project
-- **aws-migration** (active): stalled, nothing since 11-09. `@human` reply in #33. No `@agent` work possible. Log entry added.
-- **hq-data-from-stats** (was `ready/`, moved to `active/` as work began 12-11): hq-stats#21 to #25 and hq#65, #68 and #69 merged; 0.5.2 released. Left: Actions state and the intraday collect mode (`@agent`, designed together, not unattended-ready until the design is settled), trimming `collect_github.py` once a committed snapshot has `traffic_sources` (`@agent`, the 12-13 collect should have it; could be done next run), and the Releases, public/private flag and one-file-per-domain tasks that wait on hq-stats#19 and #20.
-- **selfhost-dev-environments** (active): 12-12 the maintainer moved `codeserver`, `homer` and `homer-tls` into a `services` Incus project and made `experiments`; agent work moved the previews into `previews` and updated `devenv.py` and the docs. Next: `@pair` Mosquitto path, `@pair` weekly rebuild with smoke check, `@human` restricted Incus certificate; the reusable preview pattern is `@agent` and could be done next run.
-- **env-separation** (active): no entry since 12-06; it moves with selfhost-dev-environments. Next `@pair`: `preview-*` tasks select the `dev` environment.
-- **hq-as-product** (active): no project change; the hq-data-from-stats work above is its programme's. Next: `@agent` inventory `hq-private` file by file (unattended OK), then `@agent` move public reports and data to `hq`.
-- **hq-seed** (active): no commits in hq-seed since 12-04 (0 since 12-07). Next `@pair`: formats (`hq.lock`, `module.toml`).
-- **ha-rules** (ready, new 12-11): design and scenario tiering written; waiting on your start. Not active, so no next steps.
-- **Ongoing**: docs-shared-elements busy (12-09 shared hooks, translation_fallback, README/CHANGELOG include); deyamlification unchanged.
-- **Proposed**: unchanged.
+- **hq-data-from-stats**: finished and moved to `done/` on 12-17 (hq-stats#19 and #20 merged, then 0.6.0 to 0.8.0 and hq#80 to #82). Nothing left.
+- **aws-migration** (hold): no movement since 11-09. No `@agent` work possible.
+- **selfhost-dev-environments** (active): last Log entries 12-14 (stack HA security bump closed out, ten problems captured). Next `@pair`: run the Mosquitto path; weekly rebuild with smoke check; on-demand beta image. Not unattended.
+- **env-separation** (active): no entry since 12-06; it moves with selfhost-dev-environments. Next `@pair`: `preview-*` tasks select the `dev` environment. The `@agent` policy task waits on that.
+- **hass-beta-builds** (active, started 12-14): nothing runs for real until the 2027.1 beta. Next `@agent`: after the merge, dispatch `ha-beta` on supernotify against 2026.12.0b7 (could be done next run, if the PR is merged; not checked).
+- **hq-as-product** (active): the maintainer's own commits this week (12-17 "proj update", process-audit PRs #83 to #85) didn't tick tasks. Next `@agent`: inventory `hq-private` file by file, then move public reports and data to `hq` (the hq-data-from-stats unblock landed). Could be done next run.
+- **hq-seed** (active): no commits in hq-seed this week (the only ones are screenshots). Next `@pair`: formats (`hq.lock`, `module.toml`).
+- **github-actions-rationalization** (active): ideas list only, no tasks and no movement; with pm for refinement.
+- **ha-rules** (ready): waiting on your start.
+- **Ongoing / proposed:** unchanged except 12-17 additions to proposed (Starlight shared elements, standalone READMEs).
 
 ## RFCs
-Read the headers of 45 RFCs in 5 repos (supernotify, camera_autonotify, appliance_autonotify, homeassistant-repl, updates2mqtt); the other repos have none. Flags:
-- **Drafts open over 2 weeks:** supernotify 0005 (tracked notifications, raised 10-07), 0010 (sensor_autonotify, 11-07), 0012 (prompted notifications, 11-08), 0013 (rules, 11-08; discussion #354 open); camera_autonotify 0008 (visits); updates2mqtt 0003 (configuration). supernotify 0007 and 0008 stay `Ready for Review` since 10-06 (no discussion for 0008).
-- **Statuses outside the policy's set** (`Idea`, `Draft`, `Ready for Review`, `Implemented`, `Partially Implemented`, `Shelved`, `Withdrawn`): most of them, e.g. "Complete" (supernotify 0002, 0003, 0004, 0006, 0009; camera_autonotify 0001, 0002), "Proposed" (appliance_autonotify 0001), "Closed: implemented in 0.11.0" (homeassistant-repl 0001, 0002) and free text such as "Phases 2 and 3 built" (camera_autonotify 0003, 0004). Left alone: RFCs read by the site's RFCs page as drafts need fixing in each repo.
-- **No parseable status in the header:** supernotify 0014 to 0018 (a different header layout; not read further).
-- **Close candidates** where the status already says built: camera_autonotify 0011 to 0015 ("Implemented, but for ..."), homeassistant-repl 0003 (Partially Implemented), updates2mqtt 0002 (phases 0 and 1 in 1.18.0), supernotify 0001 and 0011 (partially complete).
-- **Responsibility:** the RFCs all name Jey Burrows; no other owner.
+Not re-read in full this week. Carried from 12-14: supernotify RFC 0005 (tracked notifications) is now overtaken by the pending-notifications RFC merged as draft in [supernotify#418](https://github.com/rhizomatics/supernotify/pull/418) with discussion #417, so 0005's draft status is worth a look; statuses outside `policies/design.md`'s set remain (with pm).
 
 ## Branches
-No open PRs elsewhere, so every non-`main`/`gh-pages`/`badges`/Dependabot/agent branch counts. Four found, all under 4 weeks old, so none challenged yet (recheck 2026-12-28 onwards):
-- boat-tech-directory `whats-new-and-signalk-trends` (2 ahead, 25 behind) and `whats-new-plugins-and-hero` (2 ahead, 22 behind), last commits 12-12.
-- updates2mqtt `feat/pinned-releases` (1 ahead, 7 behind), 12-09.
-- hq-private `homeassistant-prod-ha-repl-102` (1 ahead, 107 behind), 12-04.
-The 26 merged leftovers and 5 `ha-floor-2026.6` branches from last week are gone ([#178](https://github.com/rhizomatics/hq-private/issues/178) closed).
+Same four as 12-14, all under 4 weeks old, so not challenged yet: boat-tech-directory `whats-new-and-signalk-trends` and `whats-new-plugins-and-hero`, updates2mqtt `feat/pinned-releases`, hq-private `homeassistant-prod-ha-repl-102`. Recheck from 2026-12-28.
 
-## For other roles
-- pm: aws-migration stalled 35 days with the 11-27 `blocked/` proposal unanswered (carried from last week; for the December refinement).
-- pm: ~20 RFC statuses sit outside `policies/design.md`'s set, and "Complete" is the commonest. Either the policy gains a synonym or each repo's RFCs get fixed; a policy question, not mine to settle.
+## Rolled up
+none: the reports written since 12-14 (alignment, agent-accessibility, platform, roadmaps, project-refinement, GitHub review) link to hq issues or PRs.
 
 ## Handed to pm
-None new filed this run: the two items above are carried in this report and the existing handoff issues ([#202](https://github.com/rhizomatics/hq-private/issues/202) to [#212](https://github.com/rhizomatics/hq-private/issues/212)) already cover roadmap and policy decisions.
+None new. Carried: RFC 0005 overlap with the pending-notifications RFC (supernotify#418), for the 12-04 style refinement on 2027-01-04.
 
 ## Changes made
-hq `main`: moved `projects/ready/hq-data-from-stats.md` to `active/` with a Log entry; Log entry on aws-migration. `mise` isn't available here, so `mise run check-hq` wasn't run.
+None to `hq` this run.

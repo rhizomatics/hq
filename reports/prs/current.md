@@ -1,24 +1,21 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-21
 ---
-# Lingering PRs (run 2026-12-14)
+# Lingering PRs (run 2026-12-21)
 
-**2 open PRs across the 25 products' repos, both external and both waiting on the author, neither lingering yet.** Changed since the 2026-12-08 version: [hq-stats#19](https://github.com/rhizomatics/hq-stats/pull/19) and [hq-stats#20](https://github.com/rhizomatics/hq-stats/pull/20) are new (opened 2026-12-10). No hq issues needed; no open `prs` hq issues to close.
+**1 open PR across the products' repos, external and on hold at the maintainer's request.** Changed since the 2026-12-14 version: [hq-stats#19](https://github.com/rhizomatics/hq-stats/pull/19) and [#20](https://github.com/rhizomatics/hq-stats/pull/20) were both merged on 2026-12-17; [supernotify#416](https://github.com/rhizomatics/supernotify/pull/416) is new. No hq issues needed; no open `prs` hq issues to close.
 
-Bucket 1 (external, awaiting us): empty. Bucket 2 (dependency bumps): empty. Bucket 3 (maintainer's own): empty.
+Buckets 2 (dependency bumps), 3 (maintainer's own) and 4 (waiting on the author): empty.
 
-## Waiting on the author (bucket 4)
+## External contributions (bucket 1)
 
 | Repo | PR | Author | Age | Idle | CI | Suggested action |
 |---|---|---|---|---|---|---|
-| hq-stats | [#19](https://github.com/rhizomatics/hq-stats/pull/19) downloads 7/30 days "–" | marcelrv (contributor) | 4d | 3d | green, but conflicts with `main` (`dirty`) | Maintainer asked for changes on 2026-12-11. Nothing to do until 2026-12-25 (14 days idle), then consider a nudge. |
-| hq-stats | [#20](https://github.com/rhizomatics/hq-stats/pull/20) release downloads by file | marcelrv (contributor) | 4d | 3d | green, but conflicts with `main` (`dirty`) | As #19; the maintainer offered to pick up the `collect.js` clamp. |
-
-Both PRs touch the Usage pages, so the second to merge will probably need a rebase whichever goes first.
+| supernotify | [#416](https://github.com/rhizomatics/supernotify/pull/416) pending notifications, acknowledgments, private Assist reads | orrious (external) | 3d | 1d | conflicts with `main`; lint and build fail | None. The maintainer put it on hold on 2026-12-19: the RFC was merged as a draft in #418 with a discussion in #417, and the code will return as smaller PRs. The contributor agreed to the split on 2026-12-20 and is leaving #416 as a reference. No decision is waiting; consider closing it once the first split PR lands. |
 
 ## Registry
 
-Run 2026-12-14, snapshot `data/github/2026-12-14.json` (28 org repos).
+Run 2026-12-21, snapshot `data/stats/2026-12-21.json` (27 public org repos) and `data/github/2026-12-21.json`.
 
-- No drift: every org repo is in `products.toml` or is a contribution fork left out on purpose (`awesome-mqtt`, `hacs-downloads`, `signalk-server`, [hq-private#88](https://github.com/rhizomatics/hq-private/issues/88)). Nothing new, renamed, archived or deleted since 2026-12-08, and no new publishing channels spotted.
-- Data gap: `.github` (the `homepage` product) isn't readable from this routine (REST 403 "not enabled for this session"), so its PRs and workflows weren't checked.
+- No drift: every org repo is in `products.toml` or is a contribution fork left out on purpose (`awesome-mqtt`, `hacs-downloads`, `signalk-server`, [hq-private#88](https://github.com/rhizomatics/hq-private/issues/88)). Nothing new, renamed or deleted since 2026-12-14, and no new publishing channels checked for beyond the repo list.
+- Data gap: the private snapshot lists only 1 org repo, so private repos weren't compared; `.github` wasn't checked (REST 403 last week, not retried).
