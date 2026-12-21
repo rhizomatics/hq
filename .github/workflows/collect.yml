@@ -103,8 +103,7 @@ jobs:
           done
           exit 1
 
-  # A push by github.token starts no workflows, but a dispatch does. Also picks up reports pushed to hq-private
-  # since the last build.
+  # A push by github.token starts no workflows, but a dispatch does.
   site:
     needs: collect
     if: ${{ !cancelled() }}

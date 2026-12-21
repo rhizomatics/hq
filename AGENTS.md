@@ -46,11 +46,11 @@ API's `ecosystem = "npm"`).
 HQ is those two repos:
 
 - **`hq`** (this repo, public): the static docs — processes, skills, personas, policies, reference,
-  projects and the repo registry. Anything here is published; never put security findings,
-  alert details, support triage notes or personal infrastructure in it. (Traffic referrers and popular paths are
+  projects, the repo registry and process reports (`reports/`). Anything here is published; never put private data
+  in it: security findings, alert details, data from private repos, or anything personally identifying. (Traffic referrers and popular paths are
   public for this org: hq-stats publishes them, `[stats] traffic_sources` in `hq.toml`.)
-- **`hq-private`** (`../hq-private`, private): everything updated frequently or sensitive — reports,
-  private data snapshots and the script and workflow that collect them, private reference notes, and the
+- **`hq-private`** (`../hq-private`, private): only what is private data — the security report, private data
+  snapshots and the script and workflow that collect them, private reference notes, and the
   **issues** that are the maintainer's to-do list. "hq issue" always means an issue in `<org>/hq-private`.
 
 ## Layout
@@ -100,7 +100,8 @@ HQ is those two repos:
 - `hq-private/commands/` — helper shell commands for the maintainer.
 - `hq-private/scripts/` — deterministic data collection (stdlib Python 3.11+, no deps), run by `hq-private/.github/workflows/collect-github.yml`.
 - `hq-private/reference/` — private reference notes (e.g. the real-world test environments).
-- `hq-private/reports/<area>/` — process outputs: `current.md` for a rolling report (daily and weekly routines), dated files for a snapshot (`YYYY-MM.md` monthly, `YYYY-Qn/` quarterly; daily and weekly ones from before 2026-11-26 too).
+- `reports/<area>/` — process outputs, public: `current.md` for a rolling report (daily and weekly routines), dated files for a snapshot (`YYYY-MM.md` monthly, `YYYY-Qn/` quarterly; daily and weekly ones from before 2026-11-26 too). Moved from `hq-private` on 2026-12-21.
+- `hq-private/reports/<area>/` — the reports that are private data (security escalation's only).
 
 ## House values
 
@@ -114,26 +115,27 @@ HQ is those two repos:
 ## Working rules for agents
 
 - Read freely across `<org>/*` with `gh`.
-- **Reports only when there's a case for one.** Write a report in `hq-private/reports/` only as an audit trail that
+- **Reports only when there's a case for one.** Write a report (`reports/`) only as an audit trail that
   the process ran and what it found (security escalation is the one known case), or as memory the agent needs on its
   next run (what it compared, drafted or handed over). Otherwise a process's output is its PRs and hq issues and
   nothing else. This overrides a skill's **Output** that names a report path (decided in hq-private#110).
 - Reports are the detailed record for drill-down; assume nobody reads them. Anything the maintainer must do reaches them only through GitHub: an hq issue, or a PR when the action is reviewing a change (see "Issues and PRs"). Either one links back to the report section with the detail (drafts, evidence). A report item that needs the human and has no issue or PR link is a bug.
-- **Report visibility.** Each process declares its report `public`, `private` or `private by exception`
-  in its cadence file (`- **Report:**`). The site publishes public and private-by-exception reports
-  dated from 2026-11-14. Write those for a public reader. In a private-by-exception report, add
-  `visibility: private` to its YAML frontmatter whenever it holds anything that must not be published:
-  unfixed security findings, alert details, personal infrastructure, support triage
-  of named users, unposted drafts. When unsure, mark it private. Public reports never hold those;
-  put such detail in the hq issue instead.
+- **Report visibility.** Reports are public: they go in `hq` under `reports/<area>/` and the site publishes them.
+  Write them for a public reader. A report goes in `hq-private/reports/<area>/` only when it is private data
+  itself (data from private repos, security detail that public repos hide, anything personally identifying), and its
+  process says so with the reason (`- **Report:** private (<reason>)`; see `processes/README.md`). A public report
+  never holds private data, even in passing: put that detail in the hq issue, or the security report, and link to it.
+  Public GitHub handles and threads are fine; real names, contact details, locations and anyone's own infrastructure
+  aren't.
 - **Rolling reports.** A process whose `- **Report:**` line says `rolling` keeps one file,
-  `hq-private/reports/<area>/current.md`, and rewrites it each run with `updated: YYYY-MM-DD` in its frontmatter.
+  `reports/<area>/current.md`, and rewrites it each run with `updated: YYYY-MM-DD` in its frontmatter.
   Git history is the archive and the audit trail: compare with the last version (`git show HEAD:<path>`, or
   `git log -p -- <path>` further back), never with a dated file. Commit and push the report before filing or
   commenting on issues, and link its sections at that commit
-  (`https://github.com/<org>/hq-private/blob/<sha>/reports/<area>/current.md#<anchor>`), since the next run
+  (`https://github.com/<org>/hq/blob/<sha>/reports/<area>/current.md#<anchor>`; `hq-private` for a private report),
+  since the next run
   rewrites them. When one run turns up more detail than belongs in the rolling report (a deep investigation, a
-  long incident write-up), the persona may also write a one-off `hq-private/reports/<area>/YYYY-MM-DD-<topic>.md`
+  long incident write-up), the persona may also write a one-off `reports/<area>/YYYY-MM-DD-<topic>.md`
   and link it from `current.md`: its own judgement, not a schedule. A `snapshot` report is a new dated file each run, kept for periodic audits and the monthly and
   quarterly reviews.
 - Keep reports short and compare with the previous one (the last version of a rolling report); say what changed, not what's the same. **Daily reports**: a quiet day is one or two lines; otherwise a headline, the action items (each with its hq issue link) and then only the detail those items need, aiming for under ~20 lines plus drafts. No lists of sources checked or unchanged tables unless something failed or changed; data gaps are one line each.

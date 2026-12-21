@@ -52,6 +52,6 @@ a decided issue open waiting for that follow-on work — it belongs only in the 
 
 ## Output
 
-Rewrite `hq-private/reports/decisions/current.md` (see "Rolling reports" in `AGENTS.md`), short: a
+Rewrite `reports/decisions/current.md` (see "Rolling reports" in `AGENTS.md`), short: a
 line per hq issue acted on this run (issue link, and what was done, or who it was handed to), or
 "none new". The detail is in the follow-up comment, since the report is public.

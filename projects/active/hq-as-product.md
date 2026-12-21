@@ -227,11 +227,11 @@ a separate domain only once there are outside users.
 
 - [ ] @agent Inventory `hq-private` file by file: private for a reason (and which), move to `hq`, the developer's own, or
       delete; the [seed inventory](../../reference/hq_seed_inventory.md) is the starting point. One hq issue with the list
-- [ ] @agent Move what's public to `hq`: release summaries, blog feeds, the reports processes declare public, and the
-      skills, `AGENTS.md` rules and routines that name the old paths
+- [x] @agent Move what's public to `hq`: release summaries, blog feeds, the reports processes declare public, and the
+      skills, `AGENTS.md` rules and routines that name the old paths (2026-12-21)
 - [ ] @human Move the individual developer's environment details out of `hq-private` (agree where in the inventory issue)
-- [ ] @agent `AGENTS.md`, `processes/README.md`: reports go to `hq` by default, `hq-private` by exception with the reason in the
-      process's **Report:** line; `check-hq` checks it
+- [x] @agent `AGENTS.md`, `processes/README.md`: reports go to `hq` by default, `hq-private` by exception with the reason in the
+      process's **Report:** line; `check-hq` checks it (2026-12-21)
 - [ ] @pair Decide where scripts live (Open decisions), then move them; [HQ Ops](../proposed/hq-ops.md) is the
       package option
 
@@ -400,3 +400,9 @@ Open:
   adapters dropped from the design, as the 11-23 HQ Seed decision ruled them out; approved in
   [hq-private#176](https://github.com/rhizomatics/hq-private/issues/176). HQ Ops moved to `proposed/` until the scripts
   decision is taken.
+- 2026-12-21 — Maintainer: every report that isn't private data moves to `hq`, past and future; `hq-private` keeps
+  only private data (from private repos, security detail public repos hide, anything personally identifying). Done
+  in the session: 54 reports moved to `reports/` (all but security escalation's), "private by exception" and the
+  `visibility:` frontmatter dropped, every report is published (no more 2026-11-14 cut-off), the site build no longer
+  checks out `hq-private` and fails on a report that looks private, and `check-hq` wants a reason on a private
+  **Report:** line and a public report's **Output:** in `hq`.

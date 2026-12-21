@@ -19,16 +19,21 @@ Process outputs are focused on *actionable results* rather than reports. The pri
 
 Each process also declares who can read its report (`- **Report:**`):
 
-- **public**: published in the Reports section of the HQ site; never holds security findings, personal infrastructure or support triage.
-- **private by exception**: published unless the report's frontmatter says `visibility: private`, which the agent sets whenever the report holds anything sensitive.
-- **private**: stays in `hq-private`.
+- **public**: in `hq`, under `reports/<area>/`, and published in the Reports section of the HQ site. The default.
+- **private (<reason>)**: in `hq-private/reports/<area>/`, only when the report itself is private data: data from
+  private repos, security detail that public repos hide (alerts, unfixed findings), or anything personally
+  identifying. The reason says which. Security escalation is the one today.
 
-And whether it's **rolling** or a **snapshot**, after a `;` on the same line (`- **Report:** private; rolling`):
+A public report never holds private data, even in passing: put such detail in the hq issue (or the security report)
+and link to it. Public GitHub handles and threads are fine; real names, contact details, locations and anyone's
+own infrastructure aren't.
 
-- **rolling**: one file, `hq-private/reports/<area>/current.md`, rewritten each run, with `updated:` in its frontmatter; git history keeps every version. Daily and weekly routines. A run may add a one-off dated report beside it when the detail would clutter it, linked from `current.md`.
+And whether it's **rolling** or a **snapshot**, after a `;` on the same line (`- **Report:** public; rolling`):
+
+- **rolling**: one file, `reports/<area>/current.md`, rewritten each run, with `updated:` in its frontmatter; git history keeps every version. Daily and weekly routines. A run may add a one-off dated report beside it when the detail would clutter it, linked from `current.md`.
 - **snapshot**: a new dated file each run. Monthly and longer reviews, and periodic audits.
 
-Publishing starts with reports dated 2026-11-14; earlier ones were written as private. The site build also withholds any report that looks private (IP or email addresses, tokens).
+The site build fails if a report looks private (IP or email addresses, tokens): fix the report, since it's public in `hq` already.
 
 Data gathering that needs no judgement (download counts, traffic) is a plain script on a GitHub Actions cron so it is cheap, reliable and builds history; the agent routines only interpret.
 

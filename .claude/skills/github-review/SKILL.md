@@ -66,7 +66,7 @@ Checks no other process makes (hq-private#110):
 
 ## Output
 
-`hq-private/reports/github/YYYY-MM.md`: failure clusters with root cause and fix, a per-type workflow matrix
+`reports/github/YYYY-MM.md`: failure clusters with root cause and fix, a per-type workflow matrix
 with the recommended baseline, settings drift table, new features worth adopting. Changes to
 GitHub settings need approval: file them as an hq issue (area `org`) with the exact `gh` commands; run
 them only once approved there. Workflow changes go as PRs, per "Issues and PRs" in `AGENTS.md`.

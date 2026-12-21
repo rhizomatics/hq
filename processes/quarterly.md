@@ -5,22 +5,22 @@ Four reviews, each run every four months, the policy and roadmap ones together. 
 ## Jan / May / Sep — Docs review — `/docs-review`
 - **Who:** tech-writer
 - **When:** 08:30 UTC daily on the 1st–14th; each run reviews the next batch until all products are done (batched)
-- **Output:** `hq-private/reports/docs-review/YYYY-Qn/` (one file per product); docs fixes as PRs in the product repos
+- **Output:** `reports/docs-review/YYYY-Qn/` (one file per product); docs fixes as PRs in the product repos
 - **Report:** public; snapshot
 - Readability, accessibility and fidelity to the code, and each site against [Documentation](../policies/docs.md).
 
 ## Feb / Jun / Oct — Architecture review — `/architecture-review`
 - **Who:** architect
 - **When:** 08:30 UTC daily on the 1st–14th, batched like the docs review
-- **Output:** `hq-private/reports/architecture-review/YYYY-Qn/` (`_platform-changes.md` plus one file per product)
-- **Report:** private by exception; snapshot
+- **Output:** `reports/architecture-review/YYYY-Qn/` (`_platform-changes.md` plus one file per product)
+- **Report:** public; snapshot
 - Conformance with the Home Assistant / SignalK architecture, HA Quality Scale (code, level, and changes to the scale), MQTT discovery for MQTT services.
 
 ## Apr / Aug / Dec — Roadmap review — `/roadmap-review`
 - **Who:** pm
 - **When:** 09:00 UTC on the 10th, after the policy review
 - **Routine:** `hq: pm - quarterly`
-- **Output:** `hq-private/reports/roadmaps/YYYY-Qn.md`; one hq issue per product with the proposed edits
+- **Output:** `reports/roadmaps/YYYY-Qn.md`; one hq issue per product with the proposed edits
 - **Report:** public; snapshot
 - Roadmap items done, obsoleted, or needing reprioritising, for every product that has a roadmap.
 

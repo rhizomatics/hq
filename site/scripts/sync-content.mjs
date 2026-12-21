@@ -3,12 +3,10 @@
 // content folder. The markdown in hq stays plain (readable on GitHub); this adds the frontmatter
 // Starlight needs and turns relative .md links into site links.
 //
-// Published: team.md, policies/, processes/, projects/, reference/, strategies/ from hq; reports from
-// hq-private/reports/<area>/ for processes whose "**Report:**" line says public or
-// "private by exception" (minus any report with `visibility: private` in its frontmatter),
-// dated on or after REPORTS_FROM. For the LIST_DIRS, the folder's README becomes <dir>/how-it-works
-// and the section's index page is a generated list with a "How it works" button. Every page is scanned for private details first: a hit in an
-// hq doc fails the build (fix the doc), a hit in a report leaves that report out.
+// Published: team.md, policies/, processes/, projects/, reference/, strategies/ and reports/ from hq (every report in
+// hq is public; private ones are in hq-private and never read here). For the LIST_DIRS, the folder's README becomes
+// <dir>/how-it-works and the section's index page is a generated list with a "How it works" button. Every page is
+// scanned for private details first: a hit fails the build (fix the doc or report, which is public in hq already).
 
 import { copyFile, readFile, readdir, writeFile, mkdir, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,13 +18,10 @@ import { checkHq, expandGenerated, labelsPage, listPage, projectLabels, projects
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const hqRoot = path.resolve(siteRoot, '..');
-const privateRoot = path.resolve(process.env.HQ_PRIVATE ?? path.join(hqRoot, '..', 'hq-private'));
 const docsOut = path.join(siteRoot, 'src', 'content', 'docs');
 const BASE = '/';
 const REPO = githubUrl(ORG.hqRepo);
 
-// Reports written before visibility was declared assumed they were private; none of those are published.
-const REPORTS_FROM = '2026-11-14';
 const DOC_DIRS = ['policies', 'processes', 'projects', 'reference', 'strategies'];
 const DOC_FILES = ['team.md'];
 // Sections whose index is a generated list; the README explains how the section works.
@@ -188,23 +183,6 @@ async function syncDocs() {
   return { count: sources.length, problems };
 }
 
-// Report visibility per area, from the "**Output:**" and "**Report:**" lines of each process.
-// Where two processes share an area, the more private one wins.
-async function reportVisibility() {
-  const rank = { public: 0, 'private by exception': 1, private: 2 };
-  const areas = {};
-  for (const f of await readdir(path.join(hqRoot, 'processes'))) {
-    const text = await readFile(path.join(hqRoot, 'processes', f), 'utf8');
-    for (const section of text.split(/^#+ /m)) {
-      const area = section.match(/\*\*Output:\*\*\s*`hq-private\/reports\/([\w-]+)\//)?.[1];
-      const vis = section.match(/\*\*Report:\*\*\s*(public|private by exception|private)/i)?.[1]?.toLowerCase();
-      if (!area || !vis) continue;
-      if (areas[area] == null || rank[vis] > rank[areas[area]]) areas[area] = vis;
-    }
-  }
-  return areas;
-}
-
 // Start date of a report from its path: YYYY-MM-DD, YYYY-Www, YYYY-MM or a YYYY-Qn folder.
 function reportDate(rel) {
   const day = rel.match(/(\d{4}-\d{2}-\d{2})/);
@@ -222,46 +200,40 @@ function reportDate(rel) {
 }
 
 async function syncReports() {
-  const reportsRoot = path.join(privateRoot, 'reports');
-  if (!(await exists(reportsRoot))) return { published: 0, withheld: [], areas: {} };
-  const areas = await reportVisibility();
-  const withheld = [];
+  const reportsRoot = path.join(hqRoot, 'reports');
+  if (!(await exists(reportsRoot))) return { published: 0, problems: [] };
+  const problems = [];
   let published = 0;
-  for (const [area, vis] of Object.entries(areas)) {
-    if (vis === 'private' || !(await exists(path.join(reportsRoot, area)))) continue;
-    for (const file of await walk(path.join(reportsRoot, area))) {
-      const rel = path.relative(reportsRoot, file).split(path.sep).join('/');
-      const text = await readFile(file, 'utf8');
-      // A rolling report (current.md) is dated by `updated:` in its frontmatter; the rest by their names.
-      const rolling = path.posix.basename(rel) === 'current.md';
-      const date = rolling ? (text.match(/^---\n[\s\S]*?^updated:\s*['"]?(\d{4}-\d{2}-\d{2})/m)?.[1] ?? null) : reportDate(rel);
-      if (!date || date < REPORTS_FROM) continue;
-      if (/^---\n[\s\S]*?^visibility:\s*private\s*$[\s\S]*?\n---/m.test(text)) continue;
-      const found = findPrivate(text);
-      if (found.length) {
-        withheld.push(`reports/${rel}: ${found.join(', ')}`);
-        continue;
-      }
-      const slug = `reports/${rel.replace(/\.md$/, '')}`.toLowerCase();
-      const { title, front, body } = titleAndBody(text, path.posix.basename(rel, '.md'));
-      await writePage(slug, {
-        title,
-        front: front.replace(/^(visibility|updated):.*$/gm, '').trim(),
-        label: rolling ? `Current (updated ${date})` : undefined,
-        body: rewriteLinks(body, `../hq-private/reports/${rel}`, { linkBase: REPO }),
-        // Newest first in the sidebar; the rolling report first of all.
-        order: rolling ? -99999998 : -Number(date.replaceAll('-', '')),
-      });
-      published += 1;
+  for (const file of await walk(reportsRoot)) {
+    const rel = path.relative(reportsRoot, file).split(path.sep).join('/');
+    const text = await readFile(file, 'utf8');
+    const found = findPrivate(text);
+    if (found.length) {
+      problems.push(`reports/${rel}: ${found.join(', ')}`);
+      continue;
     }
+    // A rolling report (current.md) is dated by `updated:` in its frontmatter; the rest by their names.
+    const rolling = path.posix.basename(rel) === 'current.md';
+    const date = rolling ? (text.match(/^---\n[\s\S]*?^updated:\s*['"]?(\d{4}-\d{2}-\d{2})/m)?.[1] ?? null) : reportDate(rel);
+    const slug = `reports/${rel.replace(/\.md$/, '')}`.toLowerCase();
+    const { title, front, body } = titleAndBody(text, path.posix.basename(rel, '.md'));
+    await writePage(slug, {
+      title,
+      front: front.replace(/^updated:.*$/gm, '').trim(),
+      label: rolling ? `Current${date ? ` (updated ${date})` : ''}` : undefined,
+      body: rewriteLinks(body, `reports/${rel}`, { linkBase: REPO }),
+      // Newest first in the sidebar; the rolling report first of all.
+      order: rolling ? -99999998 : date ? -Number(date.replaceAll('-', '')) : undefined,
+    });
+    published += 1;
   }
   await writePage('reports/index', {
     title: 'Reports',
     label: 'About reports',
-    body: `Reports from processes whose **Report:** line in [Processes](${BASE}processes/) says public or private by exception, from ${REPORTS_FROM} on. Everything else stays private.\n`,
+    body: `What the processes in [Processes](${BASE}processes/) found, in \`reports/\` in hq. A report that would hold private data (security detail public repos hide, anything personally identifying) is kept private instead.\n`,
     order: -99999999,
   });
-  return { published, withheld, areas };
+  return { published, problems };
 }
 
 for (const dir of [...DOC_DIRS, 'reports', 'team.md']) await rm(path.join(docsOut, dir), { recursive: true, force: true });
@@ -288,5 +260,9 @@ if (docs.problems.length) {
 }
 for (const p of await checkHq(hqRoot)) console.warn(`  check: ${p}`);
 const reports = await syncReports();
+if (reports.problems.length) {
+  console.error('Possible private details in reports (public in hq already); remove them and keep the detail in the hq issue:');
+  for (const p of reports.problems) console.error(`  ${p}`);
+  process.exit(1);
+}
 console.log(`content: ${docs.count} docs, ${reports.published} reports; ${brand.corporate ? 'own' : 'HQ'} brand`);
-for (const w of reports.withheld) console.warn(`  withheld ${w}`);

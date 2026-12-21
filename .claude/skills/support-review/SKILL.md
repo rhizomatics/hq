@@ -15,8 +15,8 @@ The daily sweep answers people; this review stops the same questions recurring.
   (`gh api 'repos/<org>/<repo>/issues?state=all&since=YYYY-MM-01T00:00:00Z&per_page=100' --paginate`, skipping items
   with `pull_request`; in a cloud routine discussions come from `github.discussions` in the month's `hq/data/stats/` snapshots, as
   GraphQL doesn't work there; WebFetch a thread for its title and content).
-- The month's daily reports: the history of `hq-private/reports/support-sweep/current.md` and
-  `hq-private/reports/forums/current.md` (`git log -p --since=<a month ago>`), plus any dated files from the month.
+- The month's daily reports: the history of `reports/support-sweep/current.md` and
+  `reports/forums/current.md` (`git log -p --since=<a month ago>`), plus any dated files from the month.
 - Time-to-first-response and time-to-close per repo, from the issue timelines.
 
 ## Analyse
@@ -36,7 +36,7 @@ a class of question over many patch replies.
 
 ## Output
 
-`hq-private/reports/support-review/YYYY-MM.md`: headline metrics (volume, first-response median, still-open
+`reports/support-review/YYYY-MM.md`: headline metrics (volume, first-response median, still-open
 from last month, vs previous month), themes ranked by recurring cost, the fix proposals, and a
 check of last month's proposals (done / not done / no longer relevant). End with "proposed
 issues", filed as hq issues (fixes an agent can build go as PRs), per "Issues and PRs" in `AGENTS.md`.

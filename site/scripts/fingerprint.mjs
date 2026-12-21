@@ -6,7 +6,7 @@
 //   node scripts/fingerprint.mjs --write   writes dist/build.json, after a build
 //
 // Run after the data steps (sync, stats, community, releases), since the pages and data they generate are hashed
-// as generated: a new private report that isn't published changes nothing. Comparing with the live site rather
+// as generated, so a change that doesn't alter what's published changes nothing. Comparing with the live site rather
 // than the last run means a failed or cancelled deploy is simply tried again. If build.json can't be read, build.
 //
 // Data is hashed without what changes on every run but says nothing new: when it was fetched, and the details of

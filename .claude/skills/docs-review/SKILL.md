@@ -13,11 +13,11 @@ a week instead of all at once.
 
 ## Pick today's batch
 
-1. Quarter folder: `hq-private/reports/docs-review/YYYY-Qn/`. Products in scope: products in `products.toml` with
+1. Quarter folder: `reports/docs-review/YYYY-Qn/`. Products in scope: products in `products.toml` with
    user-facing docs (skip the `org` line).
 2. Already reviewed this quarter = files in that folder. Nothing left → write nothing and stop.
 3. Batch size = ceil(remaining products / 5), max 4. Order: products with the most support
-   traffic since the last review first (from `hq-private/reports/support-review/`), then the rest alphabetically.
+   traffic since the last review first (from `reports/support-review/`), then the rest alphabetically.
 
 ## Review each product
 
@@ -43,7 +43,7 @@ site; the routine's environment isn't set up for it.
 
 ## Output
 
-One file per product: `hq-private/reports/docs-review/YYYY-Qn/<repo>.md`, with findings in three sections,
+One file per product: `reports/docs-review/YYYY-Qn/<repo>.md`, with findings in three sections,
 each tagged severity (wrong / missing / polish) and with the concrete fix (the corrected text or
 example). Compare with the same product's file from the last review (the latest earlier `YYYY-Qn` folder) if present.
 

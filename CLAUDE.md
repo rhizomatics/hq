@@ -10,8 +10,9 @@ Everything above is shared with other agents. These notes are Claude-only.
 ## Running as a cloud routine
 
 Scheduled routines run in a cloud sandbox with every repo of the org attached, each cloned under
-`/home/user/<repo>` (so `hq` and `hq-private` are siblings). Commit and push reports and data to
-`hq-private`, and changes to docs, projects or the registry (`hq.toml`, `products.toml`, `community.toml`) to `hq`, each on `main`.
+`/home/user/<repo>` (so `hq` and `hq-private` are siblings). Commit and push reports, docs, projects and
+the registry (`hq.toml`, `products.toml`, `community.toml`) to `hq`, and private data and private reports (security
+escalation) to `hq-private`, each on `main`.
 A process whose output is a PR on `hq` (policy review, process audit) opens the PR instead of pushing to `main`. What works there:
 
 - `gh api` REST calls scoped to a repo of the org: issues, comments, PRs, check runs, commits,

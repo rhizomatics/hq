@@ -30,11 +30,11 @@ User agents:
   `signalk` keywords, pyproject classifiers/URLs.
 
 Score each repo per item ✅ / ⚠️ / ❌ and keep the scoring consistent with last month's report
-in `hq-private/reports/agent-accessibility/` so progress is visible.
+in `reports/agent-accessibility/` so progress is visible.
 
 ## Output
 
-`hq-private/reports/agent-accessibility/YYYY-MM.md`: a matrix (repos × checklist), changes since last month,
+`reports/agent-accessibility/YYYY-MM.md`: a matrix (repos × checklist), changes since last month,
 then the top 5 improvements ranked by value/effort with concrete content (e.g. a drafted AGENTS.md
 section, an `llms.txt` docs plugin config to copy from the repo that already has one). Build the
 improvements as PRs and file anything needing a decision as an hq issue, per "Issues and PRs" in

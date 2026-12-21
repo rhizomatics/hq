@@ -61,16 +61,16 @@ moving a file between folders is the whole change. Add a `summary:` to any proje
 
 ## Weekly: roll up the week's reports
 
-Read the other reports written since last Monday (`git log --since=<last run> -- reports/` in `hq-private`). Anything
+Read the other reports written since last Monday (`git log --since=<last run> -- reports/` in `hq`, and in `hq-private` for the security report). Anything
 in them that needs the maintainer's attention but has no hq issue or PR link is a bug in that process ("Working rules
 for agents" in `AGENTS.md`): file the hq issue now, labelled with that process's source and area, linking the report
 section at its commit, and name the process in this report so its owner can fix the gap.
 
 ## Output
 
-Rewrite `hq-private/reports/projects/current.md` (see "Rolling reports" in `AGENTS.md`): a **Stuck handoffs** line
-(issue links flagged or escalated this run, or "none"; no item detail, since handoffs can name anything in a
-private report), one section per project (status, moved, next steps, flags), then **Rolled up** (issue links filed for other processes' reports, with the process, or "none"), then **Handed to pm**: issue links
+Rewrite `reports/projects/current.md` (see "Rolling reports" in `AGENTS.md`): a **Stuck handoffs** line
+(issue links flagged or escalated this run, or "none"; no item detail, since handoffs can name private detail and
+this report is public), one section per project (status, moved, next steps, flags), then **Rolled up** (issue links filed for other processes' reports, with the process, or "none"), then **Handed to pm**: issue links
 filed this run for questions of goal, scope or priority for the next `/project-refinement` (or "none").
 
 Every `@human` next step and flag (blocked on the maintainer, stalled) needing a decision

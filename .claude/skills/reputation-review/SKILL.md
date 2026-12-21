@@ -9,9 +9,9 @@ agent: marketing
 
 ## Inputs
 
-- The month's forum and adoption reports: the history of `hq-private/reports/forums/current.md` and
-  `hq-private/reports/adoption/current.md` (`git log -p --since=<a month ago>`), plus any dated files from the month.
-- Previous `hq-private/reports/reputation/` for trend lines.
+- The month's forum and adoption reports: the history of `reports/forums/current.md` and
+  `reports/adoption/current.md` (`git log -p --since=<a month ago>`), plus any dated files from the month.
+- Previous `reports/reputation/` for trend lines.
 
 ## Investigate
 
@@ -45,7 +45,7 @@ agent: marketing
 
 ## Output
 
-`hq-private/reports/reputation/YYYY-MM.md`: a 3-line summary, a trends table, search visibility table
+`reports/reputation/YYYY-MM.md`: a 3-line summary, a trends table, search visibility table
 (`Product | Query | Our best rank | What ranks above`), gaps, and up to five actions (e.g. "write a
 forum post for supernotify 2.13 YAML-free config", "add sitemap to remote_logger docs").
 

@@ -1,9 +1,9 @@
 name: Site
 
-# Builds the public HQ site (site/) and deploys it to GitHub Pages: hq's docs, the reports that
-# processes declare public, the Usage pages from the daily snapshots in data/stats (@rhizomatics/hq-stats), and each public
-# repo's Actions state (read with this run's token; actions: read), and open issue counts and public security
-# settings from the snapshots. Security alerts are never read or published.
+# Builds the public HQ site (site/) and deploys it to GitHub Pages: hq's docs and reports (reports/), the Usage
+# pages from the daily snapshots in data/stats (@rhizomatics/hq-stats), and each public repo's Actions state (read
+# with this run's token; actions: read), and open issue counts and public security settings from the snapshots.
+# Security alerts are never read or published.
 # Runs on doc, config and site changes, and whenever collect.yml has run (it starts this one). It builds and deploys
 # only if what it would build from differs from the live site (site/scripts/fingerprint.mjs); run it by hand with
 # `force` to build anyway.
@@ -21,6 +21,7 @@ on:
       - projects/**
       - reference/**
       - strategies/**
+      - reports/**
       - team.md
       - hq.toml
       - products.toml
@@ -54,14 +55,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # full history: the projects list dates each project from when it moved between folders
-      # Reports from the private repo (hq.toml org.private_repo). Fine-grained PAT: that repo only, read-only Contents.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: ${{ github.repository_owner }}/hq-private
-          token: ${{ secrets.HQ_PRIVATE_READ_TOKEN }}
-          persist-credentials: false
-          path: hq-private
-          sparse-checkout: reports
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -81,7 +74,6 @@ jobs:
       - name: Prepare data
         working-directory: site
         env:
-          HQ_PRIVATE: ${{ github.workspace }}/hq-private
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           npm ci
@@ -97,7 +89,6 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         working-directory: site
         env:
-          HQ_PRIVATE: ${{ github.workspace }}/hq-private
           ASTRO_TELEMETRY_DISABLED: "1"
         run: |
           npx --no-install astro build

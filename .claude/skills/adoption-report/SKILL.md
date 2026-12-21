@@ -26,7 +26,7 @@ if it proves stable, propose adding it to `hq-private/scripts/`.
 
 ## Output
 
-Rewrite `hq-private/reports/adoption/current.md` (see "Rolling reports" in `AGENTS.md`):
+Rewrite `reports/adoption/current.md` (see "Rolling reports" in `AGENTS.md`):
 
 1. Three-line headline: what moved and why (link to releases in the window — `gh api repos/<org>/<repo>/releases`).
 2. Per product line (`[lines]` in `hq.toml`: Home Assistant, SignalK, MQTT, HQ, ...) a table:

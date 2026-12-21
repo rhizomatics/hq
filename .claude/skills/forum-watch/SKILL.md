@@ -30,7 +30,7 @@ comparison with an alternative (note which) · announcement by us.
 
 ## Output
 
-Rewrite `hq-private/reports/forums/current.md` (see "Rolling reports" in `AGENTS.md`), short (see "Working rules" in `AGENTS.md`):
+Rewrite `reports/forums/current.md` (see "Rolling reports" in `AGENTS.md`), short (see "Working rules" in `AGENTS.md`):
 
 ```
 # Forum watch YYYY-MM-DD

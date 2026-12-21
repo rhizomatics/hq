@@ -570,14 +570,21 @@ export async function checkHq(hqRoot) {
     if (!e.fields.report) problems.push(`${where}: no **Report:** visibility`);
     // A report file is rolling (one current.md) or a snapshot (dated files): say which, and keep Output and the
     // skill in line with it. The site itself, raw data and "none" aren't report files.
+    // Reports are public, in hq's reports/; one goes in hq-private only as private data, with the reason given
+    // (processes/README.md).
     const report = e.fields.report ?? '';
     if (/^(public|private)/.test(report) && !/\((it is|raw data)/.test(report)) {
       const kind = report.match(/;\s*(rolling|snapshot)\s*$/)?.[1];
-      const area = e.fields.output?.match(/hq-private\/reports\/([\w-]+)\//)?.[1];
+      const inPrivate = /hq-private\/reports\//.test(e.fields.output ?? '');
+      const area = e.fields.output?.match(/`(?:hq-private\/)?reports\/([\w-]+)\//)?.[1];
+      const root = inPrivate ? 'hq-private/reports' : 'reports';
       const skillText = await readFile(skillFile, 'utf8');
+      if (report.startsWith('private') && !/^private \([^)]+\)/.test(report)) problems.push(`${where}: a private report says why: **Report:** private (<reason>)`);
+      if (report.startsWith('private') && area && !inPrivate) problems.push(`${where}: a private report's **Output:** is in hq-private/reports/`);
+      if (report.startsWith('public') && inPrivate) problems.push(`${where}: a public report's **Output:** is in hq's reports/, not hq-private`);
       if (!kind) problems.push(`${where}: **Report:** doesn't end "; rolling" or "; snapshot"`);
       else if (kind === 'rolling') {
-        if (!area || !e.fields.output.includes(`reports/${area}/current.md`)) problems.push(`${where}: a rolling report's **Output:** is hq-private/reports/<area>/current.md`);
+        if (!area || !e.fields.output.includes(`reports/${area}/current.md`)) problems.push(`${where}: a rolling report's **Output:** is ${root}/<area>/current.md`);
         else if (!skillText.includes(`reports/${area}/current.md`)) problems.push(`${where}: rolling, but the skill doesn't write reports/${area}/current.md`);
         else if (new RegExp(`reports/${area}/YYYY`).test(skillText)) problems.push(`${where}: rolling, but the skill still names a dated reports/${area}/ file`);
       } else if (area && e.fields.output.includes('current.md')) problems.push(`${where}: a snapshot report's **Output:** names current.md`);

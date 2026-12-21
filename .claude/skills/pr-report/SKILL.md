@@ -24,7 +24,7 @@ only: GraphQL-based `gh pr list` doesn't work in cloud routines)
 
 ## Output
 
-Rewrite `hq-private/reports/prs/current.md` (see "Rolling reports" in `AGENTS.md`), keeping the registry-check's section: a counts line, then a table per bucket
+Rewrite `reports/prs/current.md` (see "Rolling reports" in `AGENTS.md`), keeping the registry-check's section: a counts line, then a table per bucket
 `Repo | PR | Author | Age | Idle | CI | Suggested action`. Call out the same PR appearing in last
 week's version of the report ("lingering 2+ weeks"). Suggested actions may include exact `gh pr merge` commands
 for green bumps, but do not run them.

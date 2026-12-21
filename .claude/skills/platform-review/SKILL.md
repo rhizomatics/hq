@@ -59,7 +59,7 @@ update who's still affected, and remove items every repo has caught up with. Com
 
 ## Output
 
-`hq-private/reports/platform/YYYY-MM.md`: a summary, then **Threats** (`Change | Affects | When | Action`),
+`reports/platform/YYYY-MM.md`: a summary, then **Threats** (`Change | Affects | When | Action`),
 **Opportunities**, **Watch list** (forward-looking items to recheck next month, carried over and
 updated from last month's report; reports before 2026-11-15 are in the same folder, written as the
 ecosystem review). File actions as hq issues (label `platform` + area) per "Issues and PRs" in `AGENTS.md`.

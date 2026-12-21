@@ -36,7 +36,7 @@ close as duplicate). Keep drafts to a few sentences.
 
 ## Output
 
-Rewrite `hq-private/reports/support-sweep/current.md` (see "Rolling reports" in `AGENTS.md`), short (see "Working rules" in `AGENTS.md`):
+Rewrite `reports/support-sweep/current.md` (see "Rolling reports" in `AGENTS.md`), short (see "Working rules" in `AGENTS.md`):
 
 ```
 # Support sweep YYYY-MM-DD

@@ -33,5 +33,5 @@ channels, a rename) directly to `products.toml` and commit; list judgement calls
 
 ## Output
 
-Rewrite the `## Registry` section of `hq-private/reports/prs/current.md` (see "Rolling reports" in `AGENTS.md`), adding it if missing and
+Rewrite the `## Registry` section of `reports/prs/current.md` (see "Rolling reports" in `AGENTS.md`), adding it if missing and
 leaving the rest of the file alone. No drift → one line.

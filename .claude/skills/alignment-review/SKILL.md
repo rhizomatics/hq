@@ -32,7 +32,7 @@ Include OpenSSF Scorecard: list public repos with no `.github/workflows/scorecar
 baseline file), and for the rest the lowest checks from
 `https://api.securityscorecards.dev/projects/github.com/<org>/<repo>` (WebFetch; if the host is blocked, say so in one line). Recommend only fixes
 that are cheap and one pattern across repos (pinning actions, workflow `permissions:`), not score-chasing, and
-skip the checks `policies/project_standards.md` lists as accepted. Scores stay internal: never put them in public reports.
+skip the checks `policies/project_standards.md` lists as accepted. Name the fixes, not the scores: the report is public.
 
 Read the inline zizmor ignores (`# zizmor: ignore[...] <reason>`) in the repos' workflows, and challenge a reason that
 doesn't hold (the daily security run takes them as given).
@@ -71,10 +71,10 @@ effort S/M/L. Also flag divergence that looks accidental, and fixes in one repo 
 build workaround) whose bug likely exists elsewhere. Where 3+ repos need the same thing, propose
 a reusable workflow or template in hq's `admin/` instead.
 
-Check the previous report in `hq-private/reports/alignment/` and record which recommendations were adopted.
+Check the previous report in `reports/alignment/` and record which recommendations were adopted.
 
 ## Output
 
-`hq-private/reports/alignment/YYYY-MM.md` grouped by theme (Python tooling, TS tooling, docs, repo hygiene, platform ratings), each with a table `Change | From | Apply to | Effort`. End with a short "proposed
+`reports/alignment/YYYY-MM.md` grouped by theme (Python tooling, TS tooling, docs, repo hygiene, platform ratings), each with a table `Change | From | Apply to | Effort`. End with a short "proposed
 issues" list, then file them as hq issues and build agent-ready changes as PRs, per "Issues and PRs" in
 `AGENTS.md`.

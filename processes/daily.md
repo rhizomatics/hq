@@ -27,8 +27,8 @@
 - **Who:** infra-lead
 - **When:** 05:40 UTC
 - **Routine:** `hq: infra-lead - daily`
-- **Output:** `hq-private/reports/dependabot/current.md`
-- **Report:** private by exception; rolling
+- **Output:** `reports/dependabot/current.md`
+- **Report:** public; rolling
 - Merges trusted bumps (GitHub-owned, hassfest/HACS and `<org>/hq` shared admin workflows; Astral and
   oxc tooling) once CI is green, never major versions; closes bumps of dependencies inherited from Home Assistant or
   SignalK. Standing approval from the maintainer, within [Dependabot merges](../policies/dependabot_merges.md); everything
@@ -38,7 +38,7 @@
 - **Who:** project-assistant
 - **When:** 06:00 UTC
 - **Routine:** `hq: project-assistant - daily`
-- **Output:** `hq-private/reports/decisions/current.md`
+- **Output:** `reports/decisions/current.md`
 - **Report:** public; rolling
 - Acts on the maintainer's decisions left as comments on hq issues (approvals, choices) — directly
   within `AGENTS.md`'s rules, or handed straight to the persona whose label owns the issue, per
@@ -48,8 +48,8 @@
 - **Who:** project-assistant
 - **When:** 06:00 UTC, after the decision check
 - **Routine:** `hq: project-assistant - daily`
-- **Output:** `hq-private/reports/support-sweep/current.md`
-- **Report:** private; rolling
+- **Output:** `reports/support-sweep/current.md`
+- **Report:** public; rolling
 - Issues and discussions waiting on a maintainer reply, ranked, with draft replies.
 
 ## Security escalation — `/security-escalation`
@@ -57,7 +57,7 @@
 - **When:** 05:40 UTC, after the Dependabot sweep
 - **Routine:** `hq: infra-lead - daily`
 - **Output:** `hq-private/reports/security/current.md`
-- **Report:** private; rolling
+- **Report:** private (unfixed security findings and alert detail that public repos hide); rolling
 - **Escalates:** issue labelled `security-escalation` in `<org>/hq-private`
 - What is escalated, and what is the platform's to fix: [Security escalation](../policies/security_escalation.md). Excludes purely
   transitive vulnerabilities from Home Assistant / SignalK.
@@ -76,8 +76,8 @@
 - **Who:** marketing
 - **When:** 06:40 UTC
 - **Routine:** `hq: marketing - daily`
-- **Output:** `hq-private/reports/forums/current.md`
-- **Report:** private; rolling
+- **Output:** `reports/forums/current.md`
+- **Report:** public; rolling
 - Runs daily but only checks sources due by their own cadence (see `reference/*_discussion.md`).
   Files one hq issue per thread worth replying to, never a standing one.
 
