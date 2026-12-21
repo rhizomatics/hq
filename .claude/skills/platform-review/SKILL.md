@@ -46,6 +46,11 @@ without the workflow is a gap) and `ha-beta` issues closed or still open
 (`gh api 'repos/<org>/<repo>/issues?state=all&labels=ha-beta&since=<date>'`). Flag any that were open on release
 day, or that reached three red runs with no fix PR or hq issue from `/ha-beta-check`.
 
+**Other dependencies** (the entry's last bullet): beyond the platform itself, dependencies our repos hold back (a pin
+or upper bound, or one inherited from the platform whose new release now allows a newer one) that are worth
+upgrading for a feature, performance or security reason and safe to upgrade within the platform's own pins. List
+them as opportunities; Dependabot already proposes the rest.
+
 Also check our `hacs.json` `homeassistant` minimum versions and SignalK server version ranges
 against what's now current.
 

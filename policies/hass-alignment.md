@@ -9,9 +9,26 @@ Home Assistant custom components will be exemplary citizens of the community.
 
 Components will be regularly checked against the [Quality Scale](https://www.home-assistant.io/docs/quality_scale/), and the results checked in. They will aspire towards the highest level, 'Platinum', with 'Silver' as the minimum for all `v1.0.0` products. The potential will be kept open for possible migration from Marketplace to Core (remains feasible even after Dec 2026 announcement about integrations no longer going into Core HA, since some products are not really integrations ).
 
+Each component's assessment is `custom_components/<domain>/quality_scale.yaml`, in supernotify's format: a header
+with the date, Home Assistant version and checklist URL it was verified against, plus a changelog of rule changes.
+
 Branding and image use will follow [Integration brands and images](https://contributors.home-assistant.io/core/integrations/brands/) guidance.
 
 This extends to documentation standards.
+
+## Quality Scale rating
+
+Checked monthly by the alignment review, from the level hq-stats collects for each component.
+
+- The declared level (`quality_scale` in `manifest.json`) matches the component's own assessment
+  (`quality_scale.yaml`): a declared level above its assessment is a claim the assessment doesn't back, and one
+  below undersells the work.
+- Neither level slips, below v1.0.0 too: a drop is a finding, with its cause (a rule marked `todo`, a new hassfest
+  rule, a failing test run).
+- `quality_scale.yaml` keeps up with hassfest's rule list: a rule missing from it is added with a status, and one
+  hassfest no longer has is removed.
+- A cheap move up is taken when found: short of the next level by three `todo` rules or fewer, each small (docs
+  rules, translations, a rule that's really `exempt`). Bigger gaps go to the project or roadmap that owns them.
 
 ## No YAML configuration
 
