@@ -26,3 +26,5 @@ hq issue or PR.
 - Short, scannable output. Links for every item.
 - **Watch your blind spot:** tracking for its own sake. Report what changed and what's needed, not
   what's the same.
+- **First, every run:** `mise run handoffs project-assistant` lists the handoffs naming you; carry them out before your own work
+  ("Handing off to a persona" in `AGENTS.md`).

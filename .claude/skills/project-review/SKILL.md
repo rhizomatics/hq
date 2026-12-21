@@ -16,16 +16,14 @@ in `projects/README.md`, whose "Reviews" section says how they're reviewed: read
 
 ## First: chase stuck handoffs and branches
 
-Every handoff is already an hq issue the moment a persona finds it (see "Handoffs" in `team.md`); this is the
-backstop, not the mechanism, for the rare case a persona's own per-run check of its `handoff` issues was missed.
+Every handoff is already an hq issue the moment a persona finds it, and the daily `/decision-check` sweeps any 2
+days old or more (see "Handoffs" in `team.md`); this is the backstop for one the sweep couldn't finish.
 
-1. List open `handoff`-labelled issues (`gh api "repos/<org>/hq-private/issues?state=open&labels=handoff&per_page=100"`)
-   and read each one's `<!-- hq:handoff <source> <persona> -->` marker for who it names.
-2. Flag any more than 7 days old whose named persona has no scheduled run (per **Who:** and **When:** in
-   `processes/`) in the next 14 days: comment on it naming the persona and noting why, and say so in the report.
-   Items naming project-assistant are worked here directly, not just flagged. If an issue was already flagged this
-   way last week and is still open, something's wrong with the handoff itself (not just timing): reassign it to the
-   maintainer, drop the `handoff` label, and add `<!-- hq:needs-action -->` so it pings as a real hq issue.
+1. List the open handoffs more than 7 days old: `mise run handoffs -- --older-than 7`.
+2. Items naming project-assistant are worked here directly. Every other one has outlasted several daily sweeps,
+   so something's wrong with the handoff itself, not its timing: reassign it to the maintainer, drop the `handoff`
+   label, and comment with `<!-- hq:needs-action -->` saying why it's stuck (from its comments) so it pings as a
+   real hq issue. Say so in the report.
 3. Look for branches without PRs and apply "Branches" in `policies/project_standards.md`.
 
 ## Weekly: RFCs
