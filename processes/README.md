@@ -70,7 +70,6 @@ These respond to events rather than a schedule, so they have no cadence entry. T
 [admin/](../admin/README.md).
 
 - `hq-private/.github/workflows/notify-assignee.yml`: notifies the maintainer of hq issues ("Pinging the maintainer" in `AGENTS.md`).
-- `hq-private/.github/workflows/claude.yml`: answers `@claude` in hq issues.
 
 ## Adding a process
 

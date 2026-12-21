@@ -81,7 +81,7 @@ the product, so it moves to `hq-seed`'s own docs rather than into what's seeded.
 - **Private skeleton:** `.github/workflows/collect-github.yml` (`hq-stats collect --private` since 2026-12-17, no
   script of its own) and `.github/workflows/notify-assignee.yml`. Both read the org from config already, apart from
   comments.
-- **Agent-specific:** `.github/workflows/claude.yml`, `.claude-plugin/`, `CLAUDE.md`.
+- **Agent-specific:** `.claude-plugin/`, `CLAUDE.md` (`.github/workflows/claude.yml` removed 2026-12-21: never used).
 - **Instance:** everything else: reports, data, private reference notes, the maintainer's own commands and
   scripts, and a diagnostics plugin.
 
