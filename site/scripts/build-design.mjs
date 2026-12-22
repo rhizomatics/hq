@@ -157,12 +157,13 @@ const discussionOf = (text) => text.match(discussionRe)?.[0] ?? null;
 
 // The product's own logo, for the top of its catalogue page (policies/branding.md). A Home Assistant component's
 // `brand/icon.png` (its `logo.png` there is the org's); otherwise the first icon.svg, icon.png, logo.svg or logo.png
-// in the repo, docs/ first, which is also where a SignalK plugin's appIcon points. With the `dark_` and `@2x`
-// files beside it, when there are. Raw URLs on the default branch, so a new logo shows at the next daily build.
+// in the repo, docs/ first; failing those, the file package.json's `signalk.appIcon` names, then the docs site's
+// `site/public/favicon.svg`. With the `dark_` and `@2x` files beside it, when there are. Raw URLs on the default
+// branch, so a new logo shows at the next daily build.
 const LOGO_NAMES = ['icon.svg', 'icon.png', 'logo.svg', 'logo.png'];
 const NOT_LOGO = /(^|\/)(node_modules|site|tests?|\.[^/]+)\//;
 
-export function findLogo(repo, blobs) {
+export function findLogo(repo, blobs, appIcon = null) {
   const have = new Set(blobs);
   const raw = (p) => `https://raw.githubusercontent.com/${repo}/HEAD/${p}`;
   const at = (p) => {
@@ -183,7 +184,22 @@ export function findLogo(repo, blobs) {
     const found = blobs.filter((p) => path.posix.basename(p) === name && !NOT_LOGO.test(p)).sort(docsFirst);
     if (found.length) return at(found[0]);
   }
-  return null;
+  // SignalK serves a package's public/ folder, so an appIcon may be relative to that instead of the package.
+  const icon = typeof appIcon === 'string' ? path.posix.normalize(appIcon).replace(/^\//, '') : null;
+  const fallback = [icon, icon && `public/${icon}`, 'site/public/favicon.svg'].find((p) => p && have.has(p));
+  return fallback ? at(fallback) : null;
+}
+
+// `signalk.appIcon` from the repo's package.json, or null.
+async function readAppIcon(repo, tree) {
+  const file = tree.find((t) => t.type === 'blob' && t.path === 'package.json');
+  if (!file) return null;
+  const blob = await gh(`repos/${repo}/git/blobs/${file.sha}`);
+  try {
+    return JSON.parse(Buffer.from(blob.content, 'base64').toString('utf8')).signalk?.appIcon ?? null;
+  } catch {
+    return null;
+  }
 }
 
 const docLink = (repo, paths, file) => {
@@ -202,7 +218,7 @@ async function repoDesign(org, name) {
     url: `https://github.com/${repo}`,
     description: settings.description ?? null,
     homepage: settings.homepage || null,
-    logo: findLogo(repo, blobs),
+    logo: findLogo(repo, blobs, await readAppIcon(repo, tree)),
     roadmap: docLink(repo, blobs, 'roadmap.md'),
     principles: docLink(repo, blobs, 'design_principles.md'),
     rfcs: rfcDir ? `https://github.com/${repo}/tree/HEAD/${rfcDir}` : null,
