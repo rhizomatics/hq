@@ -67,8 +67,9 @@ export function signalkRating(sk) {
 }
 
 // Community projects from community.toml, with their figures from stats.json once a snapshot has them. A project
-// added since the last snapshot is listed from its config alone. `relation` is "extends" (built on the product)
-// or "recommended" (someone else's project we recommend using with it).
+// added since the last snapshot is listed from its config alone. `relation` is "extends" (built on the product),
+// "collaborates" (it and the product explicitly support each other) or "recommended" (someone else's project we
+// recommend using with it).
 const statsCommunity = byRepo(stats.community);
 export const COMMUNITY_PROJECTS = CONFIG.community
   .filter((e) => e.kind === 'project' && e.repo)

@@ -37,7 +37,8 @@ Three words for what surrounds a product, used only in these senses:
   conventions are the `*-alignment` policies; its packages are in `security_watch`. Say "platform", never
   "ecosystem", for this.
 - **community**: projects other people build *on* one of our products: plugins, cards, packages that depend on
-  ours. Listed in `community.toml` with the product they `extend`. Their stats are shown apart and never
+  ours; also projects that support ours and are supported by them, and ones we recommend using with ours. Listed in
+  `community.toml` with the product (`extends`) and how they relate to it (`relation`). Their stats are shown apart and never
   counted in the org's totals.
 
 "Ecosystem" appears only as a package manager's own term (Dependabot's `package-ecosystem`, the advisory

@@ -189,11 +189,12 @@ const headings = [
   {p.community.length > 0 && (
     <>
       <h2 id="community">Community</h2>
-      <p>Other people's projects built on {p.name}, or recommended to use with it (see <a href="/community/">Community</a>):</p>
+      <p>Other people's projects built on {p.name}, working together with it, or recommended to use with it (see <a href="/community/">Community</a>):</p>
       <ul>
         {p.community.map((c) => (
           <li>
             <a href={c.url}>{c.name}</a> by <a href={c.authorUrl}>{c.author}</a>
+            {c.relation === 'collaborates' && <span class="ci-meta"> · each supports the other</span>}
             {c.relation === 'recommended' && <span class="ci-meta"> · recommended</span>}
             {c.description && <> — {c.description}</>}
           </li>
