@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
-    "@rhizomatics/hq-stats": "^0.8.0",
+    "@rhizomatics/hq-stats": "^0.9.0",
     "astro": "^7.4.14",
     "chart.js": "^4.6.1",
     "sharp": "^0.35.5"
