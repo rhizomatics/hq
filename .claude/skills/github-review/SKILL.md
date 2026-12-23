@@ -29,12 +29,15 @@ has 3+ repos with near-identical workflows, propose a reusable workflow in hq (`
 
 ## 3. Settings
 
-Per repo (`gh api repos/<org>/<repo>`, `/rulesets`, `/actions/permissions`,
+Start from `github.settings` of each public repo in the latest `hq/data/stats/` snapshot (hq-stats 0.9.0 or later):
+issues, discussions, wiki, projects, auto-delete on merge, immutable releases and README badges. Don't gather those
+live, except for a repo or value the snapshot lacks (no `settings`, an error or null); say so in the report.
+
+The rest is live, per repo (`gh api repos/<org>/<repo>`, `/rulesets`, `/actions/permissions`,
 `/actions/permissions/workflow`, `/vulnerability-alerts`, `/private-vulnerability-reporting`):
 default branch protection or rulesets, default `GITHUB_TOKEN` permissions (read-only),
 allowed actions, Dependabot alerts/security updates, secret scanning + push protection, private
-vulnerability reporting, code scanning, discussions/issues enabled consistently, merge options,
-auto-delete head branches, topics/description/homepage set. Org level: `gh api orgs/<org>`
+vulnerability reporting, code scanning, merge options, topics/description/homepage set. Org level: `gh api orgs/<org>`
 and `/actions/permissions`. Flag drift from the majority or from a sensible baseline.
 
 Read every setting the API exposes, not only these, and compare against `policies/products.md`
@@ -55,14 +58,13 @@ Checks no other process makes (hq-private#110):
 
 - **Release notes** (`policies/release.md`): the latest non-beta release of each repo uses the
   Release Notes Format headings it needs, plus GitHub's generated notes (PR list and "Full Changelog" link).
-- **Immutable releases**: `immutable` is true on the latest release
-  (`gh api repos/<org>/<repo>/releases?per_page=1 --jq '.[0].immutable'`), except repos with
+- **Immutable releases**: `immutable_releases` is true in the snapshot's `settings` (section 3), except repos with
   `lifecycle = "experimental"` in `products.toml`. GitHub applies immutability to all of a repo's releases, so it may be
   switched off briefly for a beta: flag it only if it's still off a week after the beta.
 - **Container rescans** (`policies/build.md`, `policies/distributions/ghcr.md`): every repo that publishes to GHCR (a `ghcr`
   artefact in `products.toml`) has a scheduled scan workflow that ran in the last 8 days, and a critical or high
   finding with a fix available led to a rebuilt image.
-- **Badge** (`policies/project_standards.md`): the README shows the "managed by hq" badge.
+- **Badge** (`policies/project_standards.md`): `readme_badges` in the snapshot's `settings` includes "managed by hq".
 
 ## Output
 

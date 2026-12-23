@@ -39,13 +39,14 @@ Read every file under `policies/` and `processes/`, then `AGENTS.md`, `CLAUDE.md
 
 ## 2. Policies against reality
 
-Only cheap checks, by REST (`gh api`), farmed to the `researcher` subagent for many repos:
+Only cheap checks. Repo settings are in `github.settings` of each public repo in the latest `hq/data/stats/`
+snapshot (hq-stats 0.9.0 or later); don't gather them live. Use REST (`gh api`) only for a repo or value the snapshot
+lacks (no `settings`, an error or null), and say so. Farm any other check across many repos to the `researcher`
+subagent.
 
-- `products.md`: Actions, Issues, PRs and Discussions on, Wiki and Projects off
-  (`gh api repos/<org>/<repo> --jq '{has_issues,has_discussions,has_wiki,has_projects}'`);
-  "managed by hq" badge in the README.
-- `release.md`: latest release immutable (`.immutable` on `releases?per_page=1`), except
-  `experimental` repos.
+- `products.md`: `issues` and `discussions` true, `wiki` and `projects` false; `readme_badges` includes
+  "managed by hq" (exempt repos in `project_standards.md`).
+- `release.md`: `immutable_releases` true, except `experimental` repos.
 - `design.md` / `project_standards.md`: major products (`significance = "major"`) have the design
   principles page and roadmap `design.md` asks for (`mise run repo-health` checks this); RFCs have a status line in
   the agreed format.
