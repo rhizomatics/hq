@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-23T11:40:10+00:00",
+ "collected_at": "2026-12-23T15:07:30+00:00",
  "community": {
   "ha-addon-openobserve": {
    "github": {
@@ -26,13 +26,12 @@
     "description": "🧺 🔥 💡 🚗 ⚡ 141 animated Lovelace cards for appliances & energy: washer, dryer, fridge, oven, boilers, heat pump, EV charger, Linky, battery, pumps, lights… Live status, power, energy & cost.",
     "forks": 38,
     "latest_release": {
-     "date": "2026-12-22T16:10:49Z",
-     "tag": "v1.297.0",
-     "url": "https://github.com/skyrotter/ha-appliance-electromenager-cards/releases/tag/v1.297.0"
+     "date": "2026-12-23T14:37:44Z",
+     "tag": "v1.297.1",
+     "url": "https://github.com/skyrotter/ha-appliance-electromenager-cards/releases/tag/v1.297.1"
     },
     "license": "MIT",
     "release_assets": {
-     "v1.141.1": {},
      "v1.141.2": {},
      "v1.141.3": {},
      "v1.142.0": {},
@@ -131,9 +130,10 @@
      "v1.294.0": {},
      "v1.295.0": {},
      "v1.296.0": {},
-     "v1.297.0": {}
+     "v1.297.0": {},
+     "v1.297.1": {}
     },
-    "stars": 288
+    "stars": 289
    }
   },
   "supernotify-cards": {
@@ -285,7 +285,7 @@
       "supernotify-control-card.js": 9
      },
      "v0.89.0": {
-      "supernotify-control-card.js": 274
+      "supernotify-control-card.js": 287
      },
      "v0.91.0": {
       "supernotify-control-card.js": 4
@@ -312,7 +312,7 @@
       "supernotify-control-card.js": 81
      },
      "v1.5.1": {
-      "supernotify-control-card.js": 89
+      "supernotify-control-card.js": 90
      }
     },
     "stars": 3
@@ -381,7 +381,7 @@
    "fork": false,
    "has_discussions": true,
    "name": "boat-tech-directory",
-   "pushed_at": "2026-12-22T12:28:58Z"
+   "pushed_at": "2026-12-23T12:28:24Z"
   },
   {
    "archived": false,
@@ -417,7 +417,7 @@
    "fork": false,
    "has_discussions": false,
    "name": "hq",
-   "pushed_at": "2026-12-23T11:20:13Z"
+   "pushed_at": "2026-12-23T11:42:20Z"
   },
   {
    "archived": false,
@@ -498,7 +498,7 @@
    "fork": false,
    "has_discussions": true,
    "name": "signalk-datalab-plugin",
-   "pushed_at": "2026-12-23T11:35:32Z"
+   "pushed_at": "2026-12-23T12:48:02Z"
   },
   {
    "archived": false,
@@ -525,7 +525,7 @@
    "fork": false,
    "has_discussions": true,
    "name": "signalk-einklabel-plugin",
-   "pushed_at": "2026-12-22T10:32:02Z"
+   "pushed_at": "2026-12-23T15:00:23Z"
   },
   {
    "archived": false,
@@ -1662,7 +1662,7 @@
       "appliance_autonotify.zip.sha256": 1
      },
      "v1.7.0": {
-      "appliance_autonotify.zip": 51,
+      "appliance_autonotify.zip": 63,
       "appliance_autonotify.zip.sha256": 1
      }
     },
@@ -2169,7 +2169,7 @@
       "autoarm.zip.sha256": 1
      },
      "v2.5.0": {
-      "autoarm.zip": 3,
+      "autoarm.zip": 4,
       "autoarm.zip.sha256": 1
      }
     },
@@ -2856,8 +2856,8 @@
     "policy": "SECURITY.md",
     "reporting": true,
     "scorecard": {
-     "date": "2026-12-22T12:29:21Z",
-     "score": 7.5
+     "date": "2026-12-23T12:28:44Z",
+     "score": 7
     }
    }
   },
@@ -2970,9 +2970,9 @@
      "feature": "2026-11-19T16:22:45Z"
     },
     "issue_types": {
-     "feature": 1
+     "feature": 2
     },
-    "open_issues_and_prs": 1,
+    "open_issues_and_prs": 2,
     "release_assets": {
      "v0.0.1": {
       "frigate_autonotify.zip": 1
@@ -3065,7 +3065,7 @@
       "camera_autonotify.zip.sha256": 2
      },
      "v1.4.0": {
-      "camera_autonotify.zip": 4,
+      "camera_autonotify.zip": 5,
       "camera_autonotify.zip.sha256": 0
      },
      "v1.4.0-beta1": {
@@ -3696,7 +3696,7 @@
       "homeassistant_repl-1.4.0.tar.gz": 2
      },
      "v1.5.0": {
-      "ha_repl_server.zip": 2,
+      "ha_repl_server.zip": 3,
       "ha_repl_server.zip.sha256": 1,
       "homeassistant_repl-1.5.0-py3-none-any.whl": 2,
       "homeassistant_repl-1.5.0.tar.gz": 2
@@ -5621,7 +5621,7 @@
       "remote_logger.zip.sha256": 1
      },
      "v2.14.1": {
-      "remote_logger.zip": 356,
+      "remote_logger.zip": 358,
       "remote_logger.zip.sha256": 1
      }
     },
@@ -6885,9 +6885,17 @@
      "v0.6.0": {},
      "v0.7.0": {},
      "v0.7.1": {},
-     "v0.7.2": {}
+     "v0.7.2": {},
+     "v0.7.3": {}
     },
     "releases": [
+     {
+      "date": "2026-12-23T11:47:27Z",
+      "name": "v0.7.3",
+      "prerelease": false,
+      "tag": "v0.7.3",
+      "url": "https://github.com/rhizomatics/signalk-datalab-plugin/releases/tag/v0.7.3"
+     },
      {
       "date": "2026-12-02T19:44:46Z",
       "name": "v0.7.2",
@@ -6905,7 +6913,7 @@
      "readme_badges": [
       "npm version",
       "npm downloads",
-      "code style: oxfmt",
+      "SignalK Plugin CI",
       "License",
       "boat tech directory",
       "managed by hq"
@@ -7165,7 +7173,7 @@
     "policy": null,
     "reporting": true,
     "scorecard": {
-     "date": "2026-12-23T11:35:50Z",
+     "date": "2026-12-23T12:48:21Z",
      "score": 6.8
     }
    }
@@ -7825,7 +7833,7 @@
     "forks": 0,
     "issue_oldest": {},
     "issue_types": {},
-    "open_issues_and_prs": 0,
+    "open_issues_and_prs": 1,
     "release_assets": {
      "0.9.0": {},
      "v.0.7.0": {},
@@ -8695,7 +8703,7 @@
       "supernotify.zip.sha256": 1
      },
      "v2.22.0": {
-      "supernotify.zip": 587,
+      "supernotify.zip": 590,
       "supernotify.zip.sha256": 1
      },
      "v2.3.0": {},
@@ -9031,7 +9039,7 @@
      }
     ]
    },
-   "ha_installs": 181,
+   "ha_installs": 182,
    "health": {
     "homeassistant": {
      "assessed": "platinum",
@@ -9056,7 +9064,7 @@
   },
   "updates2mqtt": {
    "ghcr": {
-    "total": 131813
+    "total": 132022
    },
    "github": {
     "archived": false,
