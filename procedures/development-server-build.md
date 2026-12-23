@@ -72,6 +72,10 @@ code-server's own integrated terminal. If you add one:
 - Decide deliberately which remote-access path it gets. Some of these tools bundle more than one (their own SSH-style access, a built-in mesh-VPN option) — pick one rather than enabling everything the installer defaults to, and keep whichever you don't use off by not passing its enabling flag, rather than hunting for a "disable" switch that may not exist.
 - If it needs SSH and the host doesn't already run one on the container, install `openssh-server` there and harden it immediately: key-only auth, no root login, `AllowUsers` restricted to the one account that needs it. Expose it on its own proxied host port, distinct from code-server's.
 
+## 6. Support for Playwright
+
+Use `npx playwright install-deps chromium` to install expected deps.
+
 ## Gotchas worth knowing before you hit them
 
 - **`/tmp` is tmpfs by default inside the container** (systemd's `tmp.mount`, sized at 50% of RAM), and
