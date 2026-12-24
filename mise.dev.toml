@@ -1,0 +1,4 @@
+# Loaded only when MISE_ENV=dev (the maintainer's shell). Scheduled cloud runs don't set it, so they install
+# node only: prek's attestation check needs hosts the sandbox's network policy blocks.
+[tools]
+prek = "latest"

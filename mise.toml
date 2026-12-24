@@ -4,6 +4,5 @@ minimum_release_age = "7d"
 
 [tools]
 node = "lts"
-prek = "latest"
 
 # Tasks are in .mise/tasks/, one file each.
