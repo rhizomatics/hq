@@ -928,5 +928,35 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Low-battery alerts can be customised or disabled per sensor; existing sensors keep their current thresholds."
+ },
+ "signalk-datalab-plugin@v0.7.3": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "marimo 0.26 agent workflow changes, port default, docs and CI"
+ },
+ "homeassistant-repl@v1.5.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Imports from Home Assistant now work in live mode without it installed locally, with completion from the connected instance, and a new `ha-repl doctor` checks the setup and says how to fix problems. Needs the Live Server at this version for completion."
+ },
+ "camera_autonotify@v1.4.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds ONVIF camera events and early-access LLM Vision analysis of Frigate reviews, ONVIF events and anpr2mqtt plates, with a more compact configuration page and a last-notification sensor per camera."
+ },
+ "autoarm@v2.5.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Notifications now say when the alarm is next expected to change, and Supernotify notifications record that Auto Arm sent them and why (needs Supernotify 2.22.0 or later)."
+ },
+ "appliance_autonotify@v1.7.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds Running and To unload entities for dashboard cards and automations, a more compact configuration page, and an Add appliance list of those found. Appliances from their own integrations no longer get a parallel device."
+ },
+ "hq-stats@v0.9.0": {
+  "include": false,
+  "kind": "maintenance",
+  "summary": "internal tooling for HQ's own stats, not a user-facing product"
  }
 }
