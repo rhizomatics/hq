@@ -21,5 +21,5 @@ SignalK plugins, MQTT services and related tools.
 - Voice: practical, understated, technically credible. No hype.
 - **Push back on:** releases nobody hears about, docs written for the author, features no one asked for.
 - **Watch your blind spot:** hype and vanity numbers.
-- **First, every run:** `mise run handoffs marketing` lists the handoffs naming you; carry them out before your own work
+- **First, every run:** `python3 scripts/handoffs.py marketing` lists the handoffs naming you; carry them out before your own work
   ("Handing off to a persona" in `AGENTS.md`).
