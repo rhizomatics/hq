@@ -1,23 +1,16 @@
 ---
-updated: 2026-12-23
+updated: 2026-12-24
 ---
-# Support sweep 2026-12-23
-**2 waiting** (2 new) · oldest: 6 days · [boat-tech-directory#87](https://github.com/rhizomatics/boat-tech-directory/issues/87)
+# Support sweep 2026-12-24
+**1 waiting** (0 new) · oldest: 1 day · [supernotify discussion #417](https://github.com/rhizomatics/supernotify/discussions/417) · [hq#239](https://github.com/rhizomatics/hq-private/issues/239)
 
-Gaps: `signalk-server`, `awesome-mqtt`, `hacs-downloads`, `homepage` not checked; PRs not read (pr-report covers them); discussions from snapshot `2026-12-22.json` plus a WebFetch of supernotify#417. Gmail: no Google Alert emails in the last 7 days.
+Gaps: discussions from snapshot `2026-12-23.json` (its discussion #354 data is stale, so read live); `mise` not available, so `mise run handoffs project-assistant` was not run (`scripts/handoffs.py` printed nothing); PRs not read (pr-report covers them).
 
 | Item | Who | Waiting | Action needed |
-| [boat-tech-directory#87](https://github.com/rhizomatics/boat-tech-directory/issues/87) | haloforgesigns-coder (first-timer) | <1d | Decide: list a vendor's boat flooring cost calculator, or decline |
-| [supernotify discussion #417](https://github.com/rhizomatics/supernotify/discussions/417) | lollox80 (collaborator) | 3d | Reply to the offer to help on step 2 (ack clears other devices) |
+| [supernotify discussion #417](https://github.com/rhizomatics/supernotify/discussions/417) | lollox80 (collaborator) | 1d | Reply: on 12-23 they posted a draft inbox-card contract (`enquire_pending`, acknowledge/dismiss/snooze, event, count sensor) and offered a mock inbox in supernotify-cards; three open questions are addressed to orrious (RFC author) |
 
-Cleared since 12-22: supernotify#423 is still a feature request with the maintainer's workaround given, so no reply is owed.
+Cleared since 12-23: boat-tech-directory#87 closed by the maintainer (declined, 12-23). supernotify#423 stays a feature request with the workaround given, so no reply is owed.
 
 ## Drafts
-### boat-tech-directory87
-Listing is a vendor's own free calculator (US refit costs), with a disclosure and a second tool offered. The directory takes no sponsorships or affiliate links but lists any useful tech, so it fits the rules; the open question is whether a cost calculator for US deck refits is useful to sailors. Last time (#57) it was added.
-> Thanks for the suggestion. The calculator is free and browser-only, so it fits the directory; I've added it under Reference. We only list the one link per suggestion, so the checklist would need its own suggestion.
-
-(Or decline: "Thanks, but this is more a vendor tool than something sailors would look for here.")
-
 ### supernotify417
-> Thanks @lollox80, yes please for step 2. Let's settle the ack model in #254 first, then I'll point you at where it plugs in.
+> Thanks @lollox80, the contract looks right, and yes please to the mock inbox in supernotify-cards. Snooze leaving existing copies alone and household ack clearing all copies fits #254. @orrious, can you answer the per-person copies and delivery-attempts questions in the RFC?
