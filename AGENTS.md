@@ -72,7 +72,7 @@ HQ is those two repos:
   `summary` from `hq.toml`. Still thin; more to come at org level.
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape) and `distributions/` (how each kind of artefact is published, one policy per `[distributions]` entry). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
-- `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise.
+- `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise. Scheduled runs call the scripts directly (`python3 scripts/…`, `node site/scripts/…`): mise installs tools first, and the cloud sandbox's network policy blocks some of their hosts.
   `checkout`, `repo-health` and `sync-admin` work on the maintainer's local checkouts of every repo, under
   `$HQ_WORKSPACE` (default `~/Projects`) in a folder per product line (`dir` in `hq.toml`); not for scheduled runs.
 - `brand/` — the org's own icon and logo, shown on the site; `assets/` — HQ the product's, used where the org has none, and its badges (`policies/branding.md`).
@@ -155,7 +155,7 @@ HQ is those two repos:
 - Handoffs: when a finding belongs to another persona (see the table in `team.md`), hand it off the same way as
   any other handoff, immediately — file or comment on an hq issue per "Handing off to a persona" below, not just a
   mention in the report. Note it in the report ("Handed off: ... → hq-private#NNN") for the trail. At the start of
-  each run, `mise run handoffs <persona>` lists the open handoffs naming you: carry them out first, and say in your
+  each run, `python3 scripts/handoffs.py <persona>` lists the open handoffs naming you: carry them out first, and say in your
   report which you picked up.
 
 ## Data you can't fetch live
@@ -186,7 +186,7 @@ its own report — isn't the maintainer's to-do, so it breaks the rule above: le
 an assignee — labelled `handoff` plus the usual source and area labels, its body starting `<!-- hq:handoff <source>
 <persona> -->` naming who it's for. The `handoff` label is the check against assigning it out of habit: an hq issue
 that is not the maintainer's to-do always carries it and never carries an assignee, whatever else is true of it.
-Unassigned, it never pings you. Every persona lists the open issues naming it (`mise run handoffs <persona>`, which
+Unassigned, it never pings you. Every persona lists the open issues naming it (`python3 scripts/handoffs.py <persona>`, which
 reads the marker; `gh search` doesn't work in cloud routines) at the start of each run, before its own work; carries
 it out, comments on both issues, and closes the handoff. If the handoff grew out of an hq issue that asked the
 maintainer a question (a decision issue), close that source issue in the same action: the decision is answered, and

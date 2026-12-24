@@ -19,7 +19,7 @@ in `projects/README.md`, whose "Reviews" section says how they're reviewed: read
 Every handoff is already an hq issue the moment a persona finds it, and the daily `/decision-check` sweeps any 2
 days old or more (see "Handoffs" in `team.md`); this is the backstop for one the sweep couldn't finish.
 
-1. List the open handoffs more than 7 days old: `mise run handoffs -- --older-than 7`.
+1. List the open handoffs more than 7 days old: `python3 scripts/handoffs.py --older-than 7`.
 2. Items naming project-assistant are worked here directly. Every other one has outlasted several daily sweeps,
    so something's wrong with the handoff itself, not its timing: reassign it to the maintainer, drop the `handoff`
    label, and comment with `<!-- hq:needs-action -->` saying why it's stuck (from its comments) so it pings as a

@@ -84,7 +84,7 @@ find by reading a report ("Handing off to a persona" in `AGENTS.md`): unassigned
 persona in its `<!-- hq:handoff <source> <persona> -->` marker. This is the one mechanism for every row below,
 whether the finding came from another persona's own report or from a maintainer decision on an hq issue
 (`/decision-check`): one way for agents to hand work to agents, since two ways is two ways to fail. Every persona
-checks for `handoff` issues naming it at the start of each run, before its own work (`mise run handoffs <persona>`).
+checks for `handoff` issues naming it at the start of each run, before its own work (`python3 scripts/handoffs.py <persona>`).
 The report still notes it ("Handed off: ... → hq-private#NNN") for the trail, but closing the issue is what counts
 as **picked up** — not a mention in a later report.
 

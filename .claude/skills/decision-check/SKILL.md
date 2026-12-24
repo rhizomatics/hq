@@ -53,7 +53,7 @@ a decided issue open waiting for that follow-on work — it belongs only in the 
 ## Sweep waiting handoffs
 
 Most personas run monthly or less, so a handoff can wait weeks for its persona's next run ("Handoffs" in `team.md`).
-After the decisions, list the open handoffs 2 days old or more: `mise run handoffs -- --older-than 2`.
+After the decisions, list the open handoffs 2 days old or more: `python3 scripts/handoffs.py --older-than 2`.
 
 - **Naming project-assistant:** carry it out yourself, as for any handoff.
 - **Naming another persona:** don't do it in your own judgement. Start a subagent of that persona (Agent tool,

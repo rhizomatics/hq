@@ -43,7 +43,7 @@
 - Acts on the maintainer's decisions left as comments on hq issues (approvals, choices) — directly
   within `AGENTS.md`'s rules, or handed straight to the persona whose label owns the issue, per
   "Handoffs" in `team.md`. Ask in a session for anything more urgent than a day.
-- Then sweeps handoffs 2 days old or more (`mise run handoffs`), running each as a subagent of the persona it
+- Then sweeps handoffs 2 days old or more (`python3 scripts/handoffs.py`), running each as a subagent of the persona it
   names, so a handoff to a persona that runs monthly doesn't wait for that run.
 
 ## Support sweep — `/support-sweep`
