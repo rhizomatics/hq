@@ -34,8 +34,9 @@ Product decisions are kept in the docs each product already has, and pull reques
 - [x] @pair Bring RFC0020 up to date with what was agreed on supernotify#416 and discussion #417: [supernotify#435](https://github.com/rhizomatics/supernotify/pull/435) (merged 2026-12-25)
 - [x] @pair One pass over any decisions the hosted reviewer has collected, for each product: what's right and not in the docs goes
       in by PR (2026-12-25, see the log)
-- [ ] @human Decide which wins in Supernotify when a scenario and a recipient set the same delivery `data`: the docs say the
-      recipient, the code does the scenario. An agent then fixes that, and recipient `data` being ignored (see the log)
+- [x] @human Decide which wins in Supernotify when a scenario and a recipient set the same delivery `data`: the recipient, as the
+      docs say. Fixed, with recipient `data` being ignored, in
+      [supernotify#441](https://github.com/rhizomatics/supernotify/pull/441) (2026-12-25)
 
 ### 2. Pull request review
 
