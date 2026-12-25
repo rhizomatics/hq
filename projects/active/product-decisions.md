@@ -32,8 +32,10 @@ Product decisions are kept in the docs each product already has, and pull reques
 - [x] @agent Where each kind of decision is written, and what a review checks: [Design](../../policies/design.md#decisions) (2026-12-25)
 - [x] @agent `/decision-check` and the weekly `/project-review` write down decisions found in hq issues and product threads (2026-12-25)
 - [x] @pair Bring RFC0020 up to date with what was agreed on supernotify#416 and discussion #417: [supernotify#435](https://github.com/rhizomatics/supernotify/pull/435) (merged 2026-12-25)
-- [ ] @pair One pass over any decisions the hosted reviewer has collected, for each product: what's right and not in the docs goes
-      in by PR
+- [x] @pair One pass over any decisions the hosted reviewer has collected, for each product: what's right and not in the docs goes
+      in by PR (2026-12-25, see the log)
+- [ ] @human Decide which wins in Supernotify when a scenario and a recipient set the same delivery `data`: the docs say the
+      recipient, the code does the scenario. An agent then fixes that, and recipient `data` being ignored (see the log)
 
 ### 2. Pull request review
 
@@ -67,3 +69,11 @@ acted on, and raises no more false findings.
 
 - 2026-12-25 — Started. Policy, `/product-review`, the weekly look for decisions in threads, and `product-review` as a capability,
   on trial. `/product-review` hasn't been run yet. First PR of recorded decisions: supernotify#435, for RFC0020.
+- 2026-12-25 — Pass over the hosted reviewer's collected decisions done. Everything in it was read from the repos' own files, so
+  no decision was missing from the docs. Of its 46 contradictions, most were repeats, plans set beside the current state, or
+  already settled. The rest:
+    - Stale docs in Supernotify, on YAML and the preview: [supernotify#440](https://github.com/rhizomatics/supernotify/pull/440).
+    - The order overrides apply in, which led to two bugs in Supernotify, confirmed with a temporary test. A recipient's `data` for
+      a delivery is ignored unless the same override adds a `target`, and then reaches only that target. An active
+      scenario's `data` also replaces the recipient's, where
+      [Configuration Levels](https://supernotify.rhizomatics.org.uk/latest/configuration/levels/) says the opposite.
