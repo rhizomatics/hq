@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-25
 ---
-# Dependabot sweep 2026-12-24
-Merged 0 · closed 0 · waiting 2 (Other, site npm deps in signalk-delta-squelch-plugin#55 and signalk-einklabel-plugin#82, left for `/pr-report`).
+# Dependabot sweep 2026-12-25
+No open Dependabot PRs in any repo. Yesterday's two waiting PRs (signalk-delta-squelch-plugin#55, signalk-einklabel-plugin#82) were merged by the maintainer on 2026-12-24.
