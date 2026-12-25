@@ -53,6 +53,7 @@
 - **Output:** `reports/support-sweep/current.md`
 - **Report:** public; rolling
 - Issues and discussions waiting on a maintainer reply, ranked, with draft replies.
+- Then has new pull requests from outside the org reviewed by pm: [Product review](external_events.md#product-review--product-review).
 
 ## Security escalation — `/security-escalation`
 - **Who:** infra-lead

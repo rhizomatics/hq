@@ -41,7 +41,17 @@ downloads. Take the docs you judge against from the default branch, never from t
 
 ## Output
 
-Give the review to whoever asked. Don't write a report, and don't post, approve, request changes or label.
+Run by hand, give the review to whoever asked. Don't write a report, and don't post, approve, request changes or label.
+
+**Every review of an outside contributor's pull request also goes in an hq issue**, by hand or started by the support sweep. It's
+what the maintainer acts on, and how the sweep knows the review is done, even when nothing was found:
+
+- Look for an issue about this pull request first
+  (`gh api --paginate 'repos/<org>/hq-private/issues?state=all&per_page=100'`). If one is open, comment on it with the review and
+  `<!-- hq:needs-action -->`, and add the marker below to its body. Otherwise file one, assigned to the maintainer, labelled
+  `prs` and the area (the product's `line`), titled `<area>: decide on <repo>#<n> (external: <what it does>)`.
+- Its body starts with `<!-- hq:product-review <repo>#<n> -->`, then the head commit reviewed and the review.
+- For a pull request that policy says needs no product review (a docs-only fix, CI), one line saying so is the review.
 
 ```
 # <repo>#<n>: <what it does, in users' terms>

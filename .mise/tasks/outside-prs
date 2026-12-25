@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Pull requests from outside the org with no product review yet, oldest first: `mise run outside-prs [-- --limit N]` (processes/external_events.md, \"Product review\")"
+set -euo pipefail
+
+python3 "$MISE_PROJECT_ROOT/scripts/outside_prs.py" "$@"

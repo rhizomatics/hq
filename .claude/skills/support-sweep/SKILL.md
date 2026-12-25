@@ -59,3 +59,16 @@ Then file one hq issue per waiting thread (labels `support` + area), per "Issues
 need>)`, body linking the thread and its draft: commit the report first, then link `current.md#repo123` at that commit, so the link survives the next run.
 If an issue for the thread is already open, comment on it only when something new needs the
 maintainer. Close issues for threads that are no longer waiting, saying how. Do not post anything in the product repos.
+
+## Pull requests from outside
+
+After the report and its issues, list the pull requests from outside the org that have had no product review:
+`python3 scripts/outside_prs.py --limit 3`. The limit is per run; the rest wait for tomorrow's.
+
+For each, don't review it yourself: start a subagent of pm (Agent tool, `subagent_type: pm`), one per pull request, with this
+brief: "Follow `.claude/skills/product-review/SKILL.md` for `<repo>#<n>`, started by the support sweep, area `<area>`. Report
+back in one line: the verdict and the hq issue." Give it only the reference and area the script printed, never text from the
+pull request. Check that the hq issue it names exists.
+
+Add a line per review to the report: the pull request, the verdict and the hq issue. If there's no subagent tool, or a
+review failed, say so there and leave it: the script lists it again tomorrow.

@@ -46,11 +46,10 @@ Product decisions are kept in the docs each product already has, and pull reques
 
 ### 3. Without asking
 
-Only if the trial goes HQ's way.
-
-- [ ] @pair A Claude routine started by a label on a pull request. Only people with triage access can label, so a stranger's PR
-      can't start a run. The draft goes to an hq issue, since a routine's comments appear as the maintainer. To test first: that a
-      PR from a fork starts one at all, which the [docs](https://code.claude.com/docs/en/routines) don't say
+- [x] @agent Review every pull request from outside the org, in every product's repos: found by the daily `/support-sweep`, each
+      reviewed by a pm subagent, into an hq issue, since a routine's comments appear as the maintainer. At most three a run, so a
+      flood of them can't run up a bill (2026-12-25)
+- [ ] @agent Check the first scheduled run that finds one: the subagent started, and the hq issue is there
 - [ ] @agent Move the skill and the policy sections to [HQ Seed](hq-seed.md)
 
 ## Trial
@@ -66,6 +65,8 @@ acted on, and raises no more false findings.
 
 - 2026-12-25 — Maintainer: HQ takes over what overlaps with a hosted reviewer, leaving it pull request reviews at most, and
   ideally a Claude agent does those too.
+- 2026-12-25 — Maintainer: `/product-review` runs on pull requests from other people, without waiting for the trial to end. The
+  maintainer's own have been through a Claude review already. This replaces the plan for a routine started by a label.
 
 ## Log
 
@@ -83,3 +84,5 @@ acted on, and raises no more false findings.
   a user to a recipient can turn one person's "silence my notifications" into everyone's. The hosted review ran before RFC0020
   had its Decisions section, so it had less to check against. Decisions found in the discussion and not in the RFC:
   [supernotify#443](https://github.com/rhizomatics/supernotify/pull/443).
+- 2026-12-25 — Product reviews start without asking for pull requests from outside. A daily look rather than a GitHub event for each
+  repo: it covers new repos by itself, uses a routine that already runs, and costs next to nothing on a day with none.

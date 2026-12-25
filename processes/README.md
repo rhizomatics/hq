@@ -76,5 +76,6 @@ These respond to events rather than a schedule, so they have no cadence entry. T
 
 1. Write `.claude/skills/<name>/SKILL.md` with `agent: <persona>` and its outputs: PRs, hq issues, and a report path only where there's a case for one.
 2. Add a section to the cadence file with **Who:**, **When:** (UTC; the event, in `external_events.md`), **Output:** and **Report:**.
+   One that another process starts, as a subagent in its routine, names it in **Started by:**.
    `mise run check-hq` says if anything is missing or disagrees with the skill.
 3. Run it by hand twice and tune before scheduling it as a routine like the others.

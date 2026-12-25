@@ -100,7 +100,7 @@ HQ is those two repos:
   saved copies of the community blogs' feeds, for the Releases and Community pages.
 - `data/legacy/` — frozen history from before the snapshots held it: HACS downloads (used by the site) and GitHub
   traffic referrers and paths, 2026-10-14 to 2026-12-12 (`traffic-sources-history.json`).
-- `scripts/` — HQ's scripts that aren't the site's (`adoption_diff.py`, `handoffs.py`, `delete_merged_branches.py`, run weekly by `branches.yml`). Reusable code best shared goes in a public
+- `scripts/` — HQ's scripts that aren't the site's (`adoption_diff.py`, `handoffs.py`, `outside_prs.py`, `delete_merged_branches.py`, run weekly by `branches.yml`). Reusable code best shared goes in a public
   package instead: HQ Ops (Python) or hq-stats (Node only).
 - `hq-private/commands/` — helper shell commands for the maintainer.
 - `hq-private/reference/` — private reference notes (e.g. the real-world test environments).

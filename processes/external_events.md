@@ -32,10 +32,13 @@ Check roadmap for changes that can be made to simplify code, either directly bec
 ## Product review — `/product-review`
 
 - **Who:** pm
-- **When:** a pull request changes what a product does for its users: every outside contribution of that kind, and any other the maintainer asks about. By hand for now (`/product-review <repo>#<n>`)
-- **Output:** the review, given to whoever ran it, with a draft comment for the pull request; a PR on the product repo for decisions made in the thread but not written down
+- **When:** a pull request changes what a product does for its users: every one from outside the org within a day, in every product's repos, and any other the maintainer asks about (`/product-review <repo>#<n>`)
+- **Started by:** `/support-sweep`
+- **Output:** an hq issue with the review and a draft comment for the pull request, or, run by hand, the review given to whoever ran it; a PR on the product repo for decisions made in the thread but not written down
 - **Report:** none (the review is the output, and the PR holds what lasts)
 - Checks the change against the product's [recorded decisions](../policies/design.md#decisions), as
   [Reviewing pull requests](../policies/design.md#reviewing-pull-requests) says. Code quality, bugs and security are
   other reviews' work.
+- The maintainers' own pull requests aren't picked up: they've been through a Claude review already. Nor are drafts and bots'.
+- `python3 scripts/outside_prs.py` lists the ones still to review. Each is reviewed once; run it by hand again after big changes.
 - Posting the comment needs the maintainer's approval, each time.

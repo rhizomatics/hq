@@ -415,7 +415,7 @@ function scheduleTable(list, fromDir, models = {}) {
     const when = e.fields.when ? [e.day, e.fields.when].filter(Boolean).join(', ') : '_not scheduled_';
     const link = `${path.posix.relative(fromDir, e.rel)}#${e.anchor}`;
     const env = envs ? ` ${cell(e.fields.environment ?? 'default')} |` : '';
-    const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : e.cadence === ON_EVENT ? 'by hand' : routineName(e);
+    const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : e.cadence === ON_EVENT ? (e.fields['started by']?.replace(/`/g, '') ?? 'by hand') : routineName(e);
     const model = e.skill ? modelLabel(processModel(e, models)) : '';
     return `| [${cell(e.name)}](${link}) | \`/${e.skill}\` | ${e.cadenceLabel} | ${cell(when)} | ${e.who ?? ''} | ${cell(routine)} | ${model} |${env}`;
   });
@@ -570,6 +570,9 @@ export async function checkHq(hqRoot) {
     else if (fields.agent && fields.agent !== e.who) problems.push(`${where}: **Who:** is ${e.who} but the skill runs as agent: ${fields.agent}`);
     if (!e.fields.when) problems.push(`${where}: no **When:** (${e.cadence === ON_EVENT ? 'the event' : 'UTC time'}), so it has no routine`);
     else if (e.cadence !== ON_EVENT && !/\d{2}:\d{2} UTC/.test(e.fields.when)) problems.push(`${where}: **When:** has no UTC time`);
+    // Another process that starts this one, as a subagent in its own routine.
+    const starter = e.fields['started by']?.match(/\/([\w-]+)/)?.[1];
+    if (e.fields['started by'] && !procs.some((p) => p.skill === starter)) problems.push(`${where}: **Started by:** doesn't name a process's skill`);
     if (!e.fields.report) problems.push(`${where}: no **Report:** visibility`);
     // A report file is rolling (one current.md) or a snapshot (dated files): say which, and keep Output and the
     // skill in line with it. The site itself, raw data and "none" aren't report files.
