@@ -60,6 +60,7 @@ acted on, and raises no more false findings.
 
 | Pull request | Only the hosted reviewer found | Only HQ found | Wrong (hosted / HQ) | Acted on |
 |---|---|---|---|---|
+| [supernotify#416](https://github.com/rhizomatics/supernotify/pull/416) (2026-12-25) | Reading aloud can close a critical item, though speaking isn't proof that anyone heard it | A clash over who a pending item is for stops the notification being sent; a script run by a non-admin can't send one; 30 days of history is kept whatever the archive settings; administrators can't see private items, against Principle 13; the caller supplies `notification_id`, against RFC0020 | 3 / none known: hosted said `acknowledge` only publishes an event, asked for a copy for each person when the PR has it, and agreed with hiding private items from administrators | Not yet |
 
 ## Decisions
 
@@ -78,3 +79,7 @@ acted on, and raises no more false findings.
       a delivery is ignored unless the same override adds a `target`, and then reaches only that target. An active
       scenario's `data` also replaces the recipient's, where
       [Configuration Levels](https://supernotify.rhizomatics.org.uk/latest/configuration/levels/) says the opposite.
+- 2026-12-25 — First trial review, supernotify#416. Both reviewers said to discuss first, and both found that the change to matching
+  a user to a recipient can turn one person's "silence my notifications" into everyone's. The hosted review ran before RFC0020
+  had its Decisions section, so it had less to check against. Decisions found in the discussion and not in the RFC:
+  [supernotify#443](https://github.com/rhizomatics/supernotify/pull/443).
