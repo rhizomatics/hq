@@ -31,7 +31,7 @@ Product decisions are kept in the docs each product already has, and pull reques
 
 - [x] @agent Where each kind of decision is written, and what a review checks: [Design](../../policies/design.md#decisions) (2026-12-25)
 - [x] @agent `/decision-check` and the weekly `/project-review` write down decisions found in hq issues and product threads (2026-12-25)
-- [ ] @pair Bring RFC0020 up to date with what was agreed on supernotify#416 and discussion #417
+- [ ] @pair Bring RFC0020 up to date with what was agreed on supernotify#416 and discussion #417: [supernotify#435](https://github.com/rhizomatics/supernotify/pull/435)
 - [ ] @pair One pass over any decisions the hosted reviewer has collected, for each product: what's right and not in the docs goes
       in by PR
 
@@ -66,4 +66,4 @@ acted on, and raises no more false findings.
 ## Log
 
 - 2026-12-25 — Started. Policy, `/product-review`, the weekly look for decisions in threads, and `product-review` as a capability,
-  on trial. `/product-review` hasn't been run yet.
+  on trial. `/product-review` hasn't been run yet. First PR of recorded decisions: supernotify#435, for RFC0020.
