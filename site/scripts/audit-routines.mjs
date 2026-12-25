@@ -16,7 +16,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG, ORG, REPOS } from '../src/lib/hq-config.mjs';
-import { MODELS, personas, processes, processModel, routineName } from './lib/hq-docs.mjs';
+import { MODELS, ON_EVENT, personas, processes, processModel, routineName } from './lib/hq-docs.mjs';
 import { hqRoot, privateRoot } from './lib/github.mjs';
 
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -138,6 +138,8 @@ async function main() {
     const off = hq.filter((r) => !r.enabled && skillsOf(r).includes(skill));
     if (running.length > 1) problems.push(`/${skill}: run by ${running.length} routines: ${running.map(label).join(', ')}`);
     if (running.length) continue;
+    // A process run on an event is run by hand until its entry names a routine (processes/external_events.md).
+    if (!off.length && entries.filter((e) => e.skill === skill).every((e) => e.cadence === ON_EVENT && !e.fields.routine)) continue;
     if (off.length) problems.push(`/${skill}: its only routine ${complete ? '' : 'seen '}is disabled: ${off.map(label).join(', ')}`);
     else problems.push(`/${skill}: ${complete ? 'no routine' : 'no routine seen (the listing is incomplete)'}`);
   }

@@ -16,12 +16,15 @@ import { promisify } from 'node:util';
 import path from 'node:path';
 import { loadConfig } from '@rhizomatics/hq-stats';
 
+// Processes run when something happens, by hand until they have a routine: no fixed time, so no UTC time to check.
+export const ON_EVENT = 'external_events';
 const CADENCES = [
   ['daily', 'Daily'],
   ['weekly', 'Weekly'],
   ['fortnightly', 'Fortnightly'],
   ['monthly', 'Monthly'],
   ['quarterly', 'Every four months'],
+  [ON_EVENT, 'On event'],
 ];
 // Project folders, in the order the list shows them. The folder is the status; nothing sits in projects/ itself.
 export const PROJECT_GROUPS = [
@@ -412,7 +415,7 @@ function scheduleTable(list, fromDir, models = {}) {
     const when = e.fields.when ? [e.day, e.fields.when].filter(Boolean).join(', ') : '_not scheduled_';
     const link = `${path.posix.relative(fromDir, e.rel)}#${e.anchor}`;
     const env = envs ? ` ${cell(e.fields.environment ?? 'default')} |` : '';
-    const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : routineName(e);
+    const routine = e.fields.routine ? e.fields.routine.replace(/`/g, '') : e.cadence === ON_EVENT ? 'by hand' : routineName(e);
     const model = e.skill ? modelLabel(processModel(e, models)) : '';
     return `| [${cell(e.name)}](${link}) | \`/${e.skill}\` | ${e.cadenceLabel} | ${cell(when)} | ${e.who ?? ''} | ${cell(routine)} | ${model} |${env}`;
   });
@@ -478,7 +481,7 @@ function overridesList(list, persona, models, fromDir) {
 function runsList(list, persona, fromDir) {
   const mine = list.filter((e) => e.who === persona);
   if (!mine.length) return '_none_';
-  return mine.map((e) => `[${e.name}](${path.posix.relative(fromDir, e.rel)}) (${e.cadence})`).join(', ');
+  return mine.map((e) => `[${e.name}](${path.posix.relative(fromDir, e.rel)}) (${e.cadence === ON_EVENT ? 'on event' : e.cadence})`).join(', ');
 }
 
 // ---- section list pages ----
@@ -565,8 +568,8 @@ export async function checkHq(hqRoot) {
     if (!e.who) problems.push(`${where}: no **Who:**`);
     else if (!(await exists(path.join(agentsDir, `${e.who}.md`)))) problems.push(`${where}: **Who:** ${e.who} is not a persona in .claude/agents/`);
     else if (fields.agent && fields.agent !== e.who) problems.push(`${where}: **Who:** is ${e.who} but the skill runs as agent: ${fields.agent}`);
-    if (!e.fields.when) problems.push(`${where}: no **When:** (UTC time), so it has no routine`);
-    else if (!/\d{2}:\d{2} UTC/.test(e.fields.when)) problems.push(`${where}: **When:** has no UTC time`);
+    if (!e.fields.when) problems.push(`${where}: no **When:** (${e.cadence === ON_EVENT ? 'the event' : 'UTC time'}), so it has no routine`);
+    else if (e.cadence !== ON_EVENT && !/\d{2}:\d{2} UTC/.test(e.fields.when)) problems.push(`${where}: **When:** has no UTC time`);
     if (!e.fields.report) problems.push(`${where}: no **Report:** visibility`);
     // A report file is rolling (one current.md) or a snapshot (dated files): say which, and keep Output and the
     // skill in line with it. The site itself, raw data and "none" aren't report files.

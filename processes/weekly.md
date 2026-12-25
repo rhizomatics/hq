@@ -44,6 +44,7 @@
 - Progress and next steps for every project, mark work that's done; challenges stalled and long-blocked ones ([Reviews](../projects/README.md#reviews)).
 - Escalates to the maintainer any handoff the daily sweep has left open more than 7 days ([Handoffs](../team.md#handoffs)) and branches without a PR ([Branches](../policies/project_standards.md#branches)).
 - Check open RFCs and their status and template usage, flag up drafts open for more than 2 weeks, RFCs with no status, and statuses outside the policy's set; `Ready for Review` ones need a GitHub discussion only where one would help. Identify where work can be identified to move them to closed.
+- Find decisions the maintainer made in the week's product threads that aren't in the docs yet, and raise a PR for each product ([Decisions](../policies/design.md#decisions)).
 - Ensure responsibility is clear for all `active` and ``ongoing` projects.
 - Whether projects are still the right shape and priority is pm's monthly project refinement (see [monthly.md](monthly.md)); this review hands it questions as an hq issue, per [Handing off to a persona](../AGENTS.md#issues-and-prs).
 - Roll up anything in other reports produced that week which didn't generate an issue or PR but should have attention of maintainer

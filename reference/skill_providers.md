@@ -29,6 +29,7 @@ Overlap: **full** (could replace the skill), **partial** (covers part; HQ keeps 
 | --- | --- | --- | --- | --- |
 | support (`support-sweep`) | [OSPO Organization Health Report](https://github.com/github/awesome-copilot/blob/main/workflows/ospo-org-health.md); [issue-triage](https://github.com/githubnext/agentics) | GitHub, gh-aw | partial: stale issues and "needs a human" items, but one weekly issue, not a ranked daily list of people waiting | not adopted ([trial](#githubs-ospo-workflows-gh-aw)) |
 | pull-requests (`pr-report`) | OSPO Organization Health Report (stale PRs, merge times); [Contribution Check](https://github.com/github/gh-aw) | GitHub, gh-aw | partial: no split of external contributions, stuck bumps and drafts | not adopted ([trial](#githubs-ospo-workflows-gh-aw)) |
+| product-review (`product-review`) | [Prelint](https://prelint.com) | Prelint, GitHub App and MCP server | full for pull requests; its decision ledger overlaps product docs | in use for pull requests only, HQ's own on trial ([below](#prelint)) |
 | dependency-updates (`dependabot-sweep`) | [dependabot skill](https://github.com/github/awesome-copilot/blob/main/skills/dependabot/SKILL.md); Renovate automerge | GitHub, skill; Mend, tool | partial: config help only. Notes that `@dependabot merge` comment commands were deprecated (Jan 2026) | keep; the shared auto-merge workflow already does the deterministic part |
 | security (`security-escalation`) | see [Security](#security) | | partial | **merge step** over several providers |
 | registry (`registry-check`) | [OSPO Stale Repository Report](https://github.com/github/awesome-copilot/blob/main/workflows/ospo-stale-repos.md) | GitHub, gh-aw | partial: inactive repos only, no comparison with `products.toml` or publishing channels | not adopted ([trial](#githubs-ospo-workflows-gh-aw)) |
@@ -82,6 +83,26 @@ The workflows are in [github/awesome-copilot](https://github.com/github/awesome-
 Tuning we needed: tell the org health report to keep GitHub searches org-wide (`org:<org> is:public ...`), one at
 a time, never repo by repo or from sub-agents, and to file its issue even when a call fails. Otherwise it hits
 the search rate limit and ends without a report, at full cost. Expect $1 to $3 a run with Claude.
+
+## Prelint
+
+[Prelint](https://prelint.com/docs) reviews pull requests against a repo's own docs. Read 2026-12-25 from its docs and its
+review of [supernotify#416](https://github.com/rhizomatics/supernotify/pull/416); its MCP tools haven't been tried.
+
+| Prelint | HQ | Choice |
+| --- | --- | --- |
+| Pull request review: product decisions with a view on each, conflicts with docs, scope | `/product-review` | both, until compared |
+| Decision ledger: statements extracted from docs and text, with where each came from, accepted or rejected | [Decisions](../policies/design.md#decisions) in each product's docs | HQ: in git, public, reviewed as PRs, readable by any agent |
+| Recording a decision (`ingest_text`) | `/decision-check` and the weekly `/project-review`, by PR | HQ |
+| Contradictions between statements | `/product-review`, `/roadmap-review` | HQ; Prelint's list is worth one look |
+| Glossary | the names the product's docs use | HQ, as a rule in the policy; no separate glossary |
+
+- **Good at:** naming the decisions a change makes, and reading the thread. On #416 it used the maintainer's comments, which
+  the RFC didn't yet reflect.
+- **Watch:** by default it reviews every push to every non-draft PR, comments publicly on contributors' work, and **approves a
+  PR it has no findings on**. `"trigger_mode": "tag_only"` in a repo's `prelint.json` limits it to PRs where someone with write
+  access comments `@prelint`.
+- **Cost:** $1 a completed review.
 
 ## Security
 

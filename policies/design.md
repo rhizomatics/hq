@@ -1,6 +1,6 @@
 ---
 group: general
-summary: RFCs and design principles under each product repo's `docs/developer/`, and its roadmap at `docs/help/roadmap.md`.
+summary: RFCs, design principles and roadmaps in each product repo's `docs/`, where decisions are written down, and pull requests checked against them.
 ---
 
 # Design
@@ -38,3 +38,42 @@ A `docs/developer/design_principles.md` will be used for major projects (see `pr
 ## Road Map
 
 A `docs/help/roadmap.md` will be used to summarize anticipated major projects (which may not have an RFC yet) as well as smaller changes. It will be used rather than necessarily adding GitHub feature Issues every time.
+
+## Decisions
+
+A decision about what a product does, or won't do, is written down in the product's docs, not left in the thread where
+it was made. Contributors and agents can then find it before they build, and a review has something to check against.
+There's no separate decision log: each kind has one home.
+
+| Decision | Home |
+|---|---|
+| Part of a change that has an RFC | the RFC, under `## Decisions`: a dated line each, with the reason |
+| How the product always behaves, or where its scope ends | its design principles |
+| Something asked for and turned down | the roadmap, under `## Rejected Roadmap`, with the reason and what would reopen it |
+| True of every product on a line, or of all of them | a policy or strategy in HQ |
+
+- **What was turned down counts too.** "Home Assistant's Store, not SQLite: few items, and it's backed up already" stops
+  the same proposal coming back; "uses the Store" doesn't.
+- **Link the thread** the decision came from, so the discussion can be found.
+- **Only the maintainer decides.** A contributor's proposal, or a reviewer's suggestion, is a decision once the maintainer
+  agrees to it. Agents write down what was decided, by PR, and never infer a decision from silence.
+- **One place wins.** Where a doc and a later decision by the maintainer disagree, the doc is out of date: fix it. Where two
+  docs disagree, ask. An `Implemented` RFC is history: principles and current docs win over it.
+- **Same words for the same thing.** A new feature uses the names the product's docs already use, and doesn't give an
+  existing one a second meaning.
+
+The weekly project review looks for decisions made in threads and not written down.
+
+## Reviewing pull requests
+
+A pull request that changes what users see, configure or rely on is checked against the decisions above, as well as for
+its code. Dependency bumps, CI, and docs-only fixes aren't. The review asks:
+
+- Does it go against a recorded decision, or do something already turned down?
+- Does it do more than it says, or more than the RFC or issue it's for?
+- Which product decisions does it make that nobody has agreed to? Each is named, with a view: agree, agree with concerns, or
+  disagree.
+- Does it change behaviour for people who don't use the new feature?
+- Do the docs still describe what the product does?
+
+A pull request may change a decision, if it says so and updates the doc that records it.

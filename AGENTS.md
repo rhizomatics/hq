@@ -145,6 +145,9 @@ HQ is those two repos:
   and link it from `current.md`: its own judgement, not a schedule. A `snapshot` report is a new dated file each run, kept for periodic audits and the monthly and
   quarterly reviews.
 - Keep reports short and compare with the previous one (the last version of a rolling report); say what changed, not what's the same. **Daily reports**: a quiet day is one or two lines; otherwise a headline, the action items (each with its hq issue link) and then only the detail those items need, aiming for under ~20 lines plus drafts. No lists of sources checked or unchanged tables unless something failed or changed; data gaps are one line each.
+- **Check what's been decided first.** Before proposing or building a change to what a product does, read its design
+  principles, roadmap (rejected items included) and any RFC for that area, and use the names its docs use. Where decisions
+  are written down, and how, is "Decisions" in `policies/design.md`.
 - **Strategies** guide judgement: where a product line has one (`strategies/<line>.md`), weigh priorities, roadmap
   items, project ideas and platform opportunities against it, and say so when a proposal runs against it. Treat it as
   direction, not a rule; only the maintainer changes it.

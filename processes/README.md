@@ -7,6 +7,7 @@ Recurring routines, one file per cadence:
 - [fortnightly.md](fortnightly.md)
 - [monthly.md](monthly.md)
 - [quarterly.md](quarterly.md)
+- [external_events.md](external_events.md): run when something happens, not on a schedule
 
 Each agent process is a Claude Code skill in `.claude/skills/<name>/SKILL.md` (runnable by hand as
 `/<name>`) that runs as a persona from `.claude/agents/`. The cadence files say *when* and *who*; the skill says *how*.
@@ -74,6 +75,6 @@ These respond to events rather than a schedule, so they have no cadence entry. T
 ## Adding a process
 
 1. Write `.claude/skills/<name>/SKILL.md` with `agent: <persona>` and its outputs: PRs, hq issues, and a report path only where there's a case for one.
-2. Add a section to the cadence file with **Who:**, **When:** (UTC), **Output:** and **Report:**.
+2. Add a section to the cadence file with **Who:**, **When:** (UTC; the event, in `external_events.md`), **Output:** and **Report:**.
    `mise run check-hq` says if anything is missing or disagrees with the skill.
 3. Run it by hand twice and tune before scheduling it as a routine like the others.

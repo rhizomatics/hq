@@ -22,8 +22,8 @@ These are the ones that apply to MQTT products.
   scanning.
 - [Dependabot merges][3]: Which Dependabot PRs an agent merges or closes without review, and which wait for the
   maintainer.
-- [Design][4]: RFCs and design principles under each product repo's `docs/developer/`, and its roadmap at
-  `docs/help/roadmap.md`.
+- [Design][4]: RFCs, design principles and roadmaps in each product repo's `docs/`, where decisions are written down,
+  and pull requests checked against them.
 - [Documentation][5]: Documentation standards and conventions
 - [Documentation Toolchain][6]: properdocs with the `materialx` theme for Python projects; Astro Starlight for the rest.
 - [Products][7]: What every product gets: a products.toml entry, GitHub features enabled, `Apache-2.0` licence, the HQ

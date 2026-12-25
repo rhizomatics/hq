@@ -199,6 +199,9 @@ providers = [{ kind = "hq", ref = "support-sweep" }]
 [capabilities.pull-requests]
 providers = [{ kind = "hq", ref = "pr-report" }]
 
+[capabilities.product-review]
+providers = [{ kind = "hq", ref = "product-review", status = "trial", note = "by hand until compared with a hosted reviewer (projects/active/product-decisions.md)" }]
+
 [capabilities.dependency-updates]
 providers = [
   { kind = "hq", ref = "dependabot-sweep" },

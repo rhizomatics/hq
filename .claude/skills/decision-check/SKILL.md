@@ -29,7 +29,8 @@ maintainer answers hq issues by commenting on them.
   label the issue carries. Changes to product repos are PRs, one repo and one theme each, assigned
   to the maintainer. Where an open agent PR already covers that theme in that repo, push
   to its branch instead of opening a new one. Policy wording the decision settles goes into
-  `policies/` in `hq` in the same run.
+  `policies/` in `hq` in the same run; a decision about one product goes in that product's docs, by PR ("Decisions" in
+  `policies/design.md`).
 - **Needs that persona's own judgement** (a design call, a priority or scope trade-off, anything
   where the right answer depends on the expertise a label's owning persona brings — see each
   source label's skill and its `agent:` in `team.md`): don't act in their place. Hand it over per
