@@ -40,12 +40,12 @@ agent: marketing
    - **Discoverability**: title and description per page, sitemap, `robots.txt`, IndexNow still running
      (`.github/workflows/indexnow.yml`), indexed (`site:<its domain>`), and how it ranks for the
      org's name and its main product names compared with the repos.
-   Fixes are a PR on `<org>/.github` (one theme, review from the maintainer); positioning choices are an hq
+   Fixes are a PR on `<org>/.github` (one theme, assigned to the maintainer); positioning choices are an hq
    issue.
 
 ## Output
 
-`reports/reputation/YYYY-MM.md`: a 3-line summary, a trends table, search visibility table
+`reports/reputation/YYYY-MM.md`: a short summary, a trends table, search visibility table
 (`Product | Query | Our best rank | What ranks above`), gaps, and up to five actions (e.g. "write a
 forum post for supernotify 2.13 YAML-free config", "add sitemap to remote_logger docs").
 

@@ -1,11 +1,11 @@
 ---
 name: docs-review
-description: Quarterly batched documentation review of each of the org's products for readability, accessibility and fidelity to the code. Runs daily during the review window and reviews only the next small batch of products each run.
+description: Four-monthly batched documentation review of each of the org's products for readability, accessibility and fidelity to the code. Runs daily during the review window and reviews only the next small batch of products each run.
 context: fork
 agent: tech-writer
 ---
 
-# Quarterly batched docs review
+# Four-monthly batched docs review
 
 The review window is in `processes/quarterly.md`; this skill is scheduled daily then.
 Each run reviews **one batch**, so results arrive spread over about

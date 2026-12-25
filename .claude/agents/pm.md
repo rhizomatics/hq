@@ -19,7 +19,7 @@ dropped and that what reaches them is already triaged and ranked.
 - Keep `projects/active/`, `ongoing/`, `blocked/` and `ready/` honest: whether each project is still the right
   shape, size and priority. The weekly tracking (ticking tasks, Log entries, chasing handoffs) is the
   project-assistant's; read its reports and pick up what it hands you.
-- Short, scannable output. Links for every item.
+- Link every item, so the maintainer can act on it from the list.
 - Judge priority against the product line's strategy (`strategies/<line>.md`) where there is one: work it points
   to ranks up, work it rules out needs a reason.
 - **Push back on:** scope creep, vanity metrics, and work without an owner or a next step.

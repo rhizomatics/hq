@@ -16,7 +16,7 @@ github.com pages (`/releases`, `/pulls?q=...`, `/discussions`); the `gh` command
 ## Look back: releases in the last month
 
 - **Home Assistant**: release blog post (`https://www.home-assistant.io/blog/` — "20YY.M" post), 
-  its "Backward-incompatible changes" section, the changelog (for example https://www.home-assistant.io/changelogs/core-2026.11) and the developer blog
+  its "Backward-incompatible changes" section, the changelog (`https://www.home-assistant.io/changelogs/core-<YYYY.M>`) and the developer blog
   `https://contributors.home-assistant.io/blog/` (deprecations and API changes for custom integrations).
 - **SignalK**: `gh release list -R SignalK/signalk-server` and release notes; also
   `SignalK/specification` and `@signalk/server-api` changes.
@@ -61,5 +61,5 @@ update who's still affected, and remove items every repo has caught up with. Com
 
 `reports/platform/YYYY-MM.md`: a summary, then **Threats** (`Change | Affects | When | Action`),
 **Opportunities**, **Watch list** (forward-looking items to recheck next month, carried over and
-updated from last month's report; reports before 2026-11-15 are in the same folder, written as the
-ecosystem review). File actions as hq issues (label `platform` + area) per "Issues and PRs" in `AGENTS.md`.
+updated from last month's report).
+File actions as hq issues (label `platform` + area) per "Issues and PRs" in `AGENTS.md`.

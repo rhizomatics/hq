@@ -12,8 +12,8 @@ point here (`CLAUDE.md` for Claude Code).
 The docs name roles, not the org. Each resolves through `hq.toml` and `products.toml`:
 
 - **the org**: `[org].github`, written `<org>` in commands and paths (`gh api repos/<org>/<repo>`).
-- **the maintainer**: the first of `[org].maintainers`, written `<maintainer>` in commands. Issues are
-  assigned to and reviews requested from them.
+- **the maintainer**: the first of `[org].maintainers`, written `<maintainer>` in commands. Issues
+  and PRs opened by agents are assigned to them.
 - **`hq`** and **`hq-private`**: the repos `[org].hq_repo` and `[org].private_repo`, checked out side by side
   (locally and in scheduled runs). Paths written `hq-private/...` in any hq doc mean that checkout.
 - **the site**: the public HQ site at `[org].site_url`.
@@ -72,7 +72,7 @@ HQ is those two repos:
   `summary` from `hq.toml`. Still thin; more to come at org level.
 - `policies/` — the maintainer's cross-project policies (e.g. supported Python versions), each with its scope and exceptions, including `project_standards.md` (the baseline every product repo should meet: tooling, cooldowns, shared admin workflows, Dependabot shape) and `distributions/` (how each kind of artefact is published, one policy per `[distributions]` entry). Processes check repos against them; format (including the `summary:` the site's policy list shows) in `policies/README.md`.
 - `reference/` — lookup material for processes: `project_tooling.md`, forums to watch (`*_discussion.md`), per-product problem phrases (`topic_terms.md`) and platform changes still to act on (`*_platform_changes.md`).
-- `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise. Scheduled runs call the scripts directly (`python3 scripts/…`, `node site/scripts/…`): mise installs tools first, and the cloud sandbox's network policy blocks some of their hosts.
+- `.mise/tasks/` — the tasks (`mise run <name>`), one file each: thin wrappers of scripts that also run without mise. They're for people and for other scripts. Agents run the script itself (`python3 scripts/…`, `node site/scripts/…`), locally as well as in scheduled runs: mise installs tools first, and the cloud sandbox's network policy blocks some of their hosts.
   `checkout`, `repo-health` and `sync-admin` work on the maintainer's local checkouts of every repo, under
   `$HQ_WORKSPACE` (default `~/Projects`) in a folder per product line (`dir` in `hq.toml`); not for scheduled runs.
 - `brand/` — the org's own icon and logo, shown on the site; `assets/` — HQ the product's, used where the org has none, and its badges (`policies/branding.md`).
@@ -121,10 +121,10 @@ HQ is those two repos:
 ## Working rules for agents
 
 - Read freely across `<org>/*` with `gh`.
-- **Reports only when there's a case for one.** Write a report (`reports/`) only as an audit trail that
-  the process ran and what it found (security escalation is the one known case), or as memory the agent needs on its
-  next run (what it compared, drafted or handed over). Otherwise a process's output is its PRs and hq issues and
-  nothing else. This overrides a skill's **Output** that names a report path (decided in hq-private#110).
+- **Reports are an audit trail or an appendix.** A process's output is its PRs and hq issues. A report (`reports/`)
+  is only an audit trail (that the process ran, what it found and handed over, for the next run to compare with) or an
+  appendix to those PRs and issues (the evidence and drafts they link to). The `- **Report:**` line of its entry in
+  `processes/` says whether a process keeps one; without one, don't write one.
 - Reports are the detailed record for drill-down; assume nobody reads them. Anything the maintainer must do reaches them only through GitHub: an hq issue, or a PR when the action is reviewing a change (see "Issues and PRs"). Either one links back to the report section with the detail (drafts, evidence). A report item that needs the human and has no issue or PR link is a bug.
 - **Report visibility.** Reports are public: they go in `hq` under `reports/<area>/` and the site publishes them.
   Write them for a public reader. A report goes in `hq-private/reports/<area>/` only when it is private data
@@ -144,7 +144,7 @@ HQ is those two repos:
   long incident write-up), the persona may also write a one-off `reports/<area>/YYYY-MM-DD-<topic>.md`
   and link it from `current.md`: its own judgement, not a schedule. A `snapshot` report is a new dated file each run, kept for periodic audits and the monthly and
   quarterly reviews.
-- Keep reports short and compare with the previous one (the last version of a rolling report); say what changed, not what's the same. **Daily reports**: a quiet day is one or two lines; otherwise a headline, the action items (each with its hq issue link) and then only the detail those items need, aiming for under ~20 lines plus drafts. No lists of sources checked or unchanged tables unless something failed or changed; data gaps are one line each.
+- Keep reports short and compare with the previous one (the last version of a rolling report); say what changed, not what's the same. **Daily reports**: a quiet day is one or two lines; otherwise a headline, the action items (each with its hq issue link) and then only the detail those items need. No lists of sources checked or unchanged tables unless something failed or changed; data gaps are one line each.
 - **Check what's been decided first.** Before proposing or building a change to what a product does, read its design
   principles, roadmap (rejected items included) and any RFC for that area, and use the names its docs use. Where decisions
   are written down, and how, is "Decisions" in `policies/design.md`.
@@ -152,7 +152,7 @@ HQ is those two repos:
   items, project ideas and platform opportunities against it, and say so when a proposal runs against it. Treat it as
   direction, not a rule; only the maintainer changes it.
 - Fix what an agent can fix (hq reference files, `products.toml`, docs) in the same run, or as a PR for product repos, instead of listing it as a to-do.
-- **Scripts over agents** (`policies/scripts_over_agents.md`): never hand-edit a generated list; change its source. Run `mise run check-hq` after changing processes, skills, personas or projects. Mechanical work you find yourself repeating each run is a candidate for a script: say so in your report.
+- **Scripts over agents** (`policies/scripts_over_agents.md`): never hand-edit a generated list; change its source. Run `node site/scripts/check-hq.mjs` after changing processes, skills, personas or projects. Mechanical work you find yourself repeating each run is a candidate for a script: say so in your report.
 - When working a project, update its **Log** and task checkboxes in the same session.
 - Farm out bulk gathering (the same query across many repos, fetching many forum threads, release notes or search results) to the `researcher` subagent. Give it the exact sources, fields and date range; keep ranking, judgement and drafting in your own persona.
 - Handoffs: when a finding belongs to another persona (see the table in `team.md`), hand it off the same way as
@@ -175,7 +175,7 @@ If something you need is unavailable, say so in the report rather than guessing.
 
 **Issues in `<org>/hq-private` are the human to-do list.** Anything only the maintainer can do — decide, approve, merge, release, reply where agents can't post, change GitHub/cloud settings, dismiss alerts — becomes an issue there, assigned to the maintainer, linking the report section it came from. A "needs the maintainer" item that exists only in a report or project file doesn't count; file the issue in the same run and link it from the report. Where a skill says to file an issue but the fix is a change an agent can build, a PR is often the better vehicle: see below.
 
-**PRs are how agents deliver changes.** Code, docs and config changes in product repos are built by an agent on a branch and opened as a PR. When reviewing and merging is all the maintainer has to do, the PR is the to-do: assign it to the maintainer (`gh pr create --assignee <maintainer>`), put the why and the report link in its description, and skip the hq issue. Add an hq issue only when there is also a decision or a non-PR step, and link the two. Keep each PR to one repo and one theme. Agents open PRs as the maintainer, and GitHub refuses a review request from a PR's own author, so never request one: assigning is what puts it on the maintainer's list (GitHub's "Assigned to you" pull requests). Agents never merge, except the Dependabot PRs that `/dependabot-sweep` has standing approval to merge or close.
+**PRs are how agents deliver changes.** Code, docs and config changes in product repos are built by an agent on a branch and opened as a PR. When reviewing and merging is all the maintainer has to do, the PR is the to-do: assign it to the maintainer (`gh pr create --assignee <maintainer>`), put the why and the report link in its description, and skip the hq issue. Add an hq issue only when there is also a decision or a non-PR step, and link the two. Keep each PR to one repo and one theme. Agents open PRs as the maintainer, and GitHub refuses a review request from a PR's own author, so never request one: assigning is what puts it on the maintainer's list (GitHub's "Assigned to you" pull requests). Agents merge a PR only once the maintainer has approved that in an hq issue; `/dependabot-sweep` has standing approval for Dependabot PRs.
 
 **One issue per action, named so the notification says it all.** An issue is one specific thing the maintainer must do, and its title says what and, when it's time-sensitive, by when: `homeassistant: reply on WTH "Notifying people is hard" by 2026-11-24 (frontend wants mockup feedback)`, not `homeassistant: forum replies`. Never keep a standing issue for a routine (no `<area>: reply to waiting users`, `<area>: forum replies`, `<area>: review waiting PRs`): items added to one arrive as edits nobody is notified about, under a title that doesn't say what's new or urgent, and get missed. The body opens with one line on why it matters and why now, then links the thing to act on and its draft or report section. Group items in one issue only when they're the same action done in one sitting (the same dependency bump across repos, the alerts on one package, the settings commands from one review); never mix areas or projects, and split past ~8 checklist items.
 

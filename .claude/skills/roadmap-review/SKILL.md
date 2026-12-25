@@ -1,11 +1,11 @@
 ---
 name: roadmap-review
-description: Quarterly review of product roadmaps across the org's repos — items already done, obsoleted by other changes (ours or the platform's), and items whose priority has changed.
+description: Four-monthly review of product roadmaps across the org's repos — items already done, obsoleted by other changes (ours or the platform's), and items whose priority has changed.
 context: fork
 agent: pm
 ---
 
-# Quarterly roadmap review
+# Four-monthly roadmap review
 
 ## Find the roadmaps
 

@@ -9,7 +9,7 @@ agent: marketing
 
 Data comes from the daily snapshots in `hq/data/stats/YYYY-MM-DD.json` written by `hq-stats collect`
 (`.github/workflows/collect.yml`; format in the package's `docs/data-format.md`). If today's snapshot is
-missing, say so and use the latest; `scripts/adoption_diff.py` (`mise run adoption-diff`) compares two of them.
+missing, say so and use the latest; `python3 scripts/adoption_diff.py` compares two of them.
 
 ## Compute (this week vs last week, and vs 4-week average)
 
@@ -28,7 +28,7 @@ if it proves stable, propose adding it to `scripts/`.
 
 Rewrite `reports/adoption/current.md` (see "Rolling reports" in `AGENTS.md`):
 
-1. Three-line headline: what moved and why (link to releases in the window — `gh api repos/<org>/<repo>/releases`).
+1. Headline: what moved and why (link to releases in the window — `gh api repos/<org>/<repo>/releases`).
 2. Per product line (`[lines]` in `hq.toml`: Home Assistant, SignalK, MQTT, HQ, ...) a table:
    `Project | Real-use signal | Δ wk | Downloads/pulls | Δ wk | Clones (uniq) | Stars Δ`.
 3. Anomalies (spikes from CI, mirrors, a blog/forum mention — check referrers and

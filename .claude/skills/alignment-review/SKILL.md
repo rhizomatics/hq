@@ -78,7 +78,7 @@ rule lists brought up to date, a status that is really `exempt`, the plugin-ci c
 For each improvement: source repo + commit link, why it's better, target repos, the concrete change,
 effort S/M/L. Also flag divergence that looks accidental, and fixes in one repo (a CI bug, a docs
 build workaround) whose bug likely exists elsewhere. Where 3+ repos need the same thing, propose
-a reusable workflow or template in hq's `admin/` instead.
+a reusable workflow in hq (`.github/workflows/reusable-*.yml`, with its caller in `admin/templates/`) or a shared template there instead.
 
 Check the previous report in `reports/alignment/` and record which recommendations were adopted.
 

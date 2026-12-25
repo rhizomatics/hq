@@ -10,7 +10,7 @@ agent: pm
 Reviews `policies/`, `processes/`, `AGENTS.md` (and the agent-specific notes such as `CLAUDE.md`),
 and `team.md`. Whether skills, workflows and routines match them is
 `/process-audit`'s. No report: the outputs are a PR and an
-issue (see "Reports only when there's a case for one" in `AGENTS.md`).
+issue (see "Reports are an audit trail or an appendix" in `AGENTS.md`).
 
 ## 0. Pick up
 
@@ -48,7 +48,7 @@ subagent.
   "managed by hq" (exempt repos in `project_standards.md`).
 - `release.md`: `immutable_releases` true, except `experimental` repos.
 - `design.md` / `project_standards.md`: major products (`significance = "major"`) have the design
-  principles page and roadmap `design.md` asks for (`mise run repo-health` checks this); RFCs have a status line in
+  principles page and roadmap `design.md` asks for (in a local session `node site/scripts/repo-health.mjs` checks this; it reads the maintainer's checkouts); RFCs have a status line in
   the agreed format.
 
 Anything deeper belongs to the process that owns it (`/github-review`, `/alignment-review`,

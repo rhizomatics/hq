@@ -12,7 +12,7 @@ policies themselves are right is `/policy-review`'s; here they are the yardstick
 
 ## 1. Run the checks
 
-1. `mise run check-hq` (or `node site/scripts/check-hq.mjs`): docs, skills, personas and workflows, both ways.
+1. `node site/scripts/check-hq.mjs`: docs, skills, personas and workflows, both ways.
 2. List the routines with the `Claude_Code_Remote` connector in a cloud routine, or `RemoteTrigger` `list` in a local
    session. Save each response to a file outside the repos (it holds every prompt in full), then
    `node site/scripts/audit-routines.mjs <file>...`, which compares them with the cadence entries.

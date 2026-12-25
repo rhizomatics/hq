@@ -1,6 +1,7 @@
 ---
 name: project-refinement
 description: Monthly refinement of everything in projects/ — whether each project's goal, size, shape and status are still right and still worth doing, what should start next, and ideas that should become projects. Builds on the weekly /project-review.
+context: fork
 agent: pm
 ---
 

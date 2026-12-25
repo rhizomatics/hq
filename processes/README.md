@@ -12,7 +12,7 @@ Recurring routines, one file per cadence:
 Each agent process is a Claude Code skill in `.claude/skills/<name>/SKILL.md` (runnable by hand as
 `/<name>`) that runs as a persona from `.claude/agents/`. The cadence files say *when* and *who*; the skill says *how*.
 
-Process outputs are focused on *actionable results* rather than reports. The primary outputs are PRs for changes an agent can build, and hq issues (in `hq-private`) for decisions and anything else only the maintainer can do, as "Issues and PRs" in `AGENTS.md` says. A report is written only where there's a case for one: an audit trail that the process ran and what it found (security escalation is the one known case), or memory the agent needs for its next run. Otherwise nobody reads it, so it isn't written (see "Reports only when there's a case for one" in `AGENTS.md`).
+Process outputs are focused on *actionable results* rather than reports. The primary outputs are PRs for changes an agent can build, and hq issues (in `hq-private`) for decisions and anything else only the maintainer can do, as "Issues and PRs" in `AGENTS.md` says. A report is only an audit trail (that the process ran and what it found, for the next run to compare with) or an appendix to those PRs and issues, and the entry's **Report:** line says whether there is one (see "Reports are an audit trail or an appendix" in `AGENTS.md`).
 
 ## Report Accessibility
 
@@ -54,7 +54,7 @@ runs on what, not as a rule: a process that needs more or less overrides it with
 `- **Model:** <model>[, <effort> effort]` in its entry (`opus`, `sonnet, high effort`; another provider's model as
 `<name> (<provider>)`), rather than adding a senior persona for one task. A body of routine work that's all on a
 cheaper model is a different matter: that's a persona of its own (the project-assistant does pm's routine sweeps).
-Processes sharing a routine run on the same model. The schedule shows each process's model; `mise run check-hq`
+Processes sharing a routine run on the same model. The schedule shows each process's model; `node site/scripts/check-hq.mjs`
 checks the overrides. What cloud routines can and can't reach is in
 `CLAUDE.md` ("Running as a cloud routine"); the probe behind it is `reference/cloud-access-probe.md`.
 Run any process by hand with `/<skill-name>`; `hq-private/commands/collect-stats.sh` triggers the stats and GitHub snapshots.
@@ -74,8 +74,8 @@ These respond to events rather than a schedule, so they have no cadence entry. T
 
 ## Adding a process
 
-1. Write `.claude/skills/<name>/SKILL.md` with `agent: <persona>` and its outputs: PRs, hq issues, and a report path only where there's a case for one.
+1. Write `.claude/skills/<name>/SKILL.md` with `agent: <persona>` and its outputs: PRs, hq issues, and a report path only if it needs an audit trail or an appendix.
 2. Add a section to the cadence file with **Who:**, **When:** (UTC; the event, in `external_events.md`), **Output:** and **Report:**.
    One that another process starts, as a subagent in its routine, names it in **Started by:**.
-   `mise run check-hq` says if anything is missing or disagrees with the skill.
+   `node site/scripts/check-hq.mjs` says if anything is missing or disagrees with the skill.
 3. Run it by hand twice and tune before scheduling it as a routine like the others.

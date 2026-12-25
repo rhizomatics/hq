@@ -15,7 +15,7 @@ drift there means silent gaps.
    Locally, `gh repo list <org> --limit 200 --json name,isArchived,isFork,visibility,createdAt,description`.
    A brand-new repo may not be attached to the routine; inspect it via WebFetch of its github.com page.
 2. Compare with the repos of every product in `products.toml` (`repos`, default the product's slug). Every org
-   repo should be in exactly one product's `repos`; `mise run check-hq` already fails on a repo listed twice.
+   repo should be in exactly one product's `repos`; `node site/scripts/check-hq.mjs` already fails on a repo listed twice.
    - **New** in org, not in registry → inspect it (`package.json` name, `pyproject.toml` name and
      PyPI workflow, `Dockerfile` + GHCR workflow, `hacs.json`, `custom_components/<domain>`) and
      propose a complete entry: a new product with its line and artefacts, or a repo added to an existing

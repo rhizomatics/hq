@@ -2,7 +2,8 @@
 
 # Claude Code notes
 
-Everything above is shared with other agents. These notes are Claude-only.
+Everything above is shared with other agents, and `AGENTS.md` is where new instructions go. This file only points to it
+and holds what applies to Claude alone.
 
 - Each persona's default model is `model:` in its `.claude/agents/` file (`researcher` is Haiku); a process's `**Model:**` overrides it, and its routine uses that.
 - Personas are in `.claude/agents/`, skills in `.claude/skills/`; run a process by hand with `/<skill-name>`.
