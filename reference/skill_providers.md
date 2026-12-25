@@ -102,7 +102,7 @@ review of [supernotify#416](https://github.com/rhizomatics/supernotify/pull/416)
 - **Watch:** by default it reviews every push to every non-draft PR, comments publicly on contributors' work, and **approves a
   PR it has no findings on**. `"trigger_mode": "tag_only"` in a repo's `prelint.json` limits it to PRs where someone with write
   access comments `@prelint`.
-- **Cost:** $1 a completed review.
+- **Cost:** $1 a completed review. On supernotify, updates2mqtt and hq only, each on request, before paying for more.
 
 ## Security
 
