@@ -10,7 +10,7 @@ Shared GitHub admin automation for the org's repos. Moved here from the `.github
 | `admin-dependency-review.yml` | `reusable-dependency-review.yml` | Flags known-vulnerable dependencies on PRs, commenting only when it fails |
 | `admin-dependabot-automerge.yml` | `reusable-dependabot-automerge.yml` | Squash-merges Dependabot PRs touching only trusted deps (`TRUSTED` regex) once every other check passes |
 | `admin-zizmor.yml` | `reusable-zizmor.yml` | Audits the repo's Actions workflows with [zizmor](https://docs.zizmor.sh) on push, PRs and weekly; findings go to code scanning (public repos) for `/security-escalation` |
-| `admin-actionlint.yml` | none: a whole workflow | Lints the repo's workflows with [arbitre](https://arbitre.jdx.dev) (the maintained fork of actionlint) and shellcheck, from arbitre's image pinned by digest and called with `docker run` (the org's allowed actions block `uses: docker://`); a new version reaches repos with the next `sync-admin.sh`, no release needed |
+| `admin-actionlint.yml` | none: a whole workflow | Lints the repo's workflows with [arbitre](https://arbitre.jdx.dev) (the maintained fork of actionlint) and shellcheck, from arbitre's image pinned by digest and called with `docker run` (`uses: docker://` is refused while GitHub is set to require actions pinned to a full commit SHA); a new version reaches repos with the next `sync-admin.sh`, no release needed |
 
 The two auto-assign callers are separate files because the org's Actions policies match on the workflow file, so
 each has a policy of its own: anyone may trigger `admin-auto-assign-issues.yml`, whose token has no access to pull
