@@ -13,13 +13,15 @@ helping someone install, configure or troubleshoot the project from its docs).
 ## Checklist per repo in `products.toml`
 
 Contributor agents:
-- `CLAUDE.md` and/or `AGENTS.md` present, current (mentions the actual build/test/lint commands,
-  matches `mise.toml`/`pyproject.toml`/`package.json`), and not bloated.
+- `AGENTS.md` as `policies/agent_instructions.md` asks: a file at the root, HQ's block current
+  (`sync-admin.sh --check`), no `CLAUDE.md` or links, and below the block only what's particular to the repo and
+  still true of it (commands that differ from the standard ones really differ, paths exist). Anything the policy
+  says doesn't belong there is a finding; a rule true of the whole line is a handoff to move it into HQ.
 - One-command dev setup and test run; tests runnable without real hardware/services (fixtures,
-  devcontainer, `ha-repl` for HA repos).
-- `.claude/` settings or skills where they'd help; no stale or contradictory instructions.
-- For a Home Assistant or SignalK repo, a section on checking behaviour against a running instance, and
-  nothing private in it (`policies/project_standards.md`, "Agent instructions").
+  devcontainer, `ha-repl` for HA repos), as `policies/development.md` says.
+- `.claude/` holds only what that policy allows; no stale or contradictory instructions.
+- For a Home Assistant or SignalK repo, the development instance to check behaviour against is named, and
+  nothing private is (`policies/agent_instructions.md`).
 
 User agents:
 - Docs site publishes `llms.txt` (and ideally `llms-full.txt`) — check `https://<CNAME>/llms.txt`.

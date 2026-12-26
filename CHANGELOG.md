@@ -2,6 +2,15 @@
 title: What's New
 ---
 
+# Unreleased
+
+## Shared agent instructions
+
+- `sync-admin.sh` puts HQ's block at the top of every product repo's `AGENTS.md` (`lines/<line>/agents.md`), creating
+  the file where there's none ([Agent instructions](policies/agent_instructions.md)). The rules agents in product
+  repos used to be told locally are HQ policies now: [Development](policies/development.md), and a Development
+  section in each line's alignment policy.
+
 # 1.3.0
 
 ## Shared admin workflows

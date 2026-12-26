@@ -66,6 +66,15 @@ comments allowed); `sync-admin.sh` then leaves it out and removes it if present.
 skips `admin-dependency-review.yml` (a private repo without GitHub Advanced Security can't run it)
 and `admin-dependabot-automerge.yml` (no Dependabot there).
 
+## Shared agent instructions
+
+Every product repo's `AGENTS.md` opens with its product line's block from [`lines/`](../lines/) (`lines/<line>/agents.md`,
+written by `mise run line-pages`), between `<!-- hq:begin -->` and `<!-- hq:end -->`. `sync-admin.sh` replaces what's
+between the markers, puts the block at the top of an `AGENTS.md` without them, and creates `AGENTS.md` where there's
+none; it leaves the rest of the file alone. An `AGENTS.md` that's a link is reported, not changed: make it a file
+first. `hq`, `hq-private` and `hq-seed` keep their own. What belongs below the block is in
+[policies/agent_instructions.md](../policies/agent_instructions.md).
+
 ## Shared mise tasks
 
 `sync-admin.sh` copies [mise file tasks](https://mise.jdx.dev/tasks/file-tasks.html) into each

@@ -34,6 +34,18 @@ Plugins are released as the [npm distribution policy](distributions/npm.md) says
 
 Reference implementation: `signalk-ble-sensors-plugin` `.github/workflows/release.yml`.
 
+## Development
+
+How [Development](./development.md) applies to SignalK plugins:
+
+- Tests need no SignalK server or Bluetooth adapter. Modules that only connect the plugin to the server's API or to
+  hardware (BLE glue, a live subscription) are left out of the coverage thresholds in `test:coverage` or `coverage`,
+  and checked on a running server instead.
+- Behaviour is checked on a running SignalK server, by linking the checkout into the server's `node_modules`, under
+  the package's name:
+  `cd ~/.signalk/node_modules && ln -s /path/to/<repo> <package name>`. TypeScript plugins load `dist/`, so run
+  `npm run build` first. Use a development server, never one aboard, unless the person you're working for asks.
+
 ## Bluetooth Low Energy (BLE) Usage
 
 - All plugins that use Bluetooth will support the SignalK BLE API and Manager

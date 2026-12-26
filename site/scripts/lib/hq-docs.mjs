@@ -370,6 +370,45 @@ export async function linePolicyPages(hqRoot) {
   return pages;
 }
 
+// lines/<line>/agents.md: the block every product repo's AGENTS.md opens with, between the hq:begin and hq:end markers,
+// copied in by sync-admin (policies/agent_instructions.md). It points agents at HQ: the policies a change to a product
+// touches most (Development and Design, then the line's own), what belongs in AGENTS.md, and the line's strategy.
+// Short on purpose: it's in every session's context in every repo. Lines of kind "org" get one too (agent-plugins,
+// .github); sync-admin leaves hq and hq-private out.
+export const AGENTS_BEGIN = '<!-- hq:begin -->';
+export const AGENTS_END = '<!-- hq:end -->';
+
+export async function lineAgentBlocks(hqRoot) {
+  const { org, lines } = loadConfig({ config: hqRoot }).settings;
+  const site = org.site_url.replace(/\/$/, '');
+  const list = await policies(hqRoot);
+  const bySlug = (s) => list.find((p) => p.rel === `policies/${s}.md`);
+  const slug = (p) => p.rel.replace(/^policies\//, '').replace(/\.md$/, '');
+  const item = (p) => wrap(`- [${p.title}](${site}/policies/${slug(p)}/)${p.summary ? `: ${p.summary}` : ''}`, 120, '  ');
+  const blocks = {};
+  for (const [line, def] of Object.entries(lines)) {
+    const isOrg = def.kind === 'org';
+    const own = isOrg ? [] : list.filter((p) => p.group === line);
+    const first = ['development', 'design', 'agent_instructions'].map(bySlug).filter(Boolean);
+    const strategy = (await exists(path.join(hqRoot, 'strategies', `${line}.md`)))
+      ? ` the [${def.name} strategy](${site}/strategies/${line}/) for where the line is heading, and` : '';
+    const where = isOrg ? `one of the ${org.name} organisation's own` : `a ${org.name} product on the [${def.name} line](${site}/lines/${line}/)`;
+    blocks[`lines/${line}/agents.md`] = [
+      AGENTS_BEGIN,
+      `<!-- Generated in ${org.github}/${org.hq_repo ?? 'hq'} (lines/${line}/agents.md) and copied in by sync-admin: change it there, never here. -->`,
+      '',
+      wrap(`This repo is ${where}, run from [${org.name} HQ](${site}/). HQ's policies are the rules here, and this file ` +
+        'adds only what is particular to the repo. Read the policies a task touches before starting it:', 120, ''),
+      '',
+      ...[...first, ...own].map(item),
+      wrap(`- See also${strategy} [every policy](${site}/policies/).`, 120, '  '),
+      AGENTS_END,
+      '',
+    ].join('\n');
+  }
+  return blocks;
+}
+
 // ---- processes ----
 
 // Heading anchor as the site renders it (github-slugger rules).
@@ -767,6 +806,10 @@ export async function checkHq(hqRoot) {
   }
 
   for (const [rel, text] of Object.entries(await linePolicyPages(hqRoot))) {
+    if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
+      problems.push(`${rel}: out of date with policies/ (mise run line-pages)`);
+  }
+  for (const [rel, text] of Object.entries(await lineAgentBlocks(hqRoot))) {
     if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
       problems.push(`${rel}: out of date with policies/ (mise run line-pages)`);
   }

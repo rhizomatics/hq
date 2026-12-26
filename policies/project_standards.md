@@ -134,29 +134,10 @@ Every production repo uses the shared setup in `rhizomatics/hq` (`admin/`), sync
 - Floors stay put: see "Dependency floors" below.
 - Versions of project tools will be kept consistent across local repo tooling and Github Actions workflows, as other dependencies
 
-## Claude Code settings
+## Agent instructions and Claude Code settings
 
-- `.claude/settings.local.json` is gitignored. Accumulated "always allow" permissions go there and
-  stay on the maintainer's machine.
-- `.claude/settings.json` is committed only for deliberate, project-wide items: hooks, and
-  optionally the repo's own dev commands (`npm run *`, `uv run pytest *`, ...). No local paths,
-  one-off commands or broad rules like `git add *`, `pip install *` or `python3 -c *`; project
-  permissions apply to every contributor who opens Claude Code in a clone.
-- Don't gitignore all of `.claude/`: that also blocks shared skills, agents and `CLAUDE.md`.
-
-## Agent instructions
-
-A repo's agent instructions (`AGENTS.md`, or `CLAUDE.md` where that's all it has) cover the repo, and leave the
-maintainer's own environments to the maintainer's agent setup, so they stay true for any contributor:
-
-- Every repo built for a platform with a running instance (Home Assistant, SignalK) has a short section on
-  checking behaviour against one, instead of guessing from source:
-  - Home Assistant: use `ha-repl` (its skill is in the `homeassistant-repl` plugin of the org's agent
-    marketplace), against the repo's preview environment or devcontainer where it has one, with the names its
-    `.ha-repl` plugin adds, if any.
-  - SignalK: the same once the dev SignalK and its tooling exist.
-- No hosts, accounts, tokens, leases or vault commands: how the maintainer's agents reach production is
-  private, and lives in hq-private (`reference/diagnostics.md` and its `diagnostics` plugin).
+See [Agent instructions](./agent_instructions.md): one `AGENTS.md` per repo, opening with HQ's block, and what may be
+committed under `.claude/`.
 
 ## Branches
 
