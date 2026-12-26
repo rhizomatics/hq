@@ -181,6 +181,7 @@ They have a design principles page and a roadmap, where `design.md` puts them.
 - Rolling 6 months of Home Assistant compatibility maintained, including where the underlying Python version changes.
   In December 2026 that means 2026.6.0 to 2026.12.x. `hacs.json` `homeassistant` is the oldest release in the window,
   and CI tests the oldest and newest.
+  - Exception: homeassistant-repl supports 2026.8 and later only, as it's for expert developers.
 
 ## Other Home Assistant standards
 

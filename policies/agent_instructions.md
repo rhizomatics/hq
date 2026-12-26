@@ -17,8 +17,9 @@ don't drift from HQ.
   (2.1.277 or later; checked on 2.1.340 on 2026-12-26), and so do most other agents.
 - No `CLAUDE.md`: Claude Code follows it in place of `AGENTS.md` where both exist. Only something that applies to
   Claude Code alone justifies one, and then it holds `@AGENTS.md` and that.
-- A folder with rules of its own gets an `AGENTS.md` of its own, such as signalk-datalab-plugin's `notebooks/`.
-  Agents load it when they work there.
+- A folder with rules of its own gets an `AGENTS.md` of its own. Agents load it when they work there.
+- A file the product itself hands to an agent is part of the product, not agent instructions, and is left as it
+  is: signalk-datalab-plugin's `notebooks/CLAUDE.md`, which its in-browser assistant reads, and `agent/CLAUDE.md`.
 
 ## HQ's block
 

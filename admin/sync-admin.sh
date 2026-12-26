@@ -42,6 +42,7 @@ PY
 )
 
 stale=0
+# .git is a file in a worktree, so the files and the directories both count
 while IFS= read -r gitdir; do
   repo=$(dirname "$gitdir")
   # Forks (a fork of a platform has an org origin too), platform checkouts, retired and throwaway ones are not
@@ -169,6 +170,6 @@ PY
   else
     echo "${repo#"$root"/}: up to date"
   fi
-done < <(find "$root" -maxdepth 4 -name .git -type d -prune | sort)
+done < <(find "$root" -maxdepth 4 -name .git \( -type d -o -type f \) -prune | sort)
 
 if $check && ((stale)); then exit 1; fi
