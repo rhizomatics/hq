@@ -26,7 +26,8 @@ pull request.
 - Each repo sets its coverage floor in its test configuration (`--cov-fail-under` or `fail_under` for pytest, the
   `--test-coverage-*` thresholds for `node --test`), so the test run fails below it. The number lives there only, not in
   docs or `AGENTS.md`, where it would drift. It's raised as coverage grows, and never lowered to get a change through.
-  Home Assistant components aim for at least 90%.
+  Where the platform sets a level, the floor is that level: for Home Assistant components, the Quality Scale's
+  ([Home Assistant Alignment](./hass-alignment.md#development)).
 
 ## Checking against a running instance
 

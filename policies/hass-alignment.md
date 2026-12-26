@@ -25,6 +25,8 @@ Checked monthly by the alignment review, from the level hq-stats collects for ea
   below undersells the work.
 - Neither level slips, below v1.0.0 too: a drop is a finding, with its cause (a rule marked `todo`, a new hassfest
   rule, a failing test run).
+- A rule marked `done` is one the tooling enforces wherever it can: a `test-coverage` marked done with a floor under
+  95% is a finding.
 - `quality_scale.yaml` keeps up with hassfest's rule list: a rule missing from it is added with a status, and one
   hassfest no longer has is removed.
 - A cheap move up is taken when found: short of the next level by three `todo` rules or fewer, each small (docs
@@ -65,7 +67,12 @@ How [Development](./development.md) applies to Home Assistant components:
 - Tests need no running Home Assistant: they use Home Assistant's own `pytest-homeassistant`. Components that CI tests
   on releases before 2026.11 reach it through `tests/ha_testing.py`, which falls back to
   `pytest-homeassistant-custom-component` there.
-- Coverage aims for at least 90%, enforced by each repo's `--cov-fail-under`.
+- Tooling follows the Quality Scale. Where a rule sets a level that automated tooling can check, the repo's tooling
+  (pytest, hassfest, type checkers, CI) enforces the scale's level, not a looser one of its own, so a rule marked
+  `done` stays done.
+  - Coverage is the `test-coverage` rule: above 95% for every module of the integration. `--cov-fail-under=95` checks
+    the total. A repo that ships more than its integration checks the integration alone as well: homeassistant-repl,
+    whose CI runs `coverage report --include='custom_components/*' --fail-under=95`.
 - Behaviour is checked on a running Home Assistant with `ha-repl`. Its skill is in the `homeassistant-repl` plugin of
   the org's agent marketplace (`<org>/agent-plugins`). Use a development Home Assistant with `ha_repl_server` installed:
   the repo's preview environment (`mise run preview-start`) or devcontainer where it has one. A repo's `.ha-repl`
