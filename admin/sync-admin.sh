@@ -175,16 +175,19 @@ PY
       [[ -n $status ]] && changes+=("$status")
     fi
   fi
-  # The actionlint hook (policies/project_standards.md) is each repo's own .pre-commit-config.yaml, which sync-admin
+  # The arbitre hook (policies/project_standards.md) is each repo's own .pre-commit-config.yaml, which sync-admin
   # doesn't edit: it says what's left to change by hand, and admin-actionlint.yml above covers CI meanwhile
   if [[ -d $repo/.github/workflows && -f $repo/.pre-commit-config.yaml ]]; then
-    if grep -qE 'actionlint-py|rhysd/actionlint' "$repo/.pre-commit-config.yaml"; then
-      changes+=("by hand: replace the actionlint hook with the local one (policies/project_standards.md)")
-    elif ! grep -qE '^[[:space:]]*-?[[:space:]]*id:[[:space:]]*actionlint[[:space:]]*$' "$repo/.pre-commit-config.yaml"; then
-      changes+=("by hand: add the local actionlint hook (policies/project_standards.md)")
+    if grep -qE '^[^#]*actionlint' "$repo/.pre-commit-config.yaml"; then
+      changes+=("by hand: replace the actionlint hook with the local arbitre one (policies/project_standards.md)")
+    elif ! grep -qE '^[[:space:]]*-?[[:space:]]*id:[[:space:]]*arbitre[[:space:]]*$' "$repo/.pre-commit-config.yaml"; then
+      changes+=("by hand: add the local arbitre hook (policies/project_standards.md)")
     fi
-    for tool in actionlint shellcheck; do
-      grep -qE "^\"?$tool\"?[[:space:]]*=" "$repo/mise.toml" 2>/dev/null ||
+    grep -qE '^"?actionlint"?[[:space:]]*=' "$repo/mise.toml" 2>/dev/null &&
+      changes+=("by hand: remove actionlint from mise.toml, arbitre replaces it (policies/project_standards.md)")
+    for tool in arbitre shellcheck; do
+      # by its short name or its full one ("github:jdx/arbitre")
+      grep -qE "^\"?([a-z]+:[^\"]*/)?$tool\"?[[:space:]]*=" "$repo/mise.toml" 2>/dev/null ||
         changes+=("by hand: add $tool to mise.toml (policies/project_standards.md)")
     done
   fi

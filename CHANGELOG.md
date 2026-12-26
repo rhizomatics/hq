@@ -17,10 +17,10 @@ title: What's New
 
 ## Shared admin workflows
 
-- New `admin-actionlint.yml`, copied to every repo: lints its workflows with actionlint and shellcheck, from
-  actionlint's own image pinned by digest. A whole workflow, so it needs no release to reach a repo. The local hook is
-  each repo's own: [Project Standards](policies/project_standards.md) has the one to use, and `sync-admin.sh --check`
-  lists the repos still to change, replacing the deprecated `actionlint-py` wrapper among them (#67).
+- New `admin-actionlint.yml`, copied to every repo: lints its workflows with arbitre, the maintained fork
+  of actionlint, and shellcheck, from arbitre's own image pinned by digest. A whole workflow, so it needs no release
+  to reach a repo. The local hook is each repo's own: [Project Standards](policies/project_standards.md) has the one to use, and `sync-admin.sh --check`
+  lists the repos still to change, replacing `actionlint` and the deprecated `actionlint-py` wrapper among them (#67).
 
 # 1.3.0
 

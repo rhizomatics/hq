@@ -38,22 +38,28 @@ Expectations of Rhizomatics projects
   - `codespell` for spell check of code and docs, in English only: see [Translations](./translations.md#spell-checking)
     for texts in other languages
   - `bandit` for security checks of Python code
-  - `actionlint` in every repo with GitHub Actions workflows, with `shellcheck` beside it so the scripts in `run:`
-    steps are checked too. Both come from `mise.toml` and `mise.lock` like the tools above, and the hook is a local
+  - `arbitre` in every repo with GitHub Actions workflows, with `shellcheck` beside it so the scripts in `run:`
+    steps are checked too. It's the maintained fork of `actionlint`, which has had no commits since April 2026 and which
+    mise marks as deprecated. In `mise.toml` it's `"github:jdx/arbitre"`, which works with a mise too old to know the
+    short name. Both come from `mise.toml` and `mise.lock` like the tools above, and the hook is a local
     one (hq#67, 2026-12-26):
 
     ```yaml
     - repo: local
       hooks:
-        - id: actionlint
-          name: actionlint
-          entry: actionlint
+        - id: arbitre
+          name: arbitre
+          entry: arbitre --profile correctness
           language: system
           files: ^\.github/workflows/
     ```
 
-    Not the `actionlint-py` pip wrapper, whose author points to the official hooks, nor actionlint's own hooks at a
-    rev of their own. CI runs it in the shared `admin-actionlint.yml`, with actionlint's image at the version hq
+    codespell takes the name for a typo of "arbiter": add `arbitre` to the repo's ignored words with the hook.
+
+    The `correctness` profile covers what actionlint checked. arbitre's default profile adds security and policy rules
+    (job timeouts, concurrency groups), which overlap with zizmor and aren't adopted. Not `actionlint`, the
+    `actionlint-py` pip wrapper, or hooks at a rev of their own. CI runs it in the shared `admin-actionlint.yml` (the
+    name is from before the switch), with arbitre's image at the version hq
     sets, which can run ahead of a repo's lock between refreshes: a finding in CI that the hook missed calls for
     `mise run refresh`. `sync-admin.sh --check` lists the repos whose hook is still to change.
   - `optimize-png` in every repo with a properdocs site: compresses PNGs under `docs/` as they're committed,
@@ -61,7 +67,7 @@ Expectations of Rhizomatics projects
 - Linting configured using standard linters for all code and available config
   - For Python code defer to [Python Stack](./python_stack.md)
   - For JavaScript, `oxfmt` and `oxlint`
-  - For GitHub Actions workflows, `actionlint` (above)
+  - For GitHub Actions workflows, `arbitre` (above)
   - Linters to be identified for shellscript, Dockerfile and C
 - Dependency locks used
   - `uv.lock` for Python
