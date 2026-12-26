@@ -15,4 +15,5 @@ particular to the repo. Read the policies a task touches before starting it:
   exemplary citizens: Quality Scale, UI configuration, new features within the month.
 - See also the [Home Assistant strategy](https://hq.rhizomatics.org.uk/strategies/homeassistant/) for where the line is
   heading, and [every policy](https://hq.rhizomatics.org.uk/policies/).
+
 <!-- hq:end -->

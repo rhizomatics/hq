@@ -402,6 +402,8 @@ export async function lineAgentBlocks(hqRoot) {
       '',
       ...[...first, ...own].map(item),
       wrap(`- See also${strategy} [every policy](${site}/policies/).`, 120, '  '),
+      // A blank line before the end marker, as oxfmt (the Node repos' formatter) writes it, so the block round-trips
+      '',
       AGENTS_END,
       '',
     ].join('\n');

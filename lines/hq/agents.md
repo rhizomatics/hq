@@ -17,4 +17,5 @@ repo. Read the policies a task touches before starting it:
   add what an agent needs to carry them out.
 - See also the [HQ strategy](https://hq.rhizomatics.org.uk/strategies/hq/) for where the line is heading, and [every
   policy](https://hq.rhizomatics.org.uk/policies/).
+
 <!-- hq:end -->

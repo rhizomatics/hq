@@ -13,4 +13,5 @@ particular to the repo. Read the policies a task touches before starting it:
   HQ's block, then only what is particular to the repo. No CLAUDE.md, symlinks or copied agents.
 - See also the [Picoware strategy](https://hq.rhizomatics.org.uk/strategies/picoware/) for where the line is heading,
   and [every policy](https://hq.rhizomatics.org.uk/policies/).
+
 <!-- hq:end -->
