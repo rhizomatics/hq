@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Copy the admin workflow callers in templates/workflows, the optional shared workflows in
+# Copy the admin workflows in templates/workflows (callers of the reusable ones, and admin-actionlint.yml), the
+# optional shared workflows in
 # templates/workflows-optional, zizmor's configuration and, where there's a properdocs site, the shared
 # docs hooks and stylesheet in templates/properdocs and its product line's policies page into every rhizomatics repo
 # checked out under a root directory (default ~/Projects), and remove the per-repo
@@ -173,6 +174,19 @@ PY
 )
       [[ -n $status ]] && changes+=("$status")
     fi
+  fi
+  # The actionlint hook (policies/project_standards.md) is each repo's own .pre-commit-config.yaml, which sync-admin
+  # doesn't edit: it says what's left to change by hand, and admin-actionlint.yml above covers CI meanwhile
+  if [[ -d $repo/.github/workflows && -f $repo/.pre-commit-config.yaml ]]; then
+    if grep -qE 'actionlint-py|rhysd/actionlint' "$repo/.pre-commit-config.yaml"; then
+      changes+=("by hand: replace the actionlint hook with the local one (policies/project_standards.md)")
+    elif ! grep -qE '^[[:space:]]*-?[[:space:]]*id:[[:space:]]*actionlint[[:space:]]*$' "$repo/.pre-commit-config.yaml"; then
+      changes+=("by hand: add the local actionlint hook (policies/project_standards.md)")
+    fi
+    for tool in actionlint shellcheck; do
+      grep -qE "^\"?$tool\"?[[:space:]]*=" "$repo/mise.toml" 2>/dev/null ||
+        changes+=("by hand: add $tool to mise.toml (policies/project_standards.md)")
+    done
   fi
   for f in "${legacy[@]}"; do
     [[ -e $repo/$f ]] || continue

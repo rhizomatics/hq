@@ -38,12 +38,31 @@ Expectations of Rhizomatics projects
   - `codespell` for spell check of code and docs, in English only: see [Translations](./translations.md#spell-checking)
     for texts in other languages
   - `bandit` for security checks of Python code
+  - `actionlint` in every repo with GitHub Actions workflows, with `shellcheck` beside it so the scripts in `run:`
+    steps are checked too. Both come from `mise.toml` and `mise.lock` like the tools above, and the hook is a local
+    one (hq#67, 2026-12-26):
+
+    ```yaml
+    - repo: local
+      hooks:
+        - id: actionlint
+          name: actionlint
+          entry: actionlint
+          language: system
+          files: ^\.github/workflows/
+    ```
+
+    Not the `actionlint-py` pip wrapper, whose author points to the official hooks, nor actionlint's own hooks at a
+    rev of their own. CI runs it in the shared `admin-actionlint.yml`, with actionlint's image at the version hq
+    sets, which can run ahead of a repo's lock between refreshes: a finding in CI that the hook missed calls for
+    `mise run refresh`. `sync-admin.sh --check` lists the repos whose hook is still to change.
   - `optimize-png` in every repo with a properdocs site: compresses PNGs under `docs/` as they're committed,
     so the docs build needs no `pngquant` ([Documentation Toolchain](./docs_toolchain.md))
 - Linting configured using standard linters for all code and available config
   - For Python code defer to [Python Stack](./python_stack.md)
   - For JavaScript, `oxfmt` and `oxlint`
-  - Linters to be identified for GitHub Actions, shellscript, Dockerfile, C and YAML
+  - For GitHub Actions workflows, `actionlint` (above)
+  - Linters to be identified for shellscript, Dockerfile and C
 - Dependency locks used
   - `uv.lock` for Python
   - `package-lock.json` for JavaScript
