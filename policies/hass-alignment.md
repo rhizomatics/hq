@@ -56,6 +56,22 @@ Breakage from the next Home Assistant release is found and fixed before that rel
   as an hq issue (a breaking change, a decision, a platform bug to report upstream).
 - Aim: no open `ha-beta` issue on the day of the release (the first Wednesday of the month).
 
+## Development
+
+How [Development](./development.md) applies to Home Assistant components:
+
+- Dependencies stay consistent with Home Assistant's production dependencies: a component needs nothing that clashes
+  with a version Home Assistant pins.
+- Tests need no running Home Assistant: they use Home Assistant's own `pytest-homeassistant`. Components that CI tests
+  on releases before 2026.11 reach it through `tests/ha_testing.py`, which falls back to
+  `pytest-homeassistant-custom-component` there.
+- Coverage aims for at least 90%, enforced by each repo's `--cov-fail-under`.
+- Behaviour is checked on a running Home Assistant with `ha-repl`. Its skill is in the `homeassistant-repl` plugin of
+  the org's agent marketplace (`<org>/agent-plugins`). Use a development Home Assistant with `ha_repl_server` installed:
+  the repo's preview environment (`mise run preview-start`) or devcontainer where it has one. A repo's `.ha-repl`
+  plugin adds names to the prompt once `ha-repl trust` has been run, and `docs/developer/ha_repl.md` says how to set
+  it up where the repo has one.
+
 ## Translations
 
 Custom components don't use `strings.json`: it's for core integrations only

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Write lines/<line>/policies.md, the policies page each product's docs carry, from policies/ (policies/docs.md)"
+#MISE description="Write lines/<line>/policies.md (each product's docs policies page) and lines/<line>/agents.md (its AGENTS.md block) from policies/"
 #MISE depends=["site-deps"]
 #MISE dir="site"
 set -euo pipefail
