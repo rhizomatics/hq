@@ -71,7 +71,9 @@ and `admin-dependabot-automerge.yml` (no Dependabot there).
 Every product repo's `AGENTS.md` opens with its product line's block from [`lines/`](../lines/) (`lines/<line>/agents.md`,
 written by `mise run line-pages`), between `<!-- hq:begin -->` and `<!-- hq:end -->`. `sync-admin.sh` replaces what's
 between the markers, puts the block at the top of an `AGENTS.md` without them, and creates `AGENTS.md` where there's
-none; it leaves the rest of the file alone. An `AGENTS.md` that's a link is reported, not changed: make it a file
+none; it leaves the rest of the file alone. Inside the block go the standard commands of the repo's stack
+(`lines/commands/python.md` or `node.md`, from [policies/development.md](../policies/development.md)), chosen by its
+lock file like the shared tasks below. An `AGENTS.md` that's a link is reported, not changed: make it a file
 first. `hq`, `hq-private` and `hq-seed` keep their own. What belongs below the block is in
 [policies/agent_instructions.md](../policies/agent_instructions.md).
 
@@ -85,6 +87,7 @@ repo's `.mise/tasks/`, replacing the old `refresh-deps.sh` (which it removes):
 | Python (`uv.lock`) | `mise run refresh` | Upgrades mise tools, pulls bot PRs, re-locks and syncs with `uv`, runs `prek autoupdate --cooldown-days 7` |
 | Python (`uv.lock`) | `mise run clean` | Removes build, test and lint caches and recreates an empty `.venv` |
 | Node (`package-lock.json`) | `mise run refresh` | Pulls bot PRs, runs `prek autoupdate --cooldown-days 7`, upgrades mise tools, runs `npm update` |
+| Home Assistant components (`custom_components/*/manifest.json`) | `mise run coverage-modules` | Checks each integration module's coverage against the Quality Scale's 95% after the tests; CI runs it on the locked Home Assistant |
 | Any with `package-lock.json`, Python ones too | `.npmrc` (not a task) | `min-release-age=7`, so `npm install`/`npm update` skip versions under 7 days old; `@rhizomatics/*` is exempt |
 
 The Python `refresh` hides the user-level `~/.config/uv/uv.toml` from `uv` (`XDG_CONFIG_HOME=/dev/null`)

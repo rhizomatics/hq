@@ -99,6 +99,18 @@ while IFS= read -r gitdir; do
       $check || { mkdir -p "$(dirname "$dest")"; cp "$tpl" "$dest"; }
     done
   fi
+  # Home Assistant components also get templates/hass/tasks: coverage-modules, the Quality Scale's per-module
+  # test-coverage check (policies/hass-alignment.md)
+  if [[ $eco == python ]] && compgen -G "$repo/custom_components/*/manifest.json" >/dev/null; then
+    for tpl in "$here"/templates/hass/tasks/*; do
+      name=$(basename "$tpl")
+      dest=$repo/.mise/tasks/$name
+      grep -qE "^\[tasks\.\"?$name\"?\]" "$repo/mise.toml" 2>/dev/null && continue
+      cmp -s "$tpl" "$dest" && continue
+      changes+=("update .mise/tasks/$name")
+      $check || { mkdir -p "$(dirname "$dest")"; cp -p "$tpl" "$dest"; }
+    done
+  fi
   # Every repo with an npm lock shares one .npmrc, which holds the release cooldown for npm install/update:
   # Python repos too, where package.json only holds dev tools (supernotify's prettier).
   if [[ -f $repo/package-lock.json ]] && ! cmp -s "$here/templates/node/npmrc" "$repo/.npmrc"; then
@@ -135,11 +147,16 @@ while IFS= read -r gitdir; do
     if [[ -L $repo/AGENTS.md ]]; then
       changes+=("AGENTS.md is a link: make it a file, then sync (policies/agent_instructions.md)")
     else
-      status=$(python3 - "$block" "$repo/AGENTS.md" "$check" <<'PY'
+      # The stack's standard commands (lines/commands/<stack>.md) go at the end of the block
+      commands=
+      [[ -n $eco && -f $here/../lines/commands/$eco.md ]] && commands=$here/../lines/commands/$eco.md
+      status=$(python3 - "$block" "$repo/AGENTS.md" "$check" "$commands" <<'PY'
 import sys
 from pathlib import Path
 block, dest, check = Path(sys.argv[1]).read_text(), Path(sys.argv[2]), sys.argv[3] == "true"
 begin, end = "<!-- hq:begin -->", "<!-- hq:end -->"
+if sys.argv[4]:
+    block = block.replace(end, Path(sys.argv[4]).read_text() + "\n" + end, 1)
 old = dest.read_text() if dest.exists() else None
 if old is None:
     new = block

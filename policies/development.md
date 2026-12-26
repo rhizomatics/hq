@@ -41,10 +41,11 @@ the tooling for it ([Home Assistant](./hass-alignment.md#development), [SignalK]
 ## Standard commands
 
 Repos of one stack use the same commands for the same job, from the standard tools in
-[Project Standards](./project_standards.md), so a repo's `AGENTS.md` lists only the ones that differ. `mise install`
-sets up the tools first, everywhere.
+[Project Standards](./project_standards.md). HQ's block in each repo's `AGENTS.md` lists its stack's, from these
+tables, so a contributor working in a fork has them without reaching HQ; the rest of the file lists only the ones
+that differ. `mise install` sets up the tools first, everywhere.
 
-Python, with uv:
+### Python, with uv
 
 | Job | Command |
 |---|---|
@@ -56,9 +57,10 @@ Python, with uv:
 | Spell check | `uv run codespell` |
 | Every pre-commit hook on staged files | `prek run` |
 | Build the docs without a server | `uv run --group docs properdocs build` |
+| Check each integration module's coverage, after the tests (Home Assistant components) | `mise run coverage-modules` |
 | Refresh dependencies and tools | `mise run refresh` |
 
-Node, with npm:
+### Node, with npm
 
 | Job | Command |
 |---|---|
