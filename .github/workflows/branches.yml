@@ -40,4 +40,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.BRANCHES_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: python3 scripts/delete_merged_branches.py $DRY_RUN
+        run: python3 scripts/delete_merged_branches.py ${DRY_RUN:+"$DRY_RUN"}

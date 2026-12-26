@@ -15,6 +15,13 @@ title: What's New
 - New shared task for Home Assistant components, `mise run coverage-modules`: the Quality Scale's per-module
   `test-coverage` check, which pytest's `--cov-fail-under` can't make.
 
+## Shared admin workflows
+
+- New `admin-actionlint.yml`, copied to every repo: lints its workflows with actionlint and shellcheck, from
+  actionlint's own image pinned by digest. A whole workflow, so it needs no release to reach a repo. The local hook is
+  each repo's own: [Project Standards](policies/project_standards.md) has the one to use, and `sync-admin.sh --check`
+  lists the repos still to change, replacing the deprecated `actionlint-py` wrapper among them (#67).
+
 # 1.3.0
 
 ## Shared admin workflows
