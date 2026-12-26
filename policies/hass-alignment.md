@@ -71,8 +71,9 @@ How [Development](./development.md) applies to Home Assistant components:
   (pytest, hassfest, type checkers, CI) enforces the scale's level, not a looser one of its own, so a rule marked
   `done` stays done.
   - Coverage is the `test-coverage` rule: above 95% for every module of the integration. `--cov-fail-under=95` checks
-    the total. A repo that ships more than its integration checks the integration alone as well: homeassistant-repl,
-    whose CI runs `coverage report --include='custom_components/*' --fail-under=95`.
+    the total, and `mise run coverage-modules` (shared by `sync-admin`) checks each module of `custom_components/`
+    after the tests. CI runs it once, on the locked Home Assistant, which is what the scale assesses: code for older
+    releases is covered by their own runs. homeassistant-repl's client is outside the rule, so the check leaves it out.
 - Behaviour is checked on a running Home Assistant with `ha-repl`. Its skill is in the `homeassistant-repl` plugin of
   the org's agent marketplace (`<org>/agent-plugins`). Use a development Home Assistant with `ha_repl_server` installed:
   the repo's preview environment (`mise run preview-start`) or devcontainer where it has one. A repo's `.ha-repl`

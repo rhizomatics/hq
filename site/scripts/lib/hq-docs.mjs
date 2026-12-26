@@ -411,6 +411,36 @@ export async function lineAgentBlocks(hqRoot) {
   return blocks;
 }
 
+// lines/commands/<stack>.md: the standard commands of one stack, from the tables under policies/development.md's
+// "### Python, with uv" and "### Node, with npm" headings, for sync-admin to put at the end of HQ's block in each
+// repo's AGENTS.md (the stack by its lock file: uv.lock or package-lock.json). In the repo, so a contributor in a fork
+// has them without reaching HQ.
+const STACKS = [['python', 'Python, with uv'], ['node', 'Node, with npm']];
+
+export async function stackCommandBlocks(hqRoot) {
+  const { org } = loadConfig({ config: hqRoot }).settings;
+  const site = org.site_url.replace(/\/$/, '');
+  const text = await readFile(path.join(hqRoot, 'policies', 'development.md'), 'utf8');
+  const blocks = {};
+  for (const [stack, heading] of STACKS) {
+    const at = text.indexOf(`### ${heading}\n`);
+    if (at < 0) throw new Error(`policies/development.md: no "### ${heading}" heading`);
+    const rest = text.slice(at).split('\n').slice(1);
+    const end = rest.findIndex((l, i) => i > 0 && /^#/.test(l));
+    const rows = (end < 0 ? rest : rest.slice(0, end))
+      .filter((l) => l.startsWith('|') && !/^\|\s*(Job|-)/.test(l))
+      .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+    blocks[`lines/commands/${stack}.md`] = [
+      wrap(`Standard commands ([Development](${site}/policies/development/#standard-commands)); below, this file lists ` +
+        'any that differ:', 120, ''),
+      '',
+      ...rows.map(([job, cmd]) => wrap(`- ${job}: ${cmd}`, 120, '  ')),
+      '',
+    ].join('\n');
+  }
+  return blocks;
+}
+
 // ---- processes ----
 
 // Heading anchor as the site renders it (github-slugger rules).
@@ -811,7 +841,7 @@ export async function checkHq(hqRoot) {
     if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
       problems.push(`${rel}: out of date with policies/ (mise run line-pages)`);
   }
-  for (const [rel, text] of Object.entries(await lineAgentBlocks(hqRoot))) {
+  for (const [rel, text] of Object.entries({ ...(await lineAgentBlocks(hqRoot)), ...(await stackCommandBlocks(hqRoot)) })) {
     if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
       problems.push(`${rel}: out of date with policies/ (mise run line-pages)`);
   }

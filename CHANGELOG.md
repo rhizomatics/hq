@@ -11,6 +11,10 @@ title: What's New
   repos used to be told locally are HQ policies now: [Development](policies/development.md), and a Development
   section in each line's alignment policy.
 
+- HQ's block also lists the standard commands of the repo's stack, so a contributor working in a fork has them.
+- New shared task for Home Assistant components, `mise run coverage-modules`: the Quality Scale's per-module
+  `test-coverage` check, which pytest's `--cov-fail-under` can't make.
+
 # 1.3.0
 
 ## Shared admin workflows
