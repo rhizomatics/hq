@@ -14,9 +14,9 @@ repos:
         language: system
         pass_filenames: false
         files: ^(policies|processes|projects|brand|\.claude)/|^(hq|products|community)\.toml$
-      - id: actionlint
-        name: actionlint
-        entry: actionlint
+      - id: arbitre
+        name: arbitre
+        entry: arbitre --profile correctness
         language: system
         files: ^\.github/workflows/
   - repo: https://github.com/gitleaks/gitleaks
@@ -32,7 +32,7 @@ repos:
     hooks:
       - id: codespell
         exclude_types: [json]  # lock files and data
-        args: [--ignore-words-list, "hass,wth,nd,discreet"]
+        args: [--ignore-words-list, "hass,wth,nd,discreet,arbitre"]
   - repo: https://github.com/PyCQA/bandit
     rev: '1.9.4'
     hooks:

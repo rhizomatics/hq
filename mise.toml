@@ -3,7 +3,8 @@
 minimum_release_age = "7d"
 
 [tools]
-actionlint = "1.7.12"  # the version admin-actionlint.yml's image runs
+# The version admin-actionlint.yml's image runs. By its full name, as mise before 2026.12.13 doesn't know it as `arbitre`
+"github:jdx/arbitre" = "3.1.0"
 node = "lts"
 shellcheck = "latest"
 
