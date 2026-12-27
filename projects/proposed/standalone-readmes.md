@@ -38,7 +38,7 @@ duplication to a paragraph and a feature list.
 ## The change, per repo
 
 **Opportunistic**: each product moves when its docs are next edited, as with
-[docs-shared-elements](../ongoing/docs-shared-elements.md).
+[docs-shared-elements](../done/docs-shared-elements.md).
 
 1. Write `docs/index.md` as the home page, from the README's content, in place of the `--8<-- "README.md"` wrapper.
 2. Cut README.md down to the policy's elements:

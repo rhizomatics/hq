@@ -44,16 +44,17 @@ site that slips.
 - [x] @agent Shared hooks and stylesheet in `admin/templates/properdocs/`, copied by `sync-admin`; repo-health notes
   sites still to move (2026-12-07)
 - [x] @pair remote_logger (2026-12-07)
-- [x] @agent anpr2mqtt: PR opened (2026-12-27)
-- [x] @agent appliance_autonotify: PR opened (2026-12-27)
-- [x] @agent autoarm: PR opened (2026-12-27)
-- [x] @agent camera_autonotify: PR opened (2026-12-27)
-- [x] @agent homeassistant-repl: PR opened (2026-12-27)
-- [x] @agent supernotify: PR opened (2026-12-27)
-- [x] @agent updates2mqtt: PR opened (2026-12-27)
-- [x] @agent signalk-cli: PR opened (2026-12-27)
-- [ ] @human Review and merge the PRs
-- [ ] @agent When they're merged, check the old addresses on the live sites, then move this project to `done/`
+- [x] @agent anpr2mqtt (2026-12-27)
+- [x] @agent appliance_autonotify (2026-12-27)
+- [x] @agent autoarm (2026-12-27)
+- [x] @agent camera_autonotify (2026-12-27)
+- [x] @agent homeassistant-repl (2026-12-27)
+- [x] @agent supernotify (2026-12-27)
+- [x] @agent updates2mqtt (2026-12-27)
+- [x] @agent signalk-cli (2026-12-27)
+- [x] @human Review and merge the PRs (2026-12-27)
+- [x] @agent When they're merged, check the old addresses on the live sites, then move this project to `done/`
+  (2026-12-27)
 
 ## Decisions
 
@@ -105,3 +106,7 @@ site that slips.
   showing. supernotify's coverage report was written to an address its Developer section didn't link to. README links
   were left as they are, since [standalone-readmes](../proposed/standalone-readmes.md) would make them absolute.
   repo-health now reports sites that slip, as problems rather than notes.
+- 2026-12-27: all merged and deployed. Every moved page's old address works on the live sites, and every section shows its
+  pills. supernotify's `/latest` gets both at its next release; until then two old addresses there, the roadmap's and a
+  renamed RFC's, are still 404s. Not done here: updates2mqtt keeps Installation, Home Assistant and Local Builds as top
+  level pages, with no Usage section.

@@ -10,7 +10,7 @@ labels: docs
 ## Goal
 
 Every Astro Starlight site meets the full-site parts of `policies/docs.md` the way the properdocs sites do
-([docs-shared-elements](../ongoing/docs-shared-elements.md)), with one implementation kept in hq. A product's `docs/`
+([docs-shared-elements](../done/docs-shared-elements.md)), with one implementation kept in hq. A product's `docs/`
 folder, README.md and CHANGELOG.md are written the same whichever toolchain builds the site. Moving a product from
 one toolchain to the other then touches only the site config, not its pages.
 
