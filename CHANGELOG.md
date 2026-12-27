@@ -2,6 +2,13 @@
 title: What's New
 ---
 
+# Unreleased
+
+## Policies
+
+- [Development](policies/development.md#the-same-change-in-many-repos): the same change to many repos goes out three repos at a
+  time, so it doesn't fill the org's 20 job slots.
+
 # 1.4.0
 
 ## Shared agent instructions
