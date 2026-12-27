@@ -42,6 +42,10 @@ title: What's New
   with its own, and the daily `/decision-check` sweeps any 2 days old or more.
 - Reports are public, in `reports/`, unless they hold private data themselves. **If you run your own HQ**, move yours
   from the private repo.
+- New weekly resource report (`resources.yml`, `scripts/resource_report.py`): what the org uses of GitHub's limits, by how long
+  Actions jobs queue, minutes, caches and charges, with an hq issue when one is close. The limits are `[resources]` in
+  `hq.toml`, and the monthly `/github-review` reads the trends. The collector, `collect_resources.py`, is in the private repo, as
+  the figures include private repos.
 - A weekly workflow deletes branches that are already merged (`branches.yml`).
 - Agents assign pull requests to the maintainer instead of requesting a review, which GitHub refuses from a pull
   request's own author.
