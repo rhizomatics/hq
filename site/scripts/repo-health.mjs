@@ -280,19 +280,25 @@ async function checkPolicy(r, dir, config, out) {
   if (has('mkdocs.yml')) out.problem('mkdocs.yml present (properdocs.yml only, policies/docs_toolchain.md)');
   if (/^\s*-\s*optimize\s*$/m.test(read(path.join(dir, 'properdocs.yml')) ?? ''))
     out.problem('properdocs.yml uses the optimize plugin (PNGs are compressed at commit, policies/docs_toolchain.md)');
-  // Sites move over as their docs are next edited (projects/ongoing/docs-shared-elements.md), so notes until then.
   const properdocs = read(path.join(dir, 'properdocs.yml'));
   if (properdocs !== null) {
-    const project = 'projects/ongoing/docs-shared-elements.md';
+    const policy = 'policies/docs_toolchain.md';
     const shared = [
-      'docs_hooks/child_pills.py', 'docs_hooks/external_links.py', 'docs_hooks/serve_link_check.py',
-      'assets/stylesheets/shared.css',
+      'docs_hooks/child_pills.py', 'docs_hooks/external_links.py', 'docs_hooks/root_includes.py',
+      'docs_hooks/serve_link_check.py', 'assets/stylesheets/shared.css',
     ];
     const unused = shared.filter((f) => !properdocs.includes(f));
     // sync-admin copies these files in but never edits properdocs.yml, so running it again won't clear this.
     if (unused.length)
-      out.note(`properdocs.yml doesn't use the shared ${unused.join(', ')}: list it under hooks:/extra_css: (sync-admin copies the files, never wires them in; ${project})`);
-    if (has('docs/developer/design')) out.note(`docs/developer/design/ still there (policies/design.md; ${project})`);
+      out.problem(`properdocs.yml doesn't use the shared ${unused.join(', ')}: list it under hooks:/extra_css: (sync-admin copies the files, never wires them in; ${policy})`);
+    if (has('docs/developer/design')) out.problem('docs/developer/design/ still there (policies/design.md)');
+    if (/homepage-copier/.test(properdocs)) out.problem(`properdocs.yml uses mkdocs-homepage-copier (${policy})`);
+    const wrappers = ['docs/index.md', 'docs/changelog.md'].filter((f) => !has(f));
+    if (wrappers.length) out.problem(`no ${wrappers.join(' or ')} (${policy})`);
+    // Top level sections only: deeper ones, such as RFCs, may list their pages another way.
+    const unlisted = lines(await git(dir, 'ls-files', 'docs/*/index.md'))
+      .filter((f) => f.split('/').length === 3 && /\{\{\s*pagetree/.test(read(path.join(dir, f)) ?? ''));
+    if (unlisted.length) out.problem(`pagetree rather than child_pills on ${unlisted.join(', ')} (policies/docs.md)`);
   }
 
   const skip = read(path.join(dir, '.github', 'admin-skip')) ?? '';

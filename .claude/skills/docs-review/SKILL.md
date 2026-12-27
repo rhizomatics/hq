@@ -37,9 +37,7 @@ site; the routine's environment isn't set up for it.
   context, no information only in images or colour, code blocks marked with a language,
   contrast of any custom theme.
 - **Policy** — the README, changelog and site against `policies/docs.md`, and the site's build against
-  `policies/docs_toolchain.md`. A site that hasn't moved to the shared site elements yet is tracked by
-  `projects/ongoing/docs-shared-elements.md`: name it there rather than as a finding, and move it over only in a PR
-  that's editing its docs anyway.
+  `policies/docs_toolchain.md`.
 
 ## Output
 
