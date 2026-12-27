@@ -53,6 +53,9 @@ time, so label changes take effect everywhere on the next run.
 
 ## Adding or updating repos
 
+Send what `sync-admin` changes out three repos at a time
+([The same change in many repos](../policies/development.md#the-same-change-in-many-repos)).
+
 ```sh
 mise run sync-admin -- --check   # list the org's repos under $HQ_WORKSPACE (default ~/Projects) that are out of date
 mise run sync-admin              # copy callers in, remove the per-repo workflows they replace

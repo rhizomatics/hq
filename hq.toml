@@ -97,7 +97,7 @@ private_minutes = 2000 # a month, Linux
 warn_at = 0.7 # share of a cache or minutes limit
 queued_share = 0.1 # share of the week's jobs that waited over a minute for a runner
 monthly_cost = 5 # dollars
-# Known, and being dealt with, so not raised: both in projects/proposed/github-actions-rationalization.md
+# Known, and being dealt with, so not raised: both in projects/active/github-actions-rationalization.md
 accepted = ["queue", "cache:appliance_autonotify"]
 
 [lines.homeassistant]

@@ -21,7 +21,7 @@ impact.
 
 GitHub comes first, as its Actions limits have been hit. Other services can follow once that works. Token spend
 belongs to [HQ Budgets](../proposed/hq-budgets.md), and making workflows use less to
-[GitHub Actions Rationalization](../proposed/github-actions-rationalization.md), which uses the measurements made here.
+[GitHub Actions Rationalization](../active/github-actions-rationalization.md), which uses the measurements made here.
 
 ## Limits
 

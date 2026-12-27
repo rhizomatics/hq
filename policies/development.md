@@ -38,6 +38,20 @@ the tooling for it ([Home Assistant](./hass-alignment.md#development), [SignalK]
 - Use any other instance only when the person you're working for asks, and read-only unless they say otherwise.
 - How the maintainer's agents reach production is private, and never goes in a product repo ([Secrets](./secrets.md)).
 
+## The same change in many repos
+
+The org runs 20 GitHub Actions jobs at once, all repos together. One pull request starts 10 to 20, and merging it as many
+again, so a change sent to every repo in one go leaves everyone's builds queueing: on 2026-12-26, 71 pull requests kept
+1,126 jobs waiting over a minute, some for 14.
+
+- **Three repos at a time.** Open the pull requests for three, wait for their checks (`gh pr checks <n> -R <repo> --watch`), then
+  open the next three. Merge the same way, waiting for the runs on `main`. Whoever merges can ask an agent to do it in batches.
+- **Prove it on one first**, so a mistake is fixed once and not in every repo.
+- **One pull request per repo for one rollout.** Several shared changes ready in the same week go in together, as an exception
+  to one theme each.
+- **Can it wait?** Pins and shared files that aren't urgent go with the repo's next change, or with Dependabot.
+- An urgent security fix goes everywhere at once.
+
 ## Standard commands
 
 Repos of one stack use the same commands for the same job, from the standard tools in
