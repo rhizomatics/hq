@@ -16,7 +16,7 @@ dependencies: env-separation, selfhost-dev-environment
 Combine material from:
 
 - hq
-- `denenv1` repo at ssh://git@10.111.10.100:3022/barrsofcloak/devenv1.git
+- `devenv1` repo at local forgejo server
 - `SERVER.md` from devenv1 server
 
 ## Goals
@@ -28,4 +28,15 @@ Combine material from:
 - Repeatable disposable development environments
 - Make it easier to reuse HQ for anyone who has their own dev env and doesn't want to reuse this one
 
+## Design
+
+- Incus based
+  - HQ can be used without Incus, hq-devenv needs it
+- Incus Profiles used to define VMs and LXC containers
+  - Profiles as YAML
+  - Layered when practical to make more manageable
+- LXC Container by default
+- incus-compose where OCI / Docker Compose required
+- Declarative config for everything where possible
+  - Minimize shell scripts, agent skills, documentary verbiage
 
