@@ -38,11 +38,13 @@ Then:
 - [ ] @agent Check what each saved, in the resource report and the next runs. If the cache change works, move the other repos
   to it with their next change (camera_autonotify, supernotify, autoarm and updates2mqtt are each at 5 GB or more)
 - [ ] @pair Skip full CI for changes that can't affect it (`AGENTS.md`, hooks, the shared admin workflows): 39 of the 71 pull
-  requests opened on 2026-12-26 touched no product code or tests. No repo looked at so far has a required check that this would block
-- [ ] @pair Run the tests once on `main`, not in both `ci.yml` and `deploy.yml` (or `docs.yml`): the publishing workflow calls CI and
+  requests opened on 2026-12-26 touched no product code or tests. camera_autonotify requires `hacs` and remote_logger
+  `ci-ok`, from `ci.yml`, so a pull request there would wait for ever if the whole workflow were skipped: skip jobs inside it instead
+- [x] @pair Run the tests once on `main`, not in both `ci.yml` and `deploy.yml` (or `docs.yml`): the publishing workflow calls CI and
   uses its results ([Release Workflows](../../policies/release_workflows.md)). appliance_autonotify, supernotify and updates2mqtt first, then
   camera_autonotify, homeassistant-repl, signalk-cli, autoarm and remote_logger
-- [ ] @pair Remove "Free Disk Space" (`housekeeping.yaml`), daily where it exists: each job gets a new runner, so it frees
+- [ ] @agent Run the project's own ruff in anpr2mqtt too, not `ruff-action`, which downloads it each run and failed twice on 2026-12-27
+- [x] @pair Remove "Free Disk Space" (`housekeeping.yaml`), daily where it exists: each job gets a new runner, so it frees
   nothing that's used again
 
 ## Notes
@@ -64,3 +66,7 @@ Then:
   docs and deploys rely on a CI run of the same commit or tag. This replaces a first version, merged in three repos the same day, which
   left the mainline version to `deploy.yml` on `main`. The daily "Free Disk Space" job is gone from appliance_autonotify and updates2mqtt;
   camera_autonotify, homeassistant-repl and signalk-cli still have it.
+- 2026-12-27: tests run only in CI in all eight repos, each seen publishing its badges and docs from `main`, and no repo has the "Free
+  Disk Space" job. Also: homeassistant-repl no longer tests 2026.12 twice in one run, and CI runs the project's own ruff in
+  updates2mqtt, homeassistant-repl, signalk-cli and remote_logger. HACS validation failed once in appliance_autonotify, calling an unchanged
+  `hacs.json` invalid, and passed when rerun; it holds up the docs when it does.
