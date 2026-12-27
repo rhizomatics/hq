@@ -39,7 +39,9 @@ Then:
   to it with their next change (camera_autonotify, supernotify, autoarm and updates2mqtt are each at 5 GB or more)
 - [ ] @pair Skip full CI for changes that can't affect it (`AGENTS.md`, hooks, the shared admin workflows): 39 of the 71 pull
   requests opened on 2026-12-26 touched no product code or tests. No repo looked at so far has a required check that this would block
-- [ ] @pair Run the tests once on `main`, not in both `ci.yml` and `deploy.yml`, in the Home Assistant repos
+- [ ] @pair Run the tests once on `main`, not in both `ci.yml` and `deploy.yml` (or `docs.yml`): the publishing workflow calls CI and
+  uses its results ([Release Workflows](../../policies/release_workflows.md)). appliance_autonotify, supernotify and updates2mqtt first, then
+  camera_autonotify, homeassistant-repl, signalk-cli, autoarm and remote_logger
 - [ ] @pair Remove "Free Disk Space" (`housekeeping.yaml`), daily where it exists: each job gets a new runner, so it frees
   nothing that's used again
 
@@ -58,3 +60,7 @@ Then:
   [appliance_autonotify#155](https://github.com/rhizomatics/appliance_autonotify/pull/155)). On supernotify's `main`, the pytest step
   went from 203 to 72 seconds on 2026.10 and from 262 to 74 on 2026.8, level with 2026.12. appliance_autonotify's pull
   request saved no cache, and its CI and Deploy workflows now restore the same one; the ones already there still have to expire, so its total is to be checked again.
+- 2026-12-27: decided by the maintainer: CI itself tests every version, the mainline platform on the mainline language included, and
+  docs and deploys rely on a CI run of the same commit or tag. This replaces a first version, merged in three repos the same day, which
+  left the mainline version to `deploy.yml` on `main`. The daily "Free Disk Space" job is gone from appliance_autonotify and updates2mqtt;
+  camera_autonotify, homeassistant-repl and signalk-cli still have it.

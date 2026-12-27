@@ -8,6 +8,8 @@ title: What's New
 
 - [Development](policies/development.md#the-same-change-in-many-repos): the same change to many repos goes out three repos at a
   time, so it doesn't fill the org's 20 job slots.
+- [Release Workflows](policies/release_workflows.md): CI tests every supported version, and is the only place tests run. The
+  workflows that publish docs and badges call it, rather than testing again.
 
 # 1.4.0
 

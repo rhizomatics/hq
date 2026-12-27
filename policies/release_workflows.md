@@ -49,9 +49,11 @@ Exceptions are rare and go inline, on the flagged line, as `# zizmor: ignore[<au
 `.github/zizmor.yml` (from `admin/templates/zizmor.yml`) only turns off `self-repository`, a style audit that
 prefers GitHub's new `$/` syntax for local reusable workflows, until `$/` is confirmed to work for them.
 
-CI workflows are read-only, so a release can call them: badges and docs that push to the repo are published by
-a workflow of their own (updates2mqtt's and homeassistant-repl's `docs.yml`, the HACS repos' `deploy.yml`), which
-runs the tests again for its figures.
+CI workflows are read-only, so a release can call them. They test every supported version, the newest platform release on
+the newest language version included, and are the only place tests run. Badges and docs that push to the repo are
+published by a workflow of their own (updates2mqtt's and homeassistant-repl's `docs.yml`, the HACS repos' `deploy.yml`).
+On `main` it calls the CI workflow on the same commit, and publishes docs from its results only if all of it passes
+(badges may show a failure); so CI itself has no `push` trigger, or it would run twice. For a release, it relies on the CI run on the tag.
 
 ## The release skeleton
 
