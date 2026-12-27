@@ -121,7 +121,6 @@ must for CHANGELOG.md anyway.
   and have `plugin.mjs` set `allowedHosts`
 - [ ] @pair signalk-einklabel-plugin: drop `sync-docs.mjs`, move onto the shared loader
 - [ ] @pair signalk-delta-squelch-plugin: same, then decide whether it's a basic site (README only) or needs `docs/`
-- [ ] @human Tick the Starlight item in [docs-shared-elements](../ongoing/docs-shared-elements.md)
 
 ## Risks
 

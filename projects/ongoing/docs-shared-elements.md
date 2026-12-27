@@ -14,8 +14,8 @@ an icon before links that leave the site, the site structure it lists, and the d
 `policies/design.md` puts them. All sites use one implementation of the pills and link icons, kept in hq's
 `admin/templates/properdocs/` and copied in by `sync-admin` (`policies/docs_toolchain.md`).
 
-**Opportunistic**: each site moves over the next time its docs are edited anyway, as part of that work. No PRs
-for this alone. `mise run repo-health` notes the sites still to move.
+Finished on every site in one push (2026-12-27), rather than as each was next edited. `mise run repo-health` reports a
+site that slips.
 
 ## The change, per repo
 
@@ -25,8 +25,7 @@ for this alone. `mise run repo-health` notes the sites still to move.
    `assets/stylesheets/shared.css` under `extra_css:` (before `extra.css`, so the site's own styles win). Remove any
    copy of the pill styles from `extra.css`. [DONE]
 3. Put `{{ child_pills }}` on each section's `index.md`, and give every page in a section `icon` and `description`
-   front matter. With the `llmstxt` plugin, make its preprocess drop the marker (remote_logger's
-   `docs_hooks/llmstxt_preprocess.py`).
+   front matter. The hook keeps the marker out of `llms-full.txt`.
 4. Move `docs/developer/design/roadmap.md` (or `docs/developer/roadmap.md`) to `docs/help/roadmap.md`, and
    `design_principles.md` and `rfcs/` up from `docs/developer/design/` to `docs/developer/`. Add a `redirects` entry
    for each old address, and fix links to them, including README's absolute ones and `llmstxt` sections. [DONE]
@@ -45,20 +44,21 @@ for this alone. `mise run repo-health` notes the sites still to move.
 - [x] @agent Shared hooks and stylesheet in `admin/templates/properdocs/`, copied by `sync-admin`; repo-health notes
   sites still to move (2026-12-07)
 - [x] @pair remote_logger (2026-12-07)
-- [ ] @pair anpr2mqtt
-- [ ] @pair appliance_autonotify
-- [ ] @pair autoarm
-- [ ] @pair camera_autonotify
-- [ ] @pair homeassistant-repl
-- [ ] @pair supernotify
-- [ ] @pair updates2mqtt
-- [ ] @pair signalk-cli
-- [ ] @human Astro Starlight sites: restructure them first, then decide how they get the same elements and the
-  policies page (2026-12-07: the maintainer's, as their structure is so different)
-- [ ] @agent When the last repo above is done, move this project to `done/`
+- [x] @agent anpr2mqtt: PR opened (2026-12-27)
+- [x] @agent appliance_autonotify: PR opened (2026-12-27)
+- [x] @agent autoarm: PR opened (2026-12-27)
+- [x] @agent camera_autonotify: PR opened (2026-12-27)
+- [x] @agent homeassistant-repl: PR opened (2026-12-27)
+- [x] @agent supernotify: PR opened (2026-12-27)
+- [x] @agent updates2mqtt: PR opened (2026-12-27)
+- [x] @agent signalk-cli: PR opened (2026-12-27)
+- [ ] @human Review and merge the PRs
+- [ ] @agent When they're merged, check the old addresses on the live sites, then move this project to `done/`
 
 ## Decisions
 
+- 2026-12-27 jeyrb: finish every site now, with PRs for this alone. The Astro Starlight sites leave this project:
+  [starlight-shared-elements](../proposed/starlight-shared-elements.md) covers them.
 - 2026-12-07 jeyrb: remote_logger's child pills are the standard for every properdocs site, with one shared
   implementation; links that leave the site get an icon, absolute links to the site itself don't; design principles
   and RFCs sit directly under Developer. The roadmap is for anyone, so it goes under Help: someone missing a feature
@@ -98,3 +98,10 @@ for this alone. `mise run repo-health` notes the sites still to move.
 - 2026-12-10 (alignment review): step 8 added. appliance_autonotify, autoarm, camera_autonotify and remote_logger still
   install pngquant from mise after moving to the `optimize-png` hook; it rides along with each site's next docs edit
   rather than a PR of its own.
+- 2026-12-27: review found step 4 not done as marked: pages had moved, but six sites had no redirect for some or all of
+  their old addresses, which were 404s. All nine sites finished on branches named `docs/shared-elements`: redirects for
+  every page moved since 2026-11-15, pills on every section, wrappers in place of the copier, `root_includes.py` and
+  `watch:` everywhere. `child_pills.py` now keeps its own marker out of `llms-full.txt`, where anpr2mqtt's had been
+  showing. supernotify's coverage report was written to an address its Developer section didn't link to. README links
+  were left as they are, since [standalone-readmes](../proposed/standalone-readmes.md) would make them absolute.
+  repo-health now reports sites that slip, as problems rather than notes.
