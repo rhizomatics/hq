@@ -46,10 +46,13 @@ homeassistant-repl 2,762, hq 2,411.
 ## Plan
 
 - [x] @agent Find where the figures come from, and take a baseline (2026-12-27)
-- [ ] @pair Collect minutes, caches and cost in hq-private's GitHub snapshot job
-  ([hq-private#250](https://github.com/rhizomatics/hq-private/pull/250))
-- [ ] @agent After merge, check the first run could read billing; if not, file an hq issue for the `STATS_TOKEN` permission
+- [x] @pair Collect minutes, caches and cost in hq-private's GitHub snapshot job
+  ([hq-private#250](https://github.com/rhizomatics/hq-private/pull/250), 2026-12-27)
+- [x] @agent Check the first run could read billing (2026-12-27: it couldn't)
+- [ ] @human Give hq-private's `STATS_TOKEN` the organisation permission "Administration" (read)
+  ([hq-private#251](https://github.com/rhizomatics/hq-private/issues/251))
 - [ ] @pair Add job waits and peak concurrency to the collector
+  ([hq-private#252](https://github.com/rhizomatics/hq-private/pull/252))
 - [ ] @pair Weekly script: a rolling public report without private repos' figures, and an hq issue when a threshold is
   crossed; its entry in `processes/weekly.md`
 - [ ] @pair `/github-review` reads the trends each month, and checks GitHub's changelog for changes to limits and prices
@@ -65,9 +68,12 @@ homeassistant-repl 2,762, hq 2,411.
 
 - Billing comes from `GET /organizations/{org}/settings/billing/usage`. Ask for one month at a time: the whole-year
   report puts each runner type's total under a single repo's name. It keeps 24 months.
-- A job's wait is its `created_at` to `started_at`. Reading a week takes a request per run, about 3,500.
+- A job's wait is its `created_at` to `started_at`. Reading them takes a request per workflow run, about 3,500 a
+  week, from the 5,000 an hour that all of one person's tokens share: the collector reads at most two days a run.
 
 ## Log
 
 - 2026-12-27: started. Took the baseline, and built the collector (hq-private#250), which matches GitHub's own billing
   report for November and December. The limit that hurts is concurrent jobs, not minutes.
+- 2026-12-27: hq-private#250 merged. Its first run was refused billing and caches (403): hq-private's `STATS_TOKEN` is a
+  different token from hq's, and needs its own permission (hq-private#251). Job waits built (hq-private#252).
