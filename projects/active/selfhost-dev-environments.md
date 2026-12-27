@@ -107,13 +107,15 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   HAOS updates its own OS, supervisor and core from inside itself, on its own schedule, rather than being
   pinned to an externally-chosen version like the container's image tag — so a VM flavour needs its own
   answer for version control (let it self-update and accept drift between rebuilds, or hold it back some other
-  way) before it fits the regular rebuild cadence.
+  way) before it fits the regular rebuild cadence. 
+    - `stacks` holds the HAOS VM, automated testing and previews uses ephemeral LXC or OCI containers
 - **Does the tech detail of self-hosted envs belong in `hq`/`hq-private` at all?** Partly answered 2026-12-21:
   the tool is a dev environment capability HQ offers any developer, and each developer's set-up is their own
   named site, outside HQ (see **Decisions**). Still open below: whether the capability needs its own repo. HQ's job is product
   management; this project and hq-private's `environments/` are infrastructure build detail one level down
   from that. Keep it here (it's small, and `infra-lead` already owns it), or split it into its own repo once
   it grows past "a script and some TOML"? Affects where points 2–5 below get solved.
+    - Solving in `hq-env`
 - **Devcontainers instead of (or on top of) bespoke Incus YAML + script?** `devenv.py` currently conflates
   two layers in one script: standing up the Incus instance (OS-level: image, resources, network) and
   installing/configuring the platform inside it (Home Assistant, SignalK, add-ons). A devcontainer spec
@@ -122,6 +124,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   for the controlled/exploratory environments specifically, rather than growing `devenv.py`'s own config
   handling further. The shared stack's own multi-service wiring (broker users, HA↔MQTT↔SignalK) may still need
   bespoke code either way.
+    - Presumption against devcontainers as no on-laptop development anticipated. The devcontainers manifest may have a use for ephemeral containers
 - **Does fnox fit ephemeral environments at all?** Point 4/7 below: hand-managing fnox already feels
   unsustainable, and every ephemeral environment creating and deleting its own `dev-*` profile makes that
   worse, not better, while gaining little (nobody needs those credentials once the environment is gone).
@@ -129,6 +132,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   environments disposable credentials that never touch fnox (e.g. written only to the instance, or to a
   short-lived local file); or invest in fnox tooling that makes profile churn safe and visible. Either way,
   fnox itself needs a clearer lifecycle story before more is piled onto it by hand.
+    - Short lived environments don't need vaults. Headless ones managed entirely by one agent. Only need for ephemeral is a login for preview envs
 
 ## Plan
 
@@ -145,7 +149,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - [x] @pair ha-repl in every environment's Home Assistant without a lease: its server component at a pinned version,
   `HASS_SERVER` and `HASS_TOKEN` in the environment's dev profile (2026-12-07). No change to homeassistant-repl was
   needed, since it already works from those two variables, ephemeral environments included
-- [ ] @pair Decide whether controlled environments may be a Home Assistant OS VM as well as the HA container (see
+- [x] @pair Decide whether controlled environments may be a Home Assistant OS VM as well as the HA container (see
   **Questions**)
 - [ ] @pair Scheduled weekly rebuild with the smoke check, pulling `stack` and preview images up to the latest
   public release on each run (2-day cooldown), not just redeploying the version already pinned

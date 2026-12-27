@@ -1,7 +1,7 @@
 ---
 title: Provision fully segregated development and test environments
 summary: Keep development and test apart from personal production machines, against supply chain attacks
-status: active
+status: done
 lead: infra-lead
 labels: security, infra
 owner: jeyrb
@@ -82,6 +82,9 @@ The next phases, dev on separate machines, close that gap.
 
 ### Phase 2: self-hosted development environments
 
+Remained of project carried forward as `hq-devenv` project
+
+All of this 
 !!! info
     Details of self-hosted environments is restricted to `hq-private` repo
 

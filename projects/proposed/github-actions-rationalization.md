@@ -1,4 +1,5 @@
 ---
+status: proposed
 summary: Reduce inessential GitHub Actions usage
 ---
 # GitHub Actions Rationalization

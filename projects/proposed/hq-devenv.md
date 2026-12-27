@@ -30,15 +30,23 @@ Combine material from:
 
 ## Design
 
-- Incus based
+- Incus based infra
   - HQ can be used without Incus, hq-devenv needs it
+- Mise based tooling
+  - Tool provision, including agents, `uv` etc
+  - Dot files
+  - fnox vault for secrets plus URLs, IPs, ports etc
 - Incus Profiles used to define VMs and LXC containers
   - Profiles as YAML
   - Layered when practical to make more manageable
+  - Optional 'sell by data' label for cleaning up experiments
 - LXC Container by default
 - incus-compose where OCI / Docker Compose required
 - Declarative config for everything where possible
   - Minimize shell scripts, agent skills, documentary verbiage
+- Separate VLAN
+  - Internet access
+  - Limited access to LANs, see #open-questions
 
 ## Projects
 
@@ -56,3 +64,12 @@ Combine material from:
 - Home Page, `homer` (To Be Reviewed, possibly replaced with a SSG)
 - Certificate Authority, `stepca`
 - Shared `projects` volume for source code, mounted by `code-server` and `openchamber`
+
+## Open Questions
+
+- Access to 'test in prod'
+  - Maintainer uses own boat to trial SignalK plugins, or home server for Home Assistant integrations
+- mise bootstrap issues
+  - Mise provides github client, needs github access for dotfiles repo
+- Dotfiles location
+  - `devenv` defined vs purely maintainer pref
