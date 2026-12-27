@@ -3,12 +3,17 @@ updated: 2026-12-27
 ---
 # GitHub resource use
 
+- **Actions jobs are queueing (39% waited over a minute)** (known)
 - **appliance_autonotify's Actions cache is at 10.1 GB of 10 GB** (known)
-- **resource figures are out of date (jobs)**
 
 ## Queueing
 
-No figures yet.
+39% of 2,952 jobs waited over a minute. The org can run 20 jobs at once.
+
+| Day | Jobs | Most at once | Half waited under | 90% waited under | Longest | Over 1 minute | Over 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-25 | 565 | 20 | 7s | 37s | 103s | 22 | 0 |
+| 2026-12-26 | 2,387 | 20 | 52s | 348s | 858s | 1,125 | 312 |
 
 ## Actions minutes
 
@@ -45,7 +50,3 @@ The largest, of 10 GB a repo:
 ## Charges
 
 2026-12: code_quality $0.27.
-
-## Gaps
-
-- jobs: never read
