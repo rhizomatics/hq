@@ -1,0 +1,51 @@
+---
+updated: 2026-12-27
+---
+# GitHub resource use
+
+- **appliance_autonotify's Actions cache is at 10.1 GB of 10 GB** (known)
+- **resource figures are out of date (jobs)**
+
+## Queueing
+
+No figures yet.
+
+## Actions minutes
+
+Free for public repos, so a rise costs nothing by itself, but busy repos fill the job queue.
+
+| Repo | 2026-W51 | Average of the 4 weeks before | Change |
+| --- | ---: | ---: | ---: |
+| **All public repos** | 8,406 | 7,341 | +15% |
+| supernotify | 1,853 | 1,161 | +60% |
+| appliance_autonotify | 1,322 | 540 | +145% |
+| updates2mqtt | 628 | 478 | +31% |
+| hq | 580 | 619 | -6% |
+| homeassistant-repl | 514 | 730 | -30% |
+| autoarm | 480 | 325 | +48% |
+| camera_autonotify | 479 | 602 | -20% |
+| anpr2mqtt | 414 | 357 | +16% |
+| signalk-datalab-plugin | 355 | 283 | +26% |
+| signalk-ble-sensors-plugin | 297 | 178 | +67% |
+
+Private repos are well inside their monthly allowance.
+
+## Caches
+
+The largest, of 10 GB a repo:
+
+| Repo | GB |
+| --- | ---: |
+| appliance_autonotify | 10.1 |
+| supernotify | 5.5 |
+| camera_autonotify | 5.4 |
+| autoarm | 5.1 |
+| updates2mqtt | 5.0 |
+
+## Charges
+
+2026-12: code_quality $0.27.
+
+## Gaps
+
+- jobs: never read
