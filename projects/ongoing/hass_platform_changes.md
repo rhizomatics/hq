@@ -1,3 +1,11 @@
+---
+title: Home Assistant platform changes requiring action
+summary: Recent changes to be addressed by product
+lead: architect
+owner: jeyrb
+started: 2026-11-01
+---
+
 # Home Assistant platform changes to act on
 
 Moved from `policies/hass-alignment.md` (policy review, hq-private#110): these are work to do, not policy.
@@ -23,3 +31,4 @@ repo has caught up.
   the entry and can be refreshed ([post](https://contributors.home-assistant.io/blog/2026/10/28/issue-registry-refresh/),
   HA 2026.11). Every Home Assistant product raises repair issues. Adopt with the `None` returns above, once the oldest
   supported release reaches 2026.11 (from May 2027); a version gate before then isn't worth it
+- 2027.1 drops support for MQTT v3

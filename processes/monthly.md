@@ -31,6 +31,9 @@
 - **Output:** `reports/platform/YYYY-MM.md`
 - **Report:** public; snapshot
 - Home Assistant and SignalK releases and upcoming changes: threats and opportunities. The 10th is always after HA's release on the first Wednesday of the month.
+- Recently merged PRs
+  - https://github.com/home-assistant/core/pulls?q=is%3Apr+state%3Aclosed
+  - https://github.com/SignalK/signalk-server/pulls?q=is%3Apr+state%3Aclosed
 - Whether every Home Assistant component's `ha-beta` workflow ran against the month's beta, and each `ha-beta` issue it opened was fixed or raised before the release ([Platform betas](../policies/hass-alignment.md#platform-betas)).
 - Other dependencies that are worth upgrading for feature, performance or security reasons and safe to do so
 
