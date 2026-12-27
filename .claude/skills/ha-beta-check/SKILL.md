@@ -31,7 +31,7 @@ For each repo of a product on the `homeassistant` line in `products.toml` (its s
   `gh api repos/<org>/<repo>/actions/runs/<id>/jobs`, then `.../actions/jobs/<job_id>/logs`.
 - What changed in Home Assistant: the beta's release notes and breaking changes
   (WebFetch `https://rc.home-assistant.io/blog/` and the `home-assistant/core` release page for the version), and
-  the core PR that touched the failing API. Check `projects/ongoing/hass_platform_changes.md` for a change already known.
+  the core PR that touched the failing API. Check `projects/blocked/hass_platform_changes.md` for a change already known.
 - Same failure in several repos (a shared helper, a test-harness change): one cause, so one hq issue listing the
   repos, and one PR per repo.
 
