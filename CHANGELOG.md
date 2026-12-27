@@ -2,7 +2,7 @@
 title: What's New
 ---
 
-# Unreleased
+# 1.4.0
 
 ## Shared agent instructions
 
@@ -22,6 +22,13 @@ title: What's New
   lists the repos still to change, replacing `actionlint` and the deprecated `actionlint-py` wrapper among them (#67).
 - `reusable-labels.yml` uses ghaction-github-labeler 7.0.0, and `reusable-ha-beta.yml` setup-uv 10.4.2.
 - `sync-admin.sh` also finds repos checked out as git worktrees.
+
+## Shared docs site files
+
+- `docs_hooks/child_pills.py`: the `{{ child_pills }}` marker never reaches `llms-full.txt`, so a site needs no
+  preprocessing of its own to drop it. The marker must now be on a line of its own. Reaches each repo with the next
+  `sync-admin.sh`.
+- `mise run repo-health` lists the sites that don't use the shared docs elements as problems, not notes.
 
 ## Policies
 

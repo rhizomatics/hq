@@ -49,20 +49,24 @@ homeassistant-repl 2,762, hq 2,411.
 - [x] @pair Collect minutes, caches and cost in hq-private's GitHub snapshot job
   ([hq-private#250](https://github.com/rhizomatics/hq-private/pull/250), 2026-12-27)
 - [x] @agent Check the first run could read billing (2026-12-27: it couldn't)
-- [ ] @human Give hq-private's `STATS_TOKEN` the organisation permission "Administration" (read)
+- [x] @human Give hq-private's `STATS_TOKEN` the organisation permission "Administration" (read)
   ([hq-private#251](https://github.com/rhizomatics/hq-private/issues/251))
-- [ ] @pair Add job waits and peak concurrency to the collector
-  ([hq-private#252](https://github.com/rhizomatics/hq-private/pull/252))
-- [ ] @pair Weekly script: a rolling public report without private repos' figures, and an hq issue when a threshold is
-  crossed; its entry in `processes/weekly.md`
-- [ ] @pair `/github-review` reads the trends each month, and checks GitHub's changelog for changes to limits and prices
+- [x] @pair Add job waits and peak concurrency to the collector
+  ([hq-private#252](https://github.com/rhizomatics/hq-private/pull/252), 2026-12-27)
+- [x] @pair Weekly script: a rolling public report without private repos' figures, and an hq issue when a threshold is
+  crossed; its entry in `processes/weekly.md` ([hq#100](https://github.com/rhizomatics/hq/pull/100),
+  [hq-private#253](https://github.com/rhizomatics/hq-private/pull/253), 2026-12-27)
+- [ ] @agent Check the first scheduled report (Monday 2026-12-28) and the first `/github-review` to read it (2027-01-11)
+- [x] @pair `/github-review` reads the trends each month, and checks GitHub's changelog for changes to limits and prices
 
 ## Decisions
 
 - 2026-12-27 jeyrb: a script does the weekly check, with no agent, and raises an hq issue only when a threshold is
   crossed. Trends are interpreted in infra-lead's monthly `/github-review`.
 - 2026-12-27 jeyrb: GitHub Actions Rationalization stays a separate project, and is next.
-- Thresholds to start with: 70% of a hard limit, or a repo's weekly minutes up 50% on its four-week average.
+- Thresholds are `[resources]` in `hq.toml`. Proposed first as 70% of a hard limit, or a repo's weekly minutes up 50% on
+  its four-week average; the second is only shown in the report, as it would have raised an issue in every one of the
+  last eight weeks, for minutes that are free.
 
 ## Notes
 
@@ -77,3 +81,5 @@ homeassistant-repl 2,762, hq 2,411.
   report for November and December. The limit that hurts is concurrent jobs, not minutes.
 - 2026-12-27: hq-private#250 merged. Its first run was refused billing and caches (403): hq-private's `STATS_TOKEN` is a
   different token from hq's, and needs its own permission (hq-private#251). Job waits built (hq-private#252).
+- 2026-12-27: the token has the permission, and every part is collected. Weekly report and limit issues merged and run
+  once by hand. Released in hq 1.4.0.
