@@ -66,10 +66,21 @@ Checks no other process makes (hq-private#110):
   finding with a fix available led to a rebuilt image.
 - **Badge** (`policies/project_standards.md`): `readme_badges` in the snapshot's `settings` includes "managed by hq".
 
+## 6. Resource use
+
+Read `reports/resources/current.md`, and its earlier weeks in git history (`git log -p --since="35 days ago" -- reports/resources/current.md`):
+
+- **Trends**: what's rising towards a limit, and which repo or workflow causes it. Queueing matters more than minutes, which
+  are free for public repos. For a repo that stands out, find the jobs that take the time
+  (`gh run list`, `gh run view <id> --json jobs`) before proposing a fix.
+- **Limits**: check `[resources]` in `hq.toml` against GitHub's [Actions limits](https://docs.github.com/en/actions/reference/limits)
+  for the org's plan, and the changelog (section 4) for changes to limits or prices. Correct the file by PR.
+- **Accepted**: an entry in `accepted` whose limit is no longer close, or that nobody is working on, comes out.
+
 ## Output
 
 `reports/github/YYYY-MM.md`: failure clusters with root cause and fix, a per-type workflow matrix
-with the recommended baseline, settings drift table, new features worth adopting. Changes to
+with the recommended baseline, settings drift table, new features worth adopting, resource trends. Changes to
 GitHub settings need approval: file them as an hq issue (area `org`) with the exact `gh` commands; run
 them only once approved there. Workflow changes go as PRs, per "Issues and PRs" in `AGENTS.md`.
 Check last month's report and record what was adopted.

@@ -13,9 +13,10 @@
 
 ## GitHub snapshot
 - **When:** every 4 hours from 00:23 UTC; each run refreshes the day's file (GitHub often starts runs hours late or drops them, so early routines may still read the day before's)
-- **Who:** GitHub Actions (`hq-private/.github/workflows/collect-github.yml`, running `hq-stats collect --private` and `scripts/collect_alerts.py`)
+- **Who:** GitHub Actions (`hq-private/.github/workflows/collect-github.yml`, running `hq-stats collect --private`, `scripts/collect_alerts.py` and `scripts/collect_resources.py`)
 - **Output:** `hq-private/data/github/YYYY-MM-DD.json`: security alerts, watched advisories and the org's private repos;
-  `hq-private/data/alerts.json`: what the Google Alerts found
+  `hq-private/data/alerts.json`: what the Google Alerts found; `hq-private/data/resources.json`: Actions minutes, queueing,
+  caches and charges, for the weekly [resource report](weekly.md#resource-report)
 - **Report:** private (raw data)
 
 ## Site build
