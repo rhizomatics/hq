@@ -89,7 +89,7 @@ Their source is `translations/en.json`. Keeping languages in step and spell chec
 
 ## Platform changes
 
-Platform changes still to act on (Marketplace, the Contributors site, deprecated test and type packages) are tracked in `reference/hass_platform_changes.md`, picked up by the platform and alignment reviews.
+Platform changes still to act on (deprecations, the Contributors site, the old test package) are tracked in `projects/ongoing/hass_platform_changes.md`, picked up by the platform and alignment reviews.
 
 ## Marketplace Confidence
 

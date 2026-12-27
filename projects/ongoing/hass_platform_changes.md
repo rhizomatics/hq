@@ -12,23 +12,46 @@ Moved from `policies/hass-alignment.md` (policy review, hq-private#110): these a
 The platform review adds to this list and the alignment review spreads the fixes; remove an item once every
 repo has caught up.
 
-- Support the HA change to the new Contributors site by updating URLs that point to the old developer or data sites.
-  The old addresses redirect (301) to their new pages (checked 2026-12-10), so nothing is broken: update them as files
-  are next touched, and leave the links in released changelog entries as they are
-- HACS moving into Home Assistant as Marketplace (project: `projects/done/ha_marketplace.md`)
-  - https://github.com/home-assistant/home-assistant.io/blob/7896394058b9b9576692cf990cbb36dcfbef1c8a/source/_integrations/marketplace.markdown
-- `pytest-homeassistant-custom-component` is deprecated in favour of HA's own `pytest-homeassistant` from HA 2026.11.
-  No repo locks it or `homeassistant-stubs` any more (December 2026, hq-private#166): CI installs it only for the
-  releases before 2026.11 that are still supported, through each repo's `tests/ha_testing.py` fallback. Drop the
-  fallback, and those CI pins, once the oldest supported release reaches 2026.11 (from May 2027)
-- `homeassistant.helpers.typing.UNDEFINED` and `UndefinedType` are deprecated in favour of `Undefined` (HA 2026.12,
-  removed in 2027.12). homeassistant-repl uses `UNDEFINED`. `Undefined` only exists from 2026.12, so switch once the
-  repo's oldest supported release reaches 2026.12, before 2027.12
-- Config entry `async_setup_entry`, `async_unload_entry` and `async_migrate_entry` should return `None`, not a boolean
-  (HA 2026.11). Custom integrations returning `True` are still accepted silently. `None` is only accepted from 2026.11,
-  so switch once the oldest supported release reaches 2026.11 (from May 2027)
-- Repair issues can be tied to their config entry (`config_entry_id` on `async_create_issue`), so they're deleted with
-  the entry and can be refreshed ([post](https://contributors.home-assistant.io/blog/2026/10/28/issue-registry-refresh/),
-  HA 2026.11). Every Home Assistant product raises repair issues. Adopt with the `None` returns above, once the oldest
-  supported release reaches 2026.11 (from May 2027); a version gate before then isn't worth it
-- 2027.1 drops support for MQTT v3
+## Now: Home Assistant 2027.1 (6 January 2027)
+
+- Constants of the entity platforms (`ATTR_*`, `SERVICE_*` from `homeassistant.components.*`) are deprecated in favour of
+  enums, logging a warning until removed in 2028.2
+  ([post](https://contributors.home-assistant.io/blog/2026/12/18/platform-constants/)). Those in `homeassistant.const` aren't.
+  Only these three repos import any:
+  - [ ] @pair [supernotify#451](https://github.com/rhizomatics/supernotify/pull/451), with constants of its own, since the
+    notify and tts enums only exist from 2026.11
+  - [ ] @pair [autoarm#195](https://github.com/rhizomatics/autoarm/pull/195)
+  - [ ] @pair [appliance_autonotify#152](https://github.com/rhizomatics/appliance_autonotify/pull/152)
+- `async_send_message` of notify entities takes `**kwargs`
+  ([post](https://contributors.home-assistant.io/blog/2026/12/18/notify-entity-kwargs/)). Only supernotify has notify
+  entities: in the same PR, supernotify#451
+- Home Assistant connects to its MQTT broker only with MQTT 5
+  ([core#195316](https://github.com/home-assistant/core/pull/195316)). No code to change: updates2mqtt and anpr2mqtt have
+  their own connection, and their 3.1.1 default works with any broker that accepts both
+  - [ ] @pair Say in the updates2mqtt and anpr2mqtt docs that the broker must support MQTT 5 for Home Assistant 2027.1
+
+## Once the oldest supported release is 2026.11 (from May 2027)
+
+One PR per repo for all of these. A version gate before then isn't worth it.
+
+- [ ] @pair Drop the `tests/ha_testing.py` fallback, and the CI pins of `pytest-homeassistant-custom-component`, which is
+  deprecated in favour of Home Assistant's own `pytest-homeassistant`. No repo locks it, or `homeassistant-stubs`, any more
+  (hq-private#166)
+- [ ] @pair Tie repair issues to their config entry (`config_entry_id` on `async_create_issue`), so they're deleted with
+  the entry and can be refreshed ([post](https://contributors.home-assistant.io/blog/2026/10/28/issue-registry-refresh/)).
+  All six components raise repair issues
+- [ ] @pair Return `None`, not a boolean, from `async_setup_entry`, `async_unload_entry` and `async_migrate_entry`.
+  Returning `True` is still accepted silently, so not worth a PR alone
+
+## As files are touched
+
+- Links to the old developer and data sites, now the [Contributors site](https://contributors.home-assistant.io/). They
+  redirect (301), so nothing is broken. Leave the links in released changelog entries as they are
+  - [ ] @pair homeassistant-repl has 53 of the 65 or so left (December 2026), mostly `doc_urls.yaml`, which it shows to
+    users: one scripted PR
+
+## Log
+
+- 2026-12-27: Reviewed against the repos. Removed as done: HACS becoming the Marketplace (`projects/done/ha_marketplace.md`)
+  and `UNDEFINED` (homeassistant-repl imports neither name since v1.1.0). Added the platform constants and notify entity
+  arguments, with PRs open.
