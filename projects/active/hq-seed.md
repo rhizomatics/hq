@@ -106,6 +106,12 @@ and running tasks.
 
 ### Modules (decided 2026-11-23)
 
+Two types of 'module'
+ - common capabalities, such as GitHub Actions, Python, NodeJS
+ - wide ranging platform capabilities, which includes processes, policies and default strategies - homeassistant and signalk
+
+Platforms are defined in their own repos, with a directory structure matching hq.
+
 The seed is a core plus **modules**, one per technology or platform: `python`, `node`, `github-actions`,
 `homeassistant`, `signalk` to start (candidates found in the inventory: `docs`, `containers`; planned: `secrets`, from
 [Environment Vaults](../done/vaults.md)). This supersedes

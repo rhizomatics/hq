@@ -1,6 +1,7 @@
 ---
 summary: HA components with zero YAML, or a small power-user set
 productline: homeassistant
+last-reviewed: 2026-12-2027
 ---
 
 # De-YAMLification
