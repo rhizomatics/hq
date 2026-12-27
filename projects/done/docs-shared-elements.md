@@ -110,3 +110,4 @@ site that slips.
   pills. supernotify's `/latest` gets both at its next release; until then two old addresses there, the roadmap's and a
   renamed RFC's, are still 404s. Not done here: updates2mqtt keeps Installation, Home Assistant and Local Builds as top
   level pages, with no Usage section.
+- 2026-12-27: the maintainer looked over the live pages and is happy with them. Project finished.
