@@ -10,7 +10,6 @@ title: What's New
   the file where there's none ([Agent instructions](policies/agent_instructions.md)). The rules agents in product
   repos used to be told locally are HQ policies now: [Development](policies/development.md), and a Development
   section in each line's alignment policy.
-
 - HQ's block also lists the standard commands of the repo's stack, so a contributor working in a fork has them.
 - New shared task for Home Assistant components, `mise run coverage-modules`: the Quality Scale's per-module
   `test-coverage` check, which pytest's `--cov-fail-under` can't make.
@@ -21,6 +20,35 @@ title: What's New
   of actionlint, and shellcheck, from arbitre's own image pinned by digest. A whole workflow, so it needs no release
   to reach a repo. The local hook is each repo's own: [Project Standards](policies/project_standards.md) has the one to use, and `sync-admin.sh --check`
   lists the repos still to change, replacing `actionlint` and the deprecated `actionlint-py` wrapper among them (#67).
+- `reusable-labels.yml` uses ghaction-github-labeler 7.0.0, and `reusable-ha-beta.yml` setup-uv 10.4.2.
+- `sync-admin.sh` also finds repos checked out as git worktrees.
+
+## Policies
+
+- [Design](policies/design.md): each kind of product decision has one home in the product's docs, turned-down ideas included, and
+  pull requests that change what users see are reviewed against them.
+- New [Translations](policies/translations.md): where an app's translations live, keeping languages in step, and spell
+  checking without flagging other languages.
+- [Project Standards](policies/project_standards.md): Python repos take their lint and type tools from `mise.lock` and
+  `uv.lock`, so hooks, CI and the local shell run the same version of each.
+- [Home Assistant Alignment](policies/hass-alignment.md) and [SignalK Alignment](policies/signalk-alignment.md) hold the
+  platform rating and app store rules, which were in the review skills.
+
+## HQ
+
+- New `/product-review`: whether a pull request fits the product's recorded decisions and scope, and what it changes for
+  existing users. Runs daily on pull requests from outside the org; it drafts, and never posts.
+- Handoffs between personas no longer wait for a monthly run: `scripts/handoffs.py` lists the open ones, each persona starts
+  with its own, and the daily `/decision-check` sweeps any 2 days old or more.
+- Reports are public, in `reports/`, unless they hold private data themselves. **If you run your own HQ**, move yours
+  from the private repo.
+- A weekly workflow deletes branches that are already merged (`branches.yml`).
+- Agents assign pull requests to the maintainer instead of requesting a review, which GitHub refuses from a pull
+  request's own author.
+- New project status, `hold/`: started, then paused by choice.
+- HQ Stats 0.9.0: the site reads Actions state and releases from its snapshots instead of its own scripts, and the GitHub
+  and policy reviews read repo settings from them. Community projects can be ones that support yours and are supported
+  by it, or ones you recommend.
 
 # 1.3.0
 
