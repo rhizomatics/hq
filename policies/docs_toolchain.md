@@ -37,10 +37,10 @@ implementation for all properdocs sites, kept in hq's `admin/templates/properdoc
 | `docs/assets/stylesheets/shared.css` | Styles for both; a site's own styles stay in `extra.css` |
 
 A site uses them by listing the hooks under `hooks:` and `assets/stylesheets/shared.css` under `extra_css:` in
-`properdocs.yml`, then putting `{{ child_pills }}` on each section's `index.md`. The pills are filled in after the
-`llmstxt` plugin has read the page, so a site with that plugin drops the marker in its preprocess script, as
-remote_logger's `docs_hooks/llmstxt_preprocess.py` does. Sites move over as their docs are next edited
-(`projects/ongoing/docs-shared-elements.md`).
+`properdocs.yml`, then putting `{{ child_pills }}` on a line of its own on each section's `index.md`. The marker never
+reaches `llms-full.txt`: the hook swaps it for an empty element before the `llmstxt` plugin reads the page, and fills
+in the pills afterwards. An index of RFCs or of examples nested in a section may use `{{ pagetree(siblings) }}`
+instead. `mise run repo-health` says which sites don't follow this.
 
 `sync-admin` also copies the product line's policies page, `lines/<line>/policies.md` in hq, to
 `docs/developer/policies.md`. `mise run line-pages` regenerates it from the policies, and `mise run check-hq` says when
