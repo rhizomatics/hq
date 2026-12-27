@@ -52,6 +52,7 @@
 - **Report:** public; snapshot
 - Workflow consistency per app type, settings drift, new GitHub features, root causes of recurring build failures.
 - Release and build policies: release notes, immutable releases, container rescans, the HQ badge.
+- Trends in what the org uses of GitHub's limits, and changes to those limits.
 
 ## 18th — Process audit — `/process-audit`
 - **Who:** auditor

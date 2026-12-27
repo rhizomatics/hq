@@ -13,6 +13,15 @@
 
 ## Monday
 
+### Resource report
+- **Who:** GitHub Actions (`.github/workflows/resources.yml`, running `scripts/resource_report.py`)
+- **When:** 06:11 UTC
+- **Output:** `reports/resources/current.md`; an hq issue when a limit in `[resources]` of `hq.toml` is close
+- **Report:** public; rolling
+- What the org uses of GitHub's limits: how long Actions jobs queue, minutes, caches and charges. Public repos only.
+- The issues are filed by the [GitHub snapshot](daily.md#github-snapshot), which collects the figures, each once until
+  28 days after it's closed. Infra-lead reads the trends in the monthly [GitHub review](monthly.md#11th--github-review--github-review).
+
 ### Adoption report — `/adoption-report`
 - **Who:** marketing
 - **When:** 07:00 UTC

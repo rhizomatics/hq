@@ -1,0 +1,59 @@
+name: Resource report
+
+# Weekly: writes reports/resources/current.md, what the org uses of GitHub's limits (scripts/resource_report.py), from the
+# figures hq-private's GitHub snapshot collects. The issues it raises are filed by that workflow, which can write to
+# hq-private. The next Collect run puts the report on the site.
+#
+# Secrets:
+#   HQ_PRIVATE_READ_TOKEN   fine-grained PAT, hq-private only: "Contents" read
+#
+# Schedule and manual dispatch only, never pull requests: the token reads a private repo. Logs are public: the script
+# prints nothing, and names public repos only in the report.
+
+on:
+  schedule:
+    # Monday, off the top of the hour, once Sunday's jobs have been read.
+    - cron: "11 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: resources
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rhizomatics/hq-private
+          token: ${{ secrets.HQ_PRIVATE_READ_TOKEN }}
+          path: .hq-private
+          sparse-checkout: data/resources.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Write the report
+        run: python3 scripts/resource_report.py --data .hq-private/data/resources.json
+      - name: Commit
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add reports/resources
+          git diff --cached --quiet && exit 0
+          git commit -m "resource report: $(date -u +%F)"
+          remote="https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3; do
+            git push "$remote" HEAD:main && exit 0
+            sleep $((attempt * 5))
+            git pull --rebase "$remote" main
+          done
+          exit 1
