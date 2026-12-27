@@ -184,7 +184,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   devenv1's fnox profile names (`dev-*`), the `stack` definition's place as the one shared stack, and the
   remaining devenv1 wording in docstrings and messages, so a second site needs no code change
 - [ ] @pair Move the capability out of hq-private once the site interface has settled: `devenv.py` and the
-  generic README to `hq` (scripts) or [HQ Ops](../proposed/hq-ops.md) if it proves reusable as it is, with an
+  generic README to `hq` (scripts) or [HQ DevEnv](../proposed/hq-devenv.md) if it proves reusable as it is, with an
   example site; `jeyrb/` stays the maintainer's own, outside HQ
 - [ ] @pair Move the rest of the maintainer's own environment into the site or out of hq-private: `sandbox/`
   profiles and `sync_sandbox.py`, `reference/test_environments.md`, and the dev parts of

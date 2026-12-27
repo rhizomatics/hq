@@ -40,3 +40,19 @@ Combine material from:
 - Declarative config for everything where possible
   - Minimize shell scripts, agent skills, documentary verbiage
 
+## Projects
+
+| Project    | Type        | Ownership |  Usage |
+| `default`  | Platform    | Incus     | Nothing runs on this, used only for Incus mandatory use, e.g. common networks |
+| `services` | Permanent   | Platform  | Long running, though disposable and recreatable, services |
+| `stack`    | Permanent   | Platform  | Long running, though disposable and recreatable, target platforms and brokers |
+| `previews` | Ephemeral   | Project Agents | On demand environments for UI previews / human acceptance testing |
+| `experiments` | Undefined | Maintainer | Trials, one-offs and other experimental services |
+| `testing`  | Ephemeral   | Project Agents | On demand automated test environments |
+
+
+### Services
+- IDE-first environment (`code-server`), Prompt-first environment (`openchamber`
+- Home Page, `homer` (To Be Reviewed, possibly replaced with a SSG)
+- Certificate Authority, `stepca`
+- Shared `projects` volume for source code, mounted by `code-server` and `openchamber`
