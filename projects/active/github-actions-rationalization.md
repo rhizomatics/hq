@@ -29,9 +29,9 @@ Concurrency control has already been added, however there's more scope to minimi
 
 First three:
 
-- [ ] @pair Space out changes made to every repo: a rule in [Development](../../policies/development.md#the-same-change-in-many-repos)
-- [ ] @pair appliance_autonotify's cache: save it only outside pull requests, and once rather than for two Pythons
-- [ ] @pair supernotify's tests on older Home Assistant releases: a short name for a 100,000 character test value
+- [x] @pair Space out changes made to every repo: a rule in [Development](../../policies/development.md#the-same-change-in-many-repos)
+- [x] @pair appliance_autonotify's cache: save it only outside pull requests, and once rather than for two Pythons
+- [x] @pair supernotify's tests on older Home Assistant releases: a short name for a 100,000 character test value
 
 Then:
 
@@ -53,3 +53,8 @@ Then:
 ## Log
 
 - 2026-12-27: started with the first three, chosen from the resource report's figures.
+- 2026-12-27: first three merged ([hq#104](https://github.com/rhizomatics/hq/pull/104),
+  [supernotify#455](https://github.com/rhizomatics/supernotify/pull/455),
+  [appliance_autonotify#155](https://github.com/rhizomatics/appliance_autonotify/pull/155)). On supernotify's `main`, the pytest step
+  went from 203 to 72 seconds on 2026.10 and from 262 to 74 on 2026.8, level with 2026.12. appliance_autonotify's pull
+  request saved no cache, and its CI and Deploy workflows now restore the same one; the ones already there still have to expire, so its total is to be checked again.
