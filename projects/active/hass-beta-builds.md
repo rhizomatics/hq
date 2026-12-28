@@ -75,7 +75,7 @@ Before the 2027.1 beta (~2026-12-30):
   remote_logger#174, appliance_autonotify#103, camera_autonotify#77, homeassistant-repl#101. Each suite passed
   locally against 2026.12.0b7 with the workflow's own steps
 - [X] @human Merge the product PRs before the 2027.1 beta
-- [ ] @agent After merge, dispatch `ha-beta` on supernotify against 2026.12.0b7 to prove it end to end on GitHub
+- [x] @agent After merge, dispatch `ha-beta` on supernotify against 2026.12.0b7 to prove it end to end on GitHub (its scheduled runs on `main` passed 2026-12-25 to 2026-12-27)
 - [X] @human Create the `hq: architect - daily` cloud routine for `/ha-beta-check`, 08:40 UTC (claude.ai/code/routines)
 - [] @agent Check the first real beta run in each repo (2027.1.0b0, ~2026-12-30)
 
@@ -109,3 +109,4 @@ stable release is tested until the lock catches up with it.
 - 2026-12-14: hq v1.3.0 tagged with the workflow (hq#73), templates pinned to it (hq#74), and PRs opened in all six
   Home Assistant repos. Every suite passes on 2026.12.0b7. Nothing runs for real until the 2027.1 beta, as every lock
   already has the newest release.
+- 2026-12-28: project review: `ha-beta` has run on a schedule on supernotify's `main` three days running (12-25 to 12-27), all green, so the end-to-end proof is done. Next: the first real beta run, 2027.1.0b0 (~12-30).
