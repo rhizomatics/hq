@@ -1,8 +1,8 @@
 ---
-updated: 2026-12-27
+updated: 2026-12-28
 ---
-# Forum watch 2026-12-27
+# Forum watch 2026-12-28
 0 mentions needing action · 0 to reply
-Checked: HA Community (search.json for product names, org name and problem phrases since 2026-12-26), Google Alerts (none new). Gaps: HA Feature Requests, Architecture, What the Heck and r/homeassistant not read; SignalK discussions and Discord not readable. Weekly/fortnightly sources not due.
+Checked: HA Community (search.json for product names and org name since 2026-12-27, latest.json), HA Feature Requests (WebFetch), Google Alerts (none new). Gaps: HA Architecture, What the Heck, r/homeassistant and the weekly Contributors blog not read; SignalK discussions and Discord not readable.
 
-Nothing new: the only hits (a remote_logger-term ESPHome thread, notification and syslog showcase posts) were off-topic.
+Nothing new: no hits on product names; no recent thread fits the notification, alarm-arming or logging problem phrases.
