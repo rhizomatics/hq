@@ -220,7 +220,14 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
     the form would be a YAML box until Supernotify describes them
 
   Changing the final call to the phone or speaker instead, as first proposed, doesn't work. By then a chime tune has
-  been turned into separate calls for each device, and a priority into each phone platform's own settings
+  been turned into separate calls for each device, and a priority into each phone platform's own settings. It could still be
+  useful as an extra, for whatever the other integration's own action accepts. RFC0022 compares
+  [four places to act](https://github.com/rhizomatics/supernotify/blob/main/docs/developer/rfcs/0022-scenario-helpers.md)
+
+  Presets stay in Supernotify, giving part of the benefit without this integration, and a scenario can use one. Rules
+  (RFC0013) are replaced by this integration
+- **AutoNotify and a shared notification engine**, if they happen: both should be able to use this. So the engine takes changes
+  as plain data, and a scenario changes "a notification" rather than naming Supernotify
 - **[Supernotify Cards](https://github.com/lollox80/supernotify-cards)** (community, by @lollox80): people switch
   scenarios on and off from these, and several cards show or use them. They find scenarios by entity name,
   `switch.supernotify_scenario_*` and `binary_sensor.supernotify_scenario_*`, and ask Supernotify about them with actions
@@ -294,6 +301,9 @@ Needed before YAML scenarios can be removed.
 - 2026-12-28 One helper per scenario: a named situation and everything that changes in it. Designed from what people want
   to achieve, as simply as possible, rather than from the mechanics
 - 2026-12-28 Every scenario has a switch, since people using Supernotify Cards rely on it
+- 2026-12-28 Supernotify's presets stay separate, and scenarios can use them. Its rules are replaced by this integration
+- 2026-12-28 A scenario can decide that the action isn't called at all
+- 2026-12-28 Keep possible a shared notification engine library, and a simpler, separately branded alternative to Supernotify
 
 ### Open
 
@@ -327,6 +337,8 @@ Needed before YAML scenarios can be removed.
 - 2026-12-28 Supernotify's short forms tried in the same helper: the four changes that needed step 4 work without YAML
 - 2026-12-28 Supernotify's side proposed as its RFC0022, in [supernotify#460](https://github.com/rhizomatics/supernotify/pull/460). It overlaps RFC0013 (rules)
   and RFC0014 (presets), and goes against the principle that scenarios stay in YAML, so needs the maintainer's decision
+- 2026-12-28 Maintainer decided that presets stay and rules go, in [supernotify#461](https://github.com/rhizomatics/supernotify/pull/461). `apply` around an integration that
+  asks for itself, as Supernotify will, must not apply a scenario twice
 
 ## Appendices
 
