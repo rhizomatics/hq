@@ -83,7 +83,7 @@ quality = ["admin-dependency-review.yml", "reusable-dependency-review.yml", "adm
   "scorecard.yml", "codeql.yml", "image-scan.yml", "codeql", "update-graph", "dependabot-updates"]
 admin = ["admin-auto-assign.yml", "admin-auto-assign-issues.yml", "reusable-auto-assign-issues.yml",
   "admin-auto-assign-prs.yml", "reusable-auto-assign-prs.yml", "admin-dependabot-automerge.yml",
-  "reusable-dependabot-automerge.yml", "admin-labels.yml", "reusable-labels.yml", "housekeeping.yaml", "indexnow.yml",
+  "reusable-dependabot-automerge.yml", "admin-labels.yml", "reusable-labels.yml", "indexnow.yml",
   "prune-docs.yml", "collect.yml"]
 # Tests against the platform's next release: expected to break sometimes, never counted against the product.
 beta = ["ha-beta.yml", "reusable-ha-beta.yml"]
