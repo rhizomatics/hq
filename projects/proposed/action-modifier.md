@@ -1,5 +1,5 @@
 ---
-summary: Replace Supernotify's YAML scenarios with helpers that change an action's data, and work for any action
+summary: Scenarios as Home Assistant helpers, saying once what changes in a situation, to replace Supernotify's YAML ones
 productline: homeassistant
 lead: architect
 ---
@@ -8,95 +8,97 @@ lead: architect
 
 ## Goal
 
-**Primary: de-YAMLify Supernotify** (see [De-YAMLification](../ongoing/deyamlification.md)), by giving what YAML
-scenarios do a home in the UI, without building
-[RFC0013](https://supernotify.rhizomatics.org.uk/latest/developer/design/rfcs/0013-rules/) inside it. A scenario does two
-jobs, and each is useful for more than notifications:
+Say once what should be different in a situation, and have it happen everywhere, without editing every automation and
+without YAML.
 
-- **Change an action's data**: call an action through a modifier, which adds, replaces or removes fields on the way. For
-  example, a light's brightness in daylight, with no daylight condition in each automation
-- **Turn many conditions into one sensor**: a single `binary_sensor` to test, in place of the same conditions repeated in
-  every automation. Supernotify's scenarios already do this, incidentally
+What people want to be able to say:
 
-Other integrations use it through an ordinary action call, with nothing to import.
+- "At Christmas, use the sleigh bells chime"
+- "At bedtime, keep my phone quiet"
+- "In daylight, turn lights on at full brightness"
+- "If the alarm's set and nobody's home, make a fuss"
+- "Tell me whether it's bedtime", as one sensor to use anywhere, in place of the same conditions in every automation
 
-"Action Modifier" is the project's plain name. The product's is still to be decided (see [Open](#open)).
+The first use is Supernotify, so that its YAML scenarios can be retired (see
+[De-YAMLification](../ongoing/deyamlification.md)). Nothing in it is only for notifications.
 
-## Design
+## What people see
 
-### Calling it
+A **scenario** is a helper, made in *Settings > Helpers* like any other. It has a name and two questions:
 
-The modifier is an action that takes another action. This form is for the automation editor, which shows the inner
-action with its own fields:
+| | Christmas | Motion |
+|---|---|---|
+| **When?** | 1 December to 7 January, and the alarm isn't set to away | When an automation asks for it |
+| **What changes?** | Person chime: use the Christmas tune | Notification: also send to phones. Phones: use the motion sound |
+
+- **When** uses Home Assistant's own condition editor. Left empty, the scenario applies only when a call names it
+- **What changes** is a list, each entry one action and the fields to change, in that action's own form. It can be empty,
+  for a scenario that's only a sensor
+- Each scenario gets a **sensor**, showing whether it applies now, and a **switch** to turn it off
+
+There are three kinds of change:
+
+| Change | Means |
+|---|---|
+| **Set** | Use this value instead |
+| **Add** | Add this to the list, such as one more delivery |
+| **Stop** | Don't do it at all |
+
+### Using it
+
+- **With Supernotify**: nothing to do. Every notification uses the scenarios that apply, and `apply_scenarios` names one,
+  as now
+- **With any other action**: put the action inside `apply`, in the automation editor. It uses every scenario that applies
+  and changes that action, so a new scenario needs no change to the automation:
 
 ```yaml
-- action: action_modifier.apply
+- action: scenarios.apply
   data:
-    modifier: daylight_lights
     sequence:
       - action: light.turn_on
         target:
           entity_id: light.kitchen
-        data:
-          brightness: "{{ level }}"
 ```
 
-| Action | Does | For |
-|---|---|---|
-| `apply` | Changes the data, then calls the inner action, keeping the caller's context and returning its response | Automations and scripts |
-| `evaluate` | Returns the changed data and which rules matched, and calls nothing | Integrations, testing a modifier |
+### When scenarios disagree
 
-### A modifier
+Nobody should have to think about order. Every scenario is checked against the original call, as in Supernotify now, then:
 
-One modifier is one helper, for one target action, with an ordered list of rules. It has a `switch` to turn it off.
+1. *Stop* wins
+2. *Set* beats *Add*
+3. *Add* from several scenarios is combined
 
-Each rule has:
+Only two scenarios setting the same field can clash. A rank on each settles it, left alone unless needed.
 
-- **Conditions**, in Home Assistant's own condition editor. They can also use the call, as `action`, `target` and `data`
-- **Changes**, any of:
-  - **Set**: replace the field, or add it
-  - **Default**: add the field only if the caller left it out
-  - **Remove**: drop the field
-  - **Suppress**: don't make the call
+### Keeping it simple
 
-Rules run in order, each seeing the data as the last one left it, and the last to set a field wins. Changes are to
-whole top-level fields, not merged inside them, as in Supernotify's principle 15. Set values can be templates, which
-covers the three scenarios that rewrite the message.
+- Words people use, not ours: "when" and "what changes". *Modifier* is our word for one change, and isn't in the UI
+- Every setting has a default, and one scenario is one form
+- Something only a few need waits until they ask
+- **If anything goes wrong, the original call is made unchanged**, and the problem logged, with a repair if it repeats. A
+  scenario must never be why a light doesn't come on
 
-The target isn't changed in the first version.
+## How it works
 
-### The sensor
+For whoever builds it.
 
-A modifier's conditions can be shown as a `binary_sensor`, kept up to date as Supernotify keeps its scenario sensors:
-when an entity in the conditions changes, with a periodic check for time and templates. That code can be the start of it.
+- **Actions**: `apply` makes the changes, then the call, keeping the caller's context and returning its response.
+  `evaluate` returns the changed data and which scenarios applied, and calls nothing, for integrations and for testing.
+  Nothing to import, so no library
+- **Changes** are to whole top-level fields, not merged inside them, as in Supernotify's principle 15. Values can be
+  templates. Targets aren't changed
+- **Clashing fields**: setting `brightness_pct` on a call that gave `brightness` is rejected by `light.turn_on`. Check the
+  changed data against the action's schema, and drop the caller's clashing field
+- **Sensors** update when an entity in the conditions changes, with a periodic check for time and templates. Supernotify's
+  code for this can be the start of it. Conditions about the call itself, such as its message, mean nothing between
+  calls, so those scenarios have no useful sensor state
 
-- A helper can be only conditions and a sensor, with no changes to make
-- Conditions that use the call, such as the message or priority, mean nothing between calls, so they have no sensor
+### Prompts later
 
-The core Template helper can do this with a template. The gain here is Home Assistant's condition editor instead.
-
-### What decides
-
-The product is the change to the call, checked against the target action's schema. What decides on that change is
-secondary and replaceable:
-
-- **Conditions**: first, and all the first release has. Instant, predictable and free, so they stay right for lights
-  and anything else that can't wait. Over time they're expected to become the exceptions
-- **A prompt**: expected to become the norm. It either picks from the modifier's changes, or writes the change itself, with
-  the target action's fields as the structure it has to fill in. It needs a time limit, falls back to the original call,
-  and should only be able to change the fields the modifier allows
-
-So a modifier's changes are kept separate from its conditions, and a prompt can be added without changing how
-modifiers are called. `evaluate` reports what was decided and why, whichever decided it.
-
-### When a rule goes wrong
-
-A modifier must never be why a light doesn't come on. If a condition fails, or the changed data isn't valid for the
-target action, the original call is made unchanged and the problem is logged, with a repair if it repeats.
-
-Fields that exclude each other need handling. A rule setting `brightness_pct` on a call that gave `brightness` is
-rejected by `light.turn_on`. The modifier should check the changed data against the target action's schema, and drop
-the caller's clashing field, since the rule was meant to win.
+The part that lasts is changing a call safely. Conditions decide when at first, being instant and predictable, and stay
+right for lights and anything that can't wait. Over time a prompt is expected to be the usual way to answer "When?", or
+"What changes?", with the action's fields as the structure it fills in. It needs a time limit, falls back to the original
+call, and can change only the fields the scenario allows.
 
 ## Feasibility
 
@@ -105,20 +107,19 @@ a browser.
 
 | Need | Finding |
 |---|---|
-| Pull in the target action's schema | **Yes, in principle.** Home Assistant's `ActionSelector` is its full action editor, and the core Template helper already uses it in its forms. A rule's *Set* fields can be entered as the target action with only those fields filled in |
+| Pull in the target action's schema | **Yes, in principle.** Home Assistant's `ActionSelector` is its full action editor, and the core Template helper already uses it in its forms. A change can be entered as the target action with only those fields filled in |
 | Fallback if that's awkward | Build the form from the action's field descriptions. Of about 2,590 fields in core, all but 10 gave a usable selector |
 | Supernotify's schema | The same way. But 7 of the 28 `supernotify.notify` fields, including `media`, `delivery_control` and `data`, are plain object fields, so are still a YAML box |
 | Be a helper | **Yes**: `integration_type: helper`, as for the core Filter helper |
-| Caller's templates | **Work**: rendered with the automation's variables before the modifier sees them |
+| Caller's templates | **Work**: rendered with the automation's variables before `apply` sees them |
 | Trace and history | The caller's context is kept, so changes are still attributed to the automation |
 
 **Known cost:** Home Assistant no longer sees the inner target as used by the automation, so the light's *Related*
 list loses it. A second form, with the target on the outer action, avoids this but loses the inner action's editor.
 Retry offers both forms, and so could this.
 
-**Main unknown:** how to edit a list of rules, each with a condition editor and an action editor, in one helper's form.
-Camera AutoNotify's list of plates is the pattern, but with simple fields. The fallback is a config subentry per rule,
-which no core helper uses yet.
+**Main unknown:** how well a list of changes, each with an action editor, works in a helper's form. Camera AutoNotify's
+list of plates is the pattern, but with simple fields.
 
 ## What exists already
 
@@ -142,16 +143,18 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
 ## Effect on our products
 
-- **Supernotify**: modifiers fit at two points, matching its principle 14, that choosing a delivery and changing it are
-  separate:
-  - **On the `supernotify.notify` call**, for what's sent and where: priority, message, and deliveries asked for
-  - **On each call Supernotify makes to deliver**, such as to a phone or speaker. This only happens for a delivery that's
-    already selected, so "change the chime only if it's already selected" (the `xmas` scenario) needs no special
-    rule, and the form shows the fields of the action being called. A proposal, not yet checked against its code
+- **Supernotify**: scenarios fit at two points, matching its principle 14, that choosing a delivery and changing it are
+  separate. One scenario can do both. Supernotify calls `evaluate` at each, passing `occupancy` and the like for
+  conditions to use. It's optional, so Supernotify still works without them:
+  - **As the notification arrives**, for what's sent and where: priority, message, deliveries, action groups, camera.
+    There's one place in the code to do this, and the form is `supernotify.notify`'s own fields. Enough for most
+    scenarios
+  - **For each delivery, once selected**, for how it's sent there. This is where scenarios' delivery `data` is applied
+    now, and "change the chime only if it's already selected" (`xmas`) works. There are no described fields for it, so
+    the form would be a YAML box until Supernotify describes them
 
-  Supernotify would call `evaluate` at both, passing `occupancy` and the like for conditions to use. It's optional, so
-  Supernotify still works without modifiers. Mobile push and others with a free-form `data` field would still have a YAML
-  box there
+  Changing the final call to the phone or speaker instead, as first proposed, doesn't work. By then a chime tune has
+  been turned into separate calls for each device, and a priority into each phone platform's own settings
 - **Auto Arm**: a poor fit. Its rules decide which state to arm to, which is a choice of action and not a change to
   one's data. Its default rules also have to work with nothing else installed. Keep its own rules
 - **Camera AutoNotify**: its rules stay where they are, as its
@@ -162,55 +165,70 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
 ### 1. Check it meets the goal
 
-- [ ] @agent Redo the migration estimate below for modifiers at the two points above, saying for each scenario whether it
-  needs any YAML, and check the second point against Supernotify's code
+- [x] @agent Redo the migration estimate for modifiers at the two points above, saying for each scenario whether it
+  needs any YAML, and check the second point against Supernotify's code (2026-12-28, see
+  [Migration Estimate](#migration-estimate))
 - [ ] @human Decide whether enough scenarios move to go ahead
 
 ### 2. Prove the form
 
-- [ ] @agent Build a bare helper, with a list of rules using the condition and action editors, on a dev Home Assistant
-- [ ] @pair Try it in the browser with `supernotify.notify` and `light.turn_on`, and choose list, subentries or
-  generated form
+- [ ] @agent Build a bare scenario helper on a dev Home Assistant: name, *When?* and *What changes?*
+- [ ] @pair Try it in the browser, by making the Christmas and daylight examples without instructions
 
 ### 3. First release, with Supernotify
 
-- The sensor. It's useful alone, and doesn't depend on the form for changes, so it could go first
-- `apply` and `evaluate`, with *Set*, *Default* and *Remove*
-- Supernotify calling `evaluate`
-- The switch, checking against the target's schema, and falling back to the original call
-- Diagnostics showing which rules matched and what they changed
+- The helper, with its sensor and switch. The sensor is useful alone, so could go first
+- *Set*, *Add* and *Stop*, with `apply` and `evaluate`
+- Supernotify using scenarios as each notification arrives
+- Two list fields on `supernotify.notify`, for deliveries to add and to leave out. Listing deliveries now also turns off
+  the default ones, and leaving one out needs YAML
+- Showing which scenarios applied to a call, and what they changed
 
-The design stays generic, for any action, but the release is judged on how many Supernotify scenarios it replaces.
+Judged on how many Supernotify scenarios it replaces, and whether someone who doesn't write YAML can make one.
+
+### 4. Changing a delivery
+
+Needed before YAML scenarios can be removed.
+
+- Supernotify using scenarios for each selected delivery
+- Described fields for the common changes: priority, message, chime tune, sound and icon. Close to
+  [RFC0014](https://supernotify.rhizomatics.org.uk/latest/developer/design/rfcs/0014-presets/) (presets), so decide
+  which of the two holds them
 
 ### Later
 
-- *Suppress*, and find and replace within a value, such as swapping a chime tune
+- Find and replace within a value, changing a field only if the caller left it out, and removing one
+- Copying existing YAML scenarios over
 - Wrapping and unwrapping existing automations. Start with a preview to copy, since changing people's automations needs
   care and a way back
-- Several modifiers on one call
-- Nice to have: retry a failed call with exponential backoff, as an option on the modifier. Only for actions safe to
+- Nice to have: retry a failed call with exponential backoff, as an option on `apply`. Only for actions safe to
   repeat, so not `toggle` or a relative change, and off by default, since repeating a notification could send it twice.
-  First check whether putting `action_modifier.apply` inside Retry's `retry.actions` is good enough: it should retry on
+  First check whether putting `scenarios.apply` inside Retry's `retry.actions` is good enough: it should retry on
   errors, but Retry wouldn't see the inner target, so not its checks for unavailable entities or expected state
-- Backtesting: replay past calls and show what a rule would have changed
-- Prompts as the decider, through AI tasks (see [What decides](#what-decides)). First of these to do, once the first
+- Backtesting: replay past calls and show what a scenario would have changed
+- Prompts, through AI tasks (see [Prompts later](#prompts-later)). First of these to do, once the first
   release is in use
 
 ## Decisions
 
-- 2026-12-28 The action modifier is the core of the design, not one option among several
+- 2026-12-28 Changing an action's data is the core of the design, not one option among several
 - 2026-12-28 No PyPI library: other integrations use it by calling an action
 - 2026-12-28 Rules are secondary to changing the call: conditions first, with prompts expected to become the norm
-
 - 2026-12-28 The primary goal is de-YAMLifying Supernotify. The design stays generic, but Supernotify comes first
 - 2026-12-28 Turning many conditions into one sensor is a goal too, but dropped if Home Assistant core adds it
 - 2026-12-28 "Rules" won't be in the name
 - 2026-12-28 Supernotify's YAML scenarios will be deprecated in favour of this
+- 2026-12-28 One helper per scenario: a named situation and everything that changes in it. Designed from what people want
+  to achieve, as simply as possible, rather than from the mechanics
 
 ### Open
 
+- **Which lights?** A scenario that changes `light.turn_on` changes it for every light called through `apply`. People will
+  want "only the hall". The action editor already has a place to pick a target, so picking one there could limit the
+  change to it. A call to several lights, only some of them picked, would then need splitting
 - **String classifier**: confirm it's out of scope, as this now assumes. Camera AutoNotify has one
-- **Branding**: the product's name and style. Candidates: ReAction (an action, redone differently; easy to style, but
+- **Branding**: the product's name and style, apart from *scenario* as the word for each helper. The examples use
+  `scenarios` as the domain for now. Candidates: ReAction (an action, redone differently; easy to style, but
   can sound like a trigger), Scenarios (known to Supernotify's users, but close to Home Assistant's scenes), or Action
   Modifier. Not "Rules". Settle it before the first release, as the domain can't easily change after
 - **Editing as YAML**: helpers aren't kept in a file. Proposed: the YAML mode of Home Assistant's own condition and
@@ -225,6 +243,10 @@ The design stays generic, for any action, but the release is judged on how many 
 - 2026-12-28 Moved from ready back to proposed, as the redesign reopened it. Ready again once the open decisions are made
   and steps 1 and 2 have shown it meets the goal and the form works
 - 2026-12-28 Renamed from Home Assistant Rules (`ha-rules.md`) to Action Modifier, with branding left open
+- 2026-12-28 Step 1 estimate done: 22 of 26 scenarios with a form only, the other 4 needing step 4. Modifying
+  Supernotify's final delivery calls ruled out. Waiting on the decision to go ahead
+- 2026-12-28 Reworked around scenarios, from what people want to do. Conditions are checked against the original call and
+  clashes settled by simple rules, so order rarely matters
 
 ## Appendices
 
@@ -552,29 +574,64 @@ scenarios:
       before: 06:30:00
 ```
 
-### Migration Estimate (first pass)
+### Migration Estimate
 
-> From the earlier design, where rules ran inside Supernotify with its variables. To be redone in step 1 of the plan.
+Made 2026-12-28 from the 26 scenarios above and Supernotify's code, not by running them. "Form only" means no YAML
+box, though many conditions are still templates.
 
-Rough split of the 26 scenarios above against the MVP constraints (HA Condition rules only, contextual,
-Supernotify only). The dividing line isn't the *condition* side — nearly all of these are already native HA
-condition schema or template shorthand — it's the *outcome* side: whether the result is just a decision
-(enable/disable a delivery, a priority choice) or needs the engine to hand back constructed `data`.
-
-| Tier | Scenarios | Count | Cumulative |
+| Needs | Scenarios | Count | Running total |
 |---|---|---|---|
-| **A: decision only** — condition only, or plain enable/disable per delivery, no `data:` payload | `halloween`, `birthdays`, `lone_night`, `lone_day`, `normal_day`, `normal_night`, `high_alert`, `red_alert`\*, `minutiae_occupied_day`, `noisy`, `person_detected_armed`, `sheep_detected`, `known_vehicle`, `unknown_vehicle`, `bedtime` | 15 | 58% |
-| **B: + literal `data` overlay** — static values, no template, no wildcard (`media:` is a `data:` sub-block, same category as `chime_tune`) | `xmas`, `bedtime_quiet`, `motion`, `doorbell` | +4 | 73% |
-| **C: + default-decision / per-channel-override shape** — closes the `.*` "disable everything else" cases without real wildcard matching | `minutiae_other`, `silence_frigate`, `person_detected_disarmed`, `raining` | +4 | 88% |
-| **D: needs templated/dynamic outcome content** — `message_template` built with `regex_replace`, derived `priority`; a different, bigger capability than literal overlay | `high_risk`, `medium_risk`, `low_risk` | +3 | 100% |
+| **Only the sensor**: conditions, and no deliveries | `halloween`, `birthdays`, `bedtime` | 3 | 3 (12%) |
+| **Step 3, adding** deliveries, action groups or a camera | `lone_night`, `lone_day`, `normal_day`, `high_alert`, `red_alert`, `minutiae_occupied_day`, `person_detected_armed`, `sheep_detected`, `known_vehicle`, `unknown_vehicle`, `doorbell` | 11 | 14 (54%) |
+| **Step 3, setting** priority and message, from a template | `high_risk`, `medium_risk`, `low_risk` | 3 | 17 (65%) |
+| **Step 3, only these deliveries, or none** | `minutiae_other`, `silence_frigate`, `person_detected_disarmed` | 3 | 20 (77%) |
+| **Step 3, leaving out** some deliveries | `normal_night`, `noisy` | 2 | 22 (85%) |
+| **Step 4**: changing one delivery | `xmas`, `bedtime_quiet`, `motion`, `raining` | 4 | 26 (100%) |
 
-\* `red_alert` also depends on `applied_scenarios` — the outcome of other scenarios already evaluated in the
-same pass. Fine for Phase 1 if the engine runs rules in a defined order and carries that kind of running
-context forward; worth confirming before counting on it.
+So step 3 moves 22 of 26 with a form only.
 
-**Headline:** Tiers A–C are exactly the outcome design called out in the Blocker above — literal `data`
-overlay plus a default/override shape, no real wildcard matching needed. That reaches 23/26 (88%), clearing
-the 80% target comfortably. Only Tier D (`high_risk`/`medium_risk`/`low_risk`, 3 scenarios) needs a genuinely
-different capability — outcome content computed at runtime from a template, not a literal value — so the real
-decision is narrower than it first looked: is that worth pulling into MVP to hit 100%, or is 88% (with those 3
-staying as plain YAML scenarios for now) the right place to stop?
+#### The four that step 3 can't move
+
+They share one reason: each changes how one delivery is sent, and step 3 only changes the notification as a whole, before
+deliveries are chosen. `supernotify.notify` has a free-form `data` field, but it's a YAML box, and goes to every delivery.
+
+| Scenario | What it does | Why step 3 can't | What it needs |
+|---|---|---|---|
+| `xmas` | Changes the tune of `chime_person`, only if it's already selected | It isn't known yet whether it will be selected, and there's no field for a tune | Step 4, with a chime tune field |
+| `bedtime_quiet` | Makes mobile push `low` priority, and nothing else | Setting the notification's priority would quieten every delivery | Step 4, with a priority field |
+| `motion` | Selects mobile push, with its own sound and volume | Selecting it works. The sound has no field, only nested `push` data | Step 4, with sound and volume fields |
+| `raining` | Sends only mobile push, at `low` priority, with a rain icon | All works but the icon, which has no field. As only mobile push is sent, the `data` YAML box would do | Step 4 with an icon field, and a replacement for its own notify entity |
+
+If step 4 isn't done, these four stay as YAML scenarios, so those couldn't be removed from Supernotify.
+
+#### Wildcards and `enabled`
+
+A scenario's delivery entry does up to two jobs, choosing a delivery and changing it, and `enabled` says which. The new
+scenarios do them as separate changes, so neither the three-way setting nor the wildcard is carried over:
+
+| In a YAML scenario | Means | In a new one |
+|---|---|---|
+| Named delivery, `enabled: true` or no `enabled` | Select it, and apply any changes | Step 3, add it. Any changes to how it's sent come with step 4 |
+| `enabled: false` | Leave it out | Step 3, leave it out |
+| Blank `enabled:` | Change it only if it's already selected | Step 4, which only ever sees selected deliveries |
+| `.*` with `enabled: false`, and named ones on | Only these | Step 3, set the deliveries, with `delivery_selection: fixed` |
+| `.*` with `enabled: false`, alone | Send nothing | Step 3, *Stop* |
+| `.*` with changes, no `enabled` | Change whichever are selected | Step 3, change the notification itself, if it has the field, otherwise step 4 |
+| Part of a name, such as `alexa_.*` | Any of the above, for those that match | Step 3, list them by name. Step 4, a condition on the delivery's name |
+
+Seven of the 26 use a wildcard, and it's always `.*`. None matches part of a name, though other people's might.
+
+What's lost or awkward:
+
+- **Partial wildcards that select** become fixed lists, so a delivery added later isn't picked up
+- **The caller's say**: a delivery named in the call survives a scenario's `enabled: false`. *Only these* and *Stop*
+  would override it, unless given a condition on `data.delivery`
+- **During the move**, `fixed` also ignores any YAML scenarios still in use, so "only these" scenarios should move last
+
+What would behave differently:
+
+- **Only these** beats a delivery added by another scenario, so clashes are settled by the rules above rather than by
+  switching off always winning
+- **Risk levels**: `high_risk` changes the notification's priority, not each delivery's, so it counts when choosing
+  deliveries. Other scenarios' conditions still see the original
+- **A scenario's own notify entity**, as `raining` has, has no equivalent, in step 4 either
