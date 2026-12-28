@@ -55,6 +55,9 @@ published by a workflow of their own (updates2mqtt's and homeassistant-repl's `d
 On `main` it calls the CI workflow on the same commit, and publishes docs from its results only if all of it passes
 (badges may show a failure); so CI itself has no `push` trigger, or it would run twice. For a release, it relies on the CI run on the tag.
 
+For Home Assistant components, CI includes HACS validation and hassfest, so both run on contributors' pull requests that change
+code, tests, `hacs.json` or the manifest, and before every deploy and release.
+
 ## The release skeleton
 
 Every release workflow has these jobs, in the order below, and workflows incorporate the distribution ID used by HQ:
