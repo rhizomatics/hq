@@ -4,7 +4,7 @@ productline: homeassistant
 lead: architect
 ---
 
-# Home Assistant Rules
+# Action Modifier
 
 ## Goal
 
@@ -13,26 +13,26 @@ scenarios do a home in the UI, without building
 [RFC0013](https://supernotify.rhizomatics.org.uk/latest/developer/design/rfcs/0013-rules/) inside it. A scenario does two
 jobs, and each is useful for more than notifications:
 
-- **Change an action's data**: call an action through a filter, which adds, replaces or removes fields on the way. For
+- **Change an action's data**: call an action through a modifier, which adds, replaces or removes fields on the way. For
   example, a light's brightness in daylight, with no daylight condition in each automation
 - **Turn many conditions into one sensor**: a single `binary_sensor` to test, in place of the same conditions repeated in
   every automation. Supernotify's scenarios already do this, incidentally
 
 Other integrations use it through an ordinary action call, with nothing to import.
 
-"Action Filter" is a working name, used below (see [Open](#open)).
+"Action Modifier" is the project's plain name. The product's is still to be decided (see [Open](#open)).
 
 ## Design
 
 ### Calling it
 
-The filter is an action that takes another action. This form is for the automation editor, which shows the inner
+The modifier is an action that takes another action. This form is for the automation editor, which shows the inner
 action with its own fields:
 
 ```yaml
-- action: action_filter.apply
+- action: action_modifier.apply
   data:
-    filter: daylight_lights
+    modifier: daylight_lights
     sequence:
       - action: light.turn_on
         target:
@@ -44,11 +44,11 @@ action with its own fields:
 | Action | Does | For |
 |---|---|---|
 | `apply` | Changes the data, then calls the inner action, keeping the caller's context and returning its response | Automations and scripts |
-| `evaluate` | Returns the changed data and which rules matched, and calls nothing | Integrations, testing a filter |
+| `evaluate` | Returns the changed data and which rules matched, and calls nothing | Integrations, testing a modifier |
 
-### A filter
+### A modifier
 
-One filter is one helper, for one target action, with an ordered list of rules. It has a `switch` to turn it off.
+One modifier is one helper, for one target action, with an ordered list of rules. It has a `switch` to turn it off.
 
 Each rule has:
 
@@ -67,7 +67,7 @@ The target isn't changed in the first version.
 
 ### The sensor
 
-A filter's conditions can be shown as a `binary_sensor`, kept up to date as Supernotify keeps its scenario sensors:
+A modifier's conditions can be shown as a `binary_sensor`, kept up to date as Supernotify keeps its scenario sensors:
 when an entity in the conditions changes, with a periodic check for time and templates. That code can be the start of it.
 
 - A helper can be only conditions and a sensor, with no changes to make
@@ -82,20 +82,20 @@ secondary and replaceable:
 
 - **Conditions**: first, and all the first release has. Instant, predictable and free, so they stay right for lights
   and anything else that can't wait. Over time they're expected to become the exceptions
-- **A prompt**: expected to become the norm. It either picks from the filter's changes, or writes the change itself, with
+- **A prompt**: expected to become the norm. It either picks from the modifier's changes, or writes the change itself, with
   the target action's fields as the structure it has to fill in. It needs a time limit, falls back to the original call,
-  and should only be able to change the fields the filter allows
+  and should only be able to change the fields the modifier allows
 
-So a filter's changes are kept separate from its conditions, and a prompt can be added without changing how
-filters are called. `evaluate` reports what was decided and why, whichever decided it.
+So a modifier's changes are kept separate from its conditions, and a prompt can be added without changing how
+modifiers are called. `evaluate` reports what was decided and why, whichever decided it.
 
 ### When a rule goes wrong
 
-A filter must never be why a light doesn't come on. If a condition fails, or the changed data isn't valid for the
+A modifier must never be why a light doesn't come on. If a condition fails, or the changed data isn't valid for the
 target action, the original call is made unchanged and the problem is logged, with a repair if it repeats.
 
 Fields that exclude each other need handling. A rule setting `brightness_pct` on a call that gave `brightness` is
-rejected by `light.turn_on`. The filter should check the changed data against the target action's schema, and drop
+rejected by `light.turn_on`. The modifier should check the changed data against the target action's schema, and drop
 the caller's clashing field, since the rule was meant to win.
 
 ## Feasibility
@@ -109,7 +109,7 @@ a browser.
 | Fallback if that's awkward | Build the form from the action's field descriptions. Of about 2,590 fields in core, all but 10 gave a usable selector |
 | Supernotify's schema | The same way. But 7 of the 28 `supernotify.notify` fields, including `media`, `delivery_control` and `data`, are plain object fields, so are still a YAML box |
 | Be a helper | **Yes**: `integration_type: helper`, as for the core Filter helper |
-| Caller's templates | **Work**: rendered with the automation's variables before the filter sees them |
+| Caller's templates | **Work**: rendered with the automation's variables before the modifier sees them |
 | Trace and history | The caller's context is kept, so changes are still attributed to the automation |
 
 **Known cost:** Home Assistant no longer sees the inner target as used by the automation, so the light's *Related*
@@ -142,7 +142,7 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
 ## Effect on our products
 
-- **Supernotify**: filters fit at two points, matching its principle 14, that choosing a delivery and changing it are
+- **Supernotify**: modifiers fit at two points, matching its principle 14, that choosing a delivery and changing it are
   separate:
   - **On the `supernotify.notify` call**, for what's sent and where: priority, message, and deliveries asked for
   - **On each call Supernotify makes to deliver**, such as to a phone or speaker. This only happens for a delivery that's
@@ -150,7 +150,7 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
     rule, and the form shows the fields of the action being called. A proposal, not yet checked against its code
 
   Supernotify would call `evaluate` at both, passing `occupancy` and the like for conditions to use. It's optional, so
-  Supernotify still works without filters. Mobile push and others with a free-form `data` field would still have a YAML
+  Supernotify still works without modifiers. Mobile push and others with a free-form `data` field would still have a YAML
   box there
 - **Auto Arm**: a poor fit. Its rules decide which state to arm to, which is a choice of action and not a change to
   one's data. Its default rules also have to work with nothing else installed. Keep its own rules
@@ -162,7 +162,7 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
 ### 1. Check it meets the goal
 
-- [ ] @agent Redo the migration estimate below for filters at the two points above, saying for each scenario whether it
+- [ ] @agent Redo the migration estimate below for modifiers at the two points above, saying for each scenario whether it
   needs any YAML, and check the second point against Supernotify's code
 - [ ] @human Decide whether enough scenarios move to go ahead
 
@@ -187,10 +187,10 @@ The design stays generic, for any action, but the release is judged on how many 
 - *Suppress*, and find and replace within a value, such as swapping a chime tune
 - Wrapping and unwrapping existing automations. Start with a preview to copy, since changing people's automations needs
   care and a way back
-- Several filters on one call
-- Nice to have: retry a failed call with exponential backoff, as an option on the filter. Only for actions safe to
+- Several modifiers on one call
+- Nice to have: retry a failed call with exponential backoff, as an option on the modifier. Only for actions safe to
   repeat, so not `toggle` or a relative change, and off by default, since repeating a notification could send it twice.
-  First check whether putting `action_filter.apply` inside Retry's `retry.actions` is good enough: it should retry on
+  First check whether putting `action_modifier.apply` inside Retry's `retry.actions` is good enough: it should retry on
   errors, but Retry wouldn't see the inner target, so not its checks for unavailable entities or expected state
 - Backtesting: replay past calls and show what a rule would have changed
 - Prompts as the decider, through AI tasks (see [What decides](#what-decides)). First of these to do, once the first
@@ -198,18 +198,24 @@ The design stays generic, for any action, but the release is judged on how many 
 
 ## Decisions
 
-- 2026-12-28 The action filter is the core of the design, not one option among several
+- 2026-12-28 The action modifier is the core of the design, not one option among several
 - 2026-12-28 No PyPI library: other integrations use it by calling an action
 - 2026-12-28 Rules are secondary to changing the call: conditions first, with prompts expected to become the norm
 
 - 2026-12-28 The primary goal is de-YAMLifying Supernotify. The design stays generic, but Supernotify comes first
 - 2026-12-28 Turning many conditions into one sensor is a goal too, but dropped if Home Assistant core adds it
 - 2026-12-28 "Rules" won't be in the name
+- 2026-12-28 Supernotify's YAML scenarios will be deprecated in favour of this
 
 ### Open
 
 - **String classifier**: confirm it's out of scope, as this now assumes. Camera AutoNotify has one
-- **Name**: a new one is needed, with "Scenarios" one candidate. "Rules" is out. `filter` is a core domain
+- **Branding**: the product's name and style. Candidates: ReAction (an action, redone differently; easy to style, but
+  can sound like a trigger), Scenarios (known to Supernotify's users, but close to Home Assistant's scenes), or Action
+  Modifier. Not "Rules". Settle it before the first release, as the domain can't easily change after
+- **Editing as YAML**: helpers aren't kept in a file. Proposed: the YAML mode of Home Assistant's own condition and
+  action editors first, then actions to export and import helpers as YAML, which would also bring existing scenarios
+  over. A live YAML file only if those prove too little
 - **Auto Arm**: confirm that replacing its rules engine is no longer a goal
 
 ## Log
@@ -218,6 +224,7 @@ The design stays generic, for any action, but the release is judged on how many 
   headless rules engine library, is in this file's git history
 - 2026-12-28 Moved from ready back to proposed, as the redesign reopened it. Ready again once the open decisions are made
   and steps 1 and 2 have shown it meets the goal and the form works
+- 2026-12-28 Renamed from Home Assistant Rules (`ha-rules.md`) to Action Modifier, with branding left open
 
 ## Appendices
 
