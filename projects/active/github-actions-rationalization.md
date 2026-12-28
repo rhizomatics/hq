@@ -37,13 +37,14 @@ Then:
 
 - [ ] @agent Check what each saved, in the resource report and the next runs. If the cache change works, move the other repos
   to it with their next change (camera_autonotify, supernotify, autoarm and updates2mqtt are each at 5 GB or more)
-- [ ] @pair Skip full CI for changes that can't affect it (`AGENTS.md`, hooks, the shared admin workflows): 39 of the 71 pull
-  requests opened on 2026-12-26 touched no product code or tests. camera_autonotify requires `hacs` and remote_logger
-  `ci-ok`, from `ci.yml`, so a pull request there would wait for ever if the whole workflow were skipped: skip jobs inside it instead
+- [ ] @pair Skip CI for pull requests that change only docs or repo settings, with `paths-ignore` in `ci.yml`: 39 of the 71 pull
+  requests opened on 2026-12-26 touched no product code or tests. Tests that read the docs move beside the docs build in `deploy.yml`,
+  which always runs. In supernotify; once a docs-only pull request there has shown it, the repos with no required check. Not
+  camera_autonotify (requires `hacs`) or remote_logger (`ci-ok`): a skipped workflow never reports a required check
 - [x] @pair Run the tests once on `main`, not in both `ci.yml` and `deploy.yml` (or `docs.yml`): the publishing workflow calls CI and
   uses its results ([Release Workflows](../../policies/release_workflows.md)). appliance_autonotify, supernotify and updates2mqtt first, then
   camera_autonotify, homeassistant-repl, signalk-cli, autoarm and remote_logger
-- [ ] @agent Run the project's own ruff in anpr2mqtt too, not `ruff-action`, which downloads it each run and failed twice on 2026-12-27
+- [x] @agent Run the project's own ruff in anpr2mqtt too, not `ruff-action`, which downloads it each run and failed twice on 2026-12-27
 - [x] @pair Remove "Free Disk Space" (`housekeeping.yaml`), daily where it exists: each job gets a new runner, so it frees
   nothing that's used again
 
@@ -70,3 +71,7 @@ Then:
   Disk Space" job. Also: homeassistant-repl no longer tests 2026.12 twice in one run, and CI runs the project's own ruff in
   updates2mqtt, homeassistant-repl, signalk-cli and remote_logger. HACS validation failed once in appliance_autonotify, calling an unchanged
   `hacs.json` invalid, and passed when rerun; it holds up the docs when it does.
+- 2026-12-28: supernotify skips CI for docs-only pull requests (23 of its last 70 would have been), and anpr2mqtt runs its own ruff.
+- 2026-12-28: HACS validation runs on pull requests again, forks included, in the six Home Assistant component repos, as the maintainer
+  asked, and with hassfest before every deploy and release. It was off since hq#30, thought unable to load a pull request; the failures
+  were of branches merged and deleted while the job was queued, so it's now given the commit (`REPOSITORY_REF`, which HACS doesn't document).
