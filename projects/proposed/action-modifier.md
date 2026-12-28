@@ -29,7 +29,7 @@ A **scenario** is a helper, made in *Settings > Helpers* like any other. It has 
 | | Christmas | Motion |
 |---|---|---|
 | **When?** | 1 December to 7 January, and the alarm isn't set to away | When an automation asks for it |
-| **What changes?** | Chime, if it's being used: the Christmas preset | Mobile push, on: the motion sound preset |
+| **What changes?** | Instead of the visitor chime, use the sleigh bells | Mobile push, on: the motion sound preset |
 
 - **When** uses Home Assistant's own condition editor. Left empty, the scenario applies only when a call names it
 - **What changes** is a list, each entry one action and the fields to change, in that action's own form. It can be empty,
@@ -240,8 +240,8 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 - [x] @agent Redo the migration estimate for modifiers at the two points above, saying for each scenario whether it
   needs any YAML, and check the second point against Supernotify's code (2026-12-28, see
   [Migration Estimate](#migration-estimate))
-- [ ] @agent Redo the estimate for transports and presets, as the first was based on naming deliveries. Settle first how a
-  change reaches one chime and not the others
+- [x] @agent Redo the estimate for transports and presets (2026-12-28: 17 of 26 with presets, the other 9 once chimes are
+  notify entities)
 - [ ] @human Decide whether enough scenarios move to go ahead
 
 ### 2. Prove the form
@@ -254,6 +254,10 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
 Now first, as scenarios rely on them in place of deliveries: presets that customize a transport, in Supernotify's
 [RFC0014](https://github.com/rhizomatics/supernotify/blob/main/docs/developer/rfcs/0014-presets.md).
+
+One preset can be marked as the default for its transport. Alongside, or after:
+**chimes as notify entities**, created in the UI in place of YAML chime aliases. 9 of the 26 scenarios need them, so YAML
+scenarios can't be retired without. It needs its own Supernotify RFC.
 
 ### 4. First release, with Supernotify
 
@@ -297,6 +301,8 @@ Judged on how many Supernotify scenarios it replaces, and whether someone who do
 - 2026-12-28 Keep possible a shared notification engine library, and a simpler, separately branded alternative to Supernotify
 - 2026-12-28 For Supernotify, a change is to the notification or to a transport, with on or off as a setting of the transport.
   YAML deliveries aren't brought into this: presets customize transports instead
+- 2026-12-28 Chimes are to be notify entities, picked by scenarios as something to send to, so one can be changed and not the
+  others. A dependency of retiring YAML scenarios
 
 ### Open
 
@@ -334,6 +340,8 @@ Judged on how many Supernotify scenarios it replaces, and whether someone who do
   asks for itself, as Supernotify will, must not apply a scenario twice
 - 2026-12-28 Moved from deliveries to transports and presets, in [supernotify#462](https://github.com/rhizomatics/supernotify/pull/462). Presets become the first step, and the
   migration estimate has to be redone
+- 2026-12-28 Chimes as notify entities, default presets and limits on combining added, in [supernotify#463](https://github.com/rhizomatics/supernotify/pull/463).
+  Estimate redone
 
 ## Appendices
 
@@ -663,65 +671,30 @@ scenarios:
 
 ### Migration Estimate
 
-**Out of date**: this names deliveries, and scenarios will use transports and presets instead. "Step 3" and "step 4" are the
-plan's steps at the time: changing the notification, and changing a delivery. To be redone, see [Plan](#plan).
-
-Made 2026-12-28 from the 26 scenarios above and Supernotify's code, not by running them. "Form only" means no YAML
-box, though many conditions are still templates.
+Redone 2026-12-28 for transports, presets and chimes, from the 26 scenarios above, on paper. The first estimate, based on
+naming deliveries, is in this file's git history.
 
 | Needs | Scenarios | Count | Running total |
 |---|---|---|---|
-| **Only the sensor**: conditions, and no deliveries | `halloween`, `birthdays`, `bedtime` | 3 | 3 (12%) |
-| **Step 3, adding** deliveries, action groups or a camera | `lone_night`, `lone_day`, `normal_day`, `high_alert`, `red_alert`, `minutiae_occupied_day`, `person_detected_armed`, `sheep_detected`, `known_vehicle`, `unknown_vehicle`, `doorbell` | 11 | 14 (54%) |
-| **Step 3, setting** priority and message, from a template | `high_risk`, `medium_risk`, `low_risk` | 3 | 17 (65%) |
-| **Step 3, only these deliveries, or none** | `minutiae_other`, `silence_frigate`, `person_detected_disarmed` | 3 | 20 (77%) |
-| **Step 3, leaving out** some deliveries | `normal_night`, `noisy` | 2 | 22 (85%) |
-| **Step 4**: changing one delivery | `xmas`, `bedtime_quiet`, `motion`, `raining` | 4 | 26 (100%) |
+| **Only the sensor** | `halloween`, `birthdays`, `bedtime` | 3 | 3 (12%) |
+| **Changes to the notification, and transports on or off** | `lone_night`, `lone_day`, `normal_day`, `normal_night`, `high_risk`, `medium_risk`, `low_risk`, `minutiae_occupied_day`, `minutiae_other`, `silence_frigate`, `noisy` | 11 | 14 (54%) |
+| **A preset as well**, for phones | `bedtime_quiet`, `motion`, `raining` | 3 | 17 (65%) |
+| **Chimes as notify entities** | `xmas`, `high_alert`, `red_alert`, `person_detected_disarmed`, `person_detected_armed`, `sheep_detected`, `known_vehicle`, `unknown_vehicle`, `doorbell` | 9 | 26 (100%) |
 
-So step 3 moves 22 of 26 with a form only.
+None needs a YAML box, though many conditions are still templates. So about two thirds can move with presets alone, and the
+rest wait for chimes.
 
-#### The four that step 3 can't move
+To check:
 
-They share one reason: each changes how one delivery is sent, and step 3 only changes the notification as a whole, before
-deliveries are chosen. `supernotify.notify` has a free-form `data` field, but it's a YAML box, and goes to every delivery.
-
-| Scenario | What it does | Why step 3 can't | What it needs |
-|---|---|---|---|
-| `xmas` | Changes the tune of `chime_person`, only if it's already selected | It isn't known yet whether it will be selected, and there's no field for a tune | Step 4, with a chime tune field |
-| `bedtime_quiet` | Makes mobile push `low` priority, and nothing else | Setting the notification's priority would quieten every delivery | Step 4, with a priority field |
-| `motion` | Selects mobile push, with its own sound and volume | Selecting it works. The sound has no field, only nested `push` data | Step 4, with sound and volume fields |
-| `raining` | Sends only mobile push, at `low` priority, with a rain icon | All works but the icon, which has no field. As only mobile push is sent, the `data` YAML box would do | Step 4 with an icon field, and a replacement for its own notify entity |
-
-If step 4 isn't done, these four stay as YAML scenarios, so those couldn't be removed from Supernotify.
-
-#### Wildcards and `enabled`
-
-A scenario's delivery entry does up to two jobs, choosing a delivery and changing it, and `enabled` says which. The new
-scenarios do them as separate changes, so neither the three-way setting nor the wildcard is carried over:
-
-| In a YAML scenario | Means | In a new one |
-|---|---|---|
-| Named delivery, `enabled: true` or no `enabled` | Select it, and apply any changes | Step 3, add it. Any changes to how it's sent come with step 4 |
-| `enabled: false` | Leave it out | Step 3, leave it out |
-| Blank `enabled:` | Change it only if it's already selected | Step 4, which only ever sees selected deliveries |
-| `.*` with `enabled: false`, and named ones on | Only these | Step 3, set the deliveries, with `delivery_selection: fixed` |
-| `.*` with `enabled: false`, alone | Send nothing | Step 3, *Stop* |
-| `.*` with changes, no `enabled` | Change whichever are selected | Step 3, change the notification itself, if it has the field, otherwise step 4 |
-| Part of a name, such as `alexa_.*` | Any of the above, for those that match | Step 3, list them by name. Step 4, a condition on the delivery's name |
-
-Seven of the 26 use a wildcard, and it's always `.*`. None matches part of a name, though other people's might.
-
-What's lost or awkward:
-
-- **Partial wildcards that select** become fixed lists, so a delivery added later isn't picked up
-- **The caller's say**: a delivery named in the call survives a scenario's `enabled: false`. *Only these* and *Stop*
-  would override it, unless given a condition on `data.delivery`
-- **During the move**, `fixed` also ignores any YAML scenarios still in use, so "only these" scenarios should move last
+- **Alexa announces and speaks** through one transport. These scenarios nearly always want announcements, so that has to be
+  its default preset
+- **`alexa_backup_announce`**, in `unknown_vehicle` and `doorbell`, isn't defined here. If it's the same transport as the main
+  announcement, it breaks the suggested limit of using a transport once in a notification
+- **`red_alert`'s sirens** would be chimes too, and `unknown_vehicle` is checked by name in its conditions, so the names of
+  scenarios applied have to be available
+- **`raining`** loses its own notify entity
 
 What would behave differently:
 
-- **Only these** beats a delivery added by another scenario, so clashes are settled by the rules above rather than by
-  switching off always winning
-- **Risk levels**: `high_risk` changes the notification's priority, not each delivery's, so it counts when choosing
-  deliveries. Other scenarios' conditions still see the original
-- **A scenario's own notify entity**, as `raining` has, has no equivalent, in step 4 either
+- **Risk levels** change the notification's priority, not each delivery's, so it counts when choosing transports. Other
+  scenarios' conditions still see the original
