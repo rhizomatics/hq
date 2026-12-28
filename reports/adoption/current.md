@@ -24,14 +24,14 @@ about 8 weeks for installs and npm (snapshots from 2026-11-01). Handoffs: none o
 
 | Project | HA installs | Δ wk | 4-wk | HACS zip (cum.) | Δ wk | Clones uniq (this/prev) | Stars (Δ) |
 |---|---|---|---|---|---|---|---|
-| supernotify | 193 | +12 | +46% (from 132) | 9,524 | +585 | 214 / 466 | 27 (+1) |
-| remote_logger | 93 | +4 | +20% | 2,634 | +47 | 127 / 144 | 14 (0) |
+| supernotify | 193 | +12 | +82% | 9,524 | +585 | 214 / 466 | 27 (+1) |
+| remote_logger | 93 | +4 | +21% | 2,634 | +47 | 127 / 144 | 14 (0) |
 | appliance_autonotify | 61 | +31 | +335% (from 14) | 1,192 | +289 | 127 / 407 | 11 (+6) |
 | camera_autonotify | 41 | +4 | +116% | 723 | +121 | 139 / 230 | 1 (0) |
 | autoarm | 5 | -1 | -17% | 780 | +95 | 127 / 203 | 4 (0) |
 | homeassistant-repl | 1 | 0 | n/a | HACS 81 (+6); PyPI 738 (+101) | | 133 / 208 | 1 (0) |
 
-(4-wk compares with 11-30 values: supernotify 106 -> 193 over four weeks is +82%; the "from" figure in the column is the 12-21 four-week base in last week's report.)
+4-wk compares with the 11-30 snapshot (supernotify 106, remote_logger 77, camera 19, autoarm 6). Appliance's "from 14" is 11-23.
 
 Releases in window: supernotify v2.22.1 (12-27); appliance_autonotify v1.7.0 (12-22), v1.7.1 (12-27); camera_autonotify v1.4.0 GA (12-22, after eleven
 betas 12-18..12-22); autoarm v2.5.0 (12-22), v2.5.1 (12-27); remote_logger none since v2.14.1 (12-12). HA installs are the number to believe.
@@ -134,4 +134,4 @@ Not posted. Source: appliance_autonotify v1.7.0 and camera_autonotify v1.4.0 not
 3. Advice, no issue: keep the appliance cadence to fewer, announced releases (16 in a month for 61 installs); tell the maintainer if the YouTube channel can be
    identified, so it can be thanked as was supernotify's.
 
-Issues: see links added at the foot of this report once filed.
+Issues: hq-private#254 (updates2mqtt post), hq-private#255 (Appliance/Camera forum reply).
