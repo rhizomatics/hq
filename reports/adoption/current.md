@@ -1,133 +1,137 @@
 ---
-updated: 2026-12-21
+updated: 2026-12-28
 ---
-# Adoption report, week to 2026-12-20
+# Adoption report, week to 2026-12-27
 
-Snapshot 2026-12-21 (collected 05:56 UTC) vs 2026-12-14. Clones/views: this week = 12-15..12-20, previous = 12-08..12-14, de-duplicated by
-date (`scripts/adoption_diff.py`); the 12-21 traffic day is not in yet. Referrer lists cover 14 days, so they overlap last week's. History is
-4 weeks for installs and npm (snapshots from 2026-10-14), so "4-week" below is the 11-23 to 12-21 run. No marketing handoffs were open.
+Snapshot 2026-12-28 vs 2026-12-21 (the last report's). Clones/views: this week = 12-22..12-27 (six days; the 12-28 traffic day is not in
+yet), previous = 12-15..12-21, de-duplicated by date (`scripts/adoption_diff.py`). Referrers cover 14 days and overlap last week's. History is
+about 8 weeks for installs and npm (snapshots from 2026-11-01). Handoffs: none open for marketing.
 
 ## Headline
 
-- Home Assistant installs keep climbing in every satellite: supernotify 171 -> 181 (+10; 100 four weeks ago), camera_autonotify 31 -> 37
-  (+6; 16 four weeks ago), appliance_autonotify 25 -> 30 (+5; 14), remote_logger 83 -> 89 (+6). The YouTube bump of last week held: +61 installs
-  in four weeks for supernotify, with v2.21.0 (12-14) and v2.22.0 (12-19) behind it.
-- updates2mqtt is the strongest MQTT/Docker story: stars 19 -> 31 in three weeks (+3 this week), GHCR +9,003 (the usual ~9k/week floor,
-  not growth), PyPI 365. selfh.st is now 51 uniques over 14 days (12 in the last report). Repo uniques fell 92 -> 39 as the spike passes.
-- SignalK npm spikes are release bursts, not users: ble-sensors 58 -> 524, delta-squelch 121 -> 511, each with 2-3 publishes on 12-16..12-19.
-  Still no real-user signal for SignalK beyond npm.
+- **Appliance AutoNotify doubled: 30 -> 61 Home Assistant installs in a week** (+31; 14 four weeks ago), stars 5 -> 11. The step came on
+  12-27 and 12-28 (35 -> 53 -> 61), after the maintainer's forum post on 12-24. Referrers over 14 days: youtube.com 33 uniques,
+  smarthomeassistent.de 31 (a German article about live remaining time on the phone, [link](https://www.smarthomeassistent.de/appliance-autonotify-home-assistant-restzeit-handy/),
+  which says the integration was presented on the HA forum on 12-24), Facebook 5. The docs site's daily views rose to 17 on 12-27 from about 7. The best real-user movement of
+  the month.
+- Home Assistant installs elsewhere: supernotify 181 -> 193 (+12; 106 four weeks ago), camera_autonotify 37 -> 41, remote_logger 89 -> 93, autoarm 6 -> 5.
+- updates2mqtt: stars 31 -> 33, GHCR +11,974 (above the ~9k/week floor, with two releases on 12-24 so some of it is image refresh), PyPI 252. The
+  12-24 v1.22.0 changed a default (3-day update cooldown) with nothing announced outside the release notes.
+- SignalK npm: every plugin that spiked last week fell back (ble-sensors 524 -> 93, delta-squelch 511 -> 104, boat-tech-directory 865 -> 109).
+  That confirms last week's reading: release-burst noise from mirrors, not users.
 
 ## Home Assistant
 
 | Project | HA installs | Δ wk | 4-wk | HACS zip (cum.) | Δ wk | Clones uniq (this/prev) | Stars (Δ) |
 |---|---|---|---|---|---|---|---|
-| supernotify | 181 | +10 | +81% | 8,939 | +1,047 | 404 / 406 | 26 (0) |
-| remote_logger | 89 | +6 | +19% | 2,587 | +85 | 109 / 228 | 14 (0) |
-| camera_autonotify | 37 | +6 | +131% | 602 | +34 | 152 / 159 | 1 (0) |
-| appliance_autonotify | 30 | +5 | +114% | 903 | +317 | 350 / 211 | 5 (0) |
-| autoarm | 6 | 0 | 0% | 685 | +71 | 157 / 170 | 4 (-1) |
-| homeassistant-repl | 1 (first) | +1 | n/a | HACS 75 (+10); PyPI 637 | -65 | 150 / 352 | 1 (+1) |
+| supernotify | 193 | +12 | +46% (from 132) | 9,524 | +585 | 214 / 466 | 27 (+1) |
+| remote_logger | 93 | +4 | +20% | 2,634 | +47 | 127 / 144 | 14 (0) |
+| appliance_autonotify | 61 | +31 | +335% (from 14) | 1,192 | +289 | 127 / 407 | 11 (+6) |
+| camera_autonotify | 41 | +4 | +116% | 723 | +121 | 139 / 230 | 1 (0) |
+| autoarm | 5 | -1 | -17% | 780 | +95 | 127 / 203 | 4 (0) |
+| homeassistant-repl | 1 | 0 | n/a | HACS 81 (+6); PyPI 738 (+101) | | 133 / 208 | 1 (0) |
 
-Releases in window: supernotify v2.21.0 (12-14), v2.22.0 (12-19); appliance_autonotify eight releases v1.3.1 to v1.6.1 (12-14 to 12-18);
-remote_logger none since v2.14.1 (12-12); autoarm v2.4.0 (12-14); camera_autonotify v1.4.0 betas (12-18, 12-20); homeassistant-repl v1.4.0 (12-14).
-HA installs are the number to believe; HACS zip deltas are mostly existing users updating.
+(4-wk compares with 11-30 values: supernotify 106 -> 193 over four weeks is +82%; the "from" figure in the column is the 12-21 four-week base in last week's report.)
 
-- **appliance_autonotify: 8 releases in 5 days for 30 installs.** HACS zip +317 (about 10 downloads per install) is update churn, and each
-  release is a notification to every user. Nothing announced any of them. Batch into fewer, announced releases; the 14 -> 30 growth is real but
-  has not come from the release cadence.
-- **autoarm is flat at 6-7 for four weeks** through v2.4.0, with a star lost. Views 9 for the week. Either a niche or undiscovered; no action
-  until camera_autonotify/supernotify docs cross-link it (see levers).
-- homeassistant-repl: the one install is likely the maintainer's own, 0-1 stars, PyPI falling back (702 -> 637). Mirrors and CI until shown otherwise.
-- Community: supernotify-cards (lollox80) v1.5.1 on 12-12, control-card downloads 84 on the latest release, 3 stars: a healthy extension, worth a
-  mention in the supernotify post below.
+Releases in window: supernotify v2.22.1 (12-27); appliance_autonotify v1.7.0 (12-22), v1.7.1 (12-27); camera_autonotify v1.4.0 GA (12-22, after eleven
+betas 12-18..12-22); autoarm v2.5.0 (12-22), v2.5.1 (12-27); remote_logger none since v2.14.1 (12-12). HA installs are the number to believe.
+
+- **Appliance AutoNotify**: the growth did not come from the release cadence (it has had 16 releases in a month) but from being introduced to people:
+  a forum post, a German article and a video. The v1.7.0 notes link to the animated cards project (skyrotter/ha-appliance-electromenager-cards: 40 forks,
+  v1.299.0 on 12-26), which has an audience bigger than ours; that cross-reference is working in the right direction and is worth one line in the post below.
+  Which video is sending the YouTube visits is unknown (hq-private#216 identified the supernotify one; it may be the same creator). Unverified.
+- **camera_autonotify v1.4.0 shipped** (ONVIF events, LLM Vision early access, simplified config): the GA follow-up promised last week. 41 installs, 1 star, 30
+  repo views: no audience yet beyond existing users.
+- **autoarm** is flat at 5-7 for eight weeks with 4 stars through v2.4.0, v2.5.0 and v2.5.1. v2.5.0 now sends notifications through supernotify
+  2.22 with a source and "next change" line, so the cross-link exists in release notes; the install count says the audience is small. No action beyond the roundup below.
+- homeassistant-repl: one install, 1 star; PyPI 738/week is mirrors and CI until shown otherwise.
 
 ## MQTT services
 
 | Project | GHCR total | Δ wk | PyPI last_week | Δ | Clones uniq (this/prev) | Stars (Δ) |
 |---|---|---|---|---|---|---|
-| updates2mqtt | 128,237 | +9,003 | 365 | +181 | 210 / 200 | 31 (+3) |
-| anpr2mqtt | 2,174 | +377 | 234 | +89 | 207 / 130 | 1 (0) |
+| updates2mqtt | 140,211 | +11,974 | 252 | -113 | 374 / 254 | 33 (+2) |
+| anpr2mqtt | 2,709 | +535 | 44 | -190 | 49 / 216 | 1 (0) |
 
-updates2mqtt v1.21.0 (12-09), v1.21.1 and v1.21.2 (12-15). PyPI is noisy (185, 113, 270, 184, 365 over five weeks); stars and selfh.st referrals
-are the better signal. anpr2mqtt pulls are rising slowly (+189, +236, +377) with v1.4.3 to v1.4.5; still tens of users, one star.
+updates2mqtt v1.22.0 and v1.23.0 (12-24). anpr2mqtt: pulls still rising (+189, +236, +377, +535) with v1.4.4/v1.4.5 (12-17, 12-18) and no release this week:
+the steadiest small trend in MQTT, though one star. PyPI swings 44 to 365 week to week; ignore it.
 
 ## SignalK plugins (npm last_week)
 
-| Plugin | last_week | Δ | 4-wk shape | last_month | Release in window |
-|---|---|---|---|---|---|
-| signalk-einklabel-plugin | 522 | +173 | 158, 269, 351, 349, 522 | 1,529 | none |
-| signalk-delta-squelch-plugin | 511 | +390 | 16, 54, 66, 121, 511 | 749 | v0.5.1, v0.5.2 (12-19) |
-| signalk-ble-sensors-plugin | 524 | +466 | 37, 59, 61, 58, 524 | 708 | v1.0.3, v1.1.0, v1.1.1 (12-16, 12-19) |
-| signalk-bluetti-plugin | 333 | +192 | 132, 110, 154, 141, 333 | 739 | none |
-| signalk-einklabel-genai-plugin | 209 | +25 | 111, 145, 176, 184, 209 | 726 | none |
-| signalk-datalab-plugin | 197 | -83 | 151, 141, 502, 280, 197 | 1,146 | none (v0.7.2 earlier) |
-| boat-tech-directory | 865 | +169 | 279, 71, 99, 696, 865 | 1,372 | v1.3.3 to v1.3.5 (12-13) |
-| signalk-teltonika-sms-plugin | 92 | -4 | 39, 61, 55, 96, 92 | 300 | none |
+| Plugin | last_week | Δ | Last 4 weeks | Release in window |
+|---|---|---|---|---|
+| signalk-einklabel-plugin | 396 | -126 | 349, 522, 396 | none |
+| signalk-einklabel-genai-plugin | 182 | -27 | 184, 209, 182 | none |
+| signalk-datalab-plugin | 353 | +156 | 280, 197, 353 | v0.7.3 (12-23) |
+| signalk-bluetti-plugin | 152 | -181 | 141, 333, 152 | none |
+| signalk-ble-sensors-plugin | 93 | -431 | 58, 524, 93 | none |
+| signalk-delta-squelch-plugin | 104 | -407 | 121, 511, 104 | none |
+| boat-tech-directory | 109 | -756 | 696, 865, 109 | none |
+| signalk-teltonika-sms-plugin | 53 | -39 | 96, 92, 53 | none |
 
-- Release bursts (ble-sensors, delta-squelch, boat-tech-directory) show about 150-250 downloads per publish from mirrors and scanners, so
-  three publishes in a week looks like a 10x jump. Do not read them as adoption. 70% of ble-sensors' month landed in one week.
-- bluetti (+192) and einklabel (+173) rose with no release behind them: unexplained, treat as noise. einklabel and einklabel-genai are the only
-  two that climbed steadily for four weeks without a spike, which is the most credible SignalK growth, though genai may pull einklabel in as
-  a dependency so the two are not independent.
-- Stars: ble-sensors +1 (first), boat-tech-directory +1 (9). No SignalK plugin has more than 2 stars; boat-tech-directory is the only one with
-  a visible audience (8 forks).
-- hq-stats npm 766 and signalk-cli PyPI 40 are CI and mirror noise.
+- datalab is the one rise and it has a release behind it (v0.7.3): same burst pattern. einklabel and einklabel-genai remain the steadiest (about 400 and 180-200
+  with no spikes), but still no SignalK signal beyond npm. Stars: boat-tech-directory +1 (10, 10 forks); ble-sensors 1; nothing else moved.
+- hq-stats npm 330 and signalk-cli PyPI 11 are CI and mirror noise.
 
 ## Anomalies
 
-- **supernotify, youtube.com: 45 views / 40 uniques over 14 days** (35 uniques last report), so only about 5 new this week: the video's
-  traffic has tailed off but the installs it brought stayed. Source identified in hq-private#216 (closed 12-14, maintainer thanked the creator).
-  Repo views 90 -> 47 uniques as it fades. Google 10 uniques, docs site 8, chatgpt.com 2.
-- **updates2mqtt, selfh.st: 58 views / 51 uniques over 14 days** (was 12). More than the single 12-11 issue explains; a later selfh.st
-  mention or the site's app directory is likely. Could not verify: selfh.st does not resolve from this cloud session (needs allowing in the
-  session's network settings). Also one reader's private wallabag instance and one reddit.com click.
-- **Clones**: org-wide stable or lower vs last week, except appliance_autonotify (211 -> 350, eight releases and CI) and homeassistant-repl
-  (352 -> 150, early release churn finished). Not a signal.
-- pico-ble-proxy: automatedboat.substack.com still 2 uniques, no stars. Source article still unfound.
+- **updates2mqtt, selfh.st: 38 views / 33 uniques over 14 days**, down from 51 uniques, so the mention is fading. Source still unverified (selfh.st does not
+  resolve from this cloud session). Landing page uniques 66 over 14 days.
+- **hq-stats and signalk-cli clone counts** keep running at 100-350 per week with no readers: CI.
+- **Clones this week are about half of last week's org-wide** except updates2mqtt (254 -> 374): the previous window carried release and CI churn. Not a signal.
 - Traffic for hq-private is unavailable (403, expected).
 
 ## Marketing levers
 
-Docs sites checked for supernotify, updates2mqtt and camera-autonotify: `llms.txt` and `sitemap.xml` return 200 on all three. Social preview
-images still cannot be read through the REST API: unverified. Cross-references: supernotify's v2.20.0 and v2.21.0 notes already link
-camera-autonotify and appliance-autonotify, which is the right pattern; autoarm is not linked from either and could be (low priority).
+`llms.txt` and `sitemap.xml` return 200 on the docs sites of appliance-autonotify, autoarm, remote-logger, anpr2mqtt, supernotify, updates2mqtt and camera-autonotify
+(all seven checked; last week three). Social preview images still cannot be read through the REST API: unverified. Cross-references: autoarm 2.5 and
+appliance 1.7 notes link supernotify and the animated cards; camera 1.4 notes link anpr2mqtt and LLM Vision. Those are the pattern. SignalK plugins have no
+docs sites to check.
 
-## Draft: supernotify roundup (HA community forum, supernotify thread)
+## Drafts
 
-Posted by the maintainer; not posted. Source: release notes v2.20.0 to v2.22.0.
+### updates2mqtt 1.22 and 1.23: cooldown and signatures (selfh.st / r/selfhosted / HA community, for the maintainer to post)
 
-> **Supernotify 2.20 to 2.22: Platinum self-assessment, Live Activities, per-delivery features**
+Not posted. Source: v1.22.0 and v1.23.0 release notes.
+
+> **Updates2MQTT 1.22 and 1.23: a 3-day cooldown before updates are offered, and image signature reporting**
 >
-> Three releases in the last three weeks, short version:
+> Updates2MQTT now waits before offering a newly released image. This is the second phase of an RFC on supply chain protection; the aim is that a
+> compromised release, usually caught within days, is not installed the moment it appears.
 >
-> - **2.20.0**: self-assessed at the Platinum level of the Quality Scale, with the evidence written up per rule. Multiple media items per
->   notification (email attaches all, mobile push uses the first), and a `crop` option, which is what camera-autonotify uses for a close-up of a
->   number plate.
-> - **2.21.0**: Live Activities on iPhone, iPad and Mac and Live Updates on Android: `supernotify.live_start`, `live_update`, `live_end` and
->   `live_status`. Appliance AutoNotify uses them for washing-machine progress, but any script can. **Breaking:** Discord, Gotify, HTML5, Kodi,
->   Matrix, ntfy, Pushover and Telegram now attach notification images as Mobile Push and email already did. Set `<transport>_attach_image: false`
->   in the delivery defaults to switch it off.
-> - **2.22.0**: a `features` option per delivery, to switch a transport's features on or off (`features: {actions: false}` for no buttons).
->   Mobile actions and action groups now work for Generic and Telegram deliveries too. Home Assistant 2026.8 is now the oldest supported version;
->   separately, upgrade to 2026.12.2 for Home Assistant's own security fix.
+> - **1.22.0 (breaking default):** an update is held for a cooldown, 3 days by default, before Home Assistant is offered it, or before containers on the
+>   *Auto* policy install it. The `held` attribute says why and until when. Set `cooldown: 0` in the `docker` section to restore the old behaviour, or use the
+>   `updates2mqtt.cooldown` label or `UPD2MQTT_COOLDOWN` per container. On a fresh install no updates show for the first 3 days.
+> - **1.23.0:** for Docker Hub and Quay images the cooldown now counts from when the tag was pushed, so a new install shows updates that are already old enough
+>   straight away. A new `check_signatures` option (off by default) reports who signed an image with Sigstore and warns when the signer changes. It only reports;
+>   nothing is held back. It adds 45 MB to the image.
 >
-> Thanks to everyone who has reported issues and tried the betas, and to lollox80 for the dashboard cards (supernotify-cards, now at 1.5).
-> Docs: supernotify.rhizomatics.org.uk. Issues and ideas in the GitHub discussions.
+> Docs: updates2mqtt.rhizomatics.org.uk (Supply Chain Protection). Feedback welcome on whether 3 days is the right default.
 
-Not drafted: updates2mqtt post. The selfh.st source needs confirming first, and v1.21.2 has no user-visible change worth a post by itself.
+### Appliance AutoNotify 1.7 and Camera AutoNotify 1.4 (HA community forum, existing Appliance AutoNotify thread)
+
+Not posted. Source: appliance_autonotify v1.7.0 and camera_autonotify v1.4.0 notes. Keep it a reply in the thread where people found it.
+
+> **Appliance AutoNotify 1.7 and Camera AutoNotify 1.4**
+>
+> Thanks to everyone who has tried Appliance AutoNotify since the first post, and to the German site that wrote it up.
+>
+> - **Appliance AutoNotify 1.7.0:** a much more compact configuration page, and appliances watched through their own integration (such as a Home Connect
+>   dishwasher) no longer get a second device. Each appliance now has a *Cycle* sensor (Running / Not running), and washers, dryers and dishwashers a
+>   *To unload* switch. Switching it off, as from a tap on a card, clears the end notification everywhere and stops the reminders. The Animated Appliance &
+>   Energy Cards (skyrotter) find both with nothing to set up. 1.7.1 followed on 12-27.
+> - **Camera AutoNotify 1.4.0:** ONVIF cameras can now trigger notifications (motion, person, line crossed, tampering), with the camera's image. The events are
+>   left unselected as ONVIF cameras can be noisy. Early access for LLM Vision: a description of the scene sent with the notification. Same simplified configuration page.
+>
+> Docs: appliance-autonotify.rhizomatics.org.uk and camera-autonotify.rhizomatics.org.uk.
 
 ## Suggested actions
 
-1. **supernotify roundup post** (draft above): the only product with a clear audience this week (181 installs, a video sending visitors, three releases
-   with two breaking changes users need to see). hq-private issue below, labels `adoption` + `homeassistant`.
-2. **appliance_autonotify: slow the release cadence and announce the next one.** Advice for the maintainer, no issue: eight releases in five days
-   for 30 installs; batch and note the Live Activities link to supernotify 2.21 when 1.6 goes to people who do not yet have it.
-3. **camera_autonotify v1.4.0 GA** (betas 12-18, 12-20): when it ships, draft a forum note with the number-plate close-up that links supernotify
-   2.20 and anpr2mqtt. Nothing to do yet.
-4. updates2mqtt docs link from release notes and entity attributes (architect handoff in the previous report): no matching hq issue found
-   this run, so unverified whether it was done. With selfh.st readers landing on a repo with 39-92 weekly uniques it still matters; the architect
-   should confirm.
+1. **updates2mqtt cooldown post** (draft above): a breaking default (3 days of no updates on a new install) that selfh.st readers arriving this month will
+   hit; the only announcement is in release notes. hq issue below, labels `adoption` + `mqtt`.
+2. **Appliance AutoNotify and Camera AutoNotify forum reply** (draft above): the strongest growth of the month is waiting for a next step, and 1.7/1.4 are the
+   changes the new users will see. hq issue below, labels `adoption` + `homeassistant`.
+3. Advice, no issue: keep the appliance cadence to fewer, announced releases (16 in a month for 61 installs); tell the maintainer if the YouTube channel can be
+   identified, so it can be thanked as was supernotify's.
 
-## For other roles
-
-- architect: item 4 above, confirm the updates2mqtt docs link exists.
+Issues: see links added at the foot of this report once filed.
