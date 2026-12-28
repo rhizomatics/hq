@@ -257,7 +257,8 @@ Now first, as scenarios rely on them in place of deliveries: presets that custom
 
 One preset can be marked as the default for its transport. Alongside, or after:
 **chimes as notify entities**, created in the UI in place of YAML chime aliases. 9 of the 26 scenarios need them, so YAML
-scenarios can't be retired without. It needs its own Supernotify RFC.
+scenarios can't be retired without. Drafted as Supernotify's RFC0023, in
+[supernotify#464](https://github.com/rhizomatics/supernotify/pull/464).
 
 ### 4. First release, with Supernotify
 
