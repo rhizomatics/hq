@@ -93,6 +93,40 @@ For whoever builds it.
   code for this can be the start of it. Conditions about the call itself, such as its message, mean nothing between
   calls, so those scenarios have no useful sensor state
 
+### Option: forms from the integration
+
+Not decided. The general form works for any action, but it's the form for *doing* something, used to describe *a change*
+to it. That's behind most of the problems found when [trying it out](#the-form-tried-out). An integration could provide
+shorter forms for the changes people make, and *What changes?* would start by asking which:
+
+| Choice | From | Fields |
+|---|---|---|
+| **A notification** | Supernotify | Priority, message, deliveries to add, deliveries to leave out, action groups |
+| **How it's delivered** | Supernotify | Which delivery, priority, chime tune, sound, icon |
+| **Any other action** | Built in | That action's own form |
+
+For:
+
+- Short, with nothing filled in unasked, and we choose the text, so a saved change can say "Phones: motion sound"
+- *Set*, *Add* and *Stop* are mostly not needed for Supernotify, as "deliveries to add" is a field
+- The second form gives step 4 the described fields it needs, for `xmas`, `bedtime_quiet`, `motion` and `raining`
+
+Against:
+
+- An interface between two products, to be kept stable once others use it. Private to Supernotify until proven
+- We build these forms ourselves, rather than getting them from Home Assistant
+
+**Schemas**: Supernotify would have three, for sending, changing a notification and changing a delivery, made from shared
+fields rather than nested, so priority is defined once. Its validation is already put together that way. The form
+descriptions and translations are separate files, so a test has to check that they match.
+
+**How an integration provides them**, two ways:
+
+- **A file the scenario helper looks for**, as Home Assistant does for an integration's diagnostics or logbook. Preferred:
+  optional, and nothing extra for users to see
+- **Extra actions**, such as `supernotify.change_delivery`, only there to describe the fields. The helper as tried would
+  show them unaltered, but they'd be in everyone's list of actions, and do nothing useful when called
+
 ### Prompts later
 
 The part that lasts is changing a call safely. Conditions decide when at first, being instant and predictable, and stay
@@ -102,8 +136,8 @@ call, and can change only the fields the scenario allows.
 
 ## Feasibility
 
-Checked 2026-12-28 on Home Assistant 2026.12.3, by reading its code and with a throwaway test. Nothing was tested in
-a browser.
+Checked 2026-12-28 on Home Assistant 2026.12.3, by reading its code and with a throwaway test. The form was then
+tried in a browser, see below.
 
 | Need | Finding |
 |---|---|
@@ -118,8 +152,27 @@ a browser.
 list loses it. A second form, with the target on the outer action, avoids this but loses the inner action's editor.
 Retry offers both forms, and so could this.
 
-**Main unknown:** how well a list of changes, each with an action editor, works in a helper's form. Camera AutoNotify's
-list of plates is the pattern, but with simple fields.
+### The form, tried out
+
+A bare helper was built and used in a browser on 2026-12-28, on a throwaway Home Assistant 2026.12.3 with Supernotify.
+It works: conditions and actions use Home Assistant's own editors inside the helper, an action shows all its own fields,
+each with a tick box, and scenarios can be made, saved and reopened by hand.
+
+- **Layout**: *When?*, then an action list for each kind of change: *Use these values instead*, *Add these to what's
+  there*, *Don't do these*. The other layout tried, one list with the kind chosen for each entry, opens a dialog over
+  a dialog, and shows saved changes as raw JSON
+- **Trap**: `supernotify.notify` fills in *Delivery* by itself, so a scenario meant to change only the priority would
+  also fix the deliveries. Needs solving before release
+- **Supernotify's form is long**, for changing one field
+- **Closed, a change only says "Supernotify: Notify"**, not what it changes
+- **Two rows per scenario** in the list of helpers, for the sensor and the switch. Both are needed, as people do
+  switch scenarios off, so see whether the switch can be kept out of that list
+- **Conditions have to be kept as entered.** Home Assistant's condition selector gives back parsed templates, which can't
+  be saved. A small fix, probably the problem noted in RFC0014
+- Conditions about the call log a warning each time the sensor checks them, so those scenarios shouldn't have one
+
+Setting `brightness_pct` over the caller's `brightness`, taking "High risk" out of a message, adding to lists, and
+stopping a call were all checked through the running Home Assistant.
 
 ## What exists already
 
@@ -155,6 +208,11 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
   Changing the final call to the phone or speaker instead, as first proposed, doesn't work. By then a chime tune has
   been turned into separate calls for each device, and a priority into each phone platform's own settings
+- **[Supernotify Cards](https://github.com/lollox80/supernotify-cards)** (community, by @lollox80): people switch
+  scenarios on and off from these, and several cards show or use them. They find scenarios by entity name,
+  `switch.supernotify_scenario_*` and `binary_sensor.supernotify_scenario_*`, and ask Supernotify about them with actions
+  such as `enquire_active_scenarios`. Scenarios made as helpers would match none of that, so they'd be missing from the
+  cards. Agree with @lollox80 how cards should find them, before the first release
 - **Auto Arm**: a poor fit. Its rules decide which state to arm to, which is a choice of action and not a change to
   one's data. Its default rules also have to work with nothing else installed. Keep its own rules
 - **Camera AutoNotify**: its rules stay where they are, as its
@@ -172,7 +230,8 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
 ### 2. Prove the form
 
-- [ ] @agent Build a bare scenario helper on a dev Home Assistant: name, *When?* and *What changes?*
+- [x] @agent Build a bare scenario helper on a dev Home Assistant: name, *When?* and *What changes?* (2026-12-28, see
+  [The form, tried out](#the-form-tried-out))
 - [ ] @pair Try it in the browser, by making the Christmas and daylight examples without instructions
 
 ### 3. First release, with Supernotify
@@ -183,6 +242,7 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 - Two list fields on `supernotify.notify`, for deliveries to add and to leave out. Listing deliveries now also turns off
   the default ones, and leaving one out needs YAML
 - Showing which scenarios applied to a call, and what they changed
+- Supernotify's `enquire` actions covering the new scenarios, and Supernotify Cards able to show and switch them
 
 Judged on how many Supernotify scenarios it replaces, and whether someone who doesn't write YAML can make one.
 
@@ -220,9 +280,12 @@ Needed before YAML scenarios can be removed.
 - 2026-12-28 Supernotify's YAML scenarios will be deprecated in favour of this
 - 2026-12-28 One helper per scenario: a named situation and everything that changes in it. Designed from what people want
   to achieve, as simply as possible, rather than from the mechanics
+- 2026-12-28 Every scenario has a switch, since people using Supernotify Cards rely on it
 
 ### Open
 
+- **Forms from the integration**: whether to do this, see
+  [the option](#option-forms-from-the-integration). Try both Supernotify forms in the test helper first
 - **Which lights?** A scenario that changes `light.turn_on` changes it for every light called through `apply`. People will
   want "only the hall". The action editor already has a place to pick a target, so picking one there could limit the
   change to it. A call to several lights, only some of them picked, would then need splitting
@@ -247,6 +310,7 @@ Needed before YAML scenarios can be removed.
   Supernotify's final delivery calls ruled out. Waiting on the decision to go ahead
 - 2026-12-28 Reworked around scenarios, from what people want to do. Conditions are checked against the original call and
   clashes settled by simple rules, so order rarely matters
+- 2026-12-28 Bare helper built and tried in a browser: the form works. Waiting on the maintainer trying it
 
 ## Appendices
 
