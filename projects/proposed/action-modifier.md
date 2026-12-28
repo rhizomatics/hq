@@ -29,7 +29,7 @@ A **scenario** is a helper, made in *Settings > Helpers* like any other. It has 
 | | Christmas | Motion |
 |---|---|---|
 | **When?** | 1 December to 7 January, and the alarm isn't set to away | When an automation asks for it |
-| **What changes?** | Person chime: use the Christmas tune | Notification: also send to phones. Phones: use the motion sound |
+| **What changes?** | Chime, if it's being used: the Christmas preset | Mobile push, on: the motion sound preset |
 
 - **When** uses Home Assistant's own condition editor. Left empty, the scenario applies only when a call names it
 - **What changes** is a list, each entry one action and the fields to change, in that action's own form. It can be empty,
@@ -41,7 +41,7 @@ There are three kinds of change:
 | Change | Means |
 |---|---|
 | **Set** | Use this value instead |
-| **Add** | Add this to the list, such as one more delivery |
+| **Add** | Add this to the list, such as one more action group |
 | **Stop** | Don't do it at all |
 
 ### Using it
@@ -101,22 +101,22 @@ shorter forms for the changes people make, and *What changes?* would start by as
 
 | Choice | From | Fields |
 |---|---|---|
-| **A notification** | Supernotify | Priority, message, deliveries to add, deliveries to leave out, action groups |
-| **How it's delivered** | Supernotify | Which delivery, priority, chime tune, sound, icon |
+| **A notification** | Supernotify | What's common however it's sent: presets, priority, message, action groups |
+| **A transport** | Supernotify | Which transport, whether to use it (if it's already being used, on, off), and presets for it |
 | **Any other action** | Built in | That action's own form |
 
 For:
 
 - Short, with nothing filled in unasked
-- *Set*, *Add* and *Stop* are mostly not needed for Supernotify, as "deliveries to add" is a field
-- The second form gives step 4 the described fields it needs, for `xmas`, `bedtime_quiet`, `motion` and `raining`
+- *Set*, *Add* and *Stop* are mostly not needed for Supernotify, as using a transport is a field
+- The second form covers changes to one transport, for `xmas`, `bedtime_quiet`, `motion` and `raining`
 
 Against:
 
 - An interface between two products, to be kept stable once others use it. Private to Supernotify until proven
 - We build these forms ourselves, rather than getting them from Home Assistant
 
-**Schemas**: Supernotify would have three, for sending, changing a notification and changing a delivery, made from shared
+**Schemas**: Supernotify would have three, for sending, changing a notification and changing a transport, made from shared
 fields rather than nested, so priority is defined once. Its validation is already put together that way. The form
 descriptions and translations are separate files, so a test has to check that they match.
 
@@ -127,7 +127,7 @@ descriptions and translations are separate files, so a test has to check that th
 - **Extra actions**, such as `supernotify.change_delivery`, only there to describe the fields. The helper as tried would
   show them unaltered, but they'd be in everyone's list of actions, and do nothing useful when called
 
-**Tried** on 2026-12-28, with both forms added to the test helper and to a copy of Supernotify, using the first of those
+**Tried** on 2026-12-28, when the forms still named deliveries rather than transports, with both added to the test helper and to a copy of Supernotify, using the first of those
 ways. Real notifications were sent, to a script standing in for the chime and a pretend phone:
 
 - The changes behind `xmas`, `bedtime_quiet`, `motion` and `raining` all reached the final call, made only with form
@@ -209,23 +209,17 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 
 ## Effect on our products
 
-- **Supernotify**: scenarios fit at two points, matching its principle 14, that choosing a delivery and changing it are
-  separate. One scenario can do both. Supernotify calls `evaluate` at each, passing `occupancy` and the like for
-  conditions to use. It's optional, so Supernotify still works without them:
-  - **As the notification arrives**, for what's sent and where: priority, message, deliveries, action groups, camera.
-    There's one place in the code to do this, and the form is `supernotify.notify`'s own fields. Enough for most
-    scenarios
-  - **For each delivery, once selected**, for how it's sent there. This is where scenarios' delivery `data` is applied
-    now, and "change the chime only if it's already selected" (`xmas`) works. There are no described fields for it, so
-    the form would be a YAML box until Supernotify describes them
-
-  Changing the final call to the phone or speaker instead, as first proposed, doesn't work. By then a chime tune has
-  been turned into separate calls for each device, and a priority into each phone platform's own settings. It could still be
-  useful as an extra, for whatever the other integration's own action accepts. RFC0022 compares
-  [four places to act](https://github.com/rhizomatics/supernotify/blob/main/docs/developer/rfcs/0022-scenario-helpers.md)
-
-  Presets stay in Supernotify, giving part of the benefit without this integration, and a scenario can use one. Rules
-  (RFC0013) are replaced by this integration
+- **Supernotify**: asks once, as each notification arrives, which scenarios apply, passing `occupancy` and the like for
+  conditions to use. The answer has what's common to the notification, and what's for each transport, including whether to use
+  it. It's optional, so Supernotify still works without this integration. The design is in its [RFC0022](https://github.com/rhizomatics/supernotify/blob/main/docs/developer/rfcs/0022-scenario-helpers.md):
+  - **Transports and presets, not deliveries.** Scenarios pick transports, and presets customize them. YAML deliveries stay for
+    those who have them, but aren't brought into this
+  - **Presets stay in Supernotify**, giving part of the benefit without this integration, and a scenario can use one. Rules
+    (RFC0013) are replaced by this integration
+  - **Wrapping `supernotify.notify`** isn't recommended, but any action can be wrapped, so a scenario mustn't be applied twice
+  - **Wrapping a transport's final call** to another integration is for advanced use, when Supernotify doesn't allow a change
+    or does it differently. By then a chime tune is separate calls for each device, and a priority each phone platform's own
+    settings
 - **AutoNotify and a shared notification engine**, if they happen: both should be able to use this. So the engine takes changes
   as plain data, and a scenario changes "a notification" rather than naming Supernotify
 - **[Supernotify Cards](https://github.com/lollox80/supernotify-cards)** (community, by @lollox80): people switch
@@ -246,6 +240,8 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
 - [x] @agent Redo the migration estimate for modifiers at the two points above, saying for each scenario whether it
   needs any YAML, and check the second point against Supernotify's code (2026-12-28, see
   [Migration Estimate](#migration-estimate))
+- [ ] @agent Redo the estimate for transports and presets, as the first was based on naming deliveries. Settle first how a
+  change reaches one chime and not the others
 - [ ] @human Decide whether enough scenarios move to go ahead
 
 ### 2. Prove the form
@@ -254,31 +250,26 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
   [The form, tried out](#the-form-tried-out))
 - [ ] @pair Try it in the browser, by making the Christmas and daylight examples without instructions
 
-### 3. First release, with Supernotify
+### 3. Supernotify presets
 
-- The helper, with its sensor and switch. The sensor is useful alone, so could go first
+Now first, as scenarios rely on them in place of deliveries: presets that customize a transport, in Supernotify's
+[RFC0014](https://github.com/rhizomatics/supernotify/blob/main/docs/developer/rfcs/0014-presets.md).
+
+### 4. First release, with Supernotify
+
+- The helper, with its sensor and switch. The sensor is useful alone, and doesn't need step 3, so could go first
 - *Set*, *Add* and *Stop*, with `apply` and `evaluate`
-- Supernotify using scenarios as each notification arrives
-- Two list fields on `supernotify.notify`, for deliveries to add and to leave out. Listing deliveries now also turns off
-  the default ones, and leaving one out needs YAML
+- Supernotify using scenarios as each notification arrives, for the notification and its transports together
 - Showing which scenarios applied to a call, and what they changed
 - Supernotify's `enquire` actions covering the new scenarios, and Supernotify Cards able to show and switch them
 
 Judged on how many Supernotify scenarios it replaces, and whether someone who doesn't write YAML can make one.
 
-### 4. Changing a delivery
-
-Needed before YAML scenarios can be removed.
-
-- Supernotify using scenarios for each selected delivery
-- Described fields for the common changes: priority, message, chime tune, sound and icon. Close to
-  [RFC0014](https://supernotify.rhizomatics.org.uk/latest/developer/design/rfcs/0014-presets/) (presets), so decide
-  which of the two holds them
-
 ### Later
 
 - Find and replace within a value, changing a field only if the caller left it out, and removing one
-- Copying existing YAML scenarios over
+- Copying existing YAML scenarios over. Needed before they can be removed
+- Changing a Supernotify transport's final call, for advanced use, with an FAQ entry
 - Wrapping and unwrapping existing automations. Start with a preview to copy, since changing people's automations needs
   care and a way back
 - Nice to have: retry a failed call with exponential backoff, as an option on `apply`. Only for actions safe to
@@ -304,6 +295,8 @@ Needed before YAML scenarios can be removed.
 - 2026-12-28 Supernotify's presets stay separate, and scenarios can use them. Its rules are replaced by this integration
 - 2026-12-28 A scenario can decide that the action isn't called at all
 - 2026-12-28 Keep possible a shared notification engine library, and a simpler, separately branded alternative to Supernotify
+- 2026-12-28 For Supernotify, a change is to the notification or to a transport, with on or off as a setting of the transport.
+  YAML deliveries aren't brought into this: presets customize transports instead
 
 ### Open
 
@@ -339,6 +332,8 @@ Needed before YAML scenarios can be removed.
   and RFC0014 (presets), and goes against the principle that scenarios stay in YAML, so needs the maintainer's decision
 - 2026-12-28 Maintainer decided that presets stay and rules go, in [supernotify#461](https://github.com/rhizomatics/supernotify/pull/461). `apply` around an integration that
   asks for itself, as Supernotify will, must not apply a scenario twice
+- 2026-12-28 Moved from deliveries to transports and presets, in [supernotify#462](https://github.com/rhizomatics/supernotify/pull/462). Presets become the first step, and the
+  migration estimate has to be redone
 
 ## Appendices
 
@@ -667,6 +662,9 @@ scenarios:
 ```
 
 ### Migration Estimate
+
+**Out of date**: this names deliveries, and scenarios will use transports and presets instead. "Step 3" and "step 4" are the
+plan's steps at the time: changing the notification, and changing a delivery. To be redone, see [Plan](#plan).
 
 Made 2026-12-28 from the 26 scenarios above and Supernotify's code, not by running them. "Form only" means no YAML
 box, though many conditions are still templates.
