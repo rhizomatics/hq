@@ -107,7 +107,7 @@ shorter forms for the changes people make, and *What changes?* would start by as
 
 For:
 
-- Short, with nothing filled in unasked, and we choose the text, so a saved change can say "Phones: motion sound"
+- Short, with nothing filled in unasked
 - *Set*, *Add* and *Stop* are mostly not needed for Supernotify, as "deliveries to add" is a field
 - The second form gives step 4 the described fields it needs, for `xmas`, `bedtime_quiet`, `motion` and `raining`
 
@@ -126,6 +126,19 @@ descriptions and translations are separate files, so a test has to check that th
   optional, and nothing extra for users to see
 - **Extra actions**, such as `supernotify.change_delivery`, only there to describe the fields. The helper as tried would
   show them unaltered, but they'd be in everyone's list of actions, and do nothing useful when called
+
+**Tried** on 2026-12-28, with both forms added to the test helper and to a copy of Supernotify, using the first of those
+ways. Real notifications were sent, to a script standing in for the chime and a pretend phone:
+
+- The changes behind `xmas`, `bedtime_quiet`, `motion` and `raining` all reached the final call, made only with form
+  fields: another tune only if the chime was already chosen, low priority for phones alone, a phone sound, and a rain
+  icon. The scenarios were simplified versions, and some of their conditions were templates
+- Each form fits on one screen, against several for the general one
+- **Saved changes are still unclear.** Home Assistant shows only the values, so adding phones and leaving out the chime
+  reads "phones · chime_person". For a delivery it shows only the name. The text isn't ours to choose, unlike first
+  thought, so a clear summary needs its own line on the form, or our own form control
+- **Each form opens as a dialog over a dialog**
+- **Still missing**: "send only by", which the real `raining` needs, and volume, which `motion` needs
 
 ### Prompts later
 
@@ -285,7 +298,7 @@ Needed before YAML scenarios can be removed.
 ### Open
 
 - **Forms from the integration**: whether to do this, see
-  [the option](#option-forms-from-the-integration). Try both Supernotify forms in the test helper first
+  [the option](#option-forms-from-the-integration). Tried, and recommended for Supernotify
 - **Which lights?** A scenario that changes `light.turn_on` changes it for every light called through `apply`. People will
   want "only the hall". The action editor already has a place to pick a target, so picking one there could limit the
   change to it. A call to several lights, only some of them picked, would then need splitting
@@ -311,6 +324,9 @@ Needed before YAML scenarios can be removed.
 - 2026-12-28 Reworked around scenarios, from what people want to do. Conditions are checked against the original call and
   clashes settled by simple rules, so order rarely matters
 - 2026-12-28 Bare helper built and tried in a browser: the form works. Waiting on the maintainer trying it
+- 2026-12-28 Supernotify's short forms tried in the same helper: the four changes that needed step 4 work without YAML
+- 2026-12-28 Supernotify's side proposed as its RFC0022, in [supernotify#460](https://github.com/rhizomatics/supernotify/pull/460). It overlaps RFC0013 (rules)
+  and RFC0014 (presets), and goes against the principle that scenarios stay in YAML, so needs the maintainer's decision
 
 ## Appendices
 
