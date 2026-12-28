@@ -14,3 +14,4 @@ HQ has a set of opinions about which tools to use, and makes the most of them. S
 
 - [HQ As a Product](../projects/active/hq-as-product.md) - Program of work
 - [Design Principles](https://github.com/rhizomatics/hq-seed/blob/main/design/design_principles.md) - `hq-seed` design
+- [Alternate Skill Providers](../reference/skill_providers.md)

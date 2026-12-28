@@ -39,6 +39,10 @@ Rules that require no context, and can be evaluated either by an optimized event
 ##### Options
 - Expose as a **Binary Sensor Decision Entity**. This directly replaces the `binary_sensor` functionality of Supernotify scenarios.
 - Create a `switch` entity to allow it to be overridden
+- Actions Filter
+  - Genercize what Supernotify scenarios do by specifying any target action and applying one or more layered rule sets to augment, prune or change the action `data`
+  - Either returns the `data` for calling, or makes the call itself
+    - Making the call keeps the rules on the state context trace
 
 #### Contextual
 
