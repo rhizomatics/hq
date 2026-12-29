@@ -103,8 +103,12 @@ The fixed bug may be only part of what's found: note new bugs too, and false ala
   [First result](#first-result-signalk))
 - [x] @pair Do the same for signalk-teltonika-sms-plugin (2026-12-29:
   [#60](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/60))
-- [ ] @human Merge that and release it: until then the plugin sends no SMS for alarms
-- [ ] @pair Fix what the property tests found, product by product, with the tests
+- [x] @human Merge that and release it (2026-12-29: 0.3.3, the first release to send an SMS for an alarm)
+- [ ] @pair Fix what the property tests found, product by product, with the tests. Open:
+  [signalk-ble-sensors-plugin#41](https://github.com/rhizomatics/signalk-ble-sensors-plugin/pull/41),
+  [signalk-delta-squelch-plugin#63](https://github.com/rhizomatics/signalk-delta-squelch-plugin/pull/63),
+  [updates2mqtt#283](https://github.com/rhizomatics/updates2mqtt/pull/283). To come: supernotify. remote_logger is with
+  the maintainer
 - [ ] @agent End-to-end: replay the four above, by installing the *built* artefact in the official Home Assistant or
   SignalK image, or running the product's own image
 - [ ] @agent Check that this works on a GitHub runner. A release can't depend on devenv1, so it's for agents' own checks and not the gate
@@ -123,7 +127,8 @@ for each job, and four jobs for each run.
 - **The option alone isn't enough.** It only checks that the plugin is loaded. It also enables it under an ID made from the
   package name, `_rhizomatics_signalk-bluetti-plugin`, where ours is `signalk-bluetti-plugin`, so the plugin never started
   and the job would have passed. The other plugins checked name themselves the same way, so each needs a `test:integration`
-  script that enables it. Worth reporting to SignalK
+  script that enables it. Reported as
+  [signalk-server#3507](https://github.com/SignalK/signalk-server/issues/3507)
 - **BLE Manager can be tested without Bluetooth**, by posting advertisements as a remote BLE gateway does. Connecting to a
   pretend device should be possible the same way, and isn't done
 - **Break it on purpose.** With BLE Manager switched off in the plugin's code, the test failed as it should. Worth doing for
@@ -249,3 +254,6 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
 - 2026-12-29 Server test added to signalk-bluetti-plugin, and the source of `evidence.md` read
 - 2026-12-29 Maintainer said to go ahead with the spike: moved to `active/`. Teltonika's server test and the five
   property test replays done
+- 2026-12-29 signalk-teltonika-sms-plugin 0.3.3 released. Its first release run stopped because `package.json` still had the
+  old version. Fixes and property tests up for review in three products. Nearly every bug the property tests reported was real
+  when checked on current code
