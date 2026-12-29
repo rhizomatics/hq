@@ -111,6 +111,71 @@ one network: the control plane is a dev device, not a box straddling prod and de
 Considered and dropped: one container with a NIC on each network and forwarding off. Its host would have to
 carry both prod and dev networks, and a compromise of that container would sit on both.
 
+### Alternative: a network KVM
+
+Instead of the board, attach a KVM-over-IP device to the dev host's HDMI and USB, on the dev VLAN. It has its
+own WireGuard, sends the Wake-on-LAN packets, and presents a boot image to the host as a USB drive or CD-ROM.
+
+| Job | Board | Network KVM |
+|---|---|---|
+| Wake | Magic packet to any host on the VLAN | Same |
+| Install | proxy-DHCP, TFTP, iPXE and an HTTP menu to build and maintain; DHCP guard and snooping checks | Mount an image. No DHCP, TFTP or router changes |
+| Secure Boot | Signed shim, or off | IncusOS boots from its own signed media, once its keys are enrolled |
+| Firmware setup, hung or unbootable host | Needs a screen and keyboard | Remote |
+| Force power off | No | With power-button wiring or an add-on, where the device has one |
+| Several dev hosts | One board for all | Wakes them all, but installs only the host it's plugged into |
+| Certificates, dotfile source, dev vault, GitHub proxy, schedules | Yes | No: these need another home |
+
+- **IncusOS doesn't need netboot.xyz.** Its image carries an install seed (client certificate, network, target
+  disk), so the KVM mounts that image directly. netboot.xyz is still useful for rescue systems and a plain Debian.
+- **Rebuild on demand** becomes a few API calls: mount the seeded image, wake or power cycle, boot from it,
+  unmount. A reinstall over an existing IncusOS needs `force_install` and its confirmation value in the seed.
+  Keep private keys (the host's WireGuard key) out of the seed: it's stored unencrypted.
+- **The tunnel reaches the KVM only.** It isn't a way into the VLAN, so it keeps the "routes nothing" rule, and
+  access to the dev host stays as in [Dev access](#dev-access).
+- **Trust.** Control of the KVM is equal to being at the machine. It should accept connections only through
+  WireGuard, not from the VLAN, where anything running on a dev host could reach it. Its API token is a prod-side
+  secret.
+- **Its WireGuard peer can't be the dev host**, which is off when the KVM is needed most. Either the KVM listens
+  itself, behind its own port forward like a dev host, or it dials the prod router, limited there to answering
+  connections. The first keeps dev devices out of the prod router's VPN zone.
+- **Power.** It must stay on while the host is off: use its own supply or PoE, not only the host's USB port.
+
+**Device: an ESP32 one** (maintainer's preference, 2026-12-29), for lower power use and a smaller attack surface: one
+firmware image, with no Linux, shell or packages to patch. It has to be an ESP32-P4, which has the camera input and
+fast USB that HDMI capture and boot media need. Checked 2026-12-29 from docs and source, not on hardware:
+
+| | JetKVM Mini, own firmware | ESP-KVM firmware |
+|---|---|---|
+| Hardware | Finished 42 mm box, wired model. 5 V, 500 mA. Second USB-C port for its own supply | The same Mini, or a P4 board plus an HDMI capture board, some with PoE |
+| WireGuard | Merged 2026-12-16; in the 0.5.27 pre-release, not in stable 0.5.26 | In stable releases, client to one hub only |
+| Refuse connections from the VLAN | Yes, a setting | Only with Tailscale. With WireGuard the console stays open on the VLAN, so a switch or router rule must block it |
+| Boot media | microSD or URL, as disk or CD-ROM | The same, plus netboot.xyz kept in its flash |
+| Automation | HTTP API with per-role tokens | REST and Redfish APIs, on-device schedules and screen-reading runbooks |
+| Force power off | Not yet: the ATX and DC add-ons don't support the Mini | Yes, wired to the power button |
+| Updates | Stable releases are signature-checked by the device | Checksums signed, but the device doesn't check them |
+| Maintainer | A company; MIT | Mostly one person, since July 2026, about 155 releases; Apache-2.0 |
+
+Neither firmware uses the chip's secure boot, so physical access to the KVM is access to the host. ESP-KVM says it
+has had no outside security audit. The Linux-based JetKVM is the fallback if an ESP32 one proves unreliable: it has
+PoE and power add-ons, and its WireGuard is also still in pre-release.
+
+Leaning: **KVM first, no board**, while there is one dev host, using a **wired JetKVM Mini on its own firmware**.
+Its VLAN lock and signed updates serve the attack surface goal better than ESP-KVM's extra features, and ESP-KVM can
+be flashed onto the same device if it falls short. The KVM removes the PXE work and adds recovery the board can't
+give. The jobs it can't do run as containers in the `services` project, except whatever is needed to rebuild the
+host (its seed, dev vault backup and rebuild schedule), which stays on the prod side. Go back to the board if there
+are several dev hosts to install, or if those jobs must run while the dev host is off.
+
+To prove before relying on it:
+
+- WireGuard in a stable JetKVM Mini release, reconnecting after a power cut, and whether it can listen for a client
+  that has no fixed address
+- The dev host waking from full power off, after IncusOS has shut it down (`wakeonlan` in its network config)
+- A way out of a hung host without a power add-on, such as a switched plug and "power on after AC loss" in firmware
+- An unattended install from the mounted image, including how the host is made to boot from it
+- IncusOS's hardware needs on the dev host: TPM 2.0 and Secure Boot with its own keys
+
 ## Secrets
 
 Two vaults, kept apart:
@@ -169,9 +234,9 @@ environments on Incus](../active/selfhost-dev-environments.md) for where this wa
 
 ## Open Questions
 
-- Control plane hardware: a Raspberry Pi 3B class board is assumed (see [Control plane](#control-plane))
+- Control plane hardware: a Raspberry Pi 3B class board, or a [network KVM](#alternative-a-network-kvm) and no board
 - Packaging: PyPI + cloud-init, OCI image, or an Incus image (see [Packaging](#packaging))
-- Whether IncusOS can terminate WireGuard on the host itself (check). If not, the dev host's WireGuard needs another home, such as a plain Debian host or a small container per host
+- IncusOS can run WireGuard on the host itself, set in its [network config](https://linuxcontainers.org/incus-os/docs/main/reference/system/network/) (checked 2026-12-29). Still to check: whether it allows the per-peer rules and masquerading in [Dev access](#dev-access). If not, the dev host's WireGuard needs another home, such as a plain Debian host or a small container per host
 
 - Access to 'test in prod'
   - Maintainer uses own boat to trial SignalK plugins, or home server for Home Assistant integrations
