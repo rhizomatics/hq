@@ -45,6 +45,15 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   credentials are generated when an environment is created and written to its `dev-*` profile.
 - **Isolation:** one Incus project per environment, with its own bridge network. Deleting the project removes
   everything in it.
+- **incus-compose complicates the one-project rule above.** It creates its own Incus project per compose
+  project (named from the compose directory, unless `name:` or `--project-name` is set explicitly), plus two
+  projects of its own shared by every invocation on the host regardless of target: a locks/sidecars project
+  and an OCI image-cache project. Neither fits a row of [hq-devenv's Projects table](../proposed/hq-devenv.md#projects)
+  on its own. Anything run through incus-compose on a dev host should pin its project name to one of the
+  already-approved projects rather than take the directory-name default, so it doesn't silently create a new,
+  unaccounted-for project; a restricted certificate also needs incus-compose's own two global projects added to
+  its allow-list before incus-compose will work for that identity at all. Found evaluating incus-compose as a
+  simpler update path for an existing `services` instance, 2026-12-29 — not yet applied to any real service.
 - **Who may touch what:** two Incus projects are the maintainer's: `services` (long running infra —
   `codeserver`, `homer`) and `experiments` (one-off, hand-made instances that don't fit a standardized
   pattern). Neither is touched by `devenv.py` or agents. Everything else, including Incus's own `default`
@@ -58,7 +67,11 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   deletes it the moment it stops. The default for controlled environments (previews, integration test
   suites), which are rebuilt per run anyway; the shared stack stays non-ephemeral since it's long running.
 - **Agent rights:** a restricted Incus certificate for agents, limited to the environments' projects, so agents
-  can't touch the instances made by hand. The maintainer's certificate stays admin.
+  can't touch the instances made by hand. The maintainer's certificate stays admin. If that certificate's
+  allow-list needs to cover "everything except `services` and `experiments`" (the two hand-made projects), it
+  has to enumerate the rest by name — Incus's restricted-certificate projects list is an allow-list, not a
+  deny-list, so a project created later isn't covered until the certificate is updated to add it; see the
+  incus-compose note above for its own two global projects, which belong on the same list.
 - **Previews** are controlled ephemeral environments: each runs the product's own preview definition (e.g.
   supernotify's `preview/compose.sh`) from a given branch, and can use the shared stack's broker and SignalK.
 - **Brokers:** EMQX or Mosquitto, chosen per environment. Mosquitto is simpler, and it's what most Home Assistant
@@ -159,7 +172,9 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
 - [ ] @pair Exploratory ephemeral environment command, with an expiry label and a cleanup timer on dev servers
-- [ ] @human Restricted Incus certificate for agents; keep the admin one for the maintainer
+- [ ] @human Restricted Incus certificate for agents; keep the admin one for the maintainer. Allow-list needs
+  every project except `services` and `experiments`, enumerated by name (see **Design**'s "Agent rights"),
+  plus incus-compose's own two global projects if any agent will run it
 - [ ] @agent Write the reusable preview pattern for other HA repos (an open item in `reference/diagnostics.md`)
 - [ ] @pair Standalone SignalK and Home Assistant environment definitions (controlled and exploratory), not
   just as part of `stack`: each platform alone has no constructor today outside the shared stack
@@ -292,3 +307,11 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   projects, fnox and local credential paths) and a README of what's particular to devenv1 and devtop;
   `devenv.py` reads the site instead of constants, and the generic README no longer names devenv1. Checked
   read-only on devenv1: `status stack` and `inventory` work as before (the `stack` instances are all stopped).
+- 2026-12-29: the maintainer asked about using incus-compose for `services` instances, to replace bespoke
+  delete/recreate scripts with `pull`/`up`. Live-tested it on devenv1 (throwaway test stacks, cleaned up
+  after): confirmed external volumes, `ports:`, and no post-`up` hook (provisioning stays a wrapper script
+  around `exec`/`cp`), then found the project-model complication now in **Design** above, and a separate
+  generic one moved to `procedures/development-server-build.md`'s Gotchas (a restricted or tool-driven Incus
+  client needs an HTTPS endpoint matching the daemon cert's actual SAN, not a bare IP). Not yet applied to any
+  real service; the maintainer asked to hold off on the openchamber conversion and fix this project's docs
+  first.

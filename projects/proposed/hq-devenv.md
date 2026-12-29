@@ -152,6 +152,14 @@ config, minimal scripts". The OCI image stays an option if a single published im
 | `experiments` | Undefined | Maintainer | Trials, one-offs and other experimental services |
 | `testing`  | Ephemeral   | Project Agents | On demand automated test environments |
 
+Tooling that manages its own Incus projects doesn't always fit one row above. `incus-compose` is the current
+example: it creates one project per compose project (named from the compose directory unless `name:`/
+`--project-name` says otherwise) and two of its own, shared by every invocation on the host regardless of
+target — a locks/sidecars project and an OCI image-cache project. Treat those two as `Platform`-owned, like
+`default`, and always pin a compose project's name to one of the rows above rather than its directory-name
+default, so a restricted agent certificate's project allow-list — necessarily an allow-list, not a deny-list —
+stays a short, enumerable set instead of growing one entry per compose checkout. See [Self hosted dev
+environments on Incus](../active/selfhost-dev-environments.md) for where this was found.
 
 ### Services
 - IDE-first environment (`code-server`), Prompt-first environment (`openchamber`
