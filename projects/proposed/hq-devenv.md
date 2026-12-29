@@ -30,7 +30,7 @@ Combine material from:
 
 ## Design
 
-- Control plane container (see [Control plane: wake and boot](#control-plane-wake-and-boot) and [Packaging](#packaging)). Only a control plane: no client traffic goes through it, and dev stays reachable while it's down
+- Control plane on a small always-on board on the dev VLAN (see [Control plane](#control-plane), [Secrets](#secrets) and [Packaging](#packaging)). Only a control plane: no client traffic goes through it, it routes nothing between networks, and dev stays reachable while it's down
   - Config with github org etc
   - Provisions IncusOS dev servers, using PXE and cloud init
   - Manages certs
@@ -81,40 +81,66 @@ laptop can still reach a dev server while the control plane is down.
 - **More than one dev host:** each has its own WireGuard endpoint and port forward. A client adds a peer
   per host, or uses one host as its way in.
 
-## Control plane: wake and boot
+## Control plane
 
-One system container on a dev Incus host, bridged directly onto the dev VLAN with its own MAC and address.
-It must be on the VLAN, not behind Incus's NAT bridge, because WoL and PXE both depend on broadcasts.
-It lives in its own Incus project (e.g. `lab-infra`), not one that dev workloads or agent certificates can
-reach, so nothing running in dev can reconfigure how dev hosts are woken or rebuilt.
+A small, low-power, always-on board on the dev VLAN, separate from the dev hosts. Every device stays on
+one network: the control plane is a dev device, not a box straddling prod and dev.
 
-- **Wake-on-LAN.** The container sends magic packets on the VLAN. The controller (an always-on prod
-  machine, or the maintainer over WireGuard) wakes a host through one narrow command over SSH, e.g.
-  `wake <host>`. Dev hosts must be wired, with WoL enabled in firmware and kept on the NIC by the OS.
-- **PXE.** The router stays the VLAN's DHCP server. dnsmasq in the container runs as proxy-DHCP plus TFTP,
+- **Prod reaches its web UI** through one router rule (prod → control plane, on the UI port, connections
+  started from prod only). Nothing in the control plane starts connections into prod.
+- **Internet egress** from the dev VLAN, to fetch server images and packages.
+- **Dev management** of the dev hosts (Incus API, SSH) directly on the VLAN, or over each host's WireGuard
+  if a host exposes management only there.
+- **Routes nothing.** IP forwarding off, nftables forward chain dropping everything, no masquerading.
+  Prod, internet and dev traffic all end at the control plane.
+- **Wake-on-LAN.** It sends magic packets on the VLAN. Prod (an always-on prod machine, or the maintainer)
+  wakes a host through the web UI or one narrow command, e.g. `wake <host>`. Because the board never
+  sleeps, it can wake every dev host. Dev hosts must be wired, with WoL enabled in firmware and kept on the
+  NIC by the OS.
+- **PXE.** The router stays the VLAN's DHCP server. dnsmasq on the board runs as proxy-DHCP plus TFTP,
   answers only PXE requests, picks BIOS or UEFI from the client's architecture, and chains iPXE to an HTTP
   menu (IncusOS or Debian installers, with cloud-init or preseed). Router-side "network boot" options
   usually take one filename and can't tell BIOS from UEFI. Needs DHCP guard off on the VLAN, a check that
   switch DHCP snooping lets proxy-DHCP replies through, and either a signed shim or Secure Boot off.
-- **Availability.** While the control plane is down, dev hosts that are already running stay reachable;
-  only waking, provisioning and the other control-plane jobs stop. It can't wake its own host, so either
-  that host never sleeps (and WoL is only for the other dev hosts), or the control plane runs on a small
-  always-on host of its own.
+- **Hardware.** A board like a Raspberry Pi 3B is enough: services run natively, or in one lightweight
+  container, not as a full Incus host. Boot it from USB storage rather than an SD card. A 100 Mbit NIC makes
+  PXE installs take minutes, which is fine for occasional rebuilds.
+- **Availability.** While it's down, running dev hosts stay reachable; only waking, provisioning and the
+  other control-plane jobs stop.
+
+Considered and dropped: one container with a NIC on each network and forwarding off. Its host would have to
+carry both prod and dev networks, and a compromise of that container would sit on both.
+
+## Secrets
+
+Two vaults, kept apart:
+
+- **Prod vault** (`prod-*` fnox profiles and their key). It never leaves prod. When a dev-side job needs a
+  prod secret, a lease is opened on a prod machine and the secret is forwarded (`fnox forward`): it is in
+  the control plane's memory for the lease only, never stored there. The same as break-glass.
+- **Dev vault** (`dev-*` profiles: environment credentials, dev hosts' Incus certificates, dev WireGuard
+  keys). The control plane can be its source, encrypted to its own key, never the prod key. Losing the
+  control plane then exposes only what is already dev-trust.
+- **Test:** anything that gives routine power over prod stays prod-side, even under a lease. For example a
+  write-capable router API key, a broad GitHub org token, or write access to prod logging.
+- **Backups** of the dev vault and the control plane's config are pulled by prod (prod starts the
+  connection), so nothing in dev pushes into prod.
 
 ## Packaging
 
 The aim is for the `hq-devenv` repo to build and publish the control plane, so anyone can run it from a
-released artefact plus their own config. Options:
+released artefact plus their own config. The target is a small arm64 or amd64 board, not necessarily an
+Incus host. Options:
 
 | Option | How | For | Against |
 |---|---|---|---|
-| OCI image | Built in CI, published to a registry, run by Incus as an OCI app container (`incus launch ghcr:...`) | The familiar "build and publish" path. One immutable artefact per release | Incus runs an OCI image as one app with one entrypoint, so dnsmasq, sshd, the wake command and the other control-plane services need a supervisor such as s6-overlay. No cloud-init, so config comes in as environment variables and volumes. Incus's OCI support is newer than its system containers |
-| PyPI package + cloud-init | A stock Debian/Ubuntu system container. An Incus profile from the repo carries cloud-init that installs the package (`uv tool install hq-devenv`) and runs `hq-devenv apply` with the site config. The package renders the dnsmasq and iPXE config, and manages the services | Fits the existing design: Incus profiles as YAML, declarative config, mise/uv tooling, LXC by default. The artefact is versioned and pinned in the profile. No image build pipeline | Distro packages are installed at first boot, not baked in. Rebuilding from the profile is the upgrade path |
-| Incus image | A system container image built with distrobuilder in CI, published as a simplestreams remote | Native Incus, baked and immutable, and still a system container | Heaviest CI, and a simplestreams server to host |
+| OCI image | Built in CI, published to a registry, run as an OCI container (podman on the board, or `incus launch ghcr:...` on an Incus host) | The familiar "build and publish" path. One immutable artefact per release | Incus runs an OCI image as one app with one entrypoint, so dnsmasq, sshd, the wake command and the other control-plane services need a supervisor such as s6-overlay. No cloud-init, so config comes in as environment variables and volumes. Multi-arch builds needed for a Pi |
+| PyPI package + cloud-init | A stock Debian/Ubuntu install on the board (or a system container). Cloud-init from the repo installs the package (`uv tool install hq-devenv`) and runs `hq-devenv apply` with the site config. The package renders the dnsmasq and iPXE config, and manages the services | Fits the existing design: Incus profiles as YAML, declarative config, mise/uv tooling, LXC by default. The artefact is versioned and pinned in the profile. No image build pipeline | Distro packages are installed at first boot, not baked in. Rebuilding from the profile is the upgrade path |
+| Incus image | A system container image built with distrobuilder in CI, published as a simplestreams remote | Native Incus, baked and immutable, and still a system container | Heaviest CI, a simplestreams server to host, and needs Incus on the board, which is heavy for 1 GB of RAM |
 
-Leaning: **PyPI package + cloud-init**, with the profile in the repo as the published deployable, since it
-needs no image pipeline and matches "declarative config, minimal scripts". The OCI image stays an option if
-a single published image matters more than system-container conveniences.
+Leaning: **PyPI package + cloud-init**, with the package and the cloud-init config in the repo as the
+published deployable. It needs no image pipeline, runs natively on a small board, and matches "declarative
+config, minimal scripts". The OCI image stays an option if a single published image matters more.
 
 ## Projects
 
@@ -135,7 +161,7 @@ a single published image matters more than system-container conveniences.
 
 ## Open Questions
 
-- Where the control plane runs: on the main dev host (which then never sleeps), or a small always-on host
+- Control plane hardware: a Raspberry Pi 3B class board is assumed (see [Control plane](#control-plane))
 - Packaging: PyPI + cloud-init, OCI image, or an Incus image (see [Packaging](#packaging))
 - Whether IncusOS can terminate WireGuard on the host itself (check). If not, the dev host's WireGuard needs another home, such as a plain Debian host or a small container per host
 
