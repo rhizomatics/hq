@@ -309,3 +309,7 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
   questions in updates2mqtt, built in #287. Temporary `spike/e2e-*` branches deleted
 - 2026-12-29 The other three checks are in their repos, all passing on current code. updates2mqtt's was corrected from the docs,
   and now catches the missing Docker socket on 1.19.1, which it had taken as right, and the three later fixes on 1.23.0
+- 2026-12-29 First false alarm from an end-to-end check in its own repo: updates2mqtt's compared release notes, which GitHub
+  hadn't given on the first scan. It leaves them out in its next pull request. Found while looking at JSON logging, not by a
+  check: tracebacks in the log included local variables, so could show passwords. Fixed in
+  [updates2mqtt#291](https://github.com/rhizomatics/updates2mqtt/pull/291), for 1.23.1
