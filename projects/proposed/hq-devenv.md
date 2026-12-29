@@ -30,19 +30,35 @@ Combine material from:
 
 ## Design
 
+- OCI Container for control plane
+  - Config with github org etc
+  - Provisions IncusOS dev servers, probably using PXE and cloud init
+  - Manages certs
+  - Dotfile source
+  - Possible GitHub proxy or similar to reduce permissions on dev envs, eg commit and push PRs only, and to public repos only
+  - Can recreate dev on schedule, plus shutdown and ping WoL
+  - Independent incus hosts not a cluster
+  - Option of isolating each dev host
+- Dev and Prod separated by Wireguard
+  - Assumes unifi or similar present to manage wg.  Tailscale an alternative
+  - Reverse access as break glass to prod-test services like own HA or SK to debug
+- Static site generator for hone page
+  - Links to each provisioned service
 - Incus based infra
   - HQ can be used without Incus, hq-devenv needs it
+  - Immutable dev servers, no moving parts on physical host other than incus and wireguard
 - Mise based tooling
   - Tool provision, including agents, `uv` etc
   - Dot files
   - fnox vault for secrets plus URLs, IPs, ports etc
+  - Rex for ssh / local cli
 - Incus Profiles used to define VMs and LXC containers
   - Profiles as YAML
   - Layered when practical to make more manageable
   - Optional 'sell by data' label for cleaning up experiments
 - LXC Container by default
 - incus-compose where OCI / Docker Compose required
-- Declarative config for everything where possible
+- Declarative config for everything where possible using Incus profiles
   - Minimize shell scripts, agent skills, documentary verbiage
 - Separate VLAN
   - Internet access
