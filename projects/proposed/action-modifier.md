@@ -75,7 +75,8 @@ Only two scenarios setting the same field can clash. A rank on each settles it, 
 - Words people use, not ours: "when" and "what changes". *Modifier* is our word for one change, and isn't in the UI
 - Every setting has a default, and one scenario is one form
 - Something only a few need waits until they ask
-- **If anything goes wrong, the original call is made unchanged**, and the problem logged, with a repair if it repeats. A
+- **If anything goes wrong, the original call is made unchanged**, except that Supernotify can't rely on that where nothing is sent
+  unless a scenario says so: a failure there has to send as if by default. Either way, the problem logged, with a repair if it repeats. A
   scenario must never be why a light doesn't come on
 
 ## How it works
@@ -304,6 +305,8 @@ Judged on how many Supernotify scenarios it replaces, and whether someone who do
   YAML deliveries aren't brought into this: presets customize transports instead
 - 2026-12-28 Chimes are to be notify entities, picked by scenarios as something to send to, so one can be changed and not the
   others. A dependency of retiring YAML scenarios
+- 2026-12-29 For Supernotify, a transport can be used more than once in a notification, and a ranking scheme decides between
+  scenarios and the call, transports on or off included. Details in its RFC0022, [supernotify#466](https://github.com/rhizomatics/supernotify/pull/466)
 
 ### Open
 
@@ -689,8 +692,7 @@ To check:
 
 - **Alexa announces and speaks** through one transport. These scenarios nearly always want announcements, so that has to be
   its default preset
-- **`alexa_backup_announce`**, in `unknown_vehicle` and `doorbell`, isn't defined here. If it's the same transport as the main
-  announcement, it breaks the suggested limit of using a transport once in a notification
+- **`alexa_backup_announce`**, in `unknown_vehicle` and `doorbell`, is redundant now, so is dropped
 - **`red_alert`'s sirens** would be chimes too, and `unknown_vehicle` is checked by name in its conditions, so the names of
   scenarios applied have to be available
 - **`raining`** loses its own notify entity
