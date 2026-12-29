@@ -107,8 +107,8 @@ The fixed bug may be only part of what's found: note new bugs too, and false ala
 - [ ] @pair Fix what the property tests found, product by product, with the tests. Open:
   [signalk-ble-sensors-plugin#41](https://github.com/rhizomatics/signalk-ble-sensors-plugin/pull/41),
   [signalk-delta-squelch-plugin#63](https://github.com/rhizomatics/signalk-delta-squelch-plugin/pull/63),
-  [updates2mqtt#283](https://github.com/rhizomatics/updates2mqtt/pull/283). To come: supernotify. remote_logger is with
-  the maintainer
+  [updates2mqtt#283](https://github.com/rhizomatics/updates2mqtt/pull/283),
+  [supernotify#467](https://github.com/rhizomatics/supernotify/pull/467). remote_logger is with the maintainer
 - [ ] @agent End-to-end: replay the four above, by installing the *built* artefact in the official Home Assistant or
   SignalK image, or running the product's own image
 - [ ] @agent Check that this works on a GitHub runner. A release can't depend on devenv1, so it's for agents' own checks and not the gate
@@ -257,3 +257,4 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
 - 2026-12-29 signalk-teltonika-sms-plugin 0.3.3 released. Its first release run stopped because `package.json` still had the
   old version. Fixes and property tests up for review in three products. Nearly every bug the property tests reported was real
   when checked on current code
+- 2026-12-29 Supernotify's fixes up for review too, so all but remote_logger's are
