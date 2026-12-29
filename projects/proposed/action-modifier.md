@@ -76,7 +76,7 @@ Only two scenarios setting the same field can clash. A rank on each settles it, 
 - Every setting has a default, and one scenario is one form
 - Something only a few need waits until they ask
 - **If anything goes wrong, the original call is made unchanged**, except that Supernotify can't rely on that where nothing is sent
-  unless a scenario says so: a failure there has to send as if by default. Either way, the problem is logged, with a repair if it repeats. A
+  unless a scenario says so: a failure there still has to send critical notifications. Either way, the problem is logged, with a repair if it repeats. A
   scenario must never be why a light doesn't come on
 
 ## How it works
