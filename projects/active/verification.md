@@ -112,11 +112,16 @@ The fixed bug may be only part of what's found: note new bugs too, and false ala
 - [x] @agent (2026-12-29, see [End-to-end](#third-result-end-to-end)) End-to-end: replay the four above, by installing the
   *built* artefact in the official Home Assistant or SignalK image, or running the product's own image
 - [x] @agent Check that this works on a GitHub runner (2026-12-29: it does, all four ran there)
-- [ ] @pair Fix what the end-to-end checks found. Up for review:
+- [ ] @pair Fix what the end-to-end checks found. Merged:
   [signalk-teltonika-sms-plugin#63](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/63),
   [supernotify#468](https://github.com/rhizomatics/supernotify/pull/468),
-  [updates2mqtt#284](https://github.com/rhizomatics/updates2mqtt/pull/284). To decide, in updates2mqtt: a removed container's
-  entity stays until a restart, and a known update is withdrawn while its registry can't be reached
+  [updates2mqtt#284](https://github.com/rhizomatics/updates2mqtt/pull/284). Up for review:
+  [updates2mqtt#287](https://github.com/rhizomatics/updates2mqtt/pull/287), so that a removed container's entity goes after the
+  next scan, and a known update stays while its registry can't be reached
+- [x] @agent Move Teltonika's end-to-end check to its repo, reporting only
+  ([#64](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/64), 2026-12-29)
+- [ ] @human Decide whether the other three checks go to their repos too. The temporary branches are deleted, so until then the
+  only copies are on the development host, in `~/.cache/verification-e2e/`
 - [ ] @agent Write a `verify` skill for supernotify, on its existing preview, and use it on the next three real changes,
   each with evidence in its pull request
 - [ ] @agent Sort the 66 quick patches: real escaped bug or not, and which check, if any, would have caught it. This
@@ -292,3 +297,7 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
 - 2026-12-29 Supernotify's fixes up for review too, so all but remote_logger's are
 - 2026-12-29 End-to-end replays done, on GitHub's runners: two of four caught, and a crash found in the current updates2mqtt.
   Fixes up for review in three products
+- 2026-12-29 Teltonika's check is in its repo, and runs on pull requests without blocking them. It failed the shared SignalK
+  CI on `main`, which refuses home folder paths:
+  [#65](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/65) fixes that. Maintainer decided the two open
+  questions in updates2mqtt, built in #287. Temporary `spike/e2e-*` branches deleted
