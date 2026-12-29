@@ -96,7 +96,7 @@ The fixed bug may be only part of what's found: note new bugs too, and false ala
 
 ### Tasks
 
-- [ ] @agent (four of five done, 2026-12-29, see [Property tests](#second-result-property-tests)) Property tests: replay the five above, with Hypothesis for Python and fast-check for Node. Keep to code that
+- [x] @agent (2026-12-29, see [Property tests](#second-result-property-tests)) Property tests: replay the five above, with Hypothesis for Python and fast-check for Node. Keep to code that
   doesn't need Home Assistant's `hass` fixture, since pytest sets a fixture up once per test, not once per generated example
 - [x] @pair Turn on `enable-signalk-integration` for one plugin (2026-12-29:
   [signalk-bluetti-plugin#63](https://github.com/rhizomatics/signalk-bluetti-plugin/pull/63), see
@@ -151,19 +151,22 @@ again on today's code.
 | remote_logger | **Caught** | 10 bugs | 20 of 35 |
 | updates2mqtt | Missed: it didn't pick that code | 8 bugs | 8 of 18 |
 | signalk-delta-squelch-plugin | Missed: it tested heartbeats, but not that | 5 bugs | 9 of 19 |
-| supernotify | Running | | |
+| supernotify | **Caught**: snoozes saved out of order | 7 bugs | At least 8 of 23 |
 
-- **Two of five so far, which meets the mark**, but the real value is the bugs nobody knew about. They still need checking one by
+- **Three of five, which meets the mark**, but the real value is the bugs nobody knew about. They still need checking one by
   one: some are unlikely in practice, and none has been tried on real hardware or a real broker
 - **Those most worth a look**: Govee H5075 and some SwitchBot meters never recognised; a depth or position that comes back
   after a gap held back for up to a minute; GNSS spike protection that weakens while the boat is still; containers with
-  a dot in their name not reaching Home Assistant; negative numbers sent wrongly by remote_logger in protobuf
+  a dot in their name not reaching Home Assistant; negative numbers sent wrongly by remote_logger in protobuf;
+  Supernotify losing a recipient's phone number written with spaces, and snoozes the wrong length when the clocks change
 - **Reading closely did much of the work.** At least one agent had spotted most of its bugs before writing a test. The gain is
   from asking what must always be true, and working from the published format instead of our code
-- **Few false alarms**: two or three wrong properties in 99
+- **A failing test isn't proof.** Supernotify's test of saving order still fails today, though the bug is fixed: its stand-in for
+  Home Assistant's storage copies how the old code saved. A stand-in must sit outside the code being tested
+- **Few false alarms**: about six wrong assumptions in some 120 tests, four of them in Supernotify, mostly over time zones
 - **Traps**: fast-check 5's `assert` has to be awaited, or every test passes for nothing, which caught out both agents that
   used it. Hypothesis replays saved failures, which hides flakiness, so pin each find as an example
-- Quick to run: under a second in Node, 10 to 24 seconds in Python
+- Quick to run: under a second in Node, 10 to 24 seconds in Python. Supernotify's needed 715 lines, the others about 400
 
 ### What decides it
 
@@ -244,5 +247,5 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
 - 2026-12-29 Drafted from hq#109, after reading the article and surveying the products' tests, workflows and changelogs.
   Found that SignalK's plugin CI can already test on a real server, and that we don't use it
 - 2026-12-29 Server test added to signalk-bluetti-plugin, and the source of `evidence.md` read
-- 2026-12-29 Maintainer said to go ahead with the spike: moved to `active/`. Teltonika's server test and four of the five
+- 2026-12-29 Maintainer said to go ahead with the spike: moved to `active/`. Teltonika's server test and the five
   property test replays done
