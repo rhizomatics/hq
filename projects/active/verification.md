@@ -147,7 +147,7 @@ again on today's code.
 
 | Product | Known bug | Found besides, by its own count | Tests still failing today |
 |---|---|---|---|
-| signalk-ble-sensors-plugin | **Caught**, both parts | 9 bugs | 14 of 27 |
+| signalk-ble-sensors-plugin | **Caught**, both parts | 8 bugs | 14 of 27 |
 | remote_logger | **Caught** | 10 bugs | 20 of 35 |
 | updates2mqtt | Missed: it didn't pick that code | 8 bugs | 8 of 18 |
 | signalk-delta-squelch-plugin | Missed: it tested heartbeats, but not that | 5 bugs | 9 of 19 |
