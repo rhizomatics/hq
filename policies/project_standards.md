@@ -30,6 +30,8 @@ Expectations of Rhizomatics projects
     `mise.lock`, mypy from `uv.lock`. Hooks run them as `language: system` local hooks, never at a rev of their
     own, and CI installs them with `jdx/mise-action` and `MISE_LOCKED: 1`. supernotify is the model (decided in
     hq-private#181, 2026-12-10; rollout in hq-private#198)
+    `mise.lock` is for build and dev tools only; the product's own Python dependencies are locked in `uv.lock`,
+    never in `mise.lock` (maintainer, 2026-12-29)
   - `fix-spaces` from `sirosen/texthooks` in every repo: it replaces non-breaking and other irregular
     spaces with plain ones. They slip in from pastes and option-space on macOS, break Markdown headings
     and YAML, and look identical in review. A recurring problem across repos (found again in hq, 2026-11-15)
