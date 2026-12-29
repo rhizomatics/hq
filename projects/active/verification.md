@@ -104,14 +104,19 @@ The fixed bug may be only part of what's found: note new bugs too, and false ala
 - [x] @pair Do the same for signalk-teltonika-sms-plugin (2026-12-29:
   [#60](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/60))
 - [x] @human Merge that and release it (2026-12-29: 0.3.3, the first release to send an SMS for an alarm)
-- [ ] @pair Fix what the property tests found, product by product, with the tests. Open:
+- [ ] @pair Fix what the property tests found, product by product, with the tests. Merged 2026-12-29:
   [signalk-ble-sensors-plugin#41](https://github.com/rhizomatics/signalk-ble-sensors-plugin/pull/41),
   [signalk-delta-squelch-plugin#63](https://github.com/rhizomatics/signalk-delta-squelch-plugin/pull/63),
   [updates2mqtt#283](https://github.com/rhizomatics/updates2mqtt/pull/283),
   [supernotify#467](https://github.com/rhizomatics/supernotify/pull/467). remote_logger is with the maintainer
-- [ ] @agent End-to-end: replay the four above, by installing the *built* artefact in the official Home Assistant or
-  SignalK image, or running the product's own image
-- [ ] @agent Check that this works on a GitHub runner. A release can't depend on devenv1, so it's for agents' own checks and not the gate
+- [x] @agent (2026-12-29, see [End-to-end](#third-result-end-to-end)) End-to-end: replay the four above, by installing the
+  *built* artefact in the official Home Assistant or SignalK image, or running the product's own image
+- [x] @agent Check that this works on a GitHub runner (2026-12-29: it does, all four ran there)
+- [ ] @pair Fix what the end-to-end checks found. Up for review:
+  [signalk-teltonika-sms-plugin#63](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/63),
+  [supernotify#468](https://github.com/rhizomatics/supernotify/pull/468),
+  [updates2mqtt#284](https://github.com/rhizomatics/updates2mqtt/pull/284). To decide, in updates2mqtt: a removed container's
+  entity stays until a restart, and a known update is withdrawn while its registry can't be reached
 - [ ] @agent Write a `verify` skill for supernotify, on its existing preview, and use it on the next three real changes,
   each with evidence in its pull request
 - [ ] @agent Sort the 66 quick patches: real escaped bug or not, and which check, if any, would have caught it. This
@@ -172,6 +177,33 @@ again on today's code.
 - **Traps**: fast-check 5's `assert` has to be awaited, or every test passes for nothing, which caught out both agents that
   used it. Hypothesis replays saved failures, which hides flakiness, so pin each find as an example
 - Quick to run: under a second in Node, 10 to 24 seconds in Python. Supernotify's needed 715 lines, the others about 400
+
+### Third result: end-to-end
+
+2026-12-29. As with the property tests, each was written by an agent given only the release before the fix, and not told of a
+known bug. They ran on GitHub's runners, with the official images, then again on the release with the fix and the latest.
+Two of the briefs leaned towards the bug, by asking for automations in place before startup, and for set-ups that aren't ideal.
+
+| Product | Known bug | Also found, and real | Job |
+|---|---|---|---|
+| signalk-teltonika-sms-plugin | **Caught**: the plugin never loads | No alarm is ever texted (fixed in 0.3.3); the rate limit counts the wrong thing; a wrong password looks fine | Under 1 minute, 2 when it fails |
+| appliance_autonotify | **Caught**, by looking at the screenshots | A deprecation warning, since fixed | Under 2 minutes, and up to 1 of set-up |
+| supernotify | Missed: nothing it looks at shows it | Warnings for every suppressed duplicate; a false repair on new installs | 1½ minutes |
+| updates2mqtt | Missed: it saw the exit, and took it as right | **One rebuilt image stops the whole service**, still in 1.23.0; a removed container's entity stays | Under 5 minutes, close to the limit |
+
+- **Two of four, each job under five minutes, which meets the mark.** As before, the bugs nobody knew about are worth more: the
+  crash in updates2mqtt and the missing alarm texts are worse than any of the four
+- **A check only knows what its author thinks is right.** updates2mqtt's has "stops with an error" for a missing Docker socket,
+  so it fails on the release that fixed that. Expected behaviour has to come from the docs or the maintainer
+- **They break when a product is changed on purpose.** Appliance AutoNotify's failed on a changed title and message, and
+  updates2mqtt's on the new cooldown. So each belongs in its product's repo, changed in the same pull request
+- **Look at the screenshots.** No script noticed the asterisks until someone had, and then the rule for it was a line
+- **They check a branch as well as a release**: two of the fixes were proved that way, and one run showed that a commit
+  hadn't gone in
+- **A tag isn't a release.** updates2mqtt v1.23.1 was tagged on a commit with `[no ci]` in its message, so GitHub ran nothing
+  and it was never published. signalk-teltonika-sms-plugin 0.3.3 stopped at first on its version. Nothing told anyone of the first
+- **The cost is in keeping them**: 270 to 410 lines each, over what was asked, and 6 to 14 runs to get right. About a third of
+  the Home Assistant ones is onboarding and API calls that could be shared
 
 ### What decides it
 
@@ -258,3 +290,5 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
   old version. Fixes and property tests up for review in three products. Nearly every bug the property tests reported was real
   when checked on current code
 - 2026-12-29 Supernotify's fixes up for review too, so all but remote_logger's are
+- 2026-12-29 End-to-end replays done, on GitHub's runners: two of four caught, and a crash found in the current updates2mqtt.
+  Fixes up for review in three products
