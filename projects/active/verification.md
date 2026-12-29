@@ -4,6 +4,7 @@ summary: Find out which kinds of verification catch the bugs we really ship, the
 productline: homeassistant, signalk, picoware
 lead: architect
 owner: jeyrb
+started: 2026-12-29
 labels: [testing, ci]
 ---
 
@@ -52,7 +53,7 @@ before every release has to be automatic and quick.
 | If only one kind of test, make it end-to-end. Running the app matters more than tests | **Adopt**: the biggest gap |
 | A `verify` skill in each repo says how to start and drive the app | **Adopt**: the previews are most of it |
 | Property tests, for round trips, invariants, idempotency and equivalence | **Trial**: only where there's a parser, codec or state machine |
-| Differential tests, old against new, for migrations | **Use once**: Supernotify's YAML scenarios to [Action Modifier](action-modifier.md) |
+| Differential tests, old against new, for migrations | **Use once**: Supernotify's YAML scenarios to [Action Modifier](../proposed/action-modifier.md) |
 | A change can't alter the checks that judge it | **Look at** in the spike: coverage floors and workflows are in the same repo as the change |
 | Stop after three failed rounds and ask a person. Never retry a flaky test until it passes | **Adopt**, as policy lines |
 | New gates start by only observing | **Adopt** for the release gate |
@@ -95,12 +96,15 @@ The fixed bug may be only part of what's found: note new bugs too, and false ala
 
 ### Tasks
 
-- [ ] @agent Property tests: replay the five above, with Hypothesis for Python and fast-check for Node. Keep to code that
+- [ ] @agent (four of five done, 2026-12-29, see [Property tests](#second-result-property-tests)) Property tests: replay the five above, with Hypothesis for Python and fast-check for Node. Keep to code that
   doesn't need Home Assistant's `hass` fixture, since pytest sets a fixture up once per test, not once per generated example
 - [x] @pair Turn on `enable-signalk-integration` for one plugin (2026-12-29:
   [signalk-bluetti-plugin#63](https://github.com/rhizomatics/signalk-bluetti-plugin/pull/63), see
   [First result](#first-result-signalk))
-- [ ] @agent Do the same for signalk-teltonika-sms-plugin, before its 0.3.2 fix, to see if it catches that bug
+- [x] @pair Do the same for signalk-teltonika-sms-plugin (2026-12-29:
+  [#60](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/60))
+- [ ] @human Merge that and release it: until then the plugin sends no SMS for alarms
+- [ ] @pair Fix what the property tests found, product by product, with the tests
 - [ ] @agent End-to-end: replay the four above, by installing the *built* artefact in the official Home Assistant or
   SignalK image, or running the product's own image
 - [ ] @agent Check that this works on a GitHub runner. A release can't depend on devenv1, so it's for agents' own checks and not the gate
@@ -124,7 +128,42 @@ for each job, and four jobs for each run.
   pretend device should be possible the same way, and isn't done
 - **Break it on purpose.** With BLE Manager switched off in the plugin's code, the test failed as it should. Worth doing for
   every new end-to-end test, as the first point shows how easily one passes for nothing
+- **It found that signalk-teltonika-sms-plugin has never sent an SMS for an alarm**, in any release since August, only its
+  test message. It listened for a path that nothing publishes, while its status said *Relaying notifications*. It had 45
+  passing unit tests, and none of them for the part that listens. One real alarm in a real server, with a pretend router,
+  showed it at once
+- **It misses the bug it was meant to catch.** 0.3.1's `Cannot find module` doesn't happen there, as the job puts the
+  plugin beside the server, whose packages it can then use. With the plugin in a folder of its own, as on a boat, it does.
+  So our release check has to install it that way
+- **The cost is small**: 192 seconds more of jobs for each run, about three times what the plugin's CI used, and under 20
+  seconds more to wait. For all seven plugins, at the last 90 days' 922 runs, that's some 1,000 minutes a month, about 3% of
+  the org's. Minutes are free, but jobs at once are limited, so four more jobs for each run matters more in a busy spell
 - **Check the version really tested.** A local run meant for 2.28.0 turned out to be on 2.38.2, so the test prints it
+
+### Second result: property tests
+
+2026-12-29. Each was written by an agent given only the release before the fix, told nothing about a known bug. It then ran
+again on today's code.
+
+| Product | Known bug | Found besides, by its own count | Tests still failing today |
+|---|---|---|---|
+| signalk-ble-sensors-plugin | **Caught**, both parts | 9 bugs | 14 of 27 |
+| remote_logger | **Caught** | 10 bugs | 20 of 35 |
+| updates2mqtt | Missed: it didn't pick that code | 8 bugs | 8 of 18 |
+| signalk-delta-squelch-plugin | Missed: it tested heartbeats, but not that | 5 bugs | 9 of 19 |
+| supernotify | Running | | |
+
+- **Two of five so far, which meets the mark**, but the real value is the bugs nobody knew about. They still need checking one by
+  one: some are unlikely in practice, and none has been tried on real hardware or a real broker
+- **Those most worth a look**: Govee H5075 and some SwitchBot meters never recognised; a depth or position that comes back
+  after a gap held back for up to a minute; GNSS spike protection that weakens while the boat is still; containers with
+  a dot in their name not reaching Home Assistant; negative numbers sent wrongly by remote_logger in protobuf
+- **Reading closely did much of the work.** At least one agent had spotted most of its bugs before writing a test. The gain is
+  from asking what must always be true, and working from the published format instead of our code
+- **Few false alarms**: two or three wrong properties in 99
+- **Traps**: fast-check 5's `assert` has to be awaited, or every test passes for nothing, which caught out both agents that
+  used it. Hypothesis replays saved failures, which hides flakiness, so pin each find as an example
+- Quick to run: under a second in Node, 10 to 24 seconds in Python
 
 ### What decides it
 
@@ -205,3 +244,5 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
 - 2026-12-29 Drafted from hq#109, after reading the article and surveying the products' tests, workflows and changelogs.
   Found that SignalK's plugin CI can already test on a real server, and that we don't use it
 - 2026-12-29 Server test added to signalk-bluetti-plugin, and the source of `evidence.md` read
+- 2026-12-29 Maintainer said to go ahead with the spike: moved to `active/`. Teltonika's server test and four of the five
+  property test replays done
