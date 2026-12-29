@@ -165,6 +165,8 @@ title: What's New
 - `[capabilities]` in `repos.toml` records who provides each recurring capability (HQ skill, gh-aw workflow,
   scanner or service), checked by `mise run check-hq`.
 - `/security-escalation` merges and ranks findings across scanners before escalating.
+- `reference/dotfiles.md` describes how machine config is kept with mise dotfiles: host roles, what is tracked,
+  and one-way sync on production hosts, with one primary host where config is mastered.
 
 # 1.0.0
 
