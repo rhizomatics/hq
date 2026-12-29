@@ -112,16 +112,19 @@ The fixed bug may be only part of what's found: note new bugs too, and false ala
 - [x] @agent (2026-12-29, see [End-to-end](#third-result-end-to-end)) End-to-end: replay the four above, by installing the
   *built* artefact in the official Home Assistant or SignalK image, or running the product's own image
 - [x] @agent Check that this works on a GitHub runner (2026-12-29: it does, all four ran there)
-- [ ] @pair Fix what the end-to-end checks found. Merged:
+- [x] @pair Fix what the end-to-end checks found. All merged 2026-12-29:
   [signalk-teltonika-sms-plugin#63](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/63),
   [supernotify#468](https://github.com/rhizomatics/supernotify/pull/468),
-  [updates2mqtt#284](https://github.com/rhizomatics/updates2mqtt/pull/284). Up for review:
-  [updates2mqtt#287](https://github.com/rhizomatics/updates2mqtt/pull/287), so that a removed container's entity goes after the
-  next scan, and a known update stays while its registry can't be reached
-- [x] @agent Move Teltonika's end-to-end check to its repo, reporting only
-  ([#64](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/64), 2026-12-29)
-- [ ] @human Decide whether the other three checks go to their repos too. The temporary branches are deleted, so until then the
-  only copies are on the development host, in `~/.cache/verification-e2e/`
+  [updates2mqtt#284](https://github.com/rhizomatics/updates2mqtt/pull/284) and
+  [#287](https://github.com/rhizomatics/updates2mqtt/pull/287)
+- [x] @agent Move the end-to-end checks to their repos, as `e2e/`, reporting only (2026-12-29:
+  [signalk-teltonika-sms-plugin#64](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/64),
+  [updates2mqtt#289](https://github.com/rhizomatics/updates2mqtt/pull/289),
+  [supernotify#469](https://github.com/rhizomatics/supernotify/pull/469),
+  [appliance_autonotify#160](https://github.com/rhizomatics/appliance_autonotify/pull/160)). Each checks the pull request's
+  code, or by hand a published release
+- [ ] @human After a month or so, decide whether they've earned being required, by what they caught and how often they failed
+  for no good reason
 - [ ] @agent Write a `verify` skill for supernotify, on its existing preview, and use it on the next three real changes,
   each with evidence in its pull request
 - [ ] @agent Sort the 66 quick patches: real escaped bug or not, and which check, if any, would have caught it. This
@@ -207,6 +210,9 @@ Two of the briefs leaned towards the bug, by asking for automations in place bef
   hadn't gone in
 - **A tag isn't a release.** updates2mqtt v1.23.1 was tagged on a commit with `[no ci]` in its message, so GitHub ran nothing
   and it was never published. signalk-teltonika-sms-plugin 0.3.3 stopped at first on its version. Nothing told anyone of the first
+- **A check that passes may not be testing anything.** updates2mqtt's one for the rebuilt image passed on a release with the
+  crash, as the runner's older Docker storage kept the image. It now fails if it can't set up what it's testing. So try each
+  check on a release with the bug, as well as on one without
 - **The cost is in keeping them**: 270 to 410 lines each, over what was asked, and 6 to 14 runs to get right. About a third of
   the Home Assistant ones is onboarding and API calls that could be shared
 
@@ -301,3 +307,5 @@ and flaky tests. [Release](../../policies/release.md) gets the smoke test.
   CI on `main`, which refuses home folder paths:
   [#65](https://github.com/rhizomatics/signalk-teltonika-sms-plugin/pull/65) fixes that. Maintainer decided the two open
   questions in updates2mqtt, built in #287. Temporary `spike/e2e-*` branches deleted
+- 2026-12-29 The other three checks are in their repos, all passing on current code. updates2mqtt's was corrected from the docs,
+  and now catches the missing Docker socket on 1.19.1, which it had taken as right, and the three later fixes on 1.23.0
