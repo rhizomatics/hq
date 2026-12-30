@@ -42,7 +42,7 @@ Combine material from:
 - Dev and Prod separated by Wireguard
   - Into dev: WireGuard terminates on each dev host (see [Dev access](#dev-access)), not on the prod router and not in the control plane. A dev tunnel never puts a client in the prod router's VPN zone, so it can't become a route into the prod LAN
   - The prod router (UniFi or similar) only provides the dev VLAN, its firewall zone, a port forward to each dev host's WireGuard, and one narrow LAN → dev host rule for clients at home. Tailscale an alternative
-  - Out of dev: reverse access as break glass to prod-test services like own HA or SK to debug, as a peer on the **prod** router's WireGuard, limited to those services, and opened only through a lease (secrets forwarded from a prod machine, never stored on a dev host)
+  - Out of dev: reverse access as break glass to prod-test services like own HA or SK to debug, limited to those services, and opened only through a lease. No route of its own: proposed 2026-12-30, the SSH connection that forwards a lease's secrets from a prod machine carries the services too ([design](../active/vault-homes.md#route-to-production-services)), replacing a peer on the prod router's WireGuard
 - Static site generator for hone page
   - Links to each provisioned service
 - Incus based infra
