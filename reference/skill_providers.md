@@ -1,8 +1,8 @@
 # Skill providers
 
 Who else provides what each HQ skill does, so a skill is retired when someone else does it as well or better
-([HQ as a product](../projects/active/hq-as-product.md), Phase 1). The choice per capability is recorded in
-`[capabilities]` in `hq.toml`; this file holds the evidence behind it. Surveyed 2026-11-19 from vendors' own
+([HQ as a product](../projects/active/hq-as-product.md), Phase 1). The choice per assignment is recorded in
+`[assignments]` in `hq.toml` (`[capabilities]` until 2026-12-30); this file holds the evidence behind it. Surveyed 2026-11-19 from vendors' own
 repos and docs, skill marketplaces and GitHub's agentic workflow (gh-aw) catalogues.
 
 **How sure:** catalogue listings were checked against the source repo where it mattered (the OSPO workflows, the
@@ -12,7 +12,7 @@ entry there isn't a recommendation.
 
 ## Summary
 
-- **No third-party provider covers an HQ capability fully.** The closest are GitHub's OSPO workflows (gh-aw),
+- **No third-party provider covers an HQ assignment fully.** The closest are GitHub's OSPO workflows (gh-aw),
   tried beside four HQ skills in November 2026 and not adopted: worthwhile only for large orgs ([below](#githubs-ospo-workflows-gh-aw)).
 - **Nothing exists for** forum watching, reputation, alignment across repos, agent accessibility, adoption trends
   across package registries, roadmaps, policies or projects. These stay HQ skills.
@@ -21,11 +21,11 @@ entry there isn't a recommendation.
 - **Security** is where reuse pays most: deterministic scanners feed one place (code scanning), and the HQ skill
   becomes the step that merges and ranks them.
 
-## Per capability
+## Per assignment
 
 Overlap: **full** (could replace the skill), **partial** (covers part; HQ keeps the rest), **none**.
 
-| Capability (HQ skill) | Best candidates | Maintainer, kind | Overlap | Decision |
+| Assignment (HQ skill) | Best candidates | Maintainer, kind | Overlap | Decision |
 | --- | --- | --- | --- | --- |
 | support (`support-sweep`) | [OSPO Organization Health Report](https://github.com/github/awesome-copilot/blob/main/workflows/ospo-org-health.md); [issue-triage](https://github.com/githubnext/agentics) | GitHub, gh-aw | partial: stale issues and "needs a human" items, but one weekly issue, not a ranked daily list of people waiting | not adopted ([trial](#githubs-ospo-workflows-gh-aw)) |
 | pull-requests (`pr-report`) | OSPO Organization Health Report (stale PRs, merge times); [Contribution Check](https://github.com/github/gh-aw) | GitHub, gh-aw | partial: no split of external contributions, stuck bumps and drafts | not adopted ([trial](#githubs-ospo-workflows-gh-aw)) |

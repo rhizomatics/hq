@@ -44,7 +44,7 @@
 # reach the decision that matters. Advisories for them are snapshotted by `hq-stats collect --private`.
 # ecosystem is the GitHub advisory API's name (pip, npm); area is the hq issue label.
 #
-# [capabilities.<id>]: who provides each recurring capability, so an HQ skill can be swapped for a better one
+# [assignments.<id>]: who does each recurring job, so an HQ skill can be swapped for a better one
 # made by someone else (projects/active/hq-as-product.md, "Reuse skill packages first"; the survey behind these is
 # reference/skill_providers.md). `providers` is a list, in order of preference, each:
 #   kind:    "hq"      a skill in .claude/skills (ref: its name)
@@ -54,9 +54,11 @@
 #                      or the repos that run it)
 #            "service" a GitHub feature, app or hosted service (ref: its name)
 #   ref, where, note
+#   capability: the folder in capabilities/ the provider belongs to. Always "hq" for kind "hq", so not written there;
+#            required for "skill" and "gh-aw"; optional for the rest
 #   status:  "active" (default) | "trial" (runs beside the active ones until compared) | "candidate" (chosen,
 #            not running yet)
-# Every skill in .claude/skills is the hq provider of exactly one capability; `mise run check-hq` checks this.
+# Every skill in .claude/skills is the hq provider of exactly one assignment; `mise run check-hq` checks this.
 
 [org]
 name = "Rhizomatics"
@@ -202,25 +204,25 @@ ecosystem = "pip"
 package = "homeassistant"
 area = "homeassistant"
 
-# Capabilities and their providers (header above). The gh-aw OSPO trial ended 2026-11-23: none kept
+# Assignments and their providers (header above). The gh-aw OSPO trial ended 2026-11-23: none kept
 # (reference/skill_providers.md).
 
-[capabilities.support]
+[assignments.support]
 providers = [{ kind = "hq", ref = "support-sweep" }]
 
-[capabilities.pull-requests]
+[assignments.pull-requests]
 providers = [{ kind = "hq", ref = "pr-report" }]
 
-[capabilities.product-review]
+[assignments.product-review]
 providers = [{ kind = "hq", ref = "product-review", status = "trial", note = "outside contributors' pull requests daily, others by hand; being compared with a hosted reviewer (projects/active/product-decisions.md)" }]
 
-[capabilities.dependency-updates]
+[assignments.dependency-updates]
 providers = [
   { kind = "hq", ref = "dependabot-sweep" },
   { kind = "action", ref = "rhizomatics/hq/.github/workflows/reusable-dependabot-automerge.yml", where = "admin", note = "merges the trusted bumps itself; the sweep handles the rest" },
 ]
 
-[capabilities.security]
+[assignments.security]
 providers = [
   { kind = "hq", ref = "security-escalation", note = "merges, de-duplicates and ranks every provider below; applies the escalation rules" },
   { kind = "service", ref = "dependabot-alerts" },
@@ -232,62 +234,62 @@ providers = [
   { kind = "service", ref = "socket.dev", note = "malicious and risky npm/PyPI packages with no CVE; GitHub App on every repo" },
 ]
 
-[capabilities.registry]
+[assignments.registry]
 providers = [{ kind = "hq", ref = "registry-check" }]
 
-[capabilities.github-settings]
+[assignments.github-settings]
 providers = [{ kind = "hq", ref = "github-review" }]
 
-[capabilities.adoption]
+[assignments.adoption]
 providers = [{ kind = "hq", ref = "adoption-report" }]
 
-[capabilities.alignment]
+[assignments.alignment]
 providers = [{ kind = "hq", ref = "alignment-review" }]
 
-[capabilities.docs]
+[assignments.docs]
 providers = [{ kind = "hq", ref = "docs-review" }]
 
-[capabilities.agent-accessibility]
+[assignments.agent-accessibility]
 providers = [{ kind = "hq", ref = "agent-accessibility-review" }]
 
-[capabilities.releases]
+[assignments.releases]
 providers = [{ kind = "hq", ref = "release-digest" }]
 
-[capabilities.forums]
+[assignments.forums]
 providers = [{ kind = "hq", ref = "forum-watch" }]
 
-[capabilities.reputation]
+[assignments.reputation]
 providers = [{ kind = "hq", ref = "reputation-review" }]
 
-[capabilities.support-themes]
+[assignments.support-themes]
 providers = [{ kind = "hq", ref = "support-review" }]
 
-[capabilities.roadmaps]
+[assignments.roadmaps]
 providers = [{ kind = "hq", ref = "roadmap-review" }]
 
-[capabilities.architecture]
+[assignments.architecture]
 providers = [{ kind = "hq", ref = "architecture-review" }]
 
-[capabilities.platforms]
+[assignments.platforms]
 providers = [{ kind = "hq", ref = "platform-review" }]
 
-[capabilities.platform-betas]
+[assignments.platform-betas]
 providers = [
   { kind = "action", ref = "rhizomatics/hq/.github/workflows/reusable-ha-beta.yml", where = "admin", note = "daily tests against the newest Home Assistant, beta included; opens the ha-beta issue" },
   { kind = "hq", ref = "ha-beta-check", note = "acts on ha-beta issues after more than two red runs" },
 ]
 
-[capabilities.policies]
+[assignments.policies]
 providers = [{ kind = "hq", ref = "policy-review" }]
 
-[capabilities.process-audit]
+[assignments.process-audit]
 providers = [{ kind = "hq", ref = "process-audit" }]
 
-[capabilities.projects]
+[assignments.projects]
 providers = [
   { kind = "hq", ref = "decision-check", note = "daily: picks up the maintainer's decisions on hq issues" },
   { kind = "hq", ref = "project-review" },
 ]
 
-[capabilities.project-refinement]
+[assignments.project-refinement]
 providers = [{ kind = "hq", ref = "project-refinement" }]

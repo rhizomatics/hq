@@ -56,7 +56,7 @@ Once per run, not per repo:
 
 ## Providers and merging
 
-The providers are listed under `[capabilities.security]` in `hq.toml` (evidence in
+The providers are listed under `[assignments.security]` in `hq.toml` (evidence in
 `reference/skill_providers.md`). This skill is the step that merges them: it doesn't scan anything itself.
 
 - Code scanning holds several tools: group its alerts by `tool.name` (CodeQL, Grype, Scorecard, zizmor, and any

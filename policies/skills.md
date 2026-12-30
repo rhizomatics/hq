@@ -20,6 +20,7 @@ is one nobody but the agent sees, and one a different agent or person wouldn't f
 | How a persona thinks | `.claude/agents/<persona>.md` |
 | Lists of sources, terms, platform changes | `reference/` |
 | Setting up, using and removing a tool or environment | `capabilities/<name>/` |
+| Which skill or service does each recurring job | `[assignments]` in `hq.toml` |
 | Settings that code reads | `hq.toml`, `products.toml`, `community.toml` |
 | Mechanical steps | a script ([Scripts over agents](scripts_over_agents.md)) |
 | What only the agent doing it needs: commands, API quirks, order of work, output templates, traps met before | the skill |

@@ -1,6 +1,6 @@
 # Capabilities
 
-Tools and environments an HQ can choose to use, each with everything an agent needs to set it up the first time, work
+Tools, environments and packages of skills an HQ can choose to use, each with everything an agent needs to set it up the first time, work
 with it afterwards, and clean up when it's no longer used. One folder per capability:
 
 | File | Holds | Read it when |
@@ -24,7 +24,7 @@ Templates and scripts it needs sit beside them. To see what there is: `grep '^su
 
 ## Removing one
 
-1. **Save** what exists only there. Show the owner what was found, and what will be lost.
+1. **Save** what exists only there, and give its [assignments](#assignments) to something else. Show the owner what was found, and what will be lost.
 2. **Stop** it, without deleting anything, for long enough to notice what depended on it.
 3. **Delete**, with the owner's go-ahead for that list: access first (keys, tokens, sign-ins), then what's on the server,
    on people's devices and in HQ. Leave anything another capability still uses.
@@ -55,5 +55,16 @@ Each `README.md` opens with:
 - A rule every repo must follow is a [policy](../policies/README.md). Work on a schedule is a
   [process](../processes/README.md). A one-off recipe that isn't about a tool is a [procedure](../procedures/README.md).
 
-`[capabilities]` in `hq.toml` is something else: which skill or service provides each recurring job, such as support
-or security.
+## Assignments
+
+A **capability** is something an HQ has: a tool, an environment or a package of skills. An **assignment** is a recurring job,
+such as support or security, given to one or more providers in `[assignments]` in `hq.toml`. Each provider is a skill,
+workflow or service, and belongs to a capability.
+
+- [HQ](hq/README.md) is a capability too, and the provider of most assignments: `kind = "hq"` means one of its skills.
+- A third-party package of skills would be another, with a folder here, and its provider entry naming it:
+  `{ kind = "skill", ref = "<package>@<version>", capability = "<id>" }`.
+- A capability needn't have any assignment (code-server has none), and removing one means first giving its assignments to
+  something else.
+- A GitHub feature or a scanner in CI needs a folder only if there's something to set up, use and clean up that its own docs or
+  a policy don't cover.

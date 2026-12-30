@@ -867,20 +867,26 @@ export async function checkHq(hqRoot) {
     }
   }
 
-  // Capabilities: every provider well formed and third-party ones pinned; every skill provides exactly one.
+  // Assignments: every provider well formed and third-party ones pinned; every skill has exactly one. A provider belongs
+  // to a capability (capabilities/README.md): HQ itself for its own skills, or the one a third-party skill came with.
   const KINDS = ['hq', 'gh-aw', 'skill', 'action', 'service'];
   const STATUSES = ['active', 'trial', 'candidate'];
+  const capabilityIds = (await readdir(path.join(hqRoot, 'capabilities'), { withFileTypes: true }).catch(() => []))
+    .filter((e) => e.isDirectory()).map((e) => e.name);
+  if (settings.capabilities) problems.push('hq.toml: [capabilities] is now [assignments]');
   const providedBy = {};
-  for (const [id, cap] of Object.entries(settings.capabilities ?? {})) {
-    const where = `hq.toml [capabilities.${id}]`;
-    if (!Array.isArray(cap.providers) || !cap.providers.length) {
+  for (const [id, job] of Object.entries(settings.assignments ?? {})) {
+    const where = `hq.toml [assignments.${id}]`;
+    if (!Array.isArray(job.providers) || !job.providers.length) {
       problems.push(`${where}: no providers`);
       continue;
     }
-    for (const p of cap.providers) {
+    for (const p of job.providers) {
       if (!KINDS.includes(p.kind)) problems.push(`${where}: kind "${p.kind}" isn't one of ${KINDS.join(', ')}`);
       if (!p.ref) problems.push(`${where}: a ${p.kind} provider has no ref`);
       if (p.status && !STATUSES.includes(p.status)) problems.push(`${where}: status "${p.status}" isn't one of ${STATUSES.join(', ')}`);
+      if (['skill', 'gh-aw'].includes(p.kind) && !p.capability) problems.push(`${where}: a ${p.kind} provider names its capability`);
+      if (p.capability && !capabilityIds.includes(p.capability)) problems.push(`${where}: capability "${p.capability}" isn't a folder in capabilities/`);
       if (p.kind === 'hq' && p.ref) {
         if (!skills.includes(p.ref)) problems.push(`${where}: hq provider "${p.ref}" isn't a skill in .claude/skills`);
         (providedBy[p.ref] ??= []).push(id);
@@ -896,11 +902,11 @@ export async function checkHq(hqRoot) {
       }
     }
   }
-  if (settings.capabilities) {
+  if (settings.assignments) {
     for (const s of skills) {
       if (!(await exists(path.join(skillsDir, s, 'SKILL.md')))) continue;
-      const caps = providedBy[s] ?? [];
-      if (caps.length !== 1) problems.push(`.claude/skills/${s}: hq provider of ${caps.length ? caps.join(', ') : 'no capability'} in hq.toml (should be one)`);
+      const jobs = providedBy[s] ?? [];
+      if (jobs.length !== 1) problems.push(`.claude/skills/${s}: hq provider of ${jobs.length ? jobs.join(', ') : 'no assignment'} in hq.toml (should be one)`);
     }
   }
 

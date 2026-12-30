@@ -5,7 +5,7 @@ summary: Which security alerts reach the maintainer, and which are the platform'
 
 # Security escalation
 
-Scope: every product in `products.toml`, and the platforms, tools and runtimes it depends on. Checked daily by `/security-escalation`, which says where the alerts come from; the providers are under `[capabilities.security]` in `hq.toml`.
+Scope: every product in `products.toml`, and the platforms, tools and runtimes it depends on. Checked daily by `/security-escalation`, which says where the alerts come from; the providers are under `[assignments.security]` in `hq.toml`.
 
 Escalate only what needs a human soon. Several reports of one finding are merged before the rules apply.
 

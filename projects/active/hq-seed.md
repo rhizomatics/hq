@@ -257,10 +257,13 @@ Decided:
   `role:`. Why: Claude Code runs a skill as its role, with the role's model, only through those keys; other agents
   ignore keys they don't know. The cheapest option, and no local edits for seed updates to merge around.
 
+- 2026-12-30 — `[capabilities]` in `hq.toml` is now `[assignments]`: who does each recurring job. A capability is what the
+  provider belongs to: a tool, an environment or a package of skills, HQ itself included ([Capabilities](../../capabilities/README.md#assignments)).
+  Done before the seed's first release, so no other HQ has to migrate.
+
 Open:
 
-- "Capability" now means two things: a tool or environment in `capabilities/`, and a recurring job in `hq.toml`'s
-  `[capabilities]`. Proposed: rename the table before the seed's first release, since every HQ inherits it.
+_None._
 
 ## Log
 
@@ -295,3 +298,4 @@ Open:
   ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)).
 - 2026-12-30 — maintainer: a directory of capabilities, each with all an agent needs for first-time set-up, ongoing use and
   cleaning up when it's no longer used, to live in the seed eventually. Started in `hq` as `capabilities/`, with the development host, code-server and OpenChamber.
+- 2026-12-30 — `[assignments]` in place of `[capabilities]` in `hq` and the seed's skeleton; HQ added as a capability of its own.
