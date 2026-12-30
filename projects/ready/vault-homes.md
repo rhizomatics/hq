@@ -1,0 +1,83 @@
+---
+title: Homes for the vaults
+summary: One primary home and a backup for each of the dev and production vaults, so no secret depends on a container and production secrets stay on production machines
+lead: infra-lead
+owner: jeyrb
+programme: env-separation
+labels: [security, infra]
+---
+
+# Homes for the vaults
+
+## Goal
+
+Each vault has one primary home and one backup. Losing any one machine or container loses no secret, and dev machines store no
+production secrets, even encrypted.
+
+## Context
+
+[Environment Vaults](../done/vaults.md) gave each machine its own fnox vault, set up by hand. Copies have since drifted apart, nothing
+says which is right, and a development container became the main copy by accident, production profiles included.
+[hq-devenv](../proposed/hq-devenv.md#secrets) already sketches the answer: two vaults, with production never leaving production.
+Machine names are in `hq-private/reference/diagnostics.md`.
+
+## Design
+
+| | Dev vault | Production vault |
+|---|---|---|
+| Primary | one encrypted file in a private repo on the self-hosted Forgejo, which runs on a production machine | the always-on production machine |
+| Backup | each checkout, and a copy pulled by the second production machine | a second production machine |
+| Dev machines | import the file; each has its own key, never in the repo | store nothing; secrets are forwarded during a lease |
+
+**Dev**
+
+- Each machine's own `config.toml` imports the shared file and names its own key file. The shared file lists every machine's public key.
+- Each machine reaches Forgejo with a key of its own, limited to that one repo.
+- New secrets are written to the shared file (`-c <shared file>`). Written through a machine's own config, they stay on that machine.
+- Removing a machine means removing its key, re-encrypting, **and changing the secrets it could read**: git history keeps the old versions.
+- Full control of the dev server (`dev-incus`) stays out of the shared file.
+- Production machines back the repo up, but never import the file: dev machines can change it.
+
+**Production**
+
+- `fnox forward serve` runs on the production machine and answers only for the secrets it lists. The production machine opens the SSH
+  connection, so dev never connects into production for this.
+- The owner types the passphrase on the production machine. The time limit, the scope, `lease-end` and the log must all still hold
+  ([Secrets](../../policies/secrets.md), rule 4).
+- It never goes in Forgejo. Git would keep every old version, with only the passphrase protecting them.
+
+## Plan
+
+### Production
+
+- [ ] @agent Test `fnox forward` with dummy secrets between two containers: that the passphrase is asked for on the serving side only,
+  only listed secrets are served, access ends with the lease and when the connection drops, and reads are logged
+- [ ] @pair Compare the production vaults on every machine, by profile and key name only, and bring the primary up to date
+- [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
+- [ ] @pair Lease tasks for forwarding, so that agents still use `prod-run` and don't need to know where a secret comes from
+- [ ] @human Approve removing the production profiles and key from the dev machines, once a real task has worked by forwarding
+
+### Dev
+
+- [x] @agent Test a shared file with two machines' keys: both read it, and a removed key can't read it once re-encrypted (2026-12-30)
+- [ ] @human Create the private Forgejo repo, and add one access key per dev machine
+- [ ] @pair Fill the shared file from the existing dev profiles, without `dev-incus`
+- [ ] @pair Move each dev machine to importing it, checking one secret per profile
+- [ ] @agent Tasks to add a dev secret and to add or remove a machine, so nobody edits the file by hand
+- [ ] @pair Back up Forgejo itself to the second production machine, and test a restore
+
+### Afterwards
+
+- [ ] @pair Change the [Secrets](../../policies/secrets.md) policy's implementation: it keeps the vault outside every repo
+- [ ] @agent Update the [mise and vault guide](../../capabilities/mise/README.md): a shared dev vault, forwarding, backups
+
+## Decisions
+
+- 2026-12-30 jeyrb: Forgejo's host, an always-on production machine, is the production primary, with the other one as its backup.
+  No development container is a primary home.
+
+## Log
+
+- 2026-12-30: written up. Tested with fnox 1.54.0 and dummy secrets: the shared file works through `import`, and a secret set through
+  a machine's own config goes into that config, not the shared file. If the shared file is missing, fnox stops with an error.
+  `fnox forward` is only read about so far, from its built-in help.
