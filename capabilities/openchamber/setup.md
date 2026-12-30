@@ -74,7 +74,7 @@ In OpenChamber's terminal, as the `openchamber` user. The image has no `sudo`: i
 
 1. [Set up mise](../mise/setup.md): its config, dotfiles if you use them, then `mise install`. Its config and tools are on the
    `.config` and `.local` volumes, so they survive an upgrade. Add [the vault](../mise/setup.md#3-the-vault) if agents here need
-   secrets, with a dev key of its own; the lease tasks work without `ps`, which the image lacks.
+   secrets, with a dev key of its own.
 2. Sign in to the model provider in **Settings**, and to GitHub with `gh auth login`.
 3. Clone `hq`, the private repo beside it, and the product repos (`mise run checkout` in `hq`). Add each as a project.
 

@@ -14,14 +14,8 @@
 
 Agents never open a lease, print a value, or read production secrets with `fnox` directly. End the lease when the task is done.
 
-### With leases from a production machine
-
-Set up as in [setup](setup.md#a-dev-machine-with-no-production-vault). An agent runs `mise run lease-start <service>`, then tells the owner why it needs it. The
-owner runs `lease-start <service>` on the production machine. `prod-run`, `lease-status` and `lease-end` work as above.
-
-- The lease lasts an hour, and carries on if the owner's terminal closes. To end it there: Ctrl-C, or `docker stop vault-lease`.
-- One lease at a time. A dropped connection ends it.
-- `prod-run` hides secrets in the output, addresses included.
+This is for production machines. A development machine has no production profiles: agents there
+[send a brief](../../policies/secrets.md#asking-about-production).
 
 ## Add or change a secret
 
