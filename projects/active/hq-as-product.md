@@ -54,7 +54,8 @@ workflows are one source among several: vendors' own skills (a tool or platform 
 product), skill marketplaces and other agent plugin packages. HQ doesn't do something a vendor has a better
 skill for; it wires that skill in and supplies the org context (policies, `repos.toml`, issue conventions).
 
-Each capability (security audit, docs review, support sweep, PR report, org health, ...) is declared in config
+Each assignment (security audit, docs review, support sweep, PR report, org health, ...; called a capability until 2026-12-30)
+is declared in config
 with one or more providers, each pinned to a version:
 
 - an upstream HQ skill, a third-party skill or skill package, a gh-aw workflow, or a local skill
@@ -74,7 +75,7 @@ and a working HQ.
 
 Which skills are used, and whether they're still the best choice, is reviewed regularly, at two levels:
 
-- **Product architecture review**, in the HQ product: for each capability, is the HQ skill still needed, or has
+- **Product architecture review**, in the HQ product: for each assignment, is the HQ skill still needed, or has
   a vendor or third-party skill caught up so it can be retired? Is any skill obsolete (the process it served is
   gone, or the platform changed)? Are there gaps no provider fills yet? Proposes swaps with evidence (findings
   missed or false positives on the same repos) and keeps the default provider set current.
@@ -138,7 +139,7 @@ and what's known to be weaker or missing; a non-Claude engine is "supported" onl
 ### Config
 
 Extend `repos.toml`, don't add YAML: `[org]` gains the private repo location (optional; omitted for entirely
-public set-ups), areas and labels, enabled packs and capability providers; `[community.*]` lists contributed
+public set-ups), areas and labels, enabled packs and assignments; `[community.*]` lists contributed
 projects. Plain config also suits scripted
 automation without an agent.
 
