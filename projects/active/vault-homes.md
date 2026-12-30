@@ -66,27 +66,93 @@ Proposed: the first. The copy in the development container stays until it works.
 | From | To | State | Needed |
 |---|---|---|---|
 | Dev machines | Forgejo's SSH port, for the dev vault | open since 2026-12-30, that port only | nothing more |
-| Production primary | dev server, SSH, to forward secrets | not tested | nothing new, if production may already connect to dev |
-| Dev machines | production services, to use the secrets | none | the limited return route in [hq-devenv](../proposed/hq-devenv.md#design): off by default, only the leased services, closed with the lease |
+| Production primary | dev server, SSH, for the lease connection | not tested | nothing new, if production may already connect to dev |
+| Dev machines | production services, to use the secrets | none | **no new route**: the lease connection carries them ([below](#route-to-production-services)) |
 
-A production secret is of no use from dev without the last one, so it comes before any forwarding work.
+A production secret is of no use from dev without a way to reach its service, so the two are opened together.
+
+### Route to production services
+
+**Proposed 2026-12-30, for the maintainer's approval. Nothing is built or open.**
+
+Forwarding secrets already needs an SSH connection from production to dev. The same connection can carry the leased services, so nothing
+new is opened into production: no VPN, no firewall rule, no listening port.
+
+```text
+production                                            dev
+owner types the passphrase
+   |
+vault service --- one SSH connection, 1 hour at most ---> agent's container
+   |                                                      127.0.0.1:<port>  one for each leased service
+   +--> leased services only                              socket            the leased secrets
+```
+
+1. An agent that needs production asks the owner, with the exact command and the reason.
+2. The owner runs it on the vault service, over SSH from their own device, naming the services: `lease-start hass openobserve`. They type the
+   passphrase there. An agent can't: dev has no route to that machine.
+3. The vault service opens the connection. In the agent's container each leased service appears on a local port, and its secrets through
+   `prod-run`, as now.
+4. Closing the connection ends both. That happens after an hour, on `lease-end`, or if the link drops. A new lease needs the
+   passphrase again.
+
+| Control | How | Enforced in | Tested |
+|---|---|---|---|
+| Only the leased services | the vault service lists each one's address and port, and starts every forward itself | production | yes: another port wasn't reachable |
+| Only the leased secrets | `[forward] secrets`, for the named services only | production | yes: an unlisted one was refused, and logged |
+| One hour at most | `timeout` around the whole lease | production | yes: it cut off a connection still in use, and nothing was left running |
+| Ends if a session or link dies | SSH keepalives, and no automatic reconnection | both sides | yes: closed on both sides within 25 seconds |
+| Dev can't use the connection to go elsewhere | dev is the SSH server, so it can't start forwards | production | no: it's how SSH works, but worth trying before relying on it |
+| Production's key is no use for anything else on dev | the key allows forwarding only: no shell, only the listed local ports | dev | yes: each was refused |
+| House addresses stay in production | the forwarded URL is the local one, `http://127.0.0.1:<port>` | production | yes |
+| Read-only | the service's own agent account, as now | the service | as now |
+| Log | the secrets read, by name; the services log the agent account's requests | production | the secrets, yes |
+
+**What it doesn't protect against.** During a lease, anything running in the agent's container can use the leased services and read their secrets,
+and so can whoever controls the dev server. A secret read during a lease can be kept, though it's no use without a route. That's why the
+accounts stay read-only, and why the list starts short.
+
+**Which services**
+
+| Start with | Add later, each a decision | Never |
+|---|---|---|
+| Home Assistant's non-admin account; logs | MQTT; ha-repl's admin account; network monitoring | cameras; router administration; anything that sends messages |
+
+**Compared with**
+
+| Option | Why not |
+|---|---|
+| Dev as a peer on the production router's WireGuard, as [hq-devenv](../proposed/hq-devenv.md#design) first had it | a second thing to open and close with each lease, needing router admin rights to do it; a peer key kept in dev; no time limit of its own |
+| A firewall rule from the dev server to each service | everything on the dev server shares its address, so every preview would get through; no time limit |
+| The [credential proxy](https://fnox.jdx.dev/guide/remote-proxy), `fnox proxy ssh` | **the best later step for web services:** the token never leaves production, and rules can allow reading only. It needs a newer fnox than the pinned 1.54.0, and HTTPS on port 443. It doesn't cover MQTT |
+
+**Still to settle when building**
+
+- The way in to the agent's container: a jump through the dev server's SSH, with a key that can only reach that one container and port, needs no
+  new open port. Not tested.
+- The container runs a small SSH server as its ordinary user, for this connection only. An agent could change its settings, which could share a
+  lease with other dev containers, but could not widen it in production. Its host key is pinned on the vault service.
+- Services with HTTPS need their real name to match the certificate: a hosts entry in the agent's container. Not tested.
+- The vault service's own network should reach only the listed services and the dev server.
+- [Secrets](../../policies/secrets.md) rule 6 asks for two gates, a lease and a network grant. Here one act gives both, for the services named.
+  The policy should say that's enough, or keep the agent sandbox as the second gate.
 
 ## Plan
 
 ### Network
 
 - [x] @human Allow dev machines to reach Forgejo's SSH port, and nothing else on that machine (2026-12-30)
-- [ ] @pair Design the return route to production services: WireGuard or a router rule, per-service limits, what opens and closes it with
-  the lease, a time limit that holds if a session dies, and a log
-- [ ] @human Approve that design before anything is opened
+- [x] @pair Design the [route to production services](#route-to-production-services), and test it with dummy services and secrets (2026-12-30)
+- [ ] @human Approve that design, and the services to start with, before anything is opened
+- [ ] @pair Check that the production primary can reach the dev server's SSH, and jump from there to the agent's container
 
 ### Production
 
 - [x] @agent Test `fnox forward` with dummy secrets on one machine: see the Log (2026-12-30)
-- [ ] @pair Test it over SSH from a production machine to a dev container, still with dummy secrets, including reconnecting after a drop
+- [x] @agent Test it over SSH between two containers, with dummy secrets, including a dropped link: see the Log (2026-12-30)
+- [ ] @pair Test it from the production primary to the agent's container, still with dummy secrets
 - [ ] @pair Compare the production vaults on every machine, by profile and key name only, and bring the primary up to date
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
-- [ ] @pair Build the vault service, and find a safe way to pass its socket into the agent's container
+- [ ] @pair Build the vault service, and the SSH server in the agent's container
 - [ ] @pair Lease tasks for forwarding, so that agents still use `prod-run` and don't need to know where a secret comes from. They must stop
   `forward serve` themselves after an hour, and `lease-end` must stop it too: fnox's own time limits don't
 - [ ] @human Approve removing the production profiles and key from the dev machines, once a real task has worked by forwarding
@@ -125,3 +191,7 @@ A production secret is of no use from dev without the last one, so it comes befo
 - 2026-12-30: the dev vault is live, with six profiles, and the OpenChamber container reads all 19 secrets from it. The provider block is in the
   shared file too, so a machine's own config only needs the `import`. The firewall rule first allowed return traffic only, which blocks new
   connections. The standalone vault service on the production primary is agreed (#121).
+- 2026-12-30: tested the route to production services between two throwaway containers on the dev server, one standing in for each side, with
+  OpenSSH 10.0 and fnox 1.54.0. Results are in the controls table. Traps: an unprivileged `sshd` needs the full path to its config, or it drops every
+  connection; it needs `StreamLocalBindUnlink yes`, or the second lease fails; and the dev side's fnox config must list the secrets under
+  `[forward]` too, each with a placeholder `value`, or it uses its own value without a warning.
