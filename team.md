@@ -90,7 +90,7 @@ as **picked up** — not a mention in a later report.
 
 Most personas run monthly or less, so waiting for their next run can leave a handoff for weeks. The daily
 `/decision-check` sweeps them: any handoff 2 days old or more is run there and then by a subagent of the persona it
-names, in that persona's judgement, not project-assistant's. A persona with a daily run clears its own first.
+names, in that persona's judgement, not project-assistant's. Handoffs to a machine (`@<machine>`) aren't swept, since only a session there can do them. A persona with a daily run clears its own first.
 
 The weekly `/project-review` is the backstop: any open `handoff` issue more than 7 days old means the sweep failed
 on it, so it goes to the maintainer as a real hq issue.

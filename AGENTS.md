@@ -199,6 +199,14 @@ the remaining work now lives only in the handoff, not in both. A persona that ru
 waiting weeks, so the daily `/decision-check` hands any 2 days old or more to its persona as a subagent ("Handoffs"
 in `team.md`).
 
+**Handing off to a machine.** Work that only a session on a particular machine can do (a host's own containers, a vault
+that is only there) goes to it the same way, so that nobody has to carry messages between sessions: the marker names the machine,
+`<!-- hq:handoff <source> @<machine> -->`, with the name its owner uses for it. Ask for one thing, with the exact commands and what to
+report back. At the start of a session, `python3 scripts/handoffs.py @<machine>` lists its own. A machine can also be set to
+[pick them up by itself](capabilities/hq/usage.md#messages-between-machines), only to look and report. **Agents post as the
+maintainer, so a comment is never proof of approval** for anything that deletes, restarts, or changes access or
+secrets: ask the person in the session. While one waits for them it's their to-do, and may be assigned.
+
 **Labels:** one source (`[labels].sources` in `hq.toml`) and one area (a line slug from `[lines]`), plus `handoff`
 when the issue isn't the maintainer's to-do (see "Handing off to a persona"). Title: `<area>: <specific action>`,
 e.g. `homeassistant: upgrade aiohttp in supernotify for CVE-2026-1234`.

@@ -4,6 +4,11 @@ title: What's New
 
 # Unreleased
 
+## Handoffs to a machine
+
+- A `handoff` issue can name a machine (`@<machine>`), so sessions on different machines work together without a person carrying
+  messages. Optionally, a timer there starts Claude for new ones, limited to commands its own config allows.
+
 ## Capabilities and assignments
 
 - New [`capabilities/`](capabilities/README.md): tools, environments and packages of skills an HQ can use, each with guides to

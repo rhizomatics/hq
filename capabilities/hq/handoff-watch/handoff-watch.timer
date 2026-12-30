@@ -1,0 +1,10 @@
+[Unit]
+Description=Look for HQ handoffs naming this machine
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=15min
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target
