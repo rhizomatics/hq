@@ -146,7 +146,7 @@ Assistant is leased only once production allows reading alone: a filter in the v
 
 - [x] @human Allow dev machines to reach Forgejo's SSH port, and nothing else on that machine (2026-12-30)
 - [x] @pair Design the [route to production services](#route-to-production-services), and test it with dummy services and secrets (2026-12-30)
-- [ ] @human Approve that design, and the services to start with, before anything is opened
+- [x] @human Approve that design, and the services to start with, before anything is opened (2026-12-30, by merging hq#130)
 - [x] @human Check that the production primary can reach the dev server's SSH (2026-12-30)
 
 ### Production
@@ -183,6 +183,8 @@ Assistant is leased only once production allows reading alone: a filter in the v
 
 - 2026-12-30 jeyrb: Forgejo's host, an always-on production machine, is the production primary, with the other one as its backup.
   No development container is a primary home.
+- 2026-12-30 jeyrb: approved the [route to production services](#route-to-production-services) by merging hq#130, starting with Home Assistant's
+  non-admin account and logs. The router rule it needs, from the production primary to the dev server's SSH, is in place.
 
 ## Log
 

@@ -7,6 +7,15 @@ summary: "Container images on GHCR: tag-driven, multi-arch, signed and attested;
 
 OCI containers will be used for all Docker, Podman etc targeted packages, distributed via the Github Container Registry (GHCR).
 
+## When to release
+
+Every installation that follows `latest` pulls the new image and restarts, so each release costs every user something
+(maintainer, 2026-12-15).
+
+- Batch image-only and minor changes, rather than proposing a release for each.
+- A fix to a release just made goes out the same day: most installations refreshing `latest` then skip straight past
+  the one before.
+
 ## Policy Implementation
 
 Publish with `docker-publish.yml` workflow, driven by tag:

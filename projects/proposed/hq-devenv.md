@@ -81,6 +81,42 @@ laptop can still reach a dev server while the control plane is down.
 - **More than one dev host:** each has its own WireGuard endpoint and port forward. A client adds a peer
   per host, or uses one host as its way in.
 
+### Router rules or WireGuard
+
+**Proposed 2026-12-30, for the maintainer to decide.** Every new use of the dev server has so far needed another router rule, made by hand. WireGuard
+should replace the rules for people's devices, but not the one for the production machine.
+
+| Connection | Today | Proposed |
+|---|---|---|
+| Laptops and phones to dev | the production VPN, then a router rule open to any port on dev | WireGuard to the dev host, with limits for each device |
+| Production machine to dev, SSH, for a [lease](../active/vault-homes.md#route-to-production-services) | one router rule: one machine, one port | keep it |
+| Dev to the Forgejo server, for the dev vault | one router rule: one port, **started from dev** | remove it, by moving where the dev vault is kept |
+| Dev to anything else in production | blocked | blocked |
+
+That leaves the router with two rules and a port forward, none needing a change for a new service or preview: WireGuard's port to the dev host
+(from the LAN, and forwarded from the internet), and SSH from the one production machine.
+
+- **The router still keeps the networks apart.** WireGuard decides who gets into dev. It doesn't stop dev reaching production, so the rule that blocks
+  that stays, whatever else changes.
+- **Why not the production machine too.** SSH already encrypts the lease, and checks both ends. A tunnel would also give that machine an address on the
+  dev side, through which dev could try to connect back, and ports that Docker publishes there are easily left open to it by mistake. If a tunnel is ever
+  needed, it goes inside the vault service's own container, not on the machine.
+- **Why not through the control plane.** Dev would be out of reach whenever it was down, and it would have to route traffic, which it's designed not
+  to. It can hold the list of devices, their public keys and limits, and apply them to each dev host.
+- **The dev vault** is the only reason dev starts connections into production. It holds nothing but dev secrets, so its repo can live on the dev side,
+  with production pulling a backup. Until there's a control plane, it could be a bare Git repo over SSH in the `services` project. Losing the dev server would
+  then mean restoring it from that backup.
+
+**Order**, each step tested before the old rule goes:
+
+1. WireGuard on the dev host, with one laptop as its first device. Keep the VPN rule.
+2. The other devices, then limits for each: a phone gets the web pages, a laptop gets SSH and Incus as well.
+3. Remove the rule from the production VPN to dev.
+4. Move the dev vault, change each machine's Git remote, and remove the Forgejo rule.
+
+**To check first:** that each device's existing tunnel accepts a second peer (see "One tunnel per client" above), and what IncusOS allows, in
+[Open Questions](#open-questions). On a plain Debian host this can start now.
+
 ## Control plane
 
 A small, low-power, always-on board on the dev VLAN, separate from the dev hosts. Every device stays on
