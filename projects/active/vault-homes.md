@@ -61,7 +61,7 @@ The third is slower than direct access. In return there's no route, key, listene
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
 - [ ] @human Remove the production profiles and `prod-key.age` from the old code-server container, with its snapshots
 - [x] @human Remove the router rule from the production primary to the dev server's SSH (2026-12-30)
-- [ ] @human Set up the VM, with its own vault key and only the agent profiles
+- [x] @human Set up the VM, with its own vault key and only the agent profiles
 - [ ] @pair Work through a first brief on it, and note what was missing
 
 ### Dev
