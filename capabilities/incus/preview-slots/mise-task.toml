@@ -1,0 +1,5 @@
+# Copy to ~/.config/mise/conf.d/preview-slots.toml, with the path of this machine's checkout of HQ
+[tasks.preview-slot]
+description = "Launch, find or remove a preview in one of the dev servers' slots: launch, url, where, list, remove, tidy"
+raw_args = true
+run = 'python3 <hq checkout>/capabilities/incus/preview-slots/preview_slots.py'

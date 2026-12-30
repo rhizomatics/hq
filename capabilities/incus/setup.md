@@ -61,7 +61,26 @@ Membership of `incus-admin` on the server is the same as root there. Don't give 
 For Docker images, on each client that creates instances:
 `incus remote add docker https://docker.io --protocol oci --public`, and the same for `https://ghcr.io`. They need `skopeo` on the client.
 
-## 4. Check it
+## 4. Preview slots (optional)
+
+Agents in a restricted project can't publish ports. So that people can open what they launch, forward a few fixed addresses once:
+
+1. **On the server, the owner:** keep the slots out of DHCP, then one host port per service for each slot. `<host>` is the server's own address:
+
+   ```bash
+   incus network set <bridge> ipv4.dhcp.ranges=<subnet>.50-<subnet>.250
+   incus network forward create <bridge> <host>
+   incus network forward port add <bridge> <host> tcp 8201 <subnet>.11 8123    # slot 1, Home Assistant; and so on
+   ```
+
+   Don't set a default target address: it would take all of the host's other traffic.
+2. **On each client:** copy [`preview-slots.example.toml`](preview-slots/preview-slots.example.toml) and
+   [`mise-task.toml`](preview-slots/mise-task.toml) to the places they name, and fill them in. The script needs a restricted
+   project with a memory limit, and nothing but Python and `incus`.
+
+A second server is another `[[server]]` in that file, with the same ports. What to do with slots is in [usage](usage.md#previews).
+
+## 5. Check it
 
 - From the client, `incus launch images:debian/13 <project>-test --ephemeral </dev/null`, `incus exec <project>-test -- true`,
   then `incus stop <project>-test`, which deletes it.
