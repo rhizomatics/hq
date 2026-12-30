@@ -7,7 +7,8 @@
   [proxy device](setup.md#2-listen-inside-forward-from-the-host) of its own.
 - Run agents in the terminal. A session ends with its terminal unless it's in a multiplexer
   ([development host](../dev-host/setup.md#4-a-terminal-multiplexersession-server-optional)).
-- Checkouts here are separate from any other workspace's. Move work between them by pushing a branch, never by copying.
+- If another workspace shares the checkouts on one volume, don't have both working in the same repo at once: use a worktree each. If they're
+  separate, move work by pushing a branch, never by copying.
 
 ## Upgrade
 

@@ -39,8 +39,11 @@ Markdown previews and extension panels, agent sidebars included, are **blank** o
 `localhost`: the browser won't register the service worker they need. Either:
 
 - **Quick:** `ssh -L 8080:127.0.0.1:8080 <host>`, then browse `http://localhost:8080`.
-- **Lasting:** a real certificate for `<domain>` (Let's Encrypt with a DNS challenge works for a private host), set as
-  `cert:` and `cert-key:` in `~/.config/code-server/config.yaml`, then `sudo systemctl restart code-server@$USER`.
+- **Lasting, behind a proxy:** if a web proxy on the host already has certificates, such as Caddy with [step-ca](../step-ca/README.md), let it serve
+  `<domain>` and pass WebSockets on. code-server then has to listen on the container's own address: `bind-addr: 0.0.0.0:8080` in
+  `~/.config/code-server/config.yaml`. The proxy device in step 2 isn't needed.
+- **Lasting, on its own:** a certificate for `<domain>` (Let's Encrypt with a DNS challenge works for a private host), set as
+  `cert:` and `cert-key:` in the same file, then `sudo systemctl restart code-server@$USER`.
 
 ## 4. Extensions and an agent
 

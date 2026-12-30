@@ -12,10 +12,28 @@ version of this (real hostnames, IPs, fingerprints) in a private note, not here
 ## 1. Pick the instance type
 
 - **LXC container**, not a VM: enough isolation for dev/test work, far less overhead. Reach for an
-  Incus VM only if a repo needs Docker-in-Docker or a different kernel than the host's.
+  Incus VM only if a repo needs a different kernel than the host's. Docker and Compose run in a container with
+  `security.nesting=true`; better still, in a separate one, so that this one doesn't need nesting.
 - Give it real resource limits (`limits.cpu`, `limits.memory`, a sized root disk) rather than letting
   it run unconstrained — it will share the host with whatever else is already there.
 - `boot.autostart=true` so it survives a host reboot.
+- **Put what must outlive the container on volumes**, so that it can be rebuilt from this guide at any time. Create them, and attach them before
+  anyone works in it:
+
+  | Path | Holds | Without it |
+  |---|---|---|
+  | `~/Projects`, or your own path | checkouts | unpushed work lost |
+  | `~/.claude` | Claude's login, session history, plugins | sign in again, history lost |
+  | `~/.config` | tools' settings, `gh`'s login, the vault | set up again; **a secret that's only here is lost** |
+  | `/tmp` | scratch files | fills memory ([below](#gotchas-worth-knowing-before-you-hit-them)) |
+
+  ```bash
+  incus storage volume create <pool> <container>-claude size=10GiB
+  incus config device add <container> claude disk pool=<pool> source=<container>-claude path=/home/<user>/.claude
+  ```
+
+  A new volume belongs to root: `chown` each to the user.
+- Files directly in the home directory (`.claude.json`, `.gitconfig`, `.ssh`) aren't covered. Keep them in dotfiles, or copy them.
 
 ## 2. mise for consistent tooling
 
@@ -62,6 +80,21 @@ Add [code-server](../code-server/README.md), an agent's own CLI, or both.
 - `mise ls` lists the tools, and `gh auth status` succeeds.
 - `df -h /tmp` shows a disk, not `tmpfs` (see below).
 - One repo's checkout passes its own tests.
+
+## Rebuild it
+
+Build the new one **beside** the old, and delete the old only when the new has been in use for a week or two.
+
+1. List what's only on the old one: secrets in its vault, keys in `~/.ssh`, its Incus certificate, `~/.claude`, files in the home directory,
+   packages and timers added by hand, and in each checkout anything uncommitted, unpushed or stashed.
+2. Create the new one under another name, following this guide. Keep the **same user name and checkout path**: Claude files its history by path.
+3. With no agent running on either, copy `~/.claude/projects` (session history), and `~/.claude/history.jsonl` if it's there. Sign in afresh rather
+   than copying logins.
+4. Give it new keys: SSH, vault and Incus. Then the old one's can be revoked without breaking it.
+5. Run [the checks](#7-check-it), stop the old one with `boot.autostart=false`, and move its port or host name over.
+6. After the wait, follow [remove](remove.md) for the old one, and revoke its keys and certificate.
+
+Two at full size may not fit in the host's memory, so stop the old one's agents first.
 
 ## Gotchas worth knowing before you hit them
 
