@@ -180,6 +180,8 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - [ ] @pair Have `devenv.py inventory` name each project's owner, and report projects that aren't in the list
 - [ ] @pair Remove what the incus-compose trial left on the dev server: its two projects and its certificates, after checking nothing uses them
 - [ ] @pair Move code-server's agents to the `agents` project with a restricted certificate, or stop using it for agents
+- [ ] @pair Set up the [preview slots](../proposed/hq-devenv.md#preview-slots) on the dev server
+- [ ] @agent Write the launch task: pick a server and a free slot, label the instance, print its address, and tidy up after a failed claim
 - [ ] @pair Move the previews to `agents` as each is rebuilt, then delete `previews`
 - [ ] @agent Update the ownership rule in the global agent instructions and `reference/diagnostics.md`
 - [ ] @agent Write the reusable preview pattern for other HA repos (an open item in `reference/diagnostics.md`)

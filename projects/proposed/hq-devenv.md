@@ -239,10 +239,45 @@ A product that needs Docker or Compose, such as updates2mqtt testing its Compose
 launched with `security.nesting=true`. Tested 2026-12-30 with podman, and with Docker 26.1 and Compose 2.26: health checks, volumes, published ports, the
 Docker socket's API, and recreating a service.
 
+### Preview slots
+
+How a person opens an agent's preview: a small pool of slots, set up once by the control plane. Agents never publish a port.
+
+- A slot is a fixed address on the `agents` bridge. The control plane forwards one host port per service to it (`incus network forward`), so the
+  port says both the service and the slot:
+
+  | Service | Port inside | Slot 1 | Slot 2 | Slot 3 |
+  |---|---|---|---|---|
+  | Home Assistant | 8123 | 8201 | 8202 | 8203 |
+  | SignalK | 3000 | 8301 | 8302 | 8303 |
+  | Anything else on the web | 8080 | 8401 | 8402 | 8403 |
+
+- An agent claims one by launching with its address: `incus launch <image> <name> -d eth0,ipv4.address=<slot address>`. Deleting the
+  instance frees it.
+- **The server prevents double booking:** a second instance with the same address won't start. It's left behind, stopped, so whatever launches
+  previews must delete it and try the next slot. Tested 2026-12-30 with a restricted certificate.
+- Slot addresses are kept out of the bridge's DHCP range, so that no other instance is given one.
+- Three slots, because three instances at the default 2 GiB fill the project's memory. Tests and scratch instances need no slot, but share that memory.
+- Plain HTTP on the dev network. A product that needs HTTPS to preview is a reason to add the web proxy later.
+
+### More than one dev server
+
+A second server is a second copy of the pattern, not a cluster:
+
+| | On every server | On one only |
+|---|---|---|
+| Projects | `agents`, `experiments`, `default` | `services`, `stack` |
+| Same everywhere | project names, limits by memory, slot ports, bridge name | |
+| Different | server name, bridge subnet, certificate | |
+
+- **The address of a preview is the server's name and the slot's port**, so nothing about ports changes with a second server.
+- **Agents choose a server by its Incus remote.** Each dev container's certificate is trusted separately on each server, for `agents` only.
+- **Choosing which:** the one with a free slot and memory, by a small launch task. It's the one place that knows the list of servers, so repos
+  must not have a server's name in their preview tasks.
+- `stack` stays on one server, and previews on another reach it over the dev network.
+
 ### To settle
 
-- **Who sees a preview:** agents can't publish ports on the host. Proposed: the control plane's web proxy forwards one hostname pattern to
-  instances in `agents`, so no ports are opened one by one.
 - **Full certificates in dev containers:** the owner column only holds once no container that agents work in unattended has one.
 - **Sharing `agents`:** every agent can change every instance in it. That's fine for one maintainer; more people, or an agent that isn't trusted
   by the others, would need a project each.
