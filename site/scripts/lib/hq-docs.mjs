@@ -555,6 +555,53 @@ function runsList(list, persona, fromDir) {
   return mine.map((e) => `[${e.name}](${path.posix.relative(fromDir, e.rel)}) (${e.cadence === ON_EVENT ? 'on event' : e.cadence})`).join(', ');
 }
 
+// ---- OpenCode ----
+
+// OpenCode reads skills from .claude/skills/ but not personas from .claude/agents/, and ignores a skill's `context: fork`
+// and `agent:`. So both are generated for it: .opencode/agents/<persona>.md, and .opencode/commands/<skill>.md, which
+// runs the skill as its persona, on its process's model, in a session of its own. { path: text }.
+const OPENCODE_PROVIDER = 'claude-agent';
+const OPENCODE_DIRS = ['.opencode/agents', '.opencode/commands'];
+const opencodeModel = ({ model, effort }) => `${OPENCODE_PROVIDER}/${model}${effort ? `#${effort}` : ''}`;
+
+export async function opencodeFiles(hqRoot) {
+  const out = {};
+  const models = await personas(hqRoot);
+  const page = (fields, source, body) =>
+    `---\n# Generated from ${source} (mise run opencode): change it there, never here.\n${Object.entries(fields)
+      .map(([k, v]) => `${k}: ${typeof v === 'string' ? JSON.stringify(v) : v}`).join('\n')}\n---\n\n${body.trim()}\n`;
+  for (const [name, model] of Object.entries(models)) {
+    const source = `.claude/agents/${name}.md`;
+    const { fields, body } = frontmatter(await readFile(path.join(hqRoot, source), 'utf8'));
+    // `all`: started as a session of its own, or as another's subagent. The researcher only gathers for others.
+    const mode = name === 'researcher' ? 'subagent' : 'all';
+    out[`.opencode/agents/${name}.md`] = page({ description: fields.description ?? '', mode, model: opencodeModel(model) }, source, body);
+  }
+  for (const e of await processes(hqRoot)) {
+    const source = `.claude/skills/${e.skill}/SKILL.md`;
+    const model = processModel(e, models);
+    // Another provider's model, "<name> (<provider>)", has no OpenCode ID to give: the persona's own is used.
+    const known = MODELS.includes(model.model) ? { model: opencodeModel(model) } : {};
+    if (!(e.who in models) || !(await exists(path.join(hqRoot, source)))) continue; // check-hq says so
+    out[`.opencode/commands/${e.skill}.md`] = page(
+      { description: `${e.name}, as ${e.who}`, agent: e.who, ...known, subagent: true },
+      `${source} and ${e.rel}`,
+      `Load the \`${e.skill}\` skill and carry it out.\n\n$ARGUMENTS`,
+    );
+  }
+  return out;
+}
+
+// Generated files for a persona or process that has gone: [path].
+export async function staleOpencodeFiles(hqRoot, files) {
+  const out = [];
+  for (const dir of OPENCODE_DIRS) {
+    if (!(await exists(path.join(hqRoot, dir)))) continue;
+    for (const f of await readdir(path.join(hqRoot, dir))) if (!(`${dir}/${f}` in files)) out.push(`${dir}/${f}`);
+  }
+  return out;
+}
+
 // ---- section list pages ----
 
 // The generated body of a section's index page on the site, under its intro and "How it works" button.
@@ -845,6 +892,13 @@ export async function checkHq(hqRoot) {
     if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
       problems.push(`${rel}: out of date with policies/ (mise run line-pages)`);
   }
+
+  const opencode = await opencodeFiles(hqRoot);
+  for (const [rel, text] of Object.entries(opencode)) {
+    if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
+      problems.push(`${rel}: out of date with .claude/ or processes/ (mise run opencode)`);
+  }
+  for (const rel of await staleOpencodeFiles(hqRoot, opencode)) problems.push(`${rel}: no persona or process for it (mise run opencode)`);
 
   // Markdown headings broken by a non-breaking space after the #s.
   for (const dir of ['policies', 'processes', 'projects', 'reference']) {

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Write .opencode/agents/ and .opencode/commands/, the personas and processes as OpenCode and OpenChamber read them, from .claude/ and processes/"
+#MISE depends=["site-deps"]
+#MISE dir="site"
+set -euo pipefail
+
+node scripts/build-opencode.mjs

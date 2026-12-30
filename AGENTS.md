@@ -67,6 +67,7 @@ HQ is those two repos:
   SECURITY.md.
 - `.claude/agents/` — personas: `pm`, `project-assistant`, `architect`, `infra-lead`, `marketing`, `tech-writer`, `auditor`; plus `researcher`, a cheap fast model for farmed-out gathering. Each has a default model (`model:`), which a process may override (`processes/README.md`).
 - `.claude/skills/` — one skill per process.
+- `.opencode/` — generated for OpenCode and OpenChamber, which don't read `.claude/agents/`: each persona, and a `/<skill-name>` command that runs its process as that persona, on its model, in a session of its own. Never edit it: change the source and run `node site/scripts/build-opencode.mjs` (`mise run opencode`).
 - `strategies/` — the maintainer's strategy for each product line, `<line>.md` named by its slug: long-term direction,
   including what won't be done. Published on the site and linked from the line's page, which opens with the line's
   `summary` from `hq.toml`. Still thin; more to come at org level.
