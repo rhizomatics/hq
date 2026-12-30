@@ -4,6 +4,8 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+# systemd reads no shell startup files, so name the folders that hold gh, claude and python3: here, mise's shims
+Environment=PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 # Change the path if hq is checked out elsewhere
-ExecStart=/bin/bash -lc 'exec python3 "$HOME/Projects/hq/capabilities/hq/handoff-watch/handoff_watch.py"'
+ExecStart=/usr/bin/env python3 %h/Projects/hq/capabilities/hq/handoff-watch/handoff_watch.py
 TimeoutStartSec=2h

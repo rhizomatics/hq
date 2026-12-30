@@ -24,7 +24,12 @@ python3 capabilities/hq/handoff-watch/handoff_watch.py --dry-run
 systemctl --user daemon-reload && systemctl --user enable --now handoff-watch.timer
 ```
 
-`loginctl enable-linger` keeps it running when nobody is signed in. Read its log with `journalctl --user -u handoff-watch`.
+`loginctl enable-linger` keeps it running when nobody is signed in. The timer's first run may come as soon as it's enabled.
+
+**Test it as systemd runs it**, not from your shell, which finds tools that systemd doesn't. With mise, `mise trust` the `hq` checkout first, after
+reading its `mise.toml`: its tools can refuse to start in an untrusted folder. Then file a small handoff to the machine, such as "run `df -h` and report",
+run `systemctl --user start handoff-watch`, and expect a comment on the issue. `--dry-run` doesn't start Claude, so it can't show that this works.
+Failures appear only in `journalctl --user -u handoff-watch`.
 
 ## Check it
 
