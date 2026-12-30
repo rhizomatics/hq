@@ -58,7 +58,7 @@ Combine material from:
   - Layered when practical to make more manageable
   - Optional 'sell by data' label for cleaning up experiments
 - LXC Container by default
-- incus-compose where OCI / Docker Compose required
+- Docker or podman inside an LXC container where Docker Compose is required, see [Docker and Compose](#docker-and-compose)
 - Declarative config for everything where possible using Incus profiles
   - Minimize shell scripts, agent skills, documentary verbiage
 - Separate VLAN
@@ -209,22 +209,44 @@ config, minimal scripts". The OCI image stays an option if a single published im
 
 ## Projects
 
-| Project    | Type        | Ownership |  Usage |
-| `default`  | Platform    | Incus     | Nothing runs on this, used only for Incus mandatory use, e.g. common networks |
-| `services` | Permanent   | Platform  | Long running, though disposable and recreatable, services |
-| `stack`    | Permanent   | Platform  | Long running, though disposable and recreatable, target platforms and brokers |
-| `previews` | Ephemeral   | Project Agents | On demand environments for UI previews / human acceptance testing |
-| `experiments` | Undefined | Maintainer | Trials, one-offs and other experimental services |
-| `testing`  | Ephemeral   | Project Agents | On demand automated test environments |
+A short, fixed list. Each project has one owner, and the server enforces the line that matters: agents' certificates are restricted to `agents`.
 
-Tooling that manages its own Incus projects doesn't always fit one row above. `incus-compose` is the current
-example: it creates one project per compose project (named from the compose directory unless `name:`/
-`--project-name` says otherwise) and two of its own, shared by every invocation on the host regardless of
-target — a locks/sidecars project and an OCI image-cache project. Treat those two as `Platform`-owned, like
-`default`, and always pin a compose project's name to one of the rows above rather than its directory-name
-default, so a restricted agent certificate's project allow-list — necessarily an allow-list, not a deny-list —
-stays a short, enumerable set instead of growing one entry per compose checkout. See [Self hosted dev
-environments on Incus](../active/selfhost-dev-environments.md) for where this was found.
+| Project | Owner | Lifetime | Use | Certificate |
+|---|---|---|---|---|
+| `default` | control plane | permanent | shared networks; no instances | full |
+| `services` | control plane | permanent | long-running services, which can be recreated | full |
+| `stack` | control plane | permanent | the shared platforms and broker, which can be recreated | full |
+| `experiments` | maintainer | any | trials and one-offs | full |
+| `agents` | any product's agents, unattended | temporary | previews, automated tests, scratch | restricted to this project |
+
+The control plane is HQ's tooling, or an agent with the maintainer in the session.
+
+- **A project that isn't in this table belongs to nobody known: report it, and don't touch it.** Until now, anything outside two named projects
+  was free for agents to change.
+- **`stack` belongs to the control plane**, since no one product owns it. Agents use it over the network with their `stack-agent` accounts.
+  An agent that needs to install something in Home Assistant or SignalK, or restart it, starts its own in `agents`.
+- **`services` and `experiments` stay apart** though neither is for agents: one must keep running, the other can go at any time.
+- **`agents` takes over from `previews` and `testing`**, which had the same owner and rights. Existing previews move when each is next rebuilt.
+- **Labels on instances in `agents`**, set by whoever launches them: `user.hq.repo`, `user.hq.kind` (`preview`, `test` or `scratch`) and
+  `user.hq.expires` (a date). They're for lists and tidying up. Agents can change them, so nothing may rely on them for protection.
+
+### Docker and Compose
+
+`incus-compose` isn't used in dev (maintainer, 2026-12-30). It makes a project per compose file and two more of its own, which this list has no place
+for, and it needs low-level container settings that would undo the restrictions on `agents`. It may still suit production servers.
+
+A product that needs Docker or Compose, such as updates2mqtt testing its Compose support, runs them inside a system container in `agents`
+launched with `security.nesting=true`. Tested 2026-12-30 with podman, and with Docker 26.1 and Compose 2.26: health checks, volumes, published ports, the
+Docker socket's API, and recreating a service.
+
+### To settle
+
+- **Who sees a preview:** agents can't publish ports on the host. Proposed: the control plane's web proxy forwards one hostname pattern to
+  instances in `agents`, so no ports are opened one by one.
+- **Full certificates in dev containers:** the owner column only holds once no container that agents work in unattended has one.
+- **Sharing `agents`:** every agent can change every instance in it. That's fine for one maintainer; more people, or an agent that isn't trusted
+  by the others, would need a project each.
+- **Memory:** `agents` is capped, but `services`, `stack` and `experiments` aren't, and they share the same host.
 
 ### Services
 - IDE-first environment (`code-server`), Prompt-first environment (`openchamber`
