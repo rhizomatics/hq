@@ -11,6 +11,21 @@ is full of one org's own content.
 3. `gh auth status` succeeds, with access to the private repo.
 4. Set up the agent workspace: [OpenChamber](../openchamber/setup.md#5-hqs-configuration), or Claude Code, which needs nothing.
 
+## Pick up handoffs unattended
+
+Optional, for an always-on Linux machine. **Any agent that can write to the private repo can start a run here**, so keep the list
+of allowed commands to looking, and never add a shell, `sudo`, or anything that takes a script. From `hq`'s checkout:
+
+```bash
+mkdir -p ~/.config/hq ~/.config/systemd/user
+cp capabilities/hq/handoff-watch/handoff-watch.example.toml ~/.config/hq/handoff-watch.toml   # then edit it
+cp capabilities/hq/handoff-watch/handoff-watch.{service,timer} ~/.config/systemd/user/        # then check the path to hq
+python3 capabilities/hq/handoff-watch/handoff_watch.py --dry-run
+systemctl --user daemon-reload && systemctl --user enable --now handoff-watch.timer
+```
+
+`loginctl enable-linger` keeps it running when nobody is signed in. Read its log with `journalctl --user -u handoff-watch`.
+
 ## Check it
 
 - `node site/scripts/check-hq.mjs` passes, after `npm ci` in `site/`.

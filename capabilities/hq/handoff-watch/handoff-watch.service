@@ -1,0 +1,9 @@
+[Unit]
+Description=Start Claude for HQ handoffs naming this machine
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Change the path if hq is checked out elsewhere
+ExecStart=/bin/bash -lc 'exec python3 "$HOME/Projects/hq/capabilities/hq/handoff-watch/handoff_watch.py"'
+TimeoutStartSec=2h

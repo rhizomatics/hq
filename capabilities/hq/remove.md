@@ -34,7 +34,8 @@ Leave it for a month, so that monthly work is missed if it's going to be.
 
 **The rest:**
 
-- [ ] The routines
+- [ ] The routines, and `handoff-watch` on each machine that has it: `systemctl --user disable --now handoff-watch.timer`, its unit files, and
+      `handoff-watch` under `~/.config/hq` and `~/.local/state/hq`
 - [ ] The site: turn off GitHub Pages, then its DNS name and analytics
 - [ ] References to `hq` in agent workspaces' own config
 - [ ] Archive `hq` once no repo calls it. Archive or delete the private repo, which holds security detail

@@ -1,0 +1,20 @@
+# Copy to ~/.config/hq/handoff-watch.toml on the machine that is to pick up handoffs
+name = "@<machine>"          # as in the issue's marker: <!-- hq:handoff <source> @<machine> -->
+model = "sonnet"
+max_usd = 2                  # per handoff
+# Commands an unattended run may use, besides reading HQ and answering its own issue. `*` matches anything, so end a
+# command with it only if no option of that command can do harm. Looking and snapshots only: nothing that deletes,
+# restarts, runs code in an instance, attaches a device, or prints secrets (`incus config show` prints passwords).
+allow = [
+  "incus list",
+  "incus list --all-projects",
+  "incus project list",
+  "incus storage list",
+  "incus storage volume list *",
+  "incus storage info *",
+  "incus snapshot list *",
+  "incus snapshot create *",
+  "df -h",
+  "free -m",
+  "uptime",
+]
