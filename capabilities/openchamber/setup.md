@@ -55,11 +55,13 @@ incus start <name>
 
 Over plain HTTP from another machine it works, but won't accept secrets, and the browser limits what the page can do.
 
-- Put a reverse proxy with a certificate for `<domain>` in front. It must pass WebSockets and not buffer event streams:
+- **Or skip HTTPS:** devices paired through the relay (below) don't use this port, so if all of them are, close it instead.
+- Put a reverse proxy with a certificate for `<domain>` in front; [step-ca](../step-ca/README.md) can issue one for a private name. It must pass WebSockets and not buffer event streams:
   [Reverse Proxy](https://docs.openchamber.dev/reverse-proxy/) has whole configs for Caddy and Nginx.
 - Set `OPENCHAMBER_TRUSTED_PROXIES` to the proxy's address **only if OpenChamber sees it connect from another address**, as on
   a Docker network. Without it there, HTTPS counts as HTTP, and one person's failed sign-ins lock out everybody. Loopback is
-  always trusted, and an Incus proxy device that connects to `127.0.0.1` arrives as loopback, so it needs no setting.
+  always trusted, and an Incus proxy device that connects to `127.0.0.1` arrives as loopback, so it needs no setting. A
+  proxy in another Incus container that connects straight to this one does need it: give that container a fixed address first.
 - Once HTTPS works, make the plain HTTP port listen only where the reverse proxy reaches it. Through a proxy device every
   client looks like a trusted proxy, so one that skips HTTPS can claim any address.
 - Phones: **Settings › Machines › Who can use this computer**, choosing the relay for use away from home. That's better
