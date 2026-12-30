@@ -23,7 +23,18 @@ kinder, and Caddy still renews well before the end:
 step ca provisioner add acme --type ACME --x509-default-dur=720h --x509-max-dur=720h --ca-config <step path>/config/ca.json
 ```
 
-Then restart step-ca. If it was set up with remote management, leave out `--ca-config` and sign in as its admin.
+- If it asks for an admin although remote management is off, add `--ca-url https://<ca-host>:9000 --root <step path>/certs/root_ca.crt`.
+- If remote management is on, leave out `--ca-config` and sign in as its admin.
+- **ACME needs step-ca's database.** `step ca init` sets one up, but a CA started with `--no-db`, or with its `db` setting removed, still
+  lists the provisioner and doesn't serve it. `ca.json` should have this at its top level, with the folder writable by step-ca's
+  user and on its volume:
+
+  ```json
+  "db": { "type": "badgerv2", "dataSource": "<step path>/db" }
+  ```
+
+Restart step-ca, then from the web server's own container:
+`curl --cacert root_ca.crt https://<ca-host>:9000/acme/acme/directory` must answer with JSON, not `404 page not found`.
 
 ## 3. A web server
 
@@ -40,7 +51,7 @@ In Caddy's global options, for every site it serves:
 ```
 
 - A site needs no `tls` line. Remove any that names certificate files: those never renew.
-- Caddy must resolve and reach the CA. **The CA must resolve each site's name, and reach Caddy on port 80 or 443**, since that's how
+- Caddy must resolve and reach the CA, by a name or address in `dnsNames` in `ca.json`. **The CA must resolve each site's name, and reach Caddy on port 80 or 443**, since that's how
   it checks who is asking.
 - Put Caddy's data directory on a volume, or it asks for everything again at each rebuild.
 
