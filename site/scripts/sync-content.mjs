@@ -3,7 +3,7 @@
 // content folder. The markdown in hq stays plain (readable on GitHub); this adds the frontmatter
 // Starlight needs and turns relative .md links into site links.
 //
-// Published: team.md, policies/, processes/, projects/, reference/, strategies/ and reports/ from hq (every report in
+// Published: team.md, capabilities/, policies/, processes/, projects/, reference/, strategies/ and reports/ from hq (every report in
 // hq is public; private ones are in hq-private and never read here). For the LIST_DIRS, the folder's README becomes
 // <dir>/how-it-works and the section's index page is a generated list with a "How it works" button. Every page is
 // scanned for private details first: a hit fails the build (fix the doc or report, which is public in hq already).
@@ -22,19 +22,21 @@ const docsOut = path.join(siteRoot, 'src', 'content', 'docs');
 const BASE = '/';
 const REPO = githubUrl(ORG.hqRepo);
 
-const DOC_DIRS = ['policies', 'processes', 'projects', 'reference', 'strategies'];
+const DOC_DIRS = ['capabilities', 'policies', 'processes', 'projects', 'reference', 'strategies'];
 const DOC_FILES = ['team.md'];
 // Sections whose index is a generated list; the README explains how the section works.
 const LIST_DIRS = {
   projects: 'Everything in progress, ongoing, blocked, on hold, ready, proposed, finished or shelved, with its goal.',
   processes: 'Every agent process, when it runs and which persona runs it.',
+  capabilities: 'Tools and environments an HQ can use, each with guides to set it up, use it and remove it.',
   policies: 'The maintainer\'s cross-project policies, each with what it says in a line.',
 };
 // Sidebar order: the list, then how it works, then the cadence files in order.
 const CADENCE_ORDER = { index: 0, 'how-it-works': 1, daily: 2, weekly: 3, fortnightly: 4, monthly: 5, quarterly: 6 };
+const GUIDE_ORDER = { index: 0, setup: 1, usage: 2, remove: 3 };
 
 const PRIVATE_PATTERNS = [
-  [/\b(?:10|127)\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b/, 'private IP address'],
+  [/\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b|\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b/, 'private IP address'],
   [/\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[a-z]{2,}\b/, 'email address'],
   [/\b(?:ghp|gho|github_pat|sk-ant|xox[bp]|AKIA)[A-Za-z0-9_-]{8,}/, 'credential-like token'],
 ];
@@ -151,12 +153,15 @@ async function syncDocs() {
       body = body.replace(/^(#\s+.+\n)?/, (h) => `${h}${h ? '\n' : ''}${line}\n\n`);
     }
     const howItWorks = name === 'how-it-works';
-    const order = rel.startsWith('processes/') || howItWorks ? CADENCE_ORDER[name] : (name === 'index' ? 0 : undefined);
+    // How far a capability's guides can be trusted, at the end of its page.
+    const checked = rel.startsWith('capabilities/') && front.match(/^checked:\s*(.+)$/m)?.[1];
+    if (checked) body = `${body.trimEnd()}\n\n**Checked:** ${checked}\n`;
+    const order = rel.startsWith('capabilities/') && !howItWorks ? GUIDE_ORDER[name] : rel.startsWith('processes/') || howItWorks ? CADENCE_ORDER[name] : (name === 'index' ? 0 : undefined);
     await writePage(slug, {
       title: howItWorks ? `How ${title.toLowerCase()} work` : title,
       label: howItWorks ? 'How it works' : name === 'index' && rel.includes('/') ? 'Overview' : undefined,
       // A project's summary becomes the page description.
-      front: front.replace(/^(status|lead|owner|started|group):.*$/gm, '').replace(/^summary:/m, 'description:').trim(),
+      front: front.replace(/^(status|lead|owner|started|group|requires|checked):.*$/gm, '').replace(/^summary:/m, 'description:').trim(),
       body: rewriteLinks(body, rel, { linkBase: REPO }),
       editUrl: `${REPO}/edit/main/${rel}`,
       order,

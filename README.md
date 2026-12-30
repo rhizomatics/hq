@@ -22,6 +22,7 @@ Reports, metrics and the maintainer's to-do list live in a private companion rep
 - [policies/](policies/) — cross-project policies, such as supported Python and Home Assistant versions, and how each [distribution](policies/distributions/) is published
 - [reference/](reference/) — the standards every project should meet, and where users talk about the products
 - [projects/](projects/) — work in progress and ideas
+- [capabilities](capabilities/) - tools and environments an HQ can use: how to set each up, use it and remove it
 - [strategies](strategies/) - product line and organization strategies
 
 ### Companion Components

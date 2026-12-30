@@ -4,7 +4,7 @@ import hqStats from '@rhizomatics/hq-stats/astro';
 import { usageSidebar } from '@rhizomatics/hq-stats/sidebar';
 import { defineConfig } from 'astro/config';
 import { LINES, ORG, PRODUCTS, analyticsHead, githubUrl, isProduct } from './src/lib/hq-config.mjs';
-import { COLLAPSED_GROUPS, PROJECT_GROUPS, policies, policyGroups, projects } from './scripts/lib/hq-docs.mjs';
+import { COLLAPSED_GROUPS, PROJECT_GROUPS, capabilities, policies, policyGroups, projects } from './scripts/lib/hq-docs.mjs';
 
 // Usage pages from @rhizomatics/hq-stats: hq.toml's [stats] says where the snapshots and stats.json are.
 const stats = { config: '..' };
@@ -64,6 +64,18 @@ async function policiesSidebar() {
   return [{ label: 'All policies', link: '/policies/' }, { label: 'How it works', link: '/policies/how-it-works/' }, ...groups];
 }
 
+// Capabilities: the list and how it works, then each one's page and its guides.
+async function capabilitiesSidebar() {
+  const list = await capabilities(new URL('..', import.meta.url).pathname);
+  return [{ label: 'All capabilities', link: '/capabilities/' }, { label: 'How it works', link: '/capabilities/how-it-works/' },
+    ...list.map((c) => ({
+      label: c.title,
+      collapsed: true,
+      items: [{ label: 'Overview', link: `/capabilities/${c.id}/` },
+        ...[['setup', 'Set up'], ['usage', 'Use'], ['remove', 'Remove']].map(([g, label]) => ({ label, link: `/capabilities/${c.id}/${g}/` }))],
+    }))];
+}
+
 export default defineConfig({
   site: ORG.siteUrl,
   trailingSlash: 'always',
@@ -114,6 +126,7 @@ export default defineConfig({
         { label: 'Projects', collapsed: true, items: projectsSidebar() },
         { label: 'Processes', collapsed: true, items: [{ autogenerate: { directory: 'processes' } }] },
         { label: 'Policies', collapsed: true, items: await policiesSidebar() },
+        { label: 'Capabilities', collapsed: true, items: await capabilitiesSidebar() },
         { label: 'Reference', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
         { label: 'Team', link: '/team/' },
         { label: 'Reports', collapsed: true, items: [{ autogenerate: { directory: 'reports' } }] },

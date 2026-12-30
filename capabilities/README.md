@@ -46,8 +46,9 @@ Each `README.md` opens with:
 
 ## What goes here
 
-- **Generic only.** This repo is public, and the folder is meant to move to [HQ Seed](../projects/active/hq-seed.md) as
-  it is. No hosts, addresses, accounts or fingerprints, and nothing only one owner would do.
+- **Always general.** This repo is public, and the folder is meant to move to [HQ Seed](../projects/active/hq-seed.md) as
+  it is. Never a host name, address, user name, account or fingerprint, nor anything only one owner would do: write
+  `<angle brackets>`. `check-hq` catches the common ones.
 - **Link the tool's own docs** for reference material. Keep here what they don't say: the choices that suit an HQ, the
   order, and the traps met.
 - **HQ stays the source.** A capability can be dropped without losing anything: skills, personas, policies, projects

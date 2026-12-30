@@ -7,7 +7,7 @@ is full of one org's own content.
 ## On another machine, for an HQ that exists
 
 1. Clone `hq` and the private repo side by side: paths written `hq-private/...` mean that.
-2. `mise install`, then `mise run checkout` for the product repos.
+2. [mise](../mise/setup.md), then `mise install`, then `mise run checkout` for the product repos.
 3. `gh auth status` succeeds, with access to the private repo.
 4. Set up the agent workspace: [OpenChamber](../openchamber/setup.md#5-hqs-configuration), or Claude Code, which needs nothing.
 
