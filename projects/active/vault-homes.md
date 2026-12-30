@@ -104,18 +104,22 @@ vault service --- one SSH connection, 1 hour at most ---> agent's container
 | Dev can't use the connection to go elsewhere | dev is the SSH server, so it can't start forwards | production | no: it's how SSH works, but worth trying before relying on it |
 | Production's key is no use for anything else on dev | the key allows forwarding only: no shell, only the listed local ports | dev | yes: each was refused |
 | House addresses stay in production | the forwarded URL is the local one, `http://127.0.0.1:<port>` | production | yes |
-| Read-only | the service's own agent account, as now | the service | as now |
+| Read-only | the service's own agent account. **Not enough for Home Assistant**: see below | the service | no |
 | Log | the secrets read, by name; the services log the agent account's requests | production | the secrets, yes |
 
 **What it doesn't protect against.** During a lease, anything running in the agent's container can use the leased services and read their secrets,
 and so can whoever controls the dev server. A secret read during a lease can be kept, though it's no use without a route. That's why the
 accounts stay read-only, and why the list starts short.
 
+**Home Assistant isn't read-only yet** (found 2026-12-30, in its [source](https://github.com/home-assistant/core/blob/dev/homeassistant/auth/permissions/system_policies.py)).
+An ordinary, non-admin user can control every entity, so an agent with a lease could work switches, including any that change the router's rules. Home
+Assistant is leased only once production allows reading alone: a filter in the vault service that passes `GET` requests and refuses the rest. Logs come first.
+
 **Which services**
 
 | Start with | Add later, each a decision | Never |
 |---|---|---|
-| Home Assistant's non-admin account; logs | MQTT; ha-repl's admin account; network monitoring | cameras; router administration; anything that sends messages |
+| Logs; Home Assistant's non-admin account, once it can only be read | MQTT; ha-repl's admin account; network monitoring | cameras; router administration; anything that sends messages |
 
 **Compared with**
 
@@ -143,7 +147,7 @@ accounts stay read-only, and why the list starts short.
 - [x] @human Allow dev machines to reach Forgejo's SSH port, and nothing else on that machine (2026-12-30)
 - [x] @pair Design the [route to production services](#route-to-production-services), and test it with dummy services and secrets (2026-12-30)
 - [ ] @human Approve that design, and the services to start with, before anything is opened
-- [ ] @pair Check that the production primary can reach the dev server's SSH, and jump from there to the agent's container
+- [x] @human Check that the production primary can reach the dev server's SSH (2026-12-30)
 
 ### Production
 
@@ -152,8 +156,10 @@ accounts stay read-only, and why the list starts short.
 - [ ] @pair Test it from the production primary to the agent's container, still with dummy secrets
 - [ ] @pair Compare the production vaults on every machine, by profile and key name only, and bring the primary up to date
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
-- [ ] @pair Build the vault service, and the SSH server in the agent's container
-- [ ] @pair Lease tasks for forwarding, so that agents still use `prod-run` and don't need to know where a secret comes from. They must stop
+- [x] @agent Build the [vault service](../../capabilities/mise/setup.md#a-dev-machine-with-no-production-vault), and the SSH server for the agent's container (2026-12-30)
+- [ ] @agent Add a read-only filter to it, for Home Assistant
+- [ ] @pair Install both, and the pass-through key on the dev server
+- [x] @agent Lease tasks for forwarding (2026-12-30), so that agents still use `prod-run` and don't need to know where a secret comes from. They must stop
   `forward serve` themselves after an hour, and `lease-end` must stop it too: fnox's own time limits don't
 - [ ] @human Approve removing the production profiles and key from the dev machines, once a real task has worked by forwarding
 
@@ -195,3 +201,7 @@ accounts stay read-only, and why the list starts short.
   OpenSSH 10.0 and fnox 1.54.0. Results are in the controls table. Traps: an unprivileged `sshd` needs the full path to its config, or it drops every
   connection; it needs `StreamLocalBindUnlink yes`, or the second lease fails; and the dev side's fnox config must list the secrets under
   `[forward]` too, each with a placeholder `value`, or it uses its own value without a warning.
+- 2026-12-30: built the vault service and the dev side, and tested them together with a dummy vault behind a real passphrase: from a locked-down Docker container,
+  through a jump host with a pass-through key, to the real development container. Simpler than designed: nothing runs on the production machine between
+  leases. The process that serves the secrets has only the leased ones, though the one that unlocked them stays beside it until the lease ends. Ending worked by
+  time limit, from either side, and with the owner's terminal killed. Unlocking the key needs 256 MB, so the container has 512 MB.

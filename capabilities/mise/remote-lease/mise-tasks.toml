@@ -1,0 +1,37 @@
+# For a dev machine with no production vault: copy to ~/.config/mise/conf.d/remote-lease.toml, in place of leases.toml.
+# The tasks have the same names, so agents work the same way on every machine. Set up in ../setup.md.
+
+[env]
+REMOTE_LEASE = "{{ get_env(name='REMOTE_LEASE', default=env.HOME ~ '/Projects/rhizomatics/hq/capabilities/mise/remote-lease/remote_lease.py') }}"
+REMOTE_LEASE_SSHD_ROOT = "{{ get_env(name='REMOTE_LEASE_SSHD_ROOT', default=env.HOME ~ '/.local/opt/openssh-server') }}"
+
+[tasks.lease-start]
+description = "Get ready for a lease on production services, and say what the maintainer has to run"
+usage = 'arg "<service>" var=#true help="one or more services, e.g. hass"'
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+python3 "$REMOTE_LEASE" listen
+echo "Now the maintainer runs this on the production machine, and types the passphrase there: lease-start $usage_service"
+'''
+
+[tasks.lease-status]
+description = "Is a lease open, for which services, and how long is left"
+run = 'python3 "$REMOTE_LEASE" status'
+
+[tasks.lease-end]
+description = "End the lease, on both sides"
+run = 'python3 "$REMOTE_LEASE" end'
+
+[tasks.prod-run]
+description = "Run a command with one production service's secrets, from an open lease; output redacted"
+usage = '''
+arg "<service>" help="a leased service, e.g. hass"
+arg "<command>" var=#true help="command and arguments, after --"
+'''
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+eval "set -- $usage_command"
+exec python3 "$REMOTE_LEASE" run "$usage_service" -- "$@"
+'''
