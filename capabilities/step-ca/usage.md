@@ -27,5 +27,6 @@ Snapshot or back up first, change the pinned version, then ask for a new certifi
 | A site that worked expires a day later | issued by hand, with the 24 hour default | move it to ACME |
 | `tlsv1 alert internal error` | Caddy has no certificate for that name: none issued yet, or you connected by address | use the name, then read Caddy's log |
 | Caddy retries for ever | the CA can't resolve the name, or can't reach ports 80 and 443 | test both from the CA's own container |
+| On Incus, the host's own name never gets a certificate | Incus's DNS also answers from the host's `/etc/hosts`, where the host's name is often `127.0.1.1`, so the CA checks itself | in the CA container's `/etc/hosts`, give each site's name the web server's address |
 | `unable to get local issuer certificate` | that device doesn't have the root | [Devices](setup.md#4-devices). Never turn checking off |
 | All certificates end together | the CA was down for longer than they last | longer life, and a check that it's up |
