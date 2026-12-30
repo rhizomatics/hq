@@ -23,7 +23,23 @@ volumes. The [full server](https://linuxcontainers.org/incus/docs/main/backup/) 
 ## Upgrade
 
 With the distribution's package manager. Export what matters first, since the database can't go back a version. Upgrade
-the clients too, then repeat the [check](setup.md#4-check-it).
+the clients too, then repeat the [check](setup.md#5-check-it).
+
+## Previews
+
+With [preview slots](setup.md#4-preview-slots-optional) set up:
+
+```bash
+mise run preview-slot launch <image> <name> --service homeassistant   # prints its address; --replace starts afresh
+mise run preview-slot list                                            # who has which slot, and until when
+incus exec "$(mise run -q preview-slot where <name>)" -- <command>    # whichever server it's on
+mise run preview-slot remove <name>                                   # frees the slot
+```
+
+- It picks the server with most free memory, and never needs a server's name, so neither should a repo's own tasks.
+- **A stopped preview still holds its slot and its memory allowance.** Remove it rather than stopping it.
+- Each has a date, a week ahead unless `--days` says otherwise. `preview-slot tidy` deletes those past theirs.
+- Tests and scratch instances that nobody opens don't need a slot: `incus launch` as usual.
 
 ## Traps
 

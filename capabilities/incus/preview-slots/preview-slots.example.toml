@@ -1,0 +1,12 @@
+# Copy to ~/.config/hq/preview-slots.toml on each machine that launches previews
+
+[services]             # the host port is this plus the slot's number: homeassistant in slot 2 is 8202
+homeassistant = 8200   # forwarded to 8123 inside
+signalk = 8300         # to 3000
+web = 8400             # to 8080
+
+[[server]]             # one for each dev server; the one with most free memory is used first
+remote = "<remote>"    # its name in `incus remote list`
+host = "<domain>"      # what a browser calls it
+project = "agents"
+slots = ["<subnet>.11", "<subnet>.12", "<subnet>.13"]
