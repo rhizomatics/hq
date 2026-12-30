@@ -2,6 +2,7 @@
 title: HQ
 summary: The management repo itself - policies, processes, personas and skills that run an org's products, with most of its assignments
 status: active
+requires: mise
 checked: 2026-12-30, written from this HQ's files; not yet set up a second time, nor removed
 ---
 

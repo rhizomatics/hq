@@ -64,7 +64,7 @@ production machines does that.
 
 ## Implementation: fnox, age and mise
 
-How HQ meets the policy today. Another tool could replace this part without changing the policy;
+How HQ meets the policy today; to set it up, use it or remove it, see [its guides](../capabilities/mise/README.md). Another tool could replace this part without changing the policy;
 see the end of this section.
 
 | Rule | How |
@@ -110,7 +110,9 @@ Then delete the plaintext source.
   replace it where a hardware key is available.
 - Changing the config while a lease is open ends it: fnox resolves the values again, which needs the passphrase.
 - **Upgrading fnox:** end every lease first. A release can change the daemon protocol (1.50.0 did), and a
-  newer client can't use an older daemon's lease.
+  newer client can't use an older daemon's lease. Afterwards, check that `lease-end` leaves no fnox process: by 1.54.0
+  the daemon's command line had changed, and lease tasks written for 1.50.0 reported success without stopping it. The tasks in
+  [`leases.toml`](../capabilities/mise/leases.toml) handle both.
 
 **Other implementations of the same policy** include:
 - a password manager's CLI with per-use approval (1Password with biometric unlock);
