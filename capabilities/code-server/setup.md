@@ -51,9 +51,21 @@ Markdown previews and extension panels, agent sidebars included, are **blank** o
   `code-server --install-extension <publisher>.<name>`, or a downloaded `.vsix` file.
 - Install the agent's CLI with mise and sign in from the terminal. Its sidebar extension is optional.
 
+**Keep both the extensions and the settings in files the build reads**, so that a rebuild brings them back and none is lost with the old container:
+
+| What | Where it's kept | How a rebuild restores it |
+|---|---|---|
+| Extensions | `extensions.txt`, one ID to a line, beside the script that builds the container | `xargs -n1 code-server --install-extension < extensions.txt` |
+| `~/.local/share/code-server/User/settings.json`, `keybindings.json` and `snippets/` | [dotfiles](../../reference/dotfiles.md), tracked on development hosts. Look for tokens before tracking them | `mise bootstrap` |
+| `~/.config/code-server/config.yaml` | the build script, without the password | written by the script, with a new password. **Never track this file:** it holds the password in plain text |
+
+An extension installed by hand is lost at the next rebuild unless it's added to the list. To see what differs:
+`diff <(sort extensions.txt) <(code-server --list-extensions | sort)`.
+
 ## 5. Check it
 
 - `curl -s http://127.0.0.1:8080/healthz` answers inside the container.
 - `https://<domain>:<host-port>` asks for the password, with no certificate warning.
 - A Markdown preview shows its content, which proves HTTPS is right.
+- The `diff` in step 4 prints nothing, and the editor has your settings.
 - In a checkout of HQ, `claude` lists HQ's skills under `/`.
