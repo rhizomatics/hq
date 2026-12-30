@@ -28,7 +28,7 @@ Machine names are in `hq-private/reference/diagnostics.md`.
 |---|---|---|
 | Primary | one encrypted file in a private repo on the self-hosted Forgejo, which runs on a production machine | the always-on production machine |
 | Backup | each checkout, and a copy pulled by the second production machine | a second production machine |
-| Used on | dev machines, by agents, unattended | the owner's production laptop, by an agent, during a lease the owner opens |
+| Used on | dev machines, by agents, unattended | a VM on the owner's production laptop, by an agent, during a lease the owner opens |
 | Dev machines | import the file; each has its own key, never in the repo | **store nothing, and are lent nothing** |
 
 **Dev**
@@ -46,9 +46,9 @@ Agents need production for two things, and neither needs a way in from dev:
 
 | Need | How |
 |---|---|
-| Debug the owner's own network and services | an agent on the production laptop, with the [lease tasks](../../capabilities/mise/usage.md) there |
+| Debug the owner's own network and services | an agent on that VM, with the [lease tasks](../../capabilities/mise/usage.md) there |
 | Develop against a real platform | dev environments: the shared stack, or a disposable one, through `ha-repl` or the platform's own API |
-| See how a product behaved in the owner's home | a [brief](../../policies/secrets.md#asking-about-production) from the dev agent, worked through on the laptop, with only the answer sent back |
+| See how a product behaved in the owner's home | a [brief](../../policies/secrets.md#asking-about-production) from the dev agent, worked through on that VM, with only the answer sent back |
 
 The third is slower than direct access. In return there's no route, key, listener or lease on dev to guard.
 
@@ -61,7 +61,8 @@ The third is slower than direct access. In return there's no route, key, listene
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
 - [ ] @human Remove the production profiles and `prod-key.age` from the old code-server container, with its snapshots
 - [x] @human Remove the router rule from the production primary to the dev server's SSH (2026-12-30)
-- [ ] @pair Work through a first brief on the laptop, and note what was missing
+- [ ] @human Set up the VM, with its own vault key and only the agent profiles
+- [ ] @pair Work through a first brief on it, and note what was missing
 
 ### Dev
 
@@ -88,6 +89,7 @@ The third is slower than direct access. In return there's no route, key, listene
   non-admin account and logs. The router rule it needs, from the production primary to the dev server's SSH, is in place.
 - 2026-12-30 jeyrb: reconsidered, and replaced the decision above. Dev gets no access to production, not even through a lease: production work is done by an
   agent on the production laptop, and dev agents send it a brief. A little slower, much simpler, and fewer gaps to worry about.
+- 2026-12-30 jeyrb: that work is done in a Debian VM on the laptop, not on the laptop itself, which is to run no code that agents install.
 
 ## Log
 
