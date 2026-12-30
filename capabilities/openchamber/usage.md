@@ -48,6 +48,6 @@ Checkouts need only their branches pushed.
 | Claude signed out after an upgrade | `.claude` wasn't a volume | add it, sign in again |
 | A process runs with no persona | `.opencode/` is missing or old | `mise run opencode` |
 | An agent doesn't know a repo's rules | they're behind an `@` import in `CLAUDE.md` | put them in `AGENTS.md` |
-| Settings won't take a secret over HTTPS | the proxy isn't trusted | `OPENCHAMBER_TRUSTED_PROXIES` |
+| Settings won't take a secret over HTTPS | the proxy sends no `X-Forwarded-Proto`, or connects from an address that isn't loopback or trusted | [HTTPS](setup.md#3-https-then-devices) |
 | Page loads, but messages fail or stall | the proxy blocks WebSockets, or buffers | its [Reverse Proxy](https://docs.openchamber.dev/reverse-proxy/) page |
 | `ps: command not found` | a minimal image | read `/proc`, or `openchamber logs` where the CLI is installed |
