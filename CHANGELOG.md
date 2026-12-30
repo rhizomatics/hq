@@ -12,7 +12,7 @@ title: What's New
 ## Capabilities and assignments
 
 - New [`capabilities/`](capabilities/README.md): tools, environments and packages of skills an HQ can use, each with guides to
-  set it up, use it and remove it. Starts with HQ itself, Incus, mise with the fnox vault, a development host, code-server and
+  set it up, use it and remove it. Starts with HQ itself, Incus, mise with the fnox vault, step-ca, a development host, code-server and
   OpenChamber. The site has a page for each, linked from the home page.
 - `[capabilities]` in `hq.toml` is now `[assignments]`: which skill or service does each recurring job. **To upgrade**, rename the
   tables; a third-party `skill` or `gh-aw` provider also names its `capability`. `check-hq` says if the old name is left.

@@ -16,5 +16,5 @@ images on a Linux machine you own, with projects, snapshots and a remote API.
 - **Needs:** a Linux host, ideally with an empty disk or partition for storage. For Docker images, both the server and
   client must support OCI: the 6.0 LTS doesn't.
 - **Data:** instances and volumes in its storage pool; its database in `/var/lib/incus`.
-- **Used by:** [development host](../dev-host/README.md), and one way to run [OpenChamber](../openchamber/README.md)
+- **Used by:** [development host](../dev-host/README.md), [step-ca](../step-ca/README.md), and one way to run [OpenChamber](../openchamber/README.md)
 - **Next:** [setup](setup.md), [usage](usage.md), [remove](remove.md)
