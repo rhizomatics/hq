@@ -60,7 +60,7 @@ The third is slower than direct access. In return there's no route, key, listene
 - [ ] @pair Compare the production vaults on every machine, by profile and key name only, and bring the primary up to date
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
 - [ ] @human Remove the production profiles and `prod-key.age` from the old code-server container, with its snapshots
-- [ ] @human Remove the router rule from the production primary to the dev server's SSH, unless something else uses it
+- [x] @human Remove the router rule from the production primary to the dev server's SSH (2026-12-30)
 - [ ] @pair Work through a first brief on the laptop, and note what was missing
 
 ### Dev
