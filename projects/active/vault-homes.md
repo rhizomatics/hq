@@ -158,7 +158,8 @@ Assistant is leased only once production allows reading alone: a filter in the v
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
 - [x] @agent Build the [vault service](../../capabilities/mise/setup.md#a-dev-machine-with-no-production-vault), and the SSH server for the agent's container (2026-12-30)
 - [ ] @agent Add a read-only filter to it, for Home Assistant
-- [ ] @pair Install both, and the pass-through key on the dev server
+- [x] @agent Install the dev side in the OpenChamber container (2026-12-30)
+- [ ] @human Install the vault service on the production primary, and the pass-through key on the dev server
 - [x] @agent Lease tasks for forwarding (2026-12-30), so that agents still use `prod-run` and don't need to know where a secret comes from. They must stop
   `forward serve` themselves after an hour, and `lease-end` must stop it too: fnox's own time limits don't
 - [ ] @human Approve removing the production profiles and key from the dev machines, once a real task has worked by forwarding
@@ -185,6 +186,9 @@ Assistant is leased only once production allows reading alone: a filter in the v
   No development container is a primary home.
 - 2026-12-30 jeyrb: approved the [route to production services](#route-to-production-services) by merging hq#130, starting with Home Assistant's
   non-admin account and logs. The router rule it needs, from the production primary to the dev server's SSH, is in place.
+- 2026-12-30 jeyrb: the OpenChamber container gets production secrets through the remote lease, not from a vault or key of its own.
+  `ha-repl`'s admin account can be leased too, and Home Assistant before there's a read-only filter: agents can already change the router
+  in production, so it adds no new risk.
 
 ## Log
 
@@ -207,3 +211,5 @@ Assistant is leased only once production allows reading alone: a filter in the v
   through a jump host with a pass-through key, to the real development container. Simpler than designed: nothing runs on the production machine between
   leases. The process that serves the secrets has only the leased ones, though the one that unlocked them stays beside it until the lease ends. Ending worked by
   time limit, from either side, and with the owner's terminal killed. Unlocking the key needs 256 MB, so the container has 512 MB.
+- 2026-12-30: installed the dev side in the OpenChamber container, and tested it with a throwaway key over the local network interface: a forwarded port
+  answered, and a shell was refused. It waits for the production side's public key.
