@@ -35,6 +35,12 @@ is tracked only where `profile = "development"`.
   `hosts.yml` in plain text) or a git `credentials` file. Track a directory that might gain one with an `include`
   list of the files wanted, so a new file is never picked up by default. Removing an entry with `mise dot untrack` keeps its earlier
   versions in the history, which is pushed to the origin: check a file before tracking it, not after.
+- Claude Code's user settings, `~/.claude/settings.json`, are tracked on development hosts only (`variants` with
+  `profile = "development"`), beside `~/.claude/CLAUDE.md`. That makes one file for every development host, a new one
+  included, so a plugin turned off on one is off on all; production hosts keep their own. Claude Code rewrites the
+  file itself (`/model`, `/plugin`), and the watcher saves and syncs those edits like any other. The file names
+  paths, such as a local plugin marketplace's directory, so every development host keeps the same user name and
+  checkout paths. Never put a token in its `env`: it would be pushed to the origin.
 - `mise dot files --untracked <dir>` (`-r` to recurse) lists what is not tracked. It reports history only, so
   template targets show as untracked; `mise dot status --verbose` covers those.
 
