@@ -13,13 +13,28 @@
 Agents may break what's theirs, so make the line one the server enforces:
 
 - Keep long-lived and personal instances in projects no agent can reach.
-- Give agents their own: `incus project create <project>`. It starts with an empty `default` profile, so add a disk and a
-  network to that before launching anything:
+- Give agents their own, restricted, with a bridge to itself. A new project's `default` profile is empty, so fill that too:
 
   ```bash
-  incus --project <project> profile device add default root disk path=/ pool=<pool>
+  incus network create <bridge>
+  incus project create <project> \
+    -c restricted=true \
+    -c restricted.containers.nesting=allow \
+    -c restricted.snapshots=allow \
+    -c restricted.networks.access=<bridge> \
+    -c restricted.storage-pools.access=<pool> \
+    -c limits.instances=10 -c limits.memory=<total> -c limits.disk=<total>
+  incus --project <project> profile set default limits.cpu=2 limits.memory=2GiB
+  incus --project <project> profile device add default root disk path=/ pool=<pool> size=20GiB
   incus --project <project> profile device add default eth0 nic network=<bridge>
   ```
+
+- **A restricted certificate isn't enough without `restricted=true` on the project.** It limits which projects a client sees, not what
+  it does there: a privileged container, a host folder, or a proxy device to the host's Incus socket each lead to root on the host.
+- Leave the other `restricted.*` settings at their defaults, which block all of those. If something needs one, the owner adds it by hand.
+- `nesting` is there for podman or Docker inside a container. Leave it out if nobody needs them.
+- A project with a total memory or disk limit refuses instances without their own, so set those in the profile. Allow for what else the
+  host runs.
 
 ## 3. Clients
 
@@ -31,16 +46,34 @@ incus remote add <name> <token>                                     # on the cli
 incus remote switch <name>
 ```
 
+The token is a secret. If it would have to pass through a chat or an issue, send the client's certificate instead, which isn't:
+
+```bash
+incus remote generate-certificate                                   # on the client; send ~/.config/incus/client.crt
+incus config trust add-certificate <file> --name <client> --projects <project> --restricted   # on the server
+incus remote add <name> https://<address>:8443 --accept-certificate --project <project>       # on the client
+```
+
+Compare the SHA-256 fingerprints of both certificates, client's and server's, before trusting either.
+
 Membership of `incus-admin` on the server is the same as root there. Don't give it to an agent's account.
 
 For Docker images, on each client that creates instances:
-`incus remote add docker https://docker.io --protocol oci --public`, and the same for `https://ghcr.io`.
+`incus remote add docker https://docker.io --protocol oci --public`, and the same for `https://ghcr.io`. They need `skopeo` on the client.
 
 ## 4. Check it
 
 - From the client, `incus launch images:debian/13 <project>-test --ephemeral </dev/null`, `incus exec <project>-test -- true`,
   then `incus stop <project>-test`, which deletes it.
 - `incus project list` on an agent's machine shows only its projects.
+- From an agent's machine, with that instance running, each of these is refused, and **not** because the instance wasn't found:
+
+  ```bash
+  incus config device add <project>-test p proxy listen=tcp:0.0.0.0:18999 connect=tcp:127.0.0.1:80
+  incus config device add <project>-test h disk source=/ path=/host
+  incus config set <project>-test security.privileged=true
+  incus project set <project> restricted=false
+  ```
 - After the server reboots, instances with `boot.autostart=true` come back.
 
 Write the address, projects and pool in the private repo, `reference/capabilities/incus.md`.
