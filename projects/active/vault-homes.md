@@ -26,8 +26,8 @@ Machine names are in `hq-private/reference/diagnostics.md`.
 
 | | Dev vault | Production vault |
 |---|---|---|
-| Primary | one encrypted file in a private repo on the self-hosted Forgejo, which runs on a production machine | the always-on production machine |
-| Backup | each checkout, and a copy pulled by the second production machine | a second production machine |
+| Primary | one encrypted file in a private repo on the self-hosted Forgejo, which runs on a production machine | the same, in a separate repo that only production machines can reach |
+| Backup | each checkout, and a copy pulled by the second production machine | each production machine's checkout |
 | Used on | dev machines, by agents, unattended | a VM on the owner's production laptop, by an agent, during a lease the owner opens |
 | Dev machines | import the file; each has its own key, never in the repo | **store nothing, and are lent nothing** |
 
@@ -57,8 +57,9 @@ The third is slower than direct access. In return there's no route, key, listene
 ### Production
 
 - [x] @human Decide whether dev needs a way into production: no (2026-12-30)
-- [ ] @pair Compare the production vaults on every machine, by profile and key name only, and bring the primary up to date
-- [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
+- [ ] @human Combine the production vaults into one master in its own repo, with a script that compares them and prints names only
+- [ ] @pair Move each production machine to importing it, checking a lease on each, then remove its old copy
+- [ ] @pair Keep the checkouts up to date on a schedule, and test a restore with Forgejo down
 - [ ] @human Remove the production profiles and `prod-key.age` from the old code-server container, with its snapshots
 - [x] @human Remove the router rule from the production primary to the dev server's SSH (2026-12-30)
 - [x] @human Set up the VM, with its own vault key and only the agent profiles
@@ -89,6 +90,8 @@ The third is slower than direct access. In return there's no route, key, listene
   non-admin account and logs. The router rule it needs, from the production primary to the dev server's SSH, is in place.
 - 2026-12-30 jeyrb: reconsidered, and replaced the decision above. Dev gets no access to production, not even through a lease: production work is done by an
   agent on the production laptop, and dev agents send it a brief. A little slower, much simpler, and fewer gaps to worry about.
+- 2026-12-30 jeyrb: wants one master of the production vault, since the copies had drifted: the laptop's lacked two secrets, and held three that the
+  primary didn't. It's a shared encrypted file like the dev one, with a key for each production machine.
 - 2026-12-30 jeyrb: that work is done in a Debian VM on the laptop, not on the laptop itself, which is to run no code that agents install.
 
 ## Log
