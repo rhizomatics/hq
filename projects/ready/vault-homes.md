@@ -44,9 +44,40 @@ Machine names are in `hq-private/reference/diagnostics.md`.
   connection, so dev never connects into production for this.
 - The owner types the passphrase on the production machine. The time limit, the scope, `lease-end` and the log must all still hold
   ([Secrets](../../policies/secrets.md), rule 4).
+- **A vault service** runs it: a small container on the production primary that holds the vault, forwards, and does nothing else. No agent
+  and no other tool runs there, so none can read the key or watch the passphrase being typed.
 - It never goes in Forgejo. Git would keep every old version, with only the passphrase protecting them.
 
+### Is forwarding needed?
+
+Not strictly. The options, best protected first:
+
+| Production vault for agents | For | Against |
+|---|---|---|
+| Vault service on the production primary | a dev machine only ever holds the listed secrets, during a lease | needs an SSH connection from production to dev, and a way to pass its socket into the agent's container |
+| The same service on the dev server | no connection between the two networks | whoever has full control of that server can enter it, and today that includes a container agents work in |
+| A copy in each dev container, as now | works today, nothing to build | the passphrase is typed where agents run: anything that captured it there would have every production secret, not only the leased ones |
+
+Proposed: the first. The copy in the development container stays until it works.
+
+### Network
+
+| From | To | State | Needed |
+|---|---|---|---|
+| Dev machines | Forgejo's SSH port, for the dev vault | blocked (tested 2026-12-30) | a permanent firewall rule for that one address and port |
+| Production primary | dev server, SSH, to forward secrets | not tested | nothing new, if production may already connect to dev |
+| Dev machines | production services, to use the secrets | none | the limited return route in [hq-devenv](../proposed/hq-devenv.md#design): off by default, only the leased services, closed with the lease |
+
+A production secret is of no use from dev without the last one, so it comes before any forwarding work.
+
 ## Plan
+
+### Network
+
+- [ ] @human Allow dev machines to reach Forgejo's SSH port, and nothing else on that machine
+- [ ] @pair Design the return route to production services: WireGuard or a router rule, per-service limits, what opens and closes it with
+  the lease, a time limit that holds if a session dies, and a log
+- [ ] @human Approve that design before anything is opened
 
 ### Production
 
@@ -54,6 +85,7 @@ Machine names are in `hq-private/reference/diagnostics.md`.
 - [ ] @pair Test it over SSH from a production machine to a dev container, still with dummy secrets, including reconnecting after a drop
 - [ ] @pair Compare the production vaults on every machine, by profile and key name only, and bring the primary up to date
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
+- [ ] @pair Build the vault service, and find a safe way to pass its socket into the agent's container
 - [ ] @pair Lease tasks for forwarding, so that agents still use `prod-run` and don't need to know where a secret comes from. They must stop
   `forward serve` themselves after an hour, and `lease-end` must stop it too: fnox's own time limits don't
 - [ ] @human Approve removing the production profiles and key from the dev machines, once a real task has worked by forwarding
@@ -61,7 +93,8 @@ Machine names are in `hq-private/reference/diagnostics.md`.
 ### Dev
 
 - [x] @agent Test a shared file with two machines' keys: both read it, and a removed key can't read it once re-encrypted (2026-12-30)
-- [ ] @human Create the private Forgejo repo, and add one access key per dev machine
+- [x] @human Create the private Forgejo repo (2026-12-30)
+- [ ] @human Add one access key per dev machine, for that repo only
 - [ ] @pair Fill the shared file from the existing dev profiles, without `dev-incus`
 - [ ] @pair Move each dev machine to importing it, checking one secret per profile
 - [ ] @agent Tasks to add a dev secret and to add or remove a machine, so nobody edits the file by hand
@@ -85,3 +118,5 @@ Machine names are in `hq-private/reference/diagnostics.md`.
   was asked for only on the serving side; a secret it didn't list was refused; reads were logged by name there; and access ended when
   `forward serve` stopped. **Its time limits don't hold:** the process keeps the unlocked key, so reads carried on past
   `max_cache_ttl` with no new passphrase, with `use_daemon` on or off. The lease tasks have to set the limit by stopping it.
+- 2026-12-30: the maintainer asked whether forwarding is needed, and suggested a standalone vault service: options compared above. Dev
+  can't reach Forgejo or production services yet, so **Network** was added and comes first.
