@@ -16,6 +16,9 @@ tasks in each one.
 - `mise run lease-end`, then check that no fnox daemon runs.
 - Rename `~/.config/fnox/config.toml`, and leave it for a week or two. Whatever still needs it will say so.
 
+- [ ] Leases from a production machine: `mise run lease-end`; the pass-through key on the dev server; `~/.local/state/remote-lease` and
+  `~/.local/opt/openssh-server` on the dev machine; `~/.config/remote-lease` and the `vault-lease` image on the production machine; and the router rule
+
 ## 3. Delete the vault
 
 - [ ] Retired secrets **where they were issued**: deleting the ciphertext doesn't revoke a token
