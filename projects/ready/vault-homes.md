@@ -50,11 +50,12 @@ Machine names are in `hq-private/reference/diagnostics.md`.
 
 ### Production
 
-- [ ] @agent Test `fnox forward` with dummy secrets between two containers: that the passphrase is asked for on the serving side only,
-  only listed secrets are served, access ends with the lease and when the connection drops, and reads are logged
+- [x] @agent Test `fnox forward` with dummy secrets on one machine: see the Log (2026-12-30)
+- [ ] @pair Test it over SSH from a production machine to a dev container, still with dummy secrets, including reconnecting after a drop
 - [ ] @pair Compare the production vaults on every machine, by profile and key name only, and bring the primary up to date
 - [ ] @pair Back up the primary's `config.toml` and `prod-key.age` to the second machine on a schedule, and test a restore there
-- [ ] @pair Lease tasks for forwarding, so that agents still use `prod-run` and don't need to know where a secret comes from
+- [ ] @pair Lease tasks for forwarding, so that agents still use `prod-run` and don't need to know where a secret comes from. They must stop
+  `forward serve` themselves after an hour, and `lease-end` must stop it too: fnox's own time limits don't
 - [ ] @human Approve removing the production profiles and key from the dev machines, once a real task has worked by forwarding
 
 ### Dev
@@ -80,4 +81,7 @@ Machine names are in `hq-private/reference/diagnostics.md`.
 
 - 2026-12-30: written up. Tested with fnox 1.54.0 and dummy secrets: the shared file works through `import`, and a secret set through
   a machine's own config goes into that config, not the shared file. If the shared file is missing, fnox stops with an error.
-  `fnox forward` is only read about so far, from its built-in help.
+- 2026-12-30: tested `fnox forward` 1.54.0 with a passphrase-protected dummy key, through a local socket rather than SSH. The passphrase
+  was asked for only on the serving side; a secret it didn't list was refused; reads were logged by name there; and access ended when
+  `forward serve` stopped. **Its time limits don't hold:** the process keeps the unlocked key, so reads carried on past
+  `max_cache_ttl` with no new passphrase, with `use_daemon` on or off. The lease tasks have to set the limit by stopping it.
