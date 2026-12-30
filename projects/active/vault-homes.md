@@ -4,6 +4,7 @@ summary: One primary home and a backup for each of the dev and production vaults
 lead: infra-lead
 owner: jeyrb
 programme: env-separation
+started: 2026-12-30
 labels: [security, infra]
 ---
 
@@ -64,7 +65,7 @@ Proposed: the first. The copy in the development container stays until it works.
 
 | From | To | State | Needed |
 |---|---|---|---|
-| Dev machines | Forgejo's SSH port, for the dev vault | blocked (tested 2026-12-30) | a permanent firewall rule for that one address and port |
+| Dev machines | Forgejo's SSH port, for the dev vault | open since 2026-12-30, that port only | nothing more |
 | Production primary | dev server, SSH, to forward secrets | not tested | nothing new, if production may already connect to dev |
 | Dev machines | production services, to use the secrets | none | the limited return route in [hq-devenv](../proposed/hq-devenv.md#design): off by default, only the leased services, closed with the lease |
 
@@ -74,7 +75,7 @@ A production secret is of no use from dev without the last one, so it comes befo
 
 ### Network
 
-- [ ] @human Allow dev machines to reach Forgejo's SSH port, and nothing else on that machine
+- [x] @human Allow dev machines to reach Forgejo's SSH port, and nothing else on that machine (2026-12-30)
 - [ ] @pair Design the return route to production services: WireGuard or a router rule, per-service limits, what opens and closes it with
   the lease, a time limit that holds if a session dies, and a log
 - [ ] @human Approve that design before anything is opened
@@ -94,9 +95,10 @@ A production secret is of no use from dev without the last one, so it comes befo
 
 - [x] @agent Test a shared file with two machines' keys: both read it, and a removed key can't read it once re-encrypted (2026-12-30)
 - [x] @human Create the private Forgejo repo (2026-12-30)
-- [ ] @human Add one access key per dev machine, for that repo only
-- [ ] @pair Fill the shared file from the existing dev profiles, without `dev-incus`
-- [ ] @pair Move each dev machine to importing it, checking one secret per profile
+- [x] @human Add an access key for the OpenChamber container, for that repo only (2026-12-30)
+- [x] @pair Fill the shared file from the existing dev profiles, without `dev-incus` (2026-12-30)
+- [x] @pair Move the OpenChamber container to importing it, checking every secret (2026-12-30)
+- [ ] @pair Move code-server to it, while it's still in use: its public key, an access key, then drop its own copies except `dev-incus`
 - [ ] @agent Tasks to add a dev secret and to add or remove a machine, so nobody edits the file by hand
 - [ ] @pair Back up Forgejo itself to the second production machine, and test a restore
 
@@ -120,3 +122,6 @@ A production secret is of no use from dev without the last one, so it comes befo
   `max_cache_ttl` with no new passphrase, with `use_daemon` on or off. The lease tasks have to set the limit by stopping it.
 - 2026-12-30: the maintainer asked whether forwarding is needed, and suggested a standalone vault service: options compared above. Dev
   can't reach Forgejo or production services yet, so **Network** was added and comes first.
+- 2026-12-30: the dev vault is live, with six profiles, and the OpenChamber container reads all 19 secrets from it. The provider block is in the
+  shared file too, so a machine's own config only needs the `import`. The firewall rule first allowed return traffic only, which blocks new
+  connections. The standalone vault service on the production primary is agreed (#121).
