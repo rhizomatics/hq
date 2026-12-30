@@ -201,6 +201,8 @@ The design principles should fold in the original design as amended since initia
       `homeassistant`, `signalk`); done when core files name no platform (moved from HQ as a product, Phase 2)
 - [ ] @pair Extract core and modules into `hq-seed`, with placeholders where Rhizomatics content was; `check-hq`
       passes on the bare seed and on a seed with every module
+- [ ] @pair Move [`capabilities/`](../../capabilities/README.md) into the seed: written there to be generic, each folder a "common
+      capability" module, its frontmatter becoming `module.toml` once that format is settled
 - [ ] @pair Private-repo skeleton, optional at seed time
 - [ ] @pair `/hq-init`: picks modules from the org's repos (owner confirms), builds them in, drafts `hq.toml` and `products.toml`,
       writes `hq.lock`
@@ -257,7 +259,8 @@ Decided:
 
 Open:
 
-_None._
+- "Capability" now means two things: a tool or environment in `capabilities/`, and a recurring job in `hq.toml`'s
+  `[capabilities]`. Proposed: rename the table before the seed's first release, since every HQ inherits it.
 
 ## Log
 
@@ -290,3 +293,5 @@ _None._
   moved from `mise.toml` to `.mise/tasks/`, one file each.
 - 2026-12-04 — project-refinement: took over the `secrets` module task from Environment Vaults, now done
   ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)).
+- 2026-12-30 — maintainer: a directory of capabilities, each with all an agent needs for first-time set-up and ongoing use, to
+  live in the seed eventually. Started in `hq` as `capabilities/`, with the development host, code-server and OpenChamber.
