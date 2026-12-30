@@ -23,9 +23,4 @@ command will remove before running it, and never delete another session's scratc
 - The system: the distribution's own package manager, after `incus snapshot create <container> <name>`. Delete the
   snapshot once everything works.
 
-## Remove
-
-Push every branch and check for uncommitted work in each checkout and worktree. Then `incus delete <container>`, its
-custom volumes, its DNS name, and any tokens and SSH keys that were made for it.
-
 Traps are in [setup](setup.md#gotchas-worth-knowing-before-you-hit-them).

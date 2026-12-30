@@ -665,7 +665,7 @@ async function checkWorkflows(hqRoot) {
   return problems;
 }
 
-// Each folder in capabilities/ has its three files and complete frontmatter (capabilities/README.md).
+// Each folder in capabilities/ has its four files and complete frontmatter (capabilities/README.md).
 const CAPABILITY_STATUSES = ['active', 'trial', 'retired'];
 async function checkCapabilities(hqRoot) {
   const problems = [];
@@ -674,7 +674,7 @@ async function checkCapabilities(hqRoot) {
   const ids = (await readdir(dir, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name);
   for (const id of ids) {
     const where = `capabilities/${id}`;
-    for (const f of ['README.md', 'setup.md', 'usage.md']) if (!(await exists(path.join(dir, id, f)))) problems.push(`${where}: no ${f}`);
+    for (const f of ['README.md', 'setup.md', 'usage.md', 'remove.md']) if (!(await exists(path.join(dir, id, f)))) problems.push(`${where}: no ${f}`);
     const { fields } = frontmatter(await readFile(path.join(dir, id, 'README.md'), 'utf8').catch(() => ''));
     for (const f of ['title', 'summary', 'checked']) if (!fields[f]) problems.push(`${where}/README.md: no ${f}: in frontmatter`);
     if (!CAPABILITY_STATUSES.includes(fields.status)) problems.push(`${where}/README.md: status: should be one of ${CAPABILITY_STATUSES.join(', ')}`);

@@ -14,11 +14,6 @@
 Install the new release over the old one, then `sudo systemctl restart code-server@$USER`. Settings and extensions are
 kept.
 
-## Remove
-
-`sudo systemctl disable --now code-server@$USER`, remove the package, the proxy device, and the two directories in the
-[README](README.md). Push unpushed work first.
-
 ## Traps
 
 | What you see | Why | Do |

@@ -293,5 +293,5 @@ Open:
   moved from `mise.toml` to `.mise/tasks/`, one file each.
 - 2026-12-04 — project-refinement: took over the `secrets` module task from Environment Vaults, now done
   ([hq-private#176](https://github.com/rhizomatics/hq-private/issues/176)).
-- 2026-12-30 — maintainer: a directory of capabilities, each with all an agent needs for first-time set-up and ongoing use, to
-  live in the seed eventually. Started in `hq` as `capabilities/`, with the development host, code-server and OpenChamber.
+- 2026-12-30 — maintainer: a directory of capabilities, each with all an agent needs for first-time set-up, ongoing use and
+  cleaning up when it's no longer used, to live in the seed eventually. Started in `hq` as `capabilities/`, with the development host, code-server and OpenChamber.

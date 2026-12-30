@@ -19,4 +19,4 @@ phone. The two work side by side, each with its own checkouts.
 - **Agents:** Claude Code reads HQ's `.claude/` as it is, so personas and `/<skill-name>` need no set-up.
 - **Data:** `~/.config/code-server/config.yaml` (with the password), and `~/.local/share/code-server` (settings and
   extensions).
-- **Next:** [setup](setup.md), [usage](usage.md)
+- **Next:** [setup](setup.md), [usage](usage.md), [remove](remove.md)

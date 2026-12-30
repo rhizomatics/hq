@@ -19,4 +19,4 @@ and [a headless browser](setup.md#3-a-headless-browser-for-an-agent-to-drive) ap
 
 - **Needs:** an [Incus](https://linuxcontainers.org/incus/) server, and a host name that resolves to it.
 - **Data:** the checkouts and the home directory, in the container's root disk unless given volumes of their own.
-- **Next:** [setup](setup.md), [usage](usage.md)
+- **Next:** [setup](setup.md), [usage](usage.md), [remove](remove.md)

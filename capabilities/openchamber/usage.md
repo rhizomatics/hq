@@ -40,15 +40,6 @@ OpenChamber's memory, Todos, Plans and saved workflows can't be seen by any othe
 Snapshot the volumes for `.config`, `.local` and `.claude`. Treat a snapshot as a secret: it holds logins and tokens.
 Checkouts need only their branches pushed.
 
-## Remove
-
-1. Push every branch, and move anything worth keeping out of its memory, Todos and Plans.
-2. Revoke its GitHub sign-in, its SSH key and its paired devices.
-3. Delete the container and its volumes.
-4. If nothing else uses OpenCode, delete `.opencode/` from `hq`, with `site/scripts/build-opencode.mjs`, its mise task, and
-   its functions and check in `site/scripts/lib/hq-docs.mjs`. If plain OpenCode replaces it, change `OPENCODE_PROVIDER` there
-   instead.
-
 ## Traps
 
 | What you see | Why | Do |

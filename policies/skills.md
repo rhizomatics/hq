@@ -19,7 +19,7 @@ is one nobody but the agent sees, and one a different agent or person wouldn't f
 | A rule every process follows (issues, PRs, reports, approvals) | `AGENTS.md` |
 | How a persona thinks | `.claude/agents/<persona>.md` |
 | Lists of sources, terms, platform changes | `reference/` |
-| Setting up and using a tool or environment | `capabilities/<name>/` |
+| Setting up, using and removing a tool or environment | `capabilities/<name>/` |
 | Settings that code reads | `hq.toml`, `products.toml`, `community.toml` |
 | Mechanical steps | a script ([Scripts over agents](scripts_over_agents.md)) |
 | What only the agent doing it needs: commands, API quirks, order of work, output templates, traps met before | the skill |

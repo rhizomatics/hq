@@ -19,5 +19,5 @@ on OpenCode, and can run Claude through a Claude subscription.
   (`mise run opencode`).
 - **Data:** under `/home/openchamber`; [setup](setup.md#1-volumes) lists what must be a volume. Anything else is lost when the
   container is replaced, which is how it's upgraded.
-- **Leaving:** nothing of HQ's is kept only here. [What to remove](usage.md#remove).
-- **Next:** [setup](setup.md), [usage](usage.md)
+- **Leaving:** nothing of HQ's is kept only here. [Remove](remove.md) lists what to clean up.
+- **Next:** [setup](setup.md), [usage](usage.md), [remove](remove.md)
