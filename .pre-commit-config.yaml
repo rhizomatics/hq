@@ -13,7 +13,7 @@ repos:
         entry: mise run check-hq
         language: system
         pass_filenames: false
-        files: ^(policies|processes|projects|brand|\.claude|\.opencode)/|^(hq|products|community)\.toml$
+        files: ^(policies|processes|projects|capabilities|brand|\.claude|\.opencode)/|^(hq|products|community)\.toml$
       - id: arbitre
         name: arbitre
         entry: arbitre --profile correctness

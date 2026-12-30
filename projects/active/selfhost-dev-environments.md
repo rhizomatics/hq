@@ -106,7 +106,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   stands in for those to test the installer itself, not to give a running Home Assistant.
 
 ## Outcomes
-- Build procedure - [development-server-build](../../procedures/development-server-build.md)
+- Build guide - [development host](../../capabilities/dev-host/README.md) (was `procedures/development-server-build.md`)
 
 ## Questions
 

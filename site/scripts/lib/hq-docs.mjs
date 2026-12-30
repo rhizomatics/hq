@@ -665,6 +665,26 @@ async function checkWorkflows(hqRoot) {
   return problems;
 }
 
+// Each folder in capabilities/ has its four files and complete frontmatter (capabilities/README.md).
+const CAPABILITY_STATUSES = ['active', 'trial', 'retired'];
+async function checkCapabilities(hqRoot) {
+  const problems = [];
+  const dir = path.join(hqRoot, 'capabilities');
+  if (!(await exists(dir))) return problems;
+  const ids = (await readdir(dir, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name);
+  for (const id of ids) {
+    const where = `capabilities/${id}`;
+    for (const f of ['README.md', 'setup.md', 'usage.md', 'remove.md']) if (!(await exists(path.join(dir, id, f)))) problems.push(`${where}: no ${f}`);
+    const { fields } = frontmatter(await readFile(path.join(dir, id, 'README.md'), 'utf8').catch(() => ''));
+    for (const f of ['title', 'summary', 'checked']) if (!fields[f]) problems.push(`${where}/README.md: no ${f}: in frontmatter`);
+    if (!CAPABILITY_STATUSES.includes(fields.status)) problems.push(`${where}/README.md: status: should be one of ${CAPABILITY_STATUSES.join(', ')}`);
+    for (const r of (fields.requires ?? '').split(',').map((x) => x.trim()).filter(Boolean)) {
+      if (!ids.includes(r)) problems.push(`${where}/README.md: requires: "${r}" isn't a capability`);
+    }
+  }
+  return problems;
+}
+
 // Mechanical consistency checks: each returns a list of problems, empty when all is well.
 export async function checkHq(hqRoot) {
   const problems = [];
@@ -892,6 +912,8 @@ export async function checkHq(hqRoot) {
     if ((await readFile(path.join(hqRoot, rel), 'utf8').catch(() => null)) !== text)
       problems.push(`${rel}: out of date with policies/ (mise run line-pages)`);
   }
+
+  problems.push(...(await checkCapabilities(hqRoot)));
 
   const opencode = await opencodeFiles(hqRoot);
   for (const [rel, text] of Object.entries(opencode)) {

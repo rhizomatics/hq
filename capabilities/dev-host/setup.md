@@ -1,4 +1,4 @@
-# Development server build
+# Set up a development host
 
 How to turn a spare Incus host into a self-hosted, browser-only "Codespaces": a full dev environment
 (editor, repos, tests, an agent) that a laptop reaches only through a browser tab or SSH — no repo
@@ -6,7 +6,8 @@ code, extensions, or language tooling ever runs on the laptop itself.
 
 Everything below is generic: replace `<host>` with your Incus host's address, `<domain>` with
 whatever hostname you point at it, and treat every cert/path as an example. Keep the instance-specific
-version of this (real hostnames, IPs, fingerprints) in a private note, not here.
+version of this (real hostnames, IPs, fingerprints) in a private note, not here
+([Capabilities](../README.md#for-an-agent)).
 
 ## 1. Pick the instance type
 
@@ -16,38 +17,14 @@ version of this (real hostnames, IPs, fingerprints) in a private note, not here.
   it run unconstrained — it will share the host with whatever else is already there.
 - `boot.autostart=true` so it survives a host reboot.
 
-## 2. code-server, not VS Code Remote-SSH
-
-The point of this setup is that *nothing* touches the laptop — no VS Code install, no Remote-SSH extension, no local language runtime. Remote-SSH's local extension still runs locally on the client machine; code-server needs only a browser.
-
-Install the official release directly (`.deb` from the project's GitHub releases, or the equivalent for your distro) rather than piping the install script to a shell — some agent permission systems
-(including Claude Code's) block `curl | sh` and "add a new apt/yum repository" as a single pattern, regardless of the target, because both change what the system trusts. Downloading the plain release artifact and inspecting it first avoids that, and is just as fast.
-
-Bind code-server to `127.0.0.1` inside the container only; don't expose it directly on all interfaces. Use an Incus **proxy device** to forward the host's own address/port into the container:
-
-```
-incus config device add <container> code-server-proxy proxy \
-  listen=tcp:0.0.0.0:<host-port> connect=tcp:127.0.0.1:<port>
-```
-
-### Webviews need a secure context
-
-code-server's webviews (markdown preview, and any extension's custom panel — including editor-integrated AI assistant sidebars) silently render **blank** over plain HTTP from a non-`localhost` address: the browser refuses to register the service worker they depend on unless the origin is HTTPS or
-`localhost`. Two fixes, in order of effort:
-
-- Quick: reach it via an SSH tunnel (`ssh -L <port>:127.0.0.1:<port> ...`) and browse `localhost`.
-- Durable: give code-server a real TLS cert (`cert:`/`cert-key:` in its `config.yaml`) for whatever
-  hostname resolves to the host, and browse that hostname directly. A real CA-signed cert (e.g. via an
-  existing DNS-01/Let's Encrypt setup) means no browser warning either.
-
-## 3. mise for consistent tooling
+## 2. mise for consistent tooling
 
 Use [mise](https://mise.jdx.dev) inside the container for anything you'd normally keep version-pinned across dev hosts (a CLI like `gh`, an agent CLI, language runtimes) — same tool, same config shape, as every other dev host.
 
 If an agent's permission system blocks mise's own `curl | sh` installer and its apt-repo variant (same reasoning as above), fall back to the plain release tarball: download it from the project's GitHub releases, inspect its contents, and extract the binary by hand into `~/.local/bin`. No piped script,
 no new package source, same end result.
 
-## 4. A headless browser, for an agent to drive
+## 3. A headless browser, for an agent to drive
 
 If an agent in this environment needs to exercise a web app under test (navigate, click, read the page), it needs its own browser — there's no desktop Chrome it could attach to the way a desktop
 agent session can.
@@ -61,9 +38,9 @@ agent session can.
   claude mcp add playwright --scope user -- npx -y @playwright/mcp@latest --headless --isolated
   ```
 - This gives the agent a fresh, signed-out browser profile — fine for an app under active development, not a substitute for a real logged-in session if a test needs one.
-- A person watching the same app doesn't need this browser at all: open the app's own port from a normal browser (via another proxy device, as in step 2), and let the agent drive its separate headless copy blind.
+- A person watching the same app doesn't need this browser at all: open the app's own port from a normal browser (via another [proxy device](../code-server/setup.md#2-listen-inside-forward-from-the-host)), and let the agent drive its separate headless copy blind.
 
-## 5. A terminal multiplexer/session server (optional)
+## 4. A terminal multiplexer/session server (optional)
 
 A server-backed terminal multiplexer (sessions persist across disconnects and reattach from any device) is a useful addition for long-running or agent-orchestrated terminal sessions, separate from
 code-server's own integrated terminal. If you add one:
@@ -72,9 +49,20 @@ code-server's own integrated terminal. If you add one:
 - Decide deliberately which remote-access path it gets. Some of these tools bundle more than one (their own SSH-style access, a built-in mesh-VPN option) — pick one rather than enabling everything the installer defaults to, and keep whichever you don't use off by not passing its enabling flag, rather than hunting for a "disable" switch that may not exist.
 - If it needs SSH and the host doesn't already run one on the container, install `openssh-server` there and harden it immediately: key-only auth, no root login, `AllowUsers` restricted to the one account that needs it. Expose it on its own proxied host port, distinct from code-server's.
 
-## 6. Support for Playwright
+## 5. Support for Playwright
 
 Use `npx playwright install-deps chromium` to install expected deps.
+
+## 6. An editor or agent workspace
+
+Add [code-server](../code-server/README.md), an agent's own CLI, or both.
+
+## 7. Check it
+
+- `incus list <container>` shows it running, and it comes back after the host reboots.
+- `mise ls` lists the tools, and `gh auth status` succeeds.
+- `df -h /tmp` shows a disk, not `tmpfs` (see below).
+- One repo's checkout passes its own tests.
 
 ## Gotchas worth knowing before you hit them
 

@@ -1,0 +1,101 @@
+# Set up OpenChamber
+
+On a server, from its container image. For a laptop, or an install without a container, see
+[Install](https://docs.openchamber.dev/install/), then go to step 4. `<name>`, `<version>`, `<pool>` and `<domain>` are yours.
+
+## 1. Volumes
+
+The image is replaced at each upgrade, and everything outside a volume goes with it. OpenChamber's docs list the first
+four; the rest matter to an HQ.
+
+| Path in the container | Holds | Without it |
+|---|---|---|
+| `/home/openchamber/.config` | settings, OpenCode's config, `gh`'s login | set up again |
+| `/home/openchamber/.local` | session history, tools installed by mise | history lost |
+| `/home/openchamber/.ssh` | the key made at first start | keys to register again |
+| `/home/openchamber/workspaces`, or a path of your own | checkouts | unpushed work lost |
+| `/home/openchamber/.claude` | Claude's login, global instructions, plugins | sign in and set up again |
+| `/tmp` | agents' scratch files | fills the root disk, or memory where it's `tmpfs` |
+
+Files directly in the home directory (`.claude.json`, `.gitconfig`, shell profiles) can't be volumes: keep them in dotfiles,
+or copy them out before an upgrade.
+
+Caches (`.cache`, `.npm`, `.bun`) stay on the root disk and grow by gigabytes, so make that 20 GB or more, or give `.cache`
+a volume.
+
+## 2. Create it
+
+Pin a version rather than `latest`, so that an upgrade is a decision. It listens beyond the container, so it needs a
+password.
+
+**Docker or Podman:** the command in [Install](https://docs.openchamber.dev/install/#docker), with the volumes above added.
+
+**Incus** (needs a client and server with OCI support):
+
+```bash
+incus remote add ghcr https://ghcr.io --protocol oci --public
+incus init ghcr:openchamber/openchamber:<version> <name> -c boot.autostart=true -c limits.memory=<limit>
+incus config device override <name> root size=20GiB
+
+# for each row of the table: a volume, then where it goes
+incus storage volume create <pool> <name>-claude size=5GiB
+incus config device add <name> claude disk pool=<pool> source=<name>-claude path=/home/openchamber/.claude
+
+incus config set <name> environment.OPENCHAMBER_UI_PASSWORD=<password>
+incus start <name>
+```
+
+- The server runs as user 1000. A new volume belongs to root, so once started:
+  `incus exec <name> -- chown openchamber:openchamber <path>` for each, and `chmod 1777 /tmp`.
+- The password can be read by anyone who can read the instance's config. The owner types it; an agent never asks for it
+  in chat.
+- `/home/openchamber/.config` holds a GitHub token in plain text once GitHub is connected. Never sync it as dotfiles.
+
+## 3. HTTPS, then devices
+
+Over plain HTTP from another machine it works, but won't accept secrets, and the browser limits what the page can do.
+
+- Put a reverse proxy with a certificate for `<domain>` in front. It must pass WebSockets and not buffer event streams:
+  [Reverse Proxy](https://docs.openchamber.dev/reverse-proxy/) has whole configs for Caddy and Nginx.
+- Set `OPENCHAMBER_TRUSTED_PROXIES` to the proxy's address. Without it, HTTPS counts as HTTP, and one person's failed
+  sign-ins lock out everybody.
+- Phones: **Settings › Machines › Who can use this computer**, choosing the relay for use away from home. That's better
+  than opening a port to the internet.
+
+## 4. Tools, agents and repos
+
+In OpenChamber's terminal, as the `openchamber` user. The image has no `sudo`: install tools with
+[mise](https://mise.jdx.dev), or a new image.
+
+1. Dotfiles and mise's config, then `mise install`.
+2. Sign in to the model provider in **Settings**, and to GitHub with `gh auth login`.
+3. Clone `hq`, the private repo beside it, and the product repos (`mise run checkout` in `hq`). Add each as a project.
+
+## 5. HQ's configuration
+
+In `~/.config/opencode/opencode.json`, which applies to every project. Merge into what's there, after a backup:
+
+```json
+{
+  "references": {
+    "hq": {
+      "path": "<path to the hq checkout>",
+      "description": "HQ: the org's policies, strategies, projects and product registry. In any of the org's repos, read policies here (policies/<name>.md) rather than from the site. Read-only from other repos."
+    }
+  },
+  "skills": ["<path to any skills every project should have>"]
+}
+```
+
+- **Global instructions** come from `~/.claude/CLAUDE.md`, unless there's a `~/.config/opencode/AGENTS.md`.
+- **Claude Code plugins aren't loaded.** List a plugin's `skills/` directory under `skills` instead.
+- **`@path` imports in a `CLAUDE.md` aren't followed.** Give each repo an `AGENTS.md`.
+- HQ's own skills show only in the `hq` project. That's right: they run from there.
+
+## 6. Check it
+
+- After a restart of the container, sessions, sign-ins and checkouts are all still there.
+- `df -h` shows a separate disk for every path in step 1.
+- In the `hq` project, `/registry-check` with "dry run: load the skill, say which persona and model you are, and stop"
+  answers as the process's persona.
+- In a product repo, "which HQ policies apply here, and where did you read them?" names files in the local checkout.
