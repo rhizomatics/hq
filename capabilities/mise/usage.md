@@ -43,7 +43,6 @@ up `dev-key.txt` in the clear: make a new one, and set the dev secrets again.
 | Symptom | Cause | Fix |
 |---|---|---|
 | "Lease NOT opened ... no fnox daemon" | `[daemon]` isn't enabled | add it to fnox's config |
-| "needs ps" | a small container without `procps` | install it. Without it a lease can't be ended |
 | A lease is open, but a secret is empty | `fnox` was run by hand, with other flags | use `prod-run` |
 | A new secret isn't found | it was run without `-c`, so it went into another `fnox.toml` | always pass `-c` |
 | A command succeeds with empty secrets | fnox only warns when it can't decrypt | test the variable is set, as `prod-run` does |

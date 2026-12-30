@@ -65,9 +65,11 @@ Over plain HTTP from another machine it works, but won't accept secrets, and the
 ## 4. Tools, agents and repos
 
 In OpenChamber's terminal, as the `openchamber` user. The image has no `sudo`: install tools with
-[mise](https://mise.jdx.dev), or a new image.
+[mise](../mise/README.md), or a new image.
 
-1. Dotfiles and mise's config, then `mise install`.
+1. [Set up mise](../mise/setup.md): its config, dotfiles if you use them, then `mise install`. Its config and tools are on the
+   `.config` and `.local` volumes, so they survive an upgrade. Add [the vault](../mise/setup.md#3-the-vault) if agents here need
+   secrets, with a dev key of its own; the lease tasks work without `ps`, which the image lacks.
 2. Sign in to the model provider in **Settings**, and to GitHub with `gh auth login`.
 3. Clone `hq`, the private repo beside it, and the product repos (`mise run checkout` in `hq`). Add each as a project.
 

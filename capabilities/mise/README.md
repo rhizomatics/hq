@@ -14,7 +14,7 @@ production ones only while a person has opened a lease.
 **Choose mise when** you use HQ's repos: their tools and tasks are defined for it ([standards](../../policies/project_standards.md)).
 **Add the vault when** agents need a secret on that machine. Otherwise leave it out: no vault is the safest vault.
 
-- **Needs:** macOS or Linux. For leases, `bash` and `ps` (package `procps`, missing from some containers).
+- **Needs:** macOS or Linux. For leases, `bash`.
 - **Data:** config in `~/.config/mise`, shared through a private dotfiles repo. The vault and its keys are in `~/.config/fnox`, on
   each machine separately and in no repo.
 - **Rules:** [Secrets](../../policies/secrets.md). This is one way to meet them.

@@ -81,7 +81,7 @@ Do all of these, with a dummy secret in `prod-demo` and another in `prod-other`.
 | The owner runs `mise run lease-start demo` | "Lease open", after the passphrase |
 | `mise run -q prod-run demo -- printenv \| grep REDACTED` | the variable's name, its value hidden |
 | `mise run prod-run other -- true` | refused: the lease doesn't cover it |
-| `mise run lease-end`, then `ps -ef \| grep 'daemon serv[e]'` | no fnox process |
+| `mise run lease-end`, then `ps -ef \| grep fnox` (or, with no `ps`, `grep -la fnox /proc/[0-9]*/cmdline`) | no `daemon serve` process |
 | `mise run prod-run demo -- true` | refused: no lease |
 
 Then remove the dummies: `fnox -c ~/.config/fnox/config.toml -P prod-demo remove <KEY>`.

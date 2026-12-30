@@ -265,6 +265,28 @@ function projectTables(list, fromDir, org) {
   return [...byStatus, `## Programmes\n\nProjects grouped by the programme they belong to (\`programme:\` in their frontmatter).\n\n${programmes.join('\n\n')}`].join('\n\n');
 }
 
+// ---- capabilities ----
+
+export async function capabilities(hqRoot) {
+  const dir = path.join(hqRoot, 'capabilities');
+  if (!(await exists(dir))) return [];
+  const out = [];
+  for (const e of (await readdir(dir, { withFileTypes: true })).filter((x) => x.isDirectory())) {
+    const { fields } = frontmatter(await readFile(path.join(dir, e.name, 'README.md'), 'utf8').catch(() => ''));
+    const requires = (fields.requires ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+    out.push({ id: e.name, rel: `capabilities/${e.name}/README.md`, title: fields.title || e.name, summary: fields.summary || null, status: fields.status || null, requires });
+  }
+  return out.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+function capabilityTable(list, fromDir) {
+  const link = (id, file, text) => `[${text}](${path.posix.relative(fromDir, `capabilities/${id}/${file}`)})`;
+  return ['| Capability | What it is | Status | Needs | Guides |', '|---|---|---|---|---|',
+    ...list.map((c) => `| ${link(c.id, 'README.md', cell(c.title))} | ${cell(c.summary ?? '_no summary_')} | ${c.status ?? ''} | ${
+      c.requires.map((r) => link(r, 'README.md', cell(list.find((x) => x.id === r)?.title ?? r))).join(', ')} | ${
+      ['setup', 'usage', 'remove'].map((g) => link(c.id, `${g}.md`, g)).join(' · ')} |`)].join('\n');
+}
+
 // ---- policies ----
 
 export async function policies(hqRoot) {
@@ -610,6 +632,7 @@ export async function listPage(section, hqRoot) {
   if (section === 'projects') return projectTables(await projects(hqRoot, { history: true }), fromDir, orgOf(hqRoot));
   if (section === 'processes') return scheduleTable(await processes(hqRoot), fromDir, await personas(hqRoot));
   if (section === 'policies') return policyTables(await policies(hqRoot), fromDir);
+  if (section === 'capabilities') return capabilityTable(await capabilities(hqRoot), fromDir);
   throw new Error(`no list page for ${section}`);
 }
 
@@ -667,11 +690,27 @@ async function checkWorkflows(hqRoot) {
 
 // Each folder in capabilities/ has its four files and complete frontmatter (capabilities/README.md).
 const CAPABILITY_STATUSES = ['active', 'trial', 'retired'];
+// They're general: anything that belongs to one owner's set-up fails (the image's own `openchamber` user isn't).
+const LOCAL_DETAILS = [
+  [/\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b/, 'a private IP address'],
+  [/\b[a-z0-9-]+\.(?:lan|internal|home\.arpa|local(?![\w./-]))\b/i, 'a local host name'],
+  [/\/(?:home|Users)\/(?!openchamber\b)[a-z]\w*/, "a user's home directory (write ~)"],
+  [/\b[\w.%+-]+@[\w-]+\.[\w.-]*[a-z]\b/i, 'an email address'],
+];
 async function checkCapabilities(hqRoot) {
   const problems = [];
   const dir = path.join(hqRoot, 'capabilities');
   if (!(await exists(dir))) return problems;
   const ids = (await readdir(dir, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name);
+  const { org } = loadConfig(hqRoot).settings;
+  const own = [...(org.maintainers ?? []), new URL(org.site_url).hostname.replace(/^[^.]+\./, '')];
+  for (const f of (await readdir(dir, { recursive: true, withFileTypes: true })).filter((e) => e.isFile())) {
+    const file = path.join(f.parentPath, f.name);
+    const text = await readFile(file, 'utf8');
+    const found = LOCAL_DETAILS.filter(([re]) => re.test(text)).map(([re, what]) => `${what}: ${text.match(re)[0]}`);
+    found.push(...own.filter((o) => text.toLowerCase().includes(o.toLowerCase())).map((o) => `the owner's own: ${o}`));
+    for (const x of found) problems.push(`${path.relative(hqRoot, file)}: capabilities are general, but this has ${x}`);
+  }
   for (const id of ids) {
     const where = `capabilities/${id}`;
     for (const f of ['README.md', 'setup.md', 'usage.md', 'remove.md']) if (!(await exists(path.join(dir, id, f)))) problems.push(`${where}: no ${f}`);

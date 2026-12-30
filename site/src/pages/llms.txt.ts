@@ -22,6 +22,7 @@ const SECTIONS: [string, string][] = [
   ['projects', 'Projects'],
   ['processes', 'Processes'],
   ['policies', 'Policies'],
+  ['capabilities', 'Capabilities'],
   ['reference', 'Reference'],
   ['reports', 'Reports'],
 ];
