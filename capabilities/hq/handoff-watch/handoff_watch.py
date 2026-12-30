@@ -36,6 +36,13 @@ def main():
     name = cfg['name']
     if not re.fullmatch(r'@[a-z0-9-]+', name):
         sys.exit(f'{CONFIG}: name should be like "@workshop"')
+    for tool in ('git', 'gh', 'claude'):  # before touching any issue: a tool can be found and still refuse to start
+        try:
+            r = run(tool, '--version', cwd=HQ)
+        except FileNotFoundError:
+            sys.exit(f"{tool} isn't in PATH ({os.environ.get('PATH')}): set it in handoff-watch.service")
+        if r.returncode:
+            sys.exit(f'{tool} does not start in {HQ}: {r.stderr.strip()[:300]}')
     STATE.mkdir(parents=True, exist_ok=True)
     lock = open(STATE / 'lock', 'w')
     try:
