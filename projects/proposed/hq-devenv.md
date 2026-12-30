@@ -83,7 +83,11 @@ laptop can still reach a dev server while the control plane is down.
 
 ### Router rules or WireGuard
 
-**Proposed 2026-12-30, for the maintainer to decide.** Every new use of the dev server has so far needed another router rule, made by hand. WireGuard
+**Postponed to the control plane's detailed design (maintainer, 2026-12-30).** Until then, the router rules stay, with switches in Home Assistant to turn
+them on and off. Those switches are part of the boundary: whatever can work them can open dev's way into production, so no account that dev or an agent
+uses may control them. An ordinary, non-admin Home Assistant user can.
+
+The analysis so far: every new use of the dev server has so far needed another router rule, made by hand. WireGuard
 should replace the rules for people's devices, but not the one for the production machine.
 
 | Connection | Today | Proposed |
