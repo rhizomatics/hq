@@ -93,7 +93,7 @@ should replace the rules for people's devices.
 | Connection | Today | Proposed |
 |---|---|---|
 | Laptops and phones to dev | the production VPN, then a router rule open to any port on dev | WireGuard to the dev host, with limits for each device |
-| Production machine to dev, SSH | one router rule, opened for a lease route that has since been dropped | remove it |
+| Production machine to dev, SSH | blocked: the rule opened for a lease route was removed 2026-12-30 | blocked |
 | Dev to the Forgejo server, for the dev vault | one router rule: one port, **started from dev** | remove it, by moving where the dev vault is kept |
 | Dev to anything else in production | blocked | blocked |
 
