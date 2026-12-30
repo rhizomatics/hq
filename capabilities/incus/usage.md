@@ -38,7 +38,8 @@ the clients too, then repeat the [check](setup.md#4-check-it).
 - **`incus-compose` needs a full certificate in practice.** It makes a project per compose file, named from the directory unless `name:` or
   `--project-name` says otherwise, plus two shared ones, for locks and cached images. With a restricted certificate the owner must create all three
   first, and if the project itself is restricted, allow `restricted.containers.lowlevel`, because it sets `raw.lxc`. That gives up most of the protection.
-  For an agent's compose file, run podman inside a container instead.
+  For an agent's compose file, run Docker or podman inside a container launched with
+  `security.nesting=true` instead: both work in a restricted project that allows nesting.
 - **OCI (Docker-image) Incus instances and disk-device file mounts don't always mix.** Bind-mounting a host path onto a path the image's own entrypoint reads at startup (a single file, or a whole directory) can make the instance fail to start with no usable log — the app container's one process
   exits immediately and the instance goes straight to `STOPPED`. If that happens, skip the disk device
   entirely: start the instance with its stock config, then `incus file push` your config/certs

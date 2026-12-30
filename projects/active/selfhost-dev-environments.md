@@ -54,7 +54,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   unaccounted-for project; a restricted certificate also needs incus-compose's own two global projects added to
   its allow-list before incus-compose will work for that identity at all. Found evaluating incus-compose as a
   simpler update path for an existing `services` instance, 2026-12-29 — not yet applied to any real service.
-- **Proposed change, 2026-12-30:** ownership by label, a single `agents` project, and `stack` owned by the control plane: see
+- **Proposed change, 2026-12-30:** a fixed list of projects with one owner each, a single `agents` project,
+  `stack` owned by the control plane, and no incus-compose in dev: see
   [hq-devenv's Projects](../proposed/hq-devenv.md#projects). It replaces the next point, the incus-compose note above and **Agent rights** below.
 - **Who may touch what:** two Incus projects are the maintainer's: `services` (long running infra —
   `codeserver`, `homer`) and `experiments` (one-off, hand-made instances that don't fit a standardized
@@ -176,10 +177,11 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - [ ] @pair Exploratory ephemeral environment command, with an expiry label and a cleanup timer on dev servers
 - [x] @human Restricted Incus certificate for agents, in the OpenChamber container: a project of their own, `agents`, rather than a list of every
   other one (2026-12-30)
-- [ ] @pair Label every Incus project with its owner, and have `devenv.py inventory` read the labels and list projects that have none
+- [ ] @pair Have `devenv.py inventory` name each project's owner, and report projects that aren't in the list
+- [ ] @pair Remove what the incus-compose trial left on the dev server: its two projects and its certificates, after checking nothing uses them
 - [ ] @pair Move code-server's agents to the `agents` project with a restricted certificate, or stop using it for agents
 - [ ] @pair Move the previews to `agents` as each is rebuilt, then delete `previews`
-- [ ] @agent Once the labels are in, update the ownership rule in the global agent instructions and `reference/diagnostics.md`
+- [ ] @agent Update the ownership rule in the global agent instructions and `reference/diagnostics.md`
 - [ ] @agent Write the reusable preview pattern for other HA repos (an open item in `reference/diagnostics.md`)
 - [ ] @pair Standalone SignalK and Home Assistant environment definitions (controlled and exploratory), not
   just as part of `stack`: each platform alone has no constructor today outside the shared stack

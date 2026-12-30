@@ -58,7 +58,7 @@ Combine material from:
   - Layered when practical to make more manageable
   - Optional 'sell by data' label for cleaning up experiments
 - LXC Container by default
-- incus-compose where OCI / Docker Compose required
+- Docker or podman inside an LXC container where Docker Compose is required, see [Docker and Compose](#docker-and-compose)
 - Declarative config for everything where possible using Incus profiles
   - Minimize shell scripts, agent skills, documentary verbiage
 - Separate VLAN
@@ -209,59 +209,41 @@ config, minimal scripts". The OCI image stays an option if a single published im
 
 ## Projects
 
-Three separate things, which one table of project names used to carry together:
+A short, fixed list. Each project has one owner, and the server enforces the line that matters: agents' certificates are restricted to `agents`.
 
-| | Set by | Enforced by the server |
-|---|---|---|
-| **Who can get in** | the client's certificate, and `restricted=true` on the project | yes |
-| **Who owns it** | labels on the project (below) | the label can't be changed with a restricted certificate; keeping to it is a rule |
-| **What it's for** | the project's name | no, it's for people reading a list |
+| Project | Owner | Lifetime | Use | Certificate |
+|---|---|---|---|---|
+| `default` | control plane | permanent | shared networks; no instances | full |
+| `services` | control plane | permanent | long-running services, which can be recreated | full |
+| `stack` | control plane | permanent | the shared platforms and broker, which can be recreated | full |
+| `experiments` | maintainer | any | trials and one-offs | full |
+| `agents` | any product's agents, unattended | temporary | previews, automated tests, scratch | restricted to this project |
 
-So the number of projects, and what a tool calls them, no longer matters to ownership.
+The control plane is HQ's tooling, or an agent with the maintainer in the session.
 
-### Owners
-
-| Owner | Who acts for it | Projects | Certificate |
-|---|---|---|---|
-| `control-plane` | HQ's tooling, or an agent with the maintainer in the session | `services`, `stack`, `default`, and `incus-compose`'s projects | full |
-| `maintainer` | the maintainer | `experiments` | full |
-| `agents` | any project's agents, unattended | `agents` | restricted to that project |
-
+- **A project that isn't in this table belongs to nobody known: report it, and don't touch it.** Until now, anything outside two named projects
+  was free for agents to change.
 - **`stack` belongs to the control plane**, since no one product owns it. Agents use it over the network with their `stack-agent` accounts.
   An agent that needs to install something in Home Assistant or SignalK, or restart it, starts its own in `agents`.
 - **`services` and `experiments` stay apart** though neither is for agents: one must keep running, the other can go at any time.
-- **`agents` takes over from `previews` and `testing`.** Both had the same owner and the same rights, so they differ only by label. Existing
-  previews move when each is next rebuilt.
+- **`agents` takes over from `previews` and `testing`**, which had the same owner and rights. Existing previews move when each is next rebuilt.
+- **Labels on instances in `agents`**, set by whoever launches them: `user.hq.repo`, `user.hq.kind` (`preview`, `test` or `scratch`) and
+  `user.hq.expires` (a date). They're for lists and tidying up. Agents can change them, so nothing may rely on them for protection.
 
-### Labels
+### Docker and Compose
 
-On every project, set by the control plane:
+`incus-compose` isn't used in dev (maintainer, 2026-12-30). It makes a project per compose file and two more of its own, which this list has no place
+for, and it needs low-level container settings that would undo the restrictions on `agents`. It may still suit production servers.
 
-```bash
-incus project set <project> user.hq.owner=<owner> user.hq.lifetime=permanent|temporary user.hq.purpose="<one line>"
-```
-
-On instances in `agents`, set by whoever launches them: `user.hq.repo`, `user.hq.kind` (`preview`, `test` or `scratch`) and `user.hq.expires`
-(a date). They're for tidying up and for lists. Agents can change them, so nothing may rely on them for protection.
-
-**A project with no owner label belongs to nobody known: report it, and don't touch it.** Until now, anything outside two named projects was free
-for agents to change, so a project made by a tool was unprotected by default.
-
-### incus-compose
-
-It makes a project per compose file, and two of its own for locks and cached images.
-
-- **The control plane uses it**, with a full certificate, one project per compose file. Give each a `name:` and the owner label, rather than
-  squeezing several compose files into `services`.
-- **Agents don't use it.** It sets `raw.lxc` on its containers, so a restricted project would have to allow low-level settings, and those can lead to
-  root on the host. It also can't create its own projects with a restricted certificate.
-- **For a compose file, agents run podman inside a container in `agents`**, as the supernotify preview already does. Tested 2026-12-30.
+A product that needs Docker or Compose, such as updates2mqtt testing its Compose support, runs them inside a system container in `agents`
+launched with `security.nesting=true`. Tested 2026-12-30 with podman, and with Docker 26.1 and Compose 2.26: health checks, volumes, published ports, the
+Docker socket's API, and recreating a service.
 
 ### To settle
 
 - **Who sees a preview:** agents can't publish ports on the host. Proposed: the control plane's web proxy forwards one hostname pattern to
   instances in `agents`, so no ports are opened one by one.
-- **Full certificates in dev containers:** the owner table only holds once no container that agents work in unattended has one.
+- **Full certificates in dev containers:** the owner column only holds once no container that agents work in unattended has one.
 - **Sharing `agents`:** every agent can change every instance in it. That's fine for one maintainer; more people, or an agent that isn't trusted
   by the others, would need a project each.
 - **Memory:** `agents` is capped, but `services`, `stack` and `experiments` aren't, and they share the same host.
