@@ -178,13 +178,14 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - [x] @human Restricted Incus certificate for agents, in the OpenChamber container: a project of their own, `agents`, rather than a list of every
   other one (2026-12-30)
 - [ ] @pair Have `devenv.py inventory` name each project's owner, and report projects that aren't in the list
-- [ ] @pair Remove what the incus-compose trial left on the dev server: its two projects and its certificates, after checking nothing uses them
+- [x] @pair Remove what the incus-compose trial left on the dev server: its two projects and its certificates, after checking nothing uses them (2026-12-30)
 - [ ] @pair Move code-server's agents to the `agents` project with a restricted certificate, or stop using it for agents
-- [ ] @pair Set up the [preview slots](../proposed/hq-devenv.md#preview-slots) on the dev server
-- [ ] @agent Write the launch task: pick a server and a free slot, label the instance, print its address, and tidy up after a failed claim
-- [ ] @pair Move the previews to `agents` as each is rebuilt, then delete `previews`
+- [x] @pair Set up the [preview slots](../proposed/hq-devenv.md#preview-slots) on the dev server (2026-12-30)
+- [x] @agent Write the launch task: pick a server and a free slot, label the instance, print its address, and tidy up after a failed claim
+- [x] @pair Delete `previews`, and move supernotify, signalk-bluetti-plugin and remote_logger to slots, a PR each (2026-12-30)
 - [ ] @agent Update the ownership rule in the global agent instructions and `reference/diagnostics.md`
-- [ ] @agent Write the reusable preview pattern for other HA repos (an open item in `reference/diagnostics.md`)
+- [ ] @agent Give the other HA and SignalK repos that would gain from one a preview, copying `preview/` and the `preview-*` tasks
+  from supernotify or signalk-bluetti-plugin
 - [ ] @pair Standalone SignalK and Home Assistant environment definitions (controlled and exploratory), not
   just as part of `stack`: each platform alone has no constructor today outside the shared stack
 - [ ] @agent Document the OS-level/config-layer split `devenv.py` already straddles (instance creation vs.
@@ -324,3 +325,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   client needs an HTTPS endpoint matching the daemon cert's actual SAN, not a bare IP). Not yet applied to any
   real service; the maintainer asked to hold off on the openchamber conversion and fix this project's docs
   first.
+- 2026-12-30: previews now run in slots in the `agents` project, launched by `preview-slot` with a restricted certificate: supernotify#470,
+  signalk-bluetti-plugin#64 and remote_logger#190. Each repo creates its preview when there isn't one, and deletes it to stop it. Measured:
+  SignalK about 360 MiB, Home Assistant with OpenObserve beside it about 1.25 GiB with caches. The old `previews` project and what incus-compose left
+  are gone. Expired previews are deleted by a daily scheduled check, with no agent unless it fails.

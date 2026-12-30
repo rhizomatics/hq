@@ -38,7 +38,8 @@ mise run preview-slot remove <name>                                   # frees th
 
 - It picks the server with most free memory, and never needs a server's name, so neither should a repo's own tasks.
 - **A stopped preview still holds its slot and its memory allowance.** Remove it rather than stopping it.
-- Each has a date, a week ahead unless `--days` says otherwise. `preview-slot tidy` deletes those past theirs.
+- Each has a date, a week ahead unless `--days` says otherwise. `preview-slot tidy` deletes those past theirs:
+  schedule it daily, on one machine.
 - Tests and scratch instances that nobody opens don't need a slot: `incus launch` as usual.
 
 ## Traps

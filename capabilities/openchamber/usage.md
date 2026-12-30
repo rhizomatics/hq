@@ -50,4 +50,5 @@ Checkouts need only their branches pushed.
 | An agent doesn't know a repo's rules | they're behind an `@` import in `CLAUDE.md` | put them in `AGENTS.md` |
 | Settings won't take a secret over HTTPS | the proxy sends no `X-Forwarded-Proto`, or connects from an address that isn't loopback or trusted | [HTTPS](setup.md#3-https-then-devices) |
 | Page loads, but messages fail or stall | the proxy blocks WebSockets, or buffers | its [Reverse Proxy](https://docs.openchamber.dev/reverse-proxy/) page |
+| `npm ci` or `npm install` leaves out dev packages, so linters and hooks fail | the container sets `NODE_ENV=production` | `npm ci --include=dev` |
 | `ps: command not found` | a minimal image | read `/proc`, or `openchamber logs` where the CLI is installed |
