@@ -13,6 +13,11 @@ summary: Immutable, semantically versioned releases with notes in a standard for
     release workflow, followed by the generated notes. Never written in the GitHub UI
 - Semantic Versions used for all releases
   - `-betaN` suffix for pre-release except where overridden by conventions, e.g. for NPM or SignalK
+  - The maintainer decides the version number, minor or patch, and when a version is released. Until they say it is,
+    changelog entries go in the version being released as betas (`1.6.2` while `1.6.2-betaN` ships), and the
+    manifest stays at it, even if a plain `v1.6.2` tag exists. Unsure which version that is: ask
+  - A feature new in a beta is described as it will ship: renames or fixes of what existed only in its betas aren't
+    listed
 - All releases made by Github Actions, started by pushing a version tag (see
   [Release workflows](./release_workflows.md), and the [distribution policies](distributions/) for each kind of artefact)
   - Gated on successful build, test, lint and format

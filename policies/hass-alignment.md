@@ -101,6 +101,13 @@ For example,
 - Shields on the readme for code coverage, security scanning, quality scale etc
 - Clean reports from security checks like HA Security Sandbox, Marketplace Guard and HA Barkley
 
+## Other Marketplace projects
+
+When weighing another Marketplace card or integration to support, such as a card for a generated dashboard, judge how
+widely it's used by its GitHub stars, and how alive it is by its last release or push. Never by download counts: the
+Marketplace resets them with every new version (maintainer, 2026-12-18). Support only what's likely to be installed;
+popularity is the first filter, and the product's own docs may set more.
+
 ## References
 
 - [Quality Scale](https://www.home-assistant.io/docs/quality_scale/)
