@@ -92,7 +92,7 @@ vault service --- one SSH connection, 1 hour at most ---> agent's container
    passphrase there. An agent can't: dev has no route to that machine.
 3. The vault service opens the connection. In the agent's container each leased service appears on a local port, and its secrets through
    `prod-run`, as now.
-4. Closing the connection ends both. That happens after an hour, on `lease-end` from either side, or if the link drops. A new lease needs the
+4. Closing the connection ends both. That happens after an hour, on `lease-end`, or if the link drops. A new lease needs the
    passphrase again.
 
 | Control | How | Enforced in | Tested |
@@ -101,7 +101,7 @@ vault service --- one SSH connection, 1 hour at most ---> agent's container
 | Only the leased secrets | `[forward] secrets`, for the named services only | production | yes: an unlisted one was refused, and logged |
 | One hour at most | `timeout` around the whole lease | production | yes: it cut off a connection still in use, and nothing was left running |
 | Ends if a session or link dies | SSH keepalives, and no automatic reconnection | both sides | yes: closed on both sides within 25 seconds |
-| Dev can't use the connection to go elsewhere | dev is the SSH server, so it can't start forwards | production | yes, for a listed service and one that wasn't |
+| Dev can't use the connection to go elsewhere | dev is the SSH server, so it can't start forwards | production | no: it's how SSH works, but worth trying before relying on it |
 | Production's key is no use for anything else on dev | the key allows forwarding only: no shell, only the listed local ports | dev | yes: each was refused |
 | House addresses stay in production | the forwarded URL is the local one, `http://127.0.0.1:<port>` | production | yes |
 | Read-only | the service's own agent account, as now | the service | as now |
