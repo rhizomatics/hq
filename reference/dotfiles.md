@@ -25,6 +25,10 @@ earlier one. Adding a host, or changing its role, is an edit to `host-env` follo
 Within a file, an entry can still choose per machine with `variants` (`os`, `profile`); for example, editor config
 is tracked only where `profile = "development"`.
 
+**A new host:** set its hostname first, since an unknown name counts as development. Adopt from the origin, not from a mirror, which may be behind:
+`MISE_ENV=<what host-env will print> mise bootstrap --adopt <origin>`. Without `MISE_ENV`, the first pass installs tools that its role leaves out. Then check
+that `host-env` prints the right roles. `auto_env = false` in `miserc.toml` keeps mise from loading `config.<distro>.toml` by itself, as it will from 2027.6.
+
 ## Tracking
 
 - Plain files are tracked in place (`mode = "track"`): edit them where they are and the watcher saves them.

@@ -12,8 +12,9 @@
 
 ## Upgrade
 
-Install the new release over the old one, then `sudo systemctl restart code-server@$USER`. Settings and extensions are
-kept.
+In place, not by building a new container: nothing has to be set up again. Install the new release over the old one, after checking its checksum, then
+`sudo systemctl restart code-server@$USER`. Settings and extensions are kept. If its user has no `sudo`, do this from the Incus host with `incus exec`, along
+with the system's packages. Change the version in the build script too, or the next rebuild goes back to the old one.
 
 ## Traps
 
