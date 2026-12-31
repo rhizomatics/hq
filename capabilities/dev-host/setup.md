@@ -83,6 +83,13 @@ Add [code-server](../code-server/README.md), an agent's own CLI, or both.
 
 ## Rebuild it
 
+**Upgrade in place by default** ([code-server](../code-server/usage.md#upgrade), [OpenChamber](../openchamber/usage.md#upgrade)). A rebuild is for a host
+that's broken, or was built differently. The first one takes an evening, because every key has to be made again and approved elsewhere; with `~/.claude`,
+`~/.config` and `~/.ssh` on volumes, later ones need no new keys.
+
+**Run it from the Incus host**, with an agent there if you use one. An agent inside a container can't see the host, so its owner ends up carrying every
+command and result between the two.
+
 Build the new one **beside** the old, and delete the old only when the new has been in use for a week or two.
 
 1. List what's only on the old one: secrets in its vault, keys in `~/.ssh`, its Incus certificate, `~/.claude`, files in the home directory,

@@ -31,7 +31,7 @@ Two keys: one agents can use unattended, for dev secrets, and one behind a passp
 
    ```bash
    umask 077; mkdir -p ~/.config/fnox; cd ~/.config/fnox
-   age-keygen -o dev-key.txt
+   age-keygen -pq=false -o dev-key.txt
    age-keygen -y dev-key.txt        # its public key
    ```
 
@@ -39,8 +39,14 @@ Two keys: one agents can use unattended, for dev secrets, and one behind a passp
    on disk unencrypted. It prints the public key:
 
    ```bash
-   umask 077; age-keygen | age -p -o ~/.config/fnox/prod-key.age
+   umask 077; age-keygen -pq=false | age -p -o ~/.config/fnox/prod-key.age
+   age -d ~/.config/fnox/prod-key.age | age-keygen -y -
    ```
+
+   Take the public key from the second line, which reads it back from the finished key: one saved on the way can belong to an attempt that was abandoned.
+   Don't make the key again once secrets are encrypted to it.
+
+   `-pq=false` matters if machines share a vault: `age` 1.4 makes a newer kind of key by default (`age1pq1...`), and one file can't be encrypted to both kinds.
 
    The passphrase goes in the owner's password manager. **Without it, the production secrets can't be recovered.**
 4. `~/.config/fnox/config.toml`:

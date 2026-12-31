@@ -42,8 +42,16 @@ mise run preview-slot remove <name>                                   # frees th
   schedule it daily, on one machine.
 - Tests and scratch instances that nobody opens don't need a slot: `incus launch` as usual.
 
+## Replace the system, keep the rest
+
+`incus rebuild <image> <name>`, with the instance stopped, replaces only its root disk. Volumes, devices, limits and settings stay, and cloud-init runs again.
+It's much less work than a new instance beside the old one, but there's no old one to go back to, and anything on the root disk is gone.
+
 ## Traps
 
+- **`incus rebuild` refuses while the instance has snapshots.**
+- **An instance's snapshot leaves out its volumes.** `incus snapshot create` covers the root disk; each volume needs `incus storage volume snapshot create`.
+  So it's no backup of a home directory kept on a volume, and deleting it doesn't remove a secret that was on one.
 - **Commands that take YAML wait for ever on an open stdin**, as in an agent's shell. Give them `</dev/null`.
 - **`--project` goes before the subcommand.** After it, `incus exec <name> -- ...` passes it to the command inside.
 - **`incus file push -r` into a missing folder** makes that folder from the source one, instead of putting it inside. Create
