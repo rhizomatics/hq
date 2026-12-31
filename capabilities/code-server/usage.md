@@ -16,6 +16,10 @@ In place, not by building a new container: nothing has to be set up again. Insta
 `sudo systemctl restart code-server@$USER`. Settings and extensions are kept. If its user has no `sudo`, do this from the Incus host with `incus exec`, along
 with the system's packages. Change the version in the build script too, or the next rebuild goes back to the old one.
 
+It makes a good script, run from the Incus host: snapshot the container, upgrade packages and code-server, run the development host's
+[`provision.sh`](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools), update the extensions, restart, check. It takes about a minute. Restarting ends every
+terminal, and any agent in one, so it should ask first. `code-server` has no `--update-extensions`: use `--install-extension <id> --force` for each.
+
 ## Traps
 
 | What you see | Why | Do |
