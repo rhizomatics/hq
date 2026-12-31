@@ -57,8 +57,10 @@ The third is slower than direct access. In return there's no route, key, listene
 ### Production
 
 - [x] @human Decide whether dev needs a way into production: no (2026-12-30)
-- [ ] @human Combine the production vaults into one master in its own repo, with a script that compares them and prints names only
-- [ ] @pair Move each production machine to importing it, checking a lease on each, then remove its old copy
+- [x] @human Combine the production vaults into one master in its own repo, with a script that compares them and prints names only
+- [x] @pair Move the production primary and the laptop to importing it, checking a lease on each (2026-12-31)
+- [ ] @human Delete their old copies, `config.toml.before-master`, after a week or two
+- [ ] @human Clone the repo on the second production machine, which turned out to have no vault, as the backup
 - [ ] @pair Keep the checkouts up to date on a schedule, and test a restore with Forgejo down
 - [ ] @human Remove the production profiles and `prod-key.age` from the old code-server container, with its snapshots
 - [x] @human Remove the router rule from the production primary to the dev server's SSH (2026-12-30)
@@ -117,3 +119,5 @@ The third is slower than direct access. In return there's no route, key, listene
   time limit, from either side, and with the owner's terminal killed. Unlocking the key needs 256 MB, so the container has 512 MB.
 - 2026-12-30: the remote lease was installed on the dev side only, never used, and removed the same day, before any production secret was leased. Its code and
   guide are in git history, in hq#133, and the route's design and tests in hq#130.
+- 2026-12-31: the production vaults are one master: 40 secrets, 37 from the primary and 3 that only the laptop had. The one value that differed was an
+  address. Both machines import it, and a lease opens on each.
