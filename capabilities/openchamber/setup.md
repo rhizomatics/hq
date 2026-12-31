@@ -80,7 +80,8 @@ In OpenChamber's terminal, as the `openchamber` user. The image has no `sudo`: i
 
 ## 5. HQ's configuration
 
-In `~/.config/opencode/opencode.json`, which applies to every project. Merge into what's there, after a backup:
+In `~/.config/opencode/opencode.json`, which applies to every project. Merge into what's there, and delete any backup you
+make once it works, since it copies whatever secrets the file holds:
 
 ```json
 {
@@ -94,6 +95,11 @@ In `~/.config/opencode/opencode.json`, which applies to every project. Merge int
 }
 ```
 
+- **Never put a token in this file.** Agents read it when asked about their configuration, and what they read goes to the
+  model and into session history. For GitHub, use `gh`, signed in at step 4, rather than an MCP server with a token in its
+  `headers`. For other MCP servers, sign in with OAuth, or refer to the value with
+  [`{env:NAME}` or `{file:path}`](https://opencode.ai/docs/config#variables). Those keep it out of the file, not out of
+  reach: an agent runs as the same user. If a token has been in here, revoke it; deleting it isn't enough.
 - **Global instructions** come from `~/.claude/CLAUDE.md`, unless there's a `~/.config/opencode/AGENTS.md`.
 - **Claude Code plugins aren't loaded.** List a plugin's `skills/` directory under `skills` instead.
 - **`@path` imports in a `CLAUDE.md` aren't followed.** Give each repo an `AGENTS.md`.
