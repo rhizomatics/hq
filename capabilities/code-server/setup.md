@@ -18,6 +18,10 @@ sudo dpkg -i code-server_<version>_amd64.deb
 sudo systemctl enable --now code-server@$USER
 ```
 
+If its user has no `sudo`, as the [development host guide](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools) advises where agents work, do
+this as root from the Incus host: `incus exec <container> -- bash`, then the same commands without `sudo`, and the user's name in
+place of `$USER`.
+
 Not the piped install script: some agent permission systems (Claude Code's included) block `curl | sh` and adding a package
 source, because both change what the system trusts. The plain release is just as quick.
 
@@ -43,7 +47,8 @@ Markdown previews and extension panels, agent sidebars included, are **blank** o
   `<domain>` and pass WebSockets on. code-server then has to listen on the container's own address: `bind-addr: 0.0.0.0:8080` in
   `~/.config/code-server/config.yaml`. The proxy device in step 2 isn't needed.
 - **Lasting, on its own:** a certificate for `<domain>` (Let's Encrypt with a DNS challenge works for a private host), set as
-  `cert:` and `cert-key:` in the same file, then `sudo systemctl restart code-server@$USER`.
+  `cert:` and `cert-key:` in the same file, then `sudo systemctl restart code-server@$USER`,
+  or as root from the Incus host, as in step 1.
 
 ## 4. Extensions and an agent
 

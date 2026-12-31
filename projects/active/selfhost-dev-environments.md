@@ -1,6 +1,6 @@
 ---
 title: Self hosted dev environments on Incus
-summary: Disposable dev and test environments on a self-hosted Incus server, defined as code - a shared stack rebuilt on a schedule, and ephemeral environments built to spec or for exploring
+summary: Disposable dev and test environments on a self-hosted Incus server, defined as code - a shared stack started on demand, and ephemeral environments built to spec or for exploring
 lead: infra-lead
 owner: jeyrb
 started: 2026-12-06
@@ -11,7 +11,7 @@ labels: infra, testing
 
 # Self-hosted dev environments on Incus
 
-Phase 2 of [environment separation](env-separation.md), on Incus dev server. Everything on it is dev: it can be changed, broken, removed and recreated at will. The goal is that nothing on it is precious, because every environment can be rebuilt from definitions kept in git, and config can't drift because environments are rebuilt regularly.
+Phase 2 of [environment separation](env-separation.md), on Incus dev server. Everything on it is dev: it can be changed, broken, removed and recreated at will. The goal is that nothing on it is precious, because every environment can be rebuilt from definitions kept in git, and config can't drift because environments are rebuilt from them, not patched by hand.
 
 **Acceptance test:** devenv1 itself is disposable. If it had to be wiped (a cyber incident) or replaced with a
 devenv2, every environment it hosts comes back from what's in git and fnox, with nothing lost but uptime. Not
@@ -21,7 +21,7 @@ proven yet; not ready to try it either, but the gaps below are mostly what's in 
 
 Three kinds of environment, each created and destroyed by one command:
 
-1. **Shared stack:** Longer running end to end environment, although still disposed and recreated on a schedule, so its config is always what the definitions say. Emulates a user environment using any or all of the products, including cross-platform usage like SignalK->Home Assistant.
+1. **Shared stack:** End to end environment, started on demand and kept between uses, and disposed of and recreated when it's needed and out of date, so its config is what the definitions say. Emulates a user environment using any or all of the products, including cross-platform usage like SignalK->Home Assistant.
 2. **Ephemeral environments:** created for one purpose and disposed of after, in two flavours:
    - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch) for both the container or VM and the application, so every run starts from the same place. For automated test suites, and previews of an app for visual feedback.
    - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with no approval needed, and cleaned up automatically if nobody does it by hand.
@@ -68,7 +68,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - **Ephemeral:** devenv1 has 16GB and an N100, so a stopped instance sitting on disk costs real headroom. A
   definition can set `ephemeral = true`; `devenv.py` then launches every instance ephemeral, so Incus
   deletes it the moment it stops. The default for controlled environments (previews, integration test
-  suites), which are rebuilt per run anyway; the shared stack stays non-ephemeral since it's long running.
+  suites), which are rebuilt per run anyway; the shared stack stays non-ephemeral,
+  since it runs on demand and has to survive being stopped between uses.
 - **Agent rights:** a restricted Incus certificate for agents, limited to the environments' projects, so agents
   can't touch the instances made by hand. The maintainer's certificate stays admin. If that certificate's
   allow-list needs to cover "everything except `services` and `experiments`" (the two hand-made projects), it
@@ -85,14 +86,14 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   stack keeps them across rebuilds so its clients keep working.
 - **ha-repl:** every environment with Home Assistant runs ha-repl's server component, so agents can work inside it
   with no lease, from the environment's `dev-*` fnox profile.
-- **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
+- **Rebuilds:** the shared stack when it's next needed and its images are out of date, never on a schedule, followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip). Image versions pinned in a definition (`stack.toml`, a preview's
-  own compose file) are meant to track the latest public release, not just the version first typed in; the
-  weekly rebuild is where that bump should happen, same cooldown as everywhere else (2 days for Home Assistant,
-  `policies/project_standards.md`), not a separate by-hand edit.
+  own compose file) are meant to track the latest public release, not just the version first typed in. The
+  stack's are bumped as part of that rebuild, and a preview's in its own repo, same cooldown as everywhere else (2 days for Home Assistant,
+  `policies/project_standards.md`).
 - **Beta:** an on-demand environment pinned to the latest HA beta/rc container tag, for the rare case a
   container-level check is actually needed (most beta breakage is caught by [HA beta
-  builds](hass-beta-builds.md)'s package-level CI). Not part of the regular rebuild cadence.
+  builds](hass-beta-builds.md)'s package-level CI). Not part of rebuilding the stack.
 - **Ephmeral Containers:**
   - Platforms
     - Home Assistant
@@ -123,7 +124,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   HAOS updates its own OS, supervisor and core from inside itself, on its own schedule, rather than being
   pinned to an externally-chosen version like the container's image tag — so a VM flavour needs its own
   answer for version control (let it self-update and accept drift between rebuilds, or hold it back some other
-  way) before it fits the regular rebuild cadence. 
+  way) before it fits rebuilding when needed. 
     - `stacks` holds the HAOS VM, automated testing and previews uses ephemeral LXC or OCI containers
 - **Does the tech detail of self-hosted envs belong in `hq`/`hq-private` at all?** Partly answered 2026-12-21:
   the tool is a dev environment capability HQ offers any developer, and each developer's set-up is their own
@@ -168,10 +169,10 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - [x] @pair Decide whether controlled environments may be a Home Assistant OS VM as well as the HA container (see
   **Questions**)
 - [ ] @pair One command each to upgrade OpenChamber and code-server in place, led by an agent on the dev server itself: OpenChamber first
-- [ ] @pair Scheduled weekly rebuild with the smoke check, pulling `stack` and preview images up to the latest
-  public release on each run (2-day cooldown), not just redeploying the version already pinned
+- [ ] @pair One command to bring `stack` up to date when it's next needed: bump its pinned images to the latest public release past
+  the cooldown, delete and recreate it, run the smoke check. Replaces the scheduled weekly rebuild (2026-12-31)
 - [ ] @pair On-demand environment pinned to the latest HA beta/rc image, for the occasional container-level
-  check; infrequent by design, so not on the weekly schedule (see [HA beta builds](hass-beta-builds.md), which
+  check; infrequent by design, so not on a schedule (see [HA beta builds](hass-beta-builds.md), which
   already covers the regular package-level beta testing)
 - [ ] @pair Controlled ephemeral environment: built to a spec, created and destroyed per run; first users the
   supernotify preview (move it from its hand-made container) and the supernotify end-to-end tests
@@ -227,6 +228,11 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 
 ## Decisions
 
+- 2026-12-31 jeyrb: no weekly rebuild of the shared stack. It's rebuilt only when it's next needed and its images are out of date: it's
+  normally stopped, and the server hasn't room to keep it up. Replaces the weekly rebuild agreed on 2026-12-06.
+- 2026-12-31 jeyrb: the shared stack runs on demand, only for checks that need its platforms working together, as devenv1 hasn't room to
+  keep it up. Most checks need only a controlled environment of their own
+  ([Development](../../policies/development.md#checking-against-a-running-instance)).
 - 2026-12-31 jeyrb: OpenChamber and code-server are upgraded in place, by one command each, not rebuilt from scratch as a routine: setting up code-server afresh
   took an evening. The lead agent for work on the dev server's own services runs on that server, not in one of its containers.
 - 2026-12-06 jeyrb: two kinds of environment: the shared stack, and ephemeral ones, either controlled (built to
