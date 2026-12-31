@@ -203,6 +203,9 @@ The design principles should fold in the original design as amended since initia
       passes on the bare seed and on a seed with every module
 - [ ] @pair Move [`capabilities/`](../../capabilities/README.md) into the seed: written there to be generic, each folder a "common
       capability" module, its frontmatter becoming `module.toml` once that format is settled
+- [ ] @pair Skills for tools, in every repo an HQ manages (maintainer, 2026-12-31): a module names the skill sources that go with it, as
+  `homeassistant` would `ha-repl`'s, and `/hq-init` sets them up for the agents in use: OpenCode's `skills` list by web address, Claude Code's
+  plugin marketplace. They're taken from `agent-plugins`, never copied into the seed
 - [ ] @pair Private-repo skeleton, optional at seed time
 - [ ] @pair `/hq-init`: picks modules from the org's repos (owner confirms), builds them in, drafts `hq.toml` and `products.toml`,
       writes `hq.lock`
@@ -299,3 +302,5 @@ _None._
 - 2026-12-30 — maintainer: a directory of capabilities, each with all an agent needs for first-time set-up, ongoing use and
   cleaning up when it's no longer used, to live in the seed eventually. Started in `hq` as `capabilities/`, with the development host, code-server and OpenChamber.
 - 2026-12-30 — `[assignments]` in place of `[capabilities]` in `hq` and the seed's skeleton; HQ added as a capability of its own.
+- 2026-12-31 — maintainer: people who seed an HQ should have the tools' skills too, `ha-repl` first. `agent-plugins` now holds copies that OpenCode and
+  OpenChamber can use as well as Claude Code (agent-plugins#15); how the seed sets them up is a task above.

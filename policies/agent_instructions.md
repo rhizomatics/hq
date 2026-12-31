@@ -82,4 +82,6 @@ A rule found in one repo that's true of its whole line, or of every product, mov
 - Don't gitignore all of `.claude/`: that also blocks shared settings and skills.
 - No committed agent memory (`.claude/agent-memory/`), and no copies of shared agents or skills. One that more than
   one repo would use goes in the org's agent plugin marketplace (`<org>/agent-plugins`), from the repo it belongs to.
-  HQ's reviews ([processes](../processes/)) cover what a per-repo reviewer would.
+  The
+  marketplace also holds generated copies of its skills, for agents that can't follow it to the tools' repos. HQ's reviews
+  ([processes](../processes/)) cover what a per-repo reviewer would.
