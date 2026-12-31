@@ -339,3 +339,6 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   throwaway containers of each, and through an OpenChamber upgrade, which showed that mise would have published the lost home files as deleted.
 - 2026-12-31: OpenChamber upgraded with one command, and code-server has one too, tested on a throwaway container, going back included. Their snapshots
   expire after three days by Incus's own `--expiry`, so that part of housekeeping needs no script.
+- 2026-12-31: a non-Claude model with the `ha-repl` skill had no Home Assistant to use, as the container recipe gives no login, token or
+  `ha_repl_server`. `ha-repl scratch` (homeassistant-repl#146, for 1.7.0) starts one on the agent's own machine with all three, and no Incus, so
+  it's now the first choice for components without a preview.

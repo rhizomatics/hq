@@ -47,9 +47,13 @@ the tooling for it ([Home Assistant](./hass-alignment.md#development), [SignalK]
 - Use a development instance. Most checks need only a controlled one of their own, made for the check and deleted after it
   (maintainer, 2026-12-31). Take the first of these that fits:
   1. The repo's own preview environment (`mise run preview-start`) or devcontainer, where it has one.
-  2. A throwaway container of the platform's own image, launched with plain `incus`
-     ([a throwaway platform](../capabilities/incus/usage.md#a-throwaway-platform)). It's the usual choice for a repo without a preview.
-  3. The maintainer's shared dev stack (Home Assistant, SignalK and an MQTT broker, connected), only when the check needs them
+  2. For Home Assistant, `ha-repl scratch start --component custom_components/<component>` (`ha-repl` 1.7.0 or later): one on the
+     agent's own machine, with demo devices, a token and `ha_repl_server`, that deletes itself after 4 hours
+     ([docs](https://homeassistant-repl.rhizomatics.org.uk/usage/scratch/)). An agent may start one without asking (maintainer,
+     2026-12-31). It's the usual choice for a component without a preview.
+  3. A throwaway container of the platform's own image, launched with plain `incus`
+     ([a throwaway platform](../capabilities/incus/usage.md#a-throwaway-platform)): for SignalK, or where the container itself matters.
+  4. The maintainer's shared dev stack (Home Assistant, SignalK and an MQTT broker, connected), only when the check needs them
      working together. It runs on demand, as the server hasn't room to keep it up. An agent's machine can use it but not start
      it, so ask the maintainer to, and say when you've finished so that it can be stopped.
 - Agents' machines reach only the Incus project set aside for them, on purpose. A refusal for another project, or a missing

@@ -52,7 +52,8 @@ mise run preview-slot remove <name>                                   # frees th
 ## A throwaway platform
 
 For a check that needs a running platform and no browser, such as a repo without a preview. It works with a certificate restricted
-to one project, and needs no slot:
+to one project, and needs no slot. For a Home Assistant component, `ha-repl scratch start` is simpler, and has devices, a login and a token
+already: use a container when the container itself matters.
 
 ```bash
 incus launch ghcr:home-assistant/home-assistant:stable <name> --ephemeral -c user.purpose="<repo>: <why>" </dev/null
