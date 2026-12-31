@@ -20,6 +20,13 @@ A snapshot is on the same disk, so it isn't a backup. For what can't be rebuilt,
 `incus storage volume export <pool> <volume> <file>`, kept on another machine. Exporting an instance leaves out its attached
 volumes. The [full server](https://linuxcontainers.org/incus/docs/main/backup/) is `/var/lib/incus` and the pool.
 
+**Give a snapshot an end date when you make it**, and Incus deletes it by itself: `--expiry 3d`, on `incus snapshot create` and
+`incus storage volume snapshot create`. No clean-up job is needed. For one that exists already:
+
+```bash
+incus query -X PATCH "/1.0/storage-pools/<pool>/volumes/custom/<volume>/snapshots/<snapshot>?project=<project>" -d '{"expires_at": "<date>T00:00:00Z"}'
+```
+
 ## Upgrade
 
 With the distribution's package manager. Export what matters first, since the database can't go back a version. Upgrade

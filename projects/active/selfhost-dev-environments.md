@@ -337,3 +337,5 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - 2026-12-31: `capabilities/dev-host` has scripts for the part every development host shares, after OpenChamber was found without its system
   packages: its build skipped them, since its user has no sudo and root has no mise. code-server and OpenChamber both build on it now. Tested on
   throwaway containers of each, and through an OpenChamber upgrade, which showed that mise would have published the lost home files as deleted.
+- 2026-12-31: OpenChamber upgraded with one command, and code-server has one too, tested on a throwaway container, going back included. Their snapshots
+  expire after three days by Incus's own `--expiry`, so that part of housekeeping needs no script.

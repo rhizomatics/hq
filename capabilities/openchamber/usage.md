@@ -39,7 +39,7 @@ OpenChamber's memory, Todos, Plans and saved workflows can't be seen by any othe
    home directory went with the old image, and mise would publish those files as deleted to every other host.
 7. Put back `.claude.json`, and run the [checks](setup.md#6-check-it). To go back, rebuild with the previous version.
 
-All of it can be one script. Tried on 2026-12-31, from 2.12.0 to 2.12.1, it took a minute and a half.
+All of it can be one script, run from the server. Used on 2026-12-31, from 2.12.0 to 2.12.1.
 
 ## Back up
 
