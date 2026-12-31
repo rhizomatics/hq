@@ -90,7 +90,7 @@ make once it works, since it copies whatever secrets the file holds:
       "description": "HQ: the org's policies, strategies, projects and product registry. In any of the org's repos, read policies here (policies/<name>.md) rather than from the site. Read-only from other repos."
     }
   },
-  "skills": ["<path to any skills every project should have>"]
+  "skills": ["<path or web address of skills every project should have>"]
 }
 ```
 
@@ -103,6 +103,11 @@ make once it works, since it copies whatever secrets the file holds:
 - **Claude Code plugins aren't loaded.** List a plugin's `skills/` directory under `skills` instead.
 - **`@path` imports in a `CLAUDE.md` aren't followed.** Give each repo an `AGENTS.md`.
 - HQ's own skills show only in the `hq` project. That's right: they run from there.
+- **Skills for every project, with any model,** go in the `skills` list above, not in each repo. An entry is a folder, or a web address with an
+  [`index.json`](https://opencode.ai/docs/skills#catalogs), which picks up new versions by itself. A public GitHub repo
+  will do: `https://raw.githubusercontent.com/<owner>/<repo>/main/<folder>/`.
+- **Or install one from the catalogue:** Settings › Skills › Catalog, with `<owner>/<repo>` as a source. It finds a real `SKILL.md` at any depth, but not
+  a Claude Code marketplace, which only points at other repos, nor links. An installed skill is a copy, and doesn't update by itself.
 
 ## 6. Check it
 
