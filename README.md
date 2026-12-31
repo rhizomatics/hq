@@ -2,7 +2,7 @@
 
 # Rhizomatics HQ
 
-How the [Rhizomatics](https://github.com/rhizomatics) open source projects are run: one human maintainer, a team of AI agent personas doing the routine work on a schedule, reusing and supplementing product skills.
+The product management app for the [Rhizomatics](https://github.com/rhizomatics) open source projects used by one human maintainer and a team of AI agent personas doing the routine work on a schedule, reusing and supplementing product skills.
 
 HQ is an agentic product management tool for open source developers. It is organized around product lines and their products, and a set of Markdown documents, TOML files and companion components.
 
