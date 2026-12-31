@@ -50,7 +50,8 @@ Product decisions are kept in the docs each product already has, and pull reques
       `hq` and Supernotify ([below](#reviewing-before-the-pull-request)) (2026-12-31)
 - [x] @agent `/product-review` takes a branch, and looks first for docs the change contradicts (2026-12-31)
 - [ ] @agent After ten reviewed pull requests, or by the end of January 2027, add up their `Product review:` lines: how many findings
-      were right, and how many reviews found nothing
+      were right, how many reviews found nothing, and how many findings would have needed a repair pull request later. The
+      maintainer expects those repairs avoided to cover the reviews' tokens (2026-12-31)
 - [ ] @human Decide: every product repo, through HQ's block in `AGENTS.md`, or stop
 
 ### 3. Without asking
