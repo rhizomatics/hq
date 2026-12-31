@@ -18,7 +18,8 @@
 
 For more than one machine: [mise dotfiles](https://mise.jdx.dev/dotfiles.html) with a **private** repo as origin. Which machine
 publishes, and how roles differ, is in [Dotfiles](../../reference/dotfiles.md). A later machine starts with
-`mise bootstrap --adopt <owner>/<dotfiles repo>`.
+`mise bootstrap --adopt <owner>/<dotfiles repo>`. That needs `sudo` for system packages: where the user has none, as in a container for agents,
+use the [development host's scripts](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools).
 
 Never track `~/.config/fnox`, or any file that can hold a token.
 

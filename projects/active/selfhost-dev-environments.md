@@ -334,3 +334,6 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   are gone. Expired previews are deleted by a daily scheduled check, with no agent unless it fails.
 - 2026-12-31: code-server is rebuilt from scripts, on separate volumes. It took a person and agents in three places, mostly because none of them could see the whole
   job: lessons are in the dev-host, code-server, OpenChamber, Incus, mise and dotfiles guides. `incus rebuild`, tested on a throwaway container, kept its volumes and settings.
+- 2026-12-31: `capabilities/dev-host` has scripts for the part every development host shares, after OpenChamber was found without its system
+  packages: its build skipped them, since its user has no sudo and root has no mise. code-server and OpenChamber both build on it now. Tested on
+  throwaway containers of each, and through an OpenChamber upgrade, which showed that mise would have published the lost home files as deleted.
