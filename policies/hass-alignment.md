@@ -76,7 +76,8 @@ How [Development](./development.md) applies to Home Assistant components:
     releases is covered by their own runs. homeassistant-repl's client is outside the rule, so the check leaves it out.
 - Behaviour is checked on a running Home Assistant with `ha-repl`. Its skill is in the `homeassistant-repl` plugin of
   the org's agent marketplace (`<org>/agent-plugins`). Use a development Home Assistant with `ha_repl_server` installed:
-  the repo's preview environment (`mise run preview-start`) or devcontainer where it has one. A repo's `.ha-repl`
+  the repo's preview environment (`mise run preview-start`) or devcontainer where it has one, and otherwise
+  [a throwaway one](./development.md#checking-against-a-running-instance). A repo's `.ha-repl`
   plugin adds names to the prompt once `ha-repl trust` has been run, and `docs/developer/ha_repl.md` says how to set
   it up where the repo has one.
 

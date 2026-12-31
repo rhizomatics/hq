@@ -44,7 +44,16 @@ naming a rule only the newer ruff knew broke a release, and on 2026-12-13 tests 
 Check how a product really behaves on a running instance rather than guessing from its source, wherever its line has
 the tooling for it ([Home Assistant](./hass-alignment.md#development), [SignalK](./signalk-alignment.md#development)).
 
-- Use a development instance: the repo's preview environment or devcontainer where it has one.
+- Use a development instance. Most checks need only a controlled one of their own, made for the check and deleted after it
+  (maintainer, 2026-12-31). Take the first of these that fits:
+  1. The repo's own preview environment (`mise run preview-start`) or devcontainer, where it has one.
+  2. A throwaway container of the platform's own image, launched with plain `incus`
+     ([a throwaway platform](../capabilities/incus/usage.md#a-throwaway-platform)). It's the usual choice for a repo without a preview.
+  3. The maintainer's shared dev stack (Home Assistant, SignalK and an MQTT broker, connected), only when the check needs them
+     working together. It runs on demand, as the server hasn't room to keep it up. An agent's machine can use it but not start
+     it, so ask the maintainer to, and say when you've finished so that it can be stopped.
+- Agents' machines reach only the Incus project set aside for them, on purpose. A refusal for another project, or a missing
+  server address, isn't a fault to fix or a reason to ask for wider access: use a container in their own project.
 - The maintainer's agents may use the dev Incus server's previews and test instances whenever a check needs one,
   without asking first, and should, before saying a change that shows in a browser or a running platform works
   (maintainer, 2026-12-18). Instances with the `keep` profile are the maintainer's: leave them alone.

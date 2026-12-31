@@ -57,6 +57,18 @@ Only what is particular to the repo, and that an agent couldn't soon work out fr
 - The maintainer's own environments: no hosts, accounts, tokens, leases or vault commands. How the maintainer's agents
   reach production is private, and lives in `hq-private` (`reference/diagnostics.md` and its `diagnostics` plugin).
 
+## Not in an agent's memory
+
+Decisions, rules and how-tos never live only in an agent's own memory (Claude Code's, OpenChamber's or any other): nobody
+reviews it, and agents on other machines and other tools never see it. Put them where the next agent will read them, by pull request:
+
+- true of one repo: its `AGENTS.md`, or its developer docs
+- true of a product line or every product: an HQ policy
+- how to use a tool or environment: its guide in `capabilities/`, with the owner's own values in `hq-private`
+
+When the maintainer corrects an agent, fix the guidance that misled it. Memory is only for a person's own preferences about how
+an agent works with them.
+
 A rule found in one repo that's true of its whole line, or of every product, moves to an HQ policy, and leaves the repo.
 
 ## Claude Code settings

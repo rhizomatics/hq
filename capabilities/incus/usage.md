@@ -42,6 +42,27 @@ mise run preview-slot remove <name>                                   # frees th
   schedule it daily, on one machine.
 - Tests and scratch instances that nobody opens don't need a slot: `incus launch` as usual.
 
+## A throwaway platform
+
+For a check that needs a running platform and no browser, such as a repo without a preview. It works with a certificate restricted
+to one project, and needs no slot:
+
+```bash
+incus launch ghcr:home-assistant/home-assistant:stable <name> --ephemeral -c user.purpose="<repo>: <why>" </dev/null
+incus list <name> -c 4 -f csv </dev/null        # its address; Home Assistant answers on port 8123 in under a minute
+incus exec <name> -- mkdir -p /config/custom_components </dev/null
+incus file push -r custom_components/<component> <name>/config/custom_components/ </dev/null
+incus restart <name> </dev/null                 # so that Home Assistant loads the component
+incus delete --force <name> </dev/null          # when finished
+```
+
+- Its address is on the server's own bridge, so only other instances there can reach it. If a person needs to open it, or the agent is on
+  another machine, use a [preview slot](#previews).
+- `--ephemeral` deletes it when it stops, but not on `incus restart`.
+- For SignalK, the image is `docker:signalk/signalk-server`, on port 3000. Its `--sample-nmea0183-data` argument gives it data.
+- **Don't point a tool that builds whole environments at a project agents share.** Destroying the environment deletes every
+  instance in the project, other agents' too.
+
 ## Replace the system, keep the rest
 
 `incus rebuild <image> <name>`, with the instance stopped, replaces only its root disk. Volumes, devices, limits and settings stay, and cloud-init runs again.
