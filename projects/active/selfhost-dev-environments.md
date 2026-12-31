@@ -1,6 +1,6 @@
 ---
 title: Self hosted dev environments on Incus
-summary: Disposable dev and test environments on a self-hosted Incus server, defined as code - a shared stack rebuilt on a schedule, and ephemeral environments built to spec or for exploring
+summary: Disposable dev and test environments on a self-hosted Incus server, defined as code - a shared stack started on demand, and ephemeral environments built to spec or for exploring
 lead: infra-lead
 owner: jeyrb
 started: 2026-12-06
@@ -21,7 +21,7 @@ proven yet; not ready to try it either, but the gaps below are mostly what's in 
 
 Three kinds of environment, each created and destroyed by one command:
 
-1. **Shared stack:** End to end environment, started on demand and kept between uses, although still disposed and recreated on a schedule, so its config is always what the definitions say. Emulates a user environment using any or all of the products, including cross-platform usage like SignalK->Home Assistant.
+1. **Shared stack:** End to end environment, started on demand and kept between uses, although still disposed and recreated regularly (how often: see **Questions**), so its config is always what the definitions say. Emulates a user environment using any or all of the products, including cross-platform usage like SignalK->Home Assistant.
 2. **Ephemeral environments:** created for one purpose and disposed of after, in two flavours:
    - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch) for both the container or VM and the application, so every run starts from the same place. For automated test suites, and previews of an app for visual feedback.
    - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with no approval needed, and cleaned up automatically if nobody does it by hand.
@@ -173,7 +173,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 - [x] @pair Decide whether controlled environments may be a Home Assistant OS VM as well as the HA container (see
   **Questions**)
 - [ ] @pair One command each to upgrade OpenChamber and code-server in place, led by an agent on the dev server itself: OpenChamber first
-- [ ] @pair Scheduled weekly rebuild with the smoke check, pulling `stack` and preview images up to the latest
+- [ ] @pair Once it's decided whether it's still wanted (see **Questions**): scheduled weekly rebuild with the smoke check, pulling `stack` and preview images up to the latest
   public release on each run (2-day cooldown), not just redeploying the version already pinned
 - [ ] @pair On-demand environment pinned to the latest HA beta/rc image, for the occasional container-level
   check; infrequent by design, so not on the weekly schedule (see [HA beta builds](hass-beta-builds.md), which
