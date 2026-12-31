@@ -39,6 +39,7 @@ Check roadmap for changes that can be made to simplify code, either directly bec
 - Checks the change against the product's [recorded decisions](../policies/design.md#decisions), as
   [Reviewing pull requests](../policies/design.md#reviewing-pull-requests) says. Code quality, bugs and security are
   other reviews' work.
-- The maintainers' own pull requests aren't picked up: they've been through a Claude review already. Nor are drafts and bots'.
+- The maintainers' own pull requests aren't picked up, nor are drafts and bots'. In `hq` and Supernotify, on trial, the session that
+  writes a change has the branch reviewed instead, [before it opens the pull request](../policies/design.md#before-opening-one).
 - `python3 scripts/outside_prs.py` lists the ones still to review. Each is reviewed once; run it by hand again after big changes.
 - Posting the comment needs the maintainer's approval, each time.

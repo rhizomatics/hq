@@ -1,6 +1,6 @@
 """Open pull requests from people outside the org that have had no product review yet, oldest first:
 python3 scripts/outside_prs.py [--limit N] (or mise run outside-prs). Leaves out drafts, bots, and the maintainers' own
-([org].maintainers in hq.toml), which have been through a Claude review already. One is reviewed once an hq issue, open or
+([org].maintainers in hq.toml), which are reviewed before they're opened, where they are. One is reviewed once an hq issue, open or
 closed, has `<!-- hq:product-review <repo>#<n> -->` in its body. One line each: repo#number, area, age in days, author, URL.
 Prints nothing when there are none; exits 1 if a repo couldn't be read."""
 import argparse, datetime as D, json, os, re, subprocess, sys, tomllib
