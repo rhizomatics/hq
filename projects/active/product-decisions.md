@@ -13,8 +13,8 @@ labels: [design, review]
 
 Product decisions are kept in the docs each product already has, and pull requests are checked against them:
 
-1. **Now:** decisions, contradictions and vocabulary are HQ's. A hosted reviewer may still review pull requests.
-2. **Then:** a Claude agent does the pull request review as well as a hosted one does, and HQ needs no other.
+1. Decisions, contradictions and vocabulary are HQ's.
+2. A Claude agent does the pull request review as well as a hosted one does. HQ has used no other since 2026-12-31.
 
 ## Context
 
@@ -41,8 +41,13 @@ Product decisions are kept in the docs each product already has, and pull reques
 ### 2. Pull request review
 
 - [x] @agent `/product-review`, run by hand (2026-12-25)
-- [ ] @pair Run it beside the hosted reviewer on the next five feature pull requests, and fill in the table below
-- [ ] @human Decide: `/product-review` alone, both, or neither
+- [x] @pair Run it beside the hosted reviewer: ended after one pull request of the five planned, when the hosted reviewer's
+      credits ran out (2026-12-31)
+- [x] @human Decide: `/product-review` alone (2026-12-31)
+- [x] @agent Remove the hosted reviewer's config: [supernotify#474](https://github.com/rhizomatics/supernotify/pull/474),
+      [updates2mqtt#296](https://github.com/rhizomatics/updates2mqtt/pull/296) (2026-12-31)
+- [ ] @human Decide whether the maintainer's own pull requests are reviewed too, all but dependency bumps and similar chores,
+      and when ([below](#reviewing-every-pull-request))
 
 ### 3. Without asking
 
@@ -54,12 +59,37 @@ Product decisions are kept in the docs each product already has, and pull reques
 
 ## Trial
 
-`/product-review` goes on alone if, over five pull requests, it misses nothing that the hosted reviewer found and the maintainer
-acted on, and raises no more false findings.
+Ended 2026-12-31. The test was that, over five pull requests, `/product-review` misses nothing that the hosted reviewer found and
+the maintainer acted on, and raises no more false findings. Only one was compared, so this wasn't shown either way.
 
 | Pull request | Only the hosted reviewer found | Only HQ found | Wrong (hosted / HQ) | Acted on |
 |---|---|---|---|---|
 | [supernotify#416](https://github.com/rhizomatics/supernotify/pull/416) (2026-12-25) | Reading aloud can close a critical item, though speaking isn't proof that anyone heard it | A clash over who a pending item is for stops the notification being sent; a script run by a non-admin can't send one; 30 days of history is kept whatever the archive settings; administrators can't see private items, against Principle 13; the caller supplies `notification_id`, against RFC0020 | 3 / none known: hosted said `acknowledge` only publishes an event, asked for a copy for each person when the PR has it, and agreed with hiding private items from administrators | Not yet |
+
+The hosted reviewer alone also reviewed these, all written by the maintainer's agents. Each finding was right, was acted on, and was
+of one kind: the change no longer agreed with a doc it didn't touch, or with another part of the same guide.
+
+| Pull request | Found | Fixed in |
+|---|---|---|
+| [supernotify#435](https://github.com/rhizomatics/supernotify/pull/435) | RFC0020's new decision on archiving contradicts RFC0005 | the same pull request |
+| [hq#143](https://github.com/rhizomatics/hq/pull/143) | The throwaway container recipe never installs `ha_repl_server`, which the policy linking to it requires | [hq#149](https://github.com/rhizomatics/hq/pull/149) |
+| [hq#144](https://github.com/rhizomatics/hq/pull/144) | OpenChamber's guide supports Docker and Podman, but its new required script drives only Incus | [hq#145](https://github.com/rhizomatics/hq/pull/145) |
+
+## Reviewing every pull request
+
+The maintainer is considering it. What bears on it:
+
+- **For:** the three findings above were on pull requests that agents had written, so having been through a Claude session already
+  doesn't catch this.
+- **How many:** the maintainer's account opened 110 to 140 pull requests a week in the first three weeks of December 2026, and 322 in
+  the eight days to 31 December. Dependabot's are on top.
+- **When:** of 100 of those merged since 24 December, half were merged within 4 minutes of being opened, and 90% within 18. A daily
+  sweep, as for outside contributors, would nearly always come after the merge.
+
+**Proposed:** the session that writes the change has a fresh subagent review it before opening the pull request, only where
+[Design](../../policies/design.md#reviewing-pull-requests) already asks for a review, plus changes to HQ's policies and guides. It
+fixes what's found, so there's no hq issue or comment. `/product-review` would need to take a branch's diff, and to look first for
+other docs the change now contradicts.
 
 ## Decisions
 
@@ -67,6 +97,8 @@ acted on, and raises no more false findings.
   ideally a Claude agent does those too.
 - 2026-12-25 — Maintainer: `/product-review` runs on pull requests from other people, without waiting for the trial to end. The
   maintainer's own have been through a Claude review already. This replaces the plan for a routine started by a label.
+- 2026-12-31 — Maintainer: the hosted reviewer's credits have run out and won't be topped up, though it was surprisingly good.
+  `/product-review` goes on alone.
 
 ## Log
 
@@ -86,3 +118,4 @@ acted on, and raises no more false findings.
   [supernotify#443](https://github.com/rhizomatics/supernotify/pull/443).
 - 2026-12-25 — Product reviews start without asking for pull requests from outside. A daily look rather than a GitHub event for each
   repo: it covers new repos by itself, uses a routine that already runs, and costs next to nothing on a day with none.
+- 2026-12-31 — Trial ended early, with the hosted reviewer retired. What its last reviews found is under [Trial](#trial).
