@@ -77,3 +77,21 @@ its code. Dependency bumps, CI, and docs-only fixes aren't. The review asks:
 - Do the docs still describe what the product does?
 
 A pull request may change a decision, if it says so and updates the doc that records it.
+
+### Before opening one
+
+On trial in `hq` and Supernotify since 2026-12-31 ([project](../projects/active/product-decisions.md#reviewing-before-the-pull-request)).
+
+An agent that has written such a change has it reviewed before it opens the pull request. In `hq`, that also means changes to policies,
+processes, skills and capability guides, though not reports, project logs or data. The maintainer often merges within minutes, so a
+later review comes too late.
+
+- Commit first, then start a subagent with a fresh context: `pm` where it's available, otherwise a general one. A session
+  reviewing its own work reads what it meant to write.
+- Tell it to follow "A branch, before its pull request" in HQ's
+  [`product-review` skill](https://github.com/rhizomatics/hq/blob/main/.claude/skills/product-review/SKILL.md), in the local `hq`
+  checkout if there is one, and give it the path to the checkout. Don't explain the change or say what to look for.
+- Check each finding, and fix those that are right. Take "Ask the maintainer" to them before opening the pull request.
+- One round is enough, unless the fixes change what the product does.
+- End the pull request's description with a line saying what it found: `Product review: 2 found, 2 fixed`, naming any left alone and
+  why, or `Product review: nothing found`.

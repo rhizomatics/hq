@@ -214,7 +214,7 @@ providers = [{ kind = "hq", ref = "support-sweep" }]
 providers = [{ kind = "hq", ref = "pr-report" }]
 
 [assignments.product-review]
-providers = [{ kind = "hq", ref = "product-review", note = "outside contributors' pull requests daily, others by hand" }]
+providers = [{ kind = "hq", ref = "product-review", note = "outside contributors' pull requests daily; agents' own branches before the pull request, on trial in hq and supernotify; others by hand" }]
 
 [assignments.dependency-updates]
 providers = [

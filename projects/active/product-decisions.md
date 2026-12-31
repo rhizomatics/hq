@@ -46,8 +46,12 @@ Product decisions are kept in the docs each product already has, and pull reques
 - [x] @human Decide: `/product-review` alone (2026-12-31)
 - [x] @agent Remove the hosted reviewer's config: [supernotify#474](https://github.com/rhizomatics/supernotify/pull/474),
       [updates2mqtt#296](https://github.com/rhizomatics/updates2mqtt/pull/296) (2026-12-31)
-- [ ] @human Decide whether the maintainer's own pull requests are reviewed too, all but dependency bumps and similar chores,
-      and when ([below](#reviewing-every-pull-request))
+- [x] @human Decide whether the maintainer's own pull requests are reviewed too, and when: yes, before they're opened, first in
+      `hq` and Supernotify ([below](#reviewing-before-the-pull-request)) (2026-12-31)
+- [x] @agent `/product-review` takes a branch, and looks first for docs the change contradicts (2026-12-31)
+- [ ] @agent After ten reviewed pull requests, or by the end of January 2027, add up their `Product review:` lines: how many findings
+      were right, and how many reviews found nothing
+- [ ] @human Decide: every product repo, through HQ's block in `AGENTS.md`, or stop
 
 ### 3. Without asking
 
@@ -75,21 +79,29 @@ of one kind: the change no longer agreed with a doc it didn't touch, or with ano
 | [hq#143](https://github.com/rhizomatics/hq/pull/143) | The throwaway container recipe never installs `ha_repl_server`, which the policy linking to it requires | [hq#149](https://github.com/rhizomatics/hq/pull/149) |
 | [hq#144](https://github.com/rhizomatics/hq/pull/144) | OpenChamber's guide supports Docker and Podman, but its new required script drives only Incus | [hq#145](https://github.com/rhizomatics/hq/pull/145) |
 
-## Reviewing every pull request
+## Reviewing before the pull request
 
-The maintainer is considering it. What bears on it:
+On trial in `hq` and Supernotify from 2026-12-31. The rule is in [Design](../../policies/design.md#before-opening-one). Why it's done
+this way:
 
-- **For:** the three findings above were on pull requests that agents had written, so having been through a Claude session already
-  doesn't catch this.
-- **How many:** the maintainer's account opened 110 to 140 pull requests a week in the first three weeks of December 2026, and 322 in
-  the eight days to 31 December. Dependabot's are on top.
-- **When:** of 100 of those merged since 24 December, half were merged within 4 minutes of being opened, and 90% within 18. A daily
-  sweep, as for outside contributors, would nearly always come after the merge.
+- **Agents' own changes need it.** The three findings above were on pull requests that agents had written, so having been through a
+  Claude session already doesn't catch this.
+- **Not every pull request.** The maintainer's account opened 110 to 140 a week in the first three weeks of December 2026, and 322
+  in the eight days to 31 December.
+- **Before, not after.** Of 100 of those merged since 24 December, half were merged within 4 minutes of being opened, and 90%
+  within 18. A daily sweep, as for outside contributors, would nearly always come after the merge.
 
-**Proposed:** the session that writes the change has a fresh subagent review it before opening the pull request, only where
-[Design](../../policies/design.md#reviewing-pull-requests) already asks for a review, plus changes to HQ's policies and guides. It
-fixes what's found, so there's no hq issue or comment. `/product-review` would need to take a branch's diff, and to look first for
-other docs the change now contradicts.
+**Tested** on 2026-12-31 by replaying the three changes above as they first stood, with reviewers who weren't told what had been
+found:
+
+| Change | The hosted reviewer's finding | Also found |
+|---|---|---|
+| hq#143 | Found | The dev environments project still calls the shared stack long running |
+| hq#144 | Found | The code-server guide needs `sudo`, which its base says an agent's user shouldn't have; two guides disagree on copying out `.gitconfig` |
+| supernotify#435 | Missed at first: only the clash inside RFC0020. Found on a second run, after the skill was told to search other RFCs by subject | RFC0020's "never provided" reads as a ban on the ID the persistent transport takes |
+
+The skill was adjusted on the last of these, so that one isn't independent evidence. Each review used 59,000 to 76,000 tokens of
+context, on Opus.
 
 ## Decisions
 
@@ -99,6 +111,8 @@ other docs the change now contradicts.
   maintainer's own have been through a Claude review already. This replaces the plan for a routine started by a label.
 - 2026-12-31 — Maintainer: the hosted reviewer's credits have run out and won't be topped up, though it was surprisingly good.
   `/product-review` goes on alone.
+- 2026-12-31 — Maintainer: agents' own changes are reviewed before the pull request is opened, starting with `hq` and Supernotify to
+  see what it catches and costs.
 
 ## Log
 
@@ -119,3 +133,4 @@ other docs the change now contradicts.
 - 2026-12-25 — Product reviews start without asking for pull requests from outside. A daily look rather than a GitHub event for each
   repo: it covers new repos by itself, uses a routine that already runs, and costs next to nothing on a day with none.
 - 2026-12-31 — Trial ended early, with the hosted reviewer retired. What its last reviews found is under [Trial](#trial).
+- 2026-12-31 — `/product-review` takes a branch, tested on three past changes. Trial started in `hq` and Supernotify.
