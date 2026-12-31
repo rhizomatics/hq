@@ -30,11 +30,15 @@ OpenChamber's memory, Todos, Plans and saved workflows can't be seen by any othe
 1. Let running sessions finish, and read the release notes.
 2. Check every path in [setup](setup.md#1-volumes) is a volume. For one that isn't: copy its files out, add the volume, and
    copy them back, or they're lost in step 5.
-3. Copy out `.claude.json`, `.gitconfig` and anything else directly in the home directory that isn't in dotfiles.
+3. Copy out `.claude.json`, and anything else directly in the home directory that isn't in dotfiles.
 4. Delete the container's own snapshots, since `incus rebuild` refuses while it has any. Snapshots of its volumes can stay.
 5. Incus: `incus stop <name>`, `incus rebuild ghcr:openchamber/openchamber:<version> <name>`, `incus start <name>`. Docker:
    remove the container, not its volumes, and run the new version with the same options.
-6. Run the [checks](setup.md#6-check-it). To go back, rebuild with the previous version.
+6. **Before anything else, `mise` included:** [`provision.sh`](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools). System packages and the dotfiles in the
+   home directory went with the old image, and mise would publish those files as deleted to every other host.
+7. Put back `.claude.json`, and run the [checks](setup.md#6-check-it). To go back, rebuild with the previous version.
+
+All of it can be one script. Tried on 2026-12-31, from 2.12.0 to 2.12.1, it took a minute and a half.
 
 ## Back up
 

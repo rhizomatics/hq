@@ -35,11 +35,31 @@ version of this (real hostnames, IPs, fingerprints) in a private note, not here
   A new volume belongs to root: `chown` each to the user.
 - Files directly in the home directory (`.claude.json`, `.gitconfig`, `.ssh`) aren't covered. Keep them in dotfiles, or copy them.
 
-## 2. mise for consistent tooling
+## 2. Packages, mise, dotfiles and tools
 
-Set up [mise](../mise/setup.md) inside the container, as on every other machine: it installs the pinned tools (`gh`, an
-agent's CLI, language runtimes) and brings the shared config. Add the [vault](../mise/setup.md#3-the-vault) only if agents
-there need secrets.
+From where `incus` reaches the container, with `hq` checked out, in a terminal:
+
+```bash
+PROJECT=<project> DOTFILES=<owner>/<dotfiles repo> DOTFILES_ENV=<environments> capabilities/dev-host/provision.sh <container> <user>
+```
+
+The user must exist, and own their home and any volumes in it. It stops for a GitHub login and a signing key, and is safe to run again.
+[`DOTFILES_ENV`](../../reference/dotfiles.md#roles-decide-what-a-host-loads) is what `host-env` will print there, such as `development,server,debian`.
+
+| Step | As | Does |
+|---|---|---|
+| [`root.sh`](root.sh) | root | the few packages the next step needs |
+| [`user.sh`](user.sh) | the user | mise, checked against its checksum, the GitHub login, dotfiles, tools, the signing key |
+| `root.sh` again | root | every package in the user's `[bootstrap.packages]`, and fails if one is still missing |
+
+**Why two users:** `mise bootstrap` installs packages through `sudo`, which an agent's user shouldn't have, and root has no mise. So the
+user's mise only says which packages are missing, and root installs those names with `apt`. **`mise bootstrap` with `--skip packages` and nothing
+after it leaves a host without its compilers**, and nothing says so until a build fails.
+
+- **Add a system package** to the mise config, never by hand or in one host's build script: by hand, it's gone at the next rebuild.
+  Then run `provision.sh` again on each host.
+- To see what's missing, as the user: `mise bootstrap packages status`.
+- Add the [vault](../mise/setup.md#3-the-vault) only if agents there need secrets.
 
 ## 3. A headless browser, for an agent to drive
 
@@ -77,7 +97,7 @@ Add [code-server](../code-server/README.md), an agent's own CLI, or both.
 ## 7. Check it
 
 - `incus list <container>` shows it running, and it comes back after the host reboots.
-- `mise ls` lists the tools, and `gh auth status` succeeds.
+- `mise bootstrap packages status --missing` succeeds, `mise ls` lists the tools, and `gh auth status` succeeds.
 - `df -h /tmp` shows a disk, not `tmpfs` (see below).
 - One repo's checkout passes its own tests.
 
@@ -116,5 +136,9 @@ Two at full size may not fit in the host's memory, so stop the old one's agents 
   back to `1777 root:root` after attaching. Pair it with a scheduled cleanup job inside the instance (a
   script per systemd timer, or cron) that prunes what accumulates there — an agent's scratch directories
   older than a day or two is the common case — so the fix doesn't just delay the same problem.
+
+- **Replacing the root disk can delete dotfiles on every other host.** Where `~/.local` is on a volume, mise's history outlives the files
+  directly in the home directory. mise takes them for deleted, suggests `mise dot save`, and the next sync publishes the deletion. `provision.sh`
+  puts them back first, so run it before anything else, `mise` included.
 
 Traps in Incus itself are in [its own guide](../incus/usage.md#traps).

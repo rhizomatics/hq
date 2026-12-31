@@ -20,6 +20,7 @@ command will remove before running it, and never delete another session's scratc
 ## Upgrade
 
 - Tools: `mise upgrade`, within the cooldown set in mise's config.
+- After replacing the root disk or image: [`provision.sh`](setup.md#2-packages-mise-dotfiles-and-tools), before anything else.
 - The system: the distribution's own package manager, after `incus snapshot create <container> <name>`. Delete the
   snapshot once everything works.
 
