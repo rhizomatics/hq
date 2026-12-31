@@ -16,14 +16,13 @@ component, and stays. Nothing in them is wrong, so it goes in with the repo's ne
 
 ## Plan
 
-- [ ] @human Merge homeassistant-repl#143, which adds OpenChamber and OpenCode's web address to the section linked to
-- [ ] @agent supernotify
-- [ ] @agent autoarm
-- [ ] @agent appliance_autonotify
-- [ ] @agent camera_autonotify
-
-Then move this to `done/`.
+- [x] @human Merge homeassistant-repl#143, which adds OpenChamber and OpenCode's web address to the section linked to
+- [x] @agent supernotify: supernotify#476
+- [x] @agent autoarm: autoarm#204
+- [x] @agent appliance_autonotify: appliance_autonotify#164
+- [x] @agent camera_autonotify: camera_autonotify#118
 
 ## Log
 
 - 2026-12-31: found while updating the ha-repl docs for agent-plugins#15; the maintainer asked for it to be listed here.
+- 2026-12-31: done in all four, in the pull requests that move them to `ha-repl` 1.7.0, which the maintainer asked for.
