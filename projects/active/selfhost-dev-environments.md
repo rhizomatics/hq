@@ -21,7 +21,7 @@ proven yet; not ready to try it either, but the gaps below are mostly what's in 
 
 Three kinds of environment, each created and destroyed by one command:
 
-1. **Shared stack:** Longer running end to end environment, although still disposed and recreated on a schedule, so its config is always what the definitions say. Emulates a user environment using any or all of the products, including cross-platform usage like SignalK->Home Assistant.
+1. **Shared stack:** End to end environment, started on demand and kept between uses, although still disposed and recreated on a schedule, so its config is always what the definitions say. Emulates a user environment using any or all of the products, including cross-platform usage like SignalK->Home Assistant.
 2. **Ephemeral environments:** created for one purpose and disposed of after, in two flavours:
    - **Controlled:** built exactly to a spec (pinned versions, seeded state, a given branch) for both the container or VM and the application, so every run starts from the same place. For automated test suites, and previews of an app for visual feedback.
    - **Exploratory:** made by the maintainer or an agent to diagnose an issue or research a new feature, with no approval needed, and cleaned up automatically if nobody does it by hand.
@@ -68,7 +68,8 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 - **Ephemeral:** devenv1 has 16GB and an N100, so a stopped instance sitting on disk costs real headroom. A
   definition can set `ephemeral = true`; `devenv.py` then launches every instance ephemeral, so Incus
   deletes it the moment it stops. The default for controlled environments (previews, integration test
-  suites), which are rebuilt per run anyway; the shared stack stays non-ephemeral since it's long running.
+  suites), which are rebuilt per run anyway; the shared stack stays non-ephemeral,
+  since it runs on demand and has to survive being stopped between uses.
 - **Agent rights:** a restricted Incus certificate for agents, limited to the environments' projects, so agents
   can't touch the instances made by hand. The maintainer's certificate stays admin. If that certificate's
   allow-list needs to cover "everything except `services` and `experiments`" (the two hand-made projects), it
@@ -85,7 +86,7 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
   stack keeps them across rebuilds so its clients keep working.
 - **ha-repl:** every environment with Home Assistant runs ha-repl's server component, so agents can work inside it
   with no lease, from the environment's `dev-*` fnox profile.
-- **Rebuilds:** the shared stack weekly and on demand, each followed by a smoke check (HA API up, SignalK delta
+- **Rebuilds:** the shared stack weekly (in doubt since it runs on demand: see **Questions**) and on demand, each followed by a smoke check (HA API up, SignalK delta
   stream, MQTT publish/subscribe round trip). Image versions pinned in a definition (`stack.toml`, a preview's
   own compose file) are meant to track the latest public release, not just the version first typed in; the
   weekly rebuild is where that bump should happen, same cooldown as everywhere else (2 days for Home Assistant,
@@ -115,6 +116,10 @@ As decided on 2026-12-06 (see **Decisions**); how it's built is hq-private `envi
 
 For the maintainer to decide; the notes are trade-offs, not answers.
 
+- **Does the shared stack still need a weekly rebuild?** It was agreed on 2026-12-06, when the stack was to be kept running. Since
+  2026-12-31 it's normally stopped (see **Decisions**), so a scheduled rebuild would have to start it, on a server without room to
+  keep it up, and stop it again. The other way is to rebuild it when it's next needed and its images are out of date, which makes
+  that check slower to start.
 - **HAOS VM as well as the HA container?** (carried over from 2026-12-07) A VM would run the real Home
   Assistant OS rather than the `home-assistant/home-assistant` container; more faithful to a user's install,
   heavier to launch. HA's own installer doesn't fit Incus (it targets hardware, Proxmox or UTM). Decide once
@@ -227,6 +232,9 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 
 ## Decisions
 
+- 2026-12-31 jeyrb: the shared stack runs on demand, only for checks that need its platforms working together, as devenv1 hasn't room to
+  keep it up. Most checks need only a controlled environment of their own
+  ([Development](../../policies/development.md#checking-against-a-running-instance)).
 - 2026-12-31 jeyrb: OpenChamber and code-server are upgraded in place, by one command each, not rebuilt from scratch as a routine: setting up code-server afresh
   took an evening. The lead agent for work on the dev server's own services runs on that server, not in one of its containers.
 - 2026-12-06 jeyrb: two kinds of environment: the shared stack, and ephemeral ones, either controlled (built to

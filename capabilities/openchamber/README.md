@@ -3,7 +3,7 @@ title: OpenChamber
 summary: A web and phone workspace for running agents across every repo, with parallel sessions, schedules and notifications
 status: trial
 requires: dev-host
-checked: 2026-12-30, 2.12.0 from its image on Incus. HQ's configuration was tested; the container commands are from the docs and an inspected container, not run
+checked: 2026-12-31, upgraded from 2.12.0 to 2.12.1 on Incus, and HQ's configuration tested. The commands that create the container, and all those for Docker and Podman, are from the docs and an inspected container, not run
 ---
 
 # OpenChamber
