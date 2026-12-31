@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-30
+updated: 2026-12-31
 ---
-# Dependabot sweep 2026-12-30
-No open Dependabot PRs in any repo (hq-private is a private repo outside the registry's repos, so unchecked). `hass_mikrotik_sms` is checked out but not readable from this session and not in `products.toml`.
+# Dependabot sweep 2026-12-31
+No open Dependabot PRs in any repo in `products.toml`.
