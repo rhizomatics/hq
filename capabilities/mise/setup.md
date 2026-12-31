@@ -31,7 +31,7 @@ Two keys: one agents can use unattended, for dev secrets, and one behind a passp
 
    ```bash
    umask 077; mkdir -p ~/.config/fnox; cd ~/.config/fnox
-   age-keygen -o dev-key.txt
+   age-keygen -pq=false -o dev-key.txt
    age-keygen -y dev-key.txt        # its public key
    ```
 
@@ -39,8 +39,14 @@ Two keys: one agents can use unattended, for dev secrets, and one behind a passp
    on disk unencrypted. It prints the public key:
 
    ```bash
-   umask 077; age-keygen | age -p -o ~/.config/fnox/prod-key.age
+   umask 077; age-keygen -pq=false | age -p -o ~/.config/fnox/prod-key.age
+   age -d ~/.config/fnox/prod-key.age | age-keygen -y -
    ```
+
+   Take the public key from the second line, which reads it back from the finished key: one saved on the way can belong to an attempt that was abandoned.
+   Don't make the key again once secrets are encrypted to it.
+
+   `-pq=false` matters if machines share a vault: `age` 1.4 makes a newer kind of key by default (`age1pq1...`), and one file can't be encrypted to both kinds.
 
    The passphrase goes in the owner's password manager. **Without it, the production secrets can't be recovered.**
 4. `~/.config/fnox/config.toml`:
@@ -94,56 +100,3 @@ for each dev profile.
 
 Make every key for one provider the same type. age 1.4 makes post-quantum keys (`age1pq1...`), which can't share a provider with older
 `age1...` ones.
-
-## A dev machine with no production vault
-
-Leases can come from a production machine instead, so that the dev machine stores no production secret at all. While one is open, a single SSH
-connection from the production machine carries the leased services and their secrets. How it's limited, and what it doesn't protect against:
-[the design](../../projects/active/vault-homes.md#route-to-production-services). Everything is in [`remote-lease/`](remote-lease/).
-
-**Needs:** Docker on the production machine; a way for it to start an SSH connection to the dev server, and none the other way. Services on plain HTTP, for
-now: with HTTPS the service's own name also needs a hosts entry on the dev machine, which is untested.
-
-**On the dev machine**
-
-1. An SSH server's files. If it isn't installed, and can't be, as in a container without root, unpack it (Debian):
-
-   ```bash
-   mkdir -p ~/.local/opt/openssh-server && cd "$(mktemp -d)"
-   apt-get download openssh-server libwrap0 libwtmpdb0
-   for d in *.deb; do dpkg-deb -x "$d" ~/.local/opt/openssh-server; done
-   ```
-
-   If it is installed, set `REMOTE_LEASE_SSHD_ROOT=/` instead.
-2. Copy `mise-tasks.toml` to `~/.config/mise/conf.d/remote-lease.toml`, and remove `leases.toml` from there. The task names are the same.
-3. Put the production side's public key (below) in `~/.local/state/remote-lease/production.pub`.
-4. `mise run lease-start <service>` starts the SSH server, as your own user, on port 2222. Its host key is then in `host_key.pub`, in the same folder.
-
-**On the dev server**, if the production machine reaches the dev container through it: a key that can only pass through, in `authorized_keys`:
-
-```text
-restrict,port-forwarding,permitopen="<container address>:2222",command="/bin/false" <the production side's public key>
-```
-
-**On the production machine, by its owner**
-
-1. The vault, as in step 3 above, with `key_file` written as `~/.config/fnox/prod-key.age`.
-2. In `~/.config/remote-lease/`, mode 700: a key made for this alone (`ssh-keygen -t ed25519 -N "" -f key`); `ssh_config` and `lease.toml`, from the
-   examples; and `known_hosts`, with the host keys of the dev server and of the dev container (`[<address>]:2222 <host_key.pub>`). Compare them with the
-   ones on those machines: nothing is accepted on trust.
-3. In a copy of `remote-lease/`: `docker build --build-arg UID="$(id -u)" -t vault-lease .`, and put `lease-start` on the `PATH`. Review changes before
-   building again: this is the code that handles the passphrase.
-
-**Check it** with a dummy service and secret, and `max_minutes = 1`:
-
-| Do | Expect |
-|---|---|
-| dev: `mise run prod-run demo -- true` | refused: no lease |
-| production: `lease-start demo </dev/null` | refused: needs a terminal |
-| production: `lease-start` for a service that isn't listed | refused |
-| production: `lease-start demo`, with a wrong passphrase | no lease |
-| production: `lease-start demo` | "Lease open", after the passphrase |
-| dev: `mise run prod-run demo -- printenv` | the secret's name, its value hidden |
-| dev: `curl` to the leased port, then wait a minute and repeat | answers, then refused |
-| production, after a minute: `docker ps` | no `vault-lease` |
-| dev: `mise run lease-end` during a lease | it ends on both sides |

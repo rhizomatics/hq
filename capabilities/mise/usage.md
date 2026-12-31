@@ -14,14 +14,8 @@
 
 Agents never open a lease, print a value, or read production secrets with `fnox` directly. End the lease when the task is done.
 
-### With leases from a production machine
-
-Set up as in [setup](setup.md#a-dev-machine-with-no-production-vault). An agent runs `mise run lease-start <service>`, then tells the owner why it needs it. The
-owner runs `lease-start <service>` on the production machine. `prod-run`, `lease-status` and `lease-end` work as above.
-
-- The lease lasts an hour, and carries on if the owner's terminal closes. To end it there: Ctrl-C, or `docker stop vault-lease`.
-- One lease at a time. A dropped connection ends it.
-- `prod-run` hides secrets in the output, addresses included.
+This is for production machines. A development machine has no production profiles: agents there
+[send a brief](../../policies/secrets.md#asking-about-production).
 
 ## Add or change a secret
 
@@ -34,6 +28,16 @@ process list. This needs only the public key, so an agent can add a production s
 
 An owner typing one in: `fnox -c ~/.config/fnox/config.toml -P prod-<service> set <KEY> -p prod`, which prompts. Either one ends an open
 lease.
+
+## One vault for several machines
+
+Copies made by hand drift apart. Keep one encrypted file per environment in a private repo, with every machine's public key in `recipients`, and have each
+machine's `config.toml` import it: `import = ["prod-vault/prod.toml"]`. Key files never go in the repo. Then:
+
+- **Change a secret in the shared file** (`fnox -c prod.toml --no-daemon -P prod-<service> set <KEY> -p prod`), commit and push. Set through a machine's own
+  config, it stays on that machine and hides the shared one.
+- **Before merging old copies, compare values as well as names,** in a script that prints only names.
+- **Keep the environments in separate repos,** and give no development machine access to the production one.
 
 ## Back up
 
@@ -54,6 +58,10 @@ up `dev-key.txt` in the clear: make a new one, and set the dev secrets again.
 | "Lease NOT opened ... no fnox daemon" | `[daemon]` isn't enabled | add it to fnox's config |
 | A lease is open, but a secret is empty | `fnox` was run by hand, with other flags | use `prod-run` |
 | A new secret isn't found | it was run without `-c`, so it went into another `fnox.toml` | always pass `-c` |
+| "No matching keys found" | the passphrase was right, but the secrets were encrypted to another key | compare `age -d prod-key.age \| age-keygen -y -` with `recipients` |
+| The passphrase is asked for twice | the first try was wrong, and the secret it was for is missing | end the lease and open it again |
+| A vault seems to hold a secret that isn't in its file | fnox merges in the global config, even with `-c` | set `FNOX_CONFIG_DIR` to an empty folder when comparing files |
+| A secret is still in plain text after encrypting it | `import` leaves an old `default = "..."` beside the new value | delete the `default`, then look at the line's length, not its value |
 | A command succeeds with empty secrets | fnox only warns when it can't decrypt | test the variable is set, as `prod-run` does |
 | "config file is not trusted" in a new git worktree | trust is per path | read `mise.toml`, then `mise trust` |
 | Tools won't install in a cloud sandbox | its network policy blocks some hosts | run the script itself, not through `mise run` |

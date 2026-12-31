@@ -167,6 +167,7 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   needed, since it already works from those two variables, ephemeral environments included
 - [x] @pair Decide whether controlled environments may be a Home Assistant OS VM as well as the HA container (see
   **Questions**)
+- [ ] @pair One command each to upgrade OpenChamber and code-server in place, led by an agent on the dev server itself: OpenChamber first
 - [ ] @pair Scheduled weekly rebuild with the smoke check, pulling `stack` and preview images up to the latest
   public release on each run (2-day cooldown), not just redeploying the version already pinned
 - [ ] @pair On-demand environment pinned to the latest HA beta/rc image, for the occasional container-level
@@ -226,6 +227,8 @@ For the maintainer to decide; the notes are trade-offs, not answers.
 
 ## Decisions
 
+- 2026-12-31 jeyrb: OpenChamber and code-server are upgraded in place, by one command each, not rebuilt from scratch as a routine: setting up code-server afresh
+  took an evening. The lead agent for work on the dev server's own services runs on that server, not in one of its containers.
 - 2026-12-06 jeyrb: two kinds of environment: the shared stack, and ephemeral ones, either controlled (built to
   spec, for automated tests or previews for visual feedback) or exploratory (diagnosing an issue, researching a
   new feature). Agreed the proposed isolation (Incus project per environment), restricted agent certificate,
@@ -329,3 +332,5 @@ For the maintainer to decide; the notes are trade-offs, not answers.
   signalk-bluetti-plugin#64 and remote_logger#190. Each repo creates its preview when there isn't one, and deletes it to stop it. Measured:
   SignalK about 360 MiB, Home Assistant with OpenObserve beside it about 1.25 GiB with caches. The old `previews` project and what incus-compose left
   are gone. Expired previews are deleted by a daily scheduled check, with no agent unless it fails.
+- 2026-12-31: code-server is rebuilt from scripts, on separate volumes. It took a person and agents in three places, mostly because none of them could see the whole
+  job: lessons are in the dev-host, code-server, OpenChamber, Incus, mise and dotfiles guides. `incus rebuild`, tested on a throwaway container, kept its volumes and settings.

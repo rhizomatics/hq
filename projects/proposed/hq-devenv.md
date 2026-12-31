@@ -42,7 +42,7 @@ Combine material from:
 - Dev and Prod separated by Wireguard
   - Into dev: WireGuard terminates on each dev host (see [Dev access](#dev-access)), not on the prod router and not in the control plane. A dev tunnel never puts a client in the prod router's VPN zone, so it can't become a route into the prod LAN
   - The prod router (UniFi or similar) only provides the dev VLAN, its firewall zone, a port forward to each dev host's WireGuard, and one narrow LAN → dev host rule for clients at home. Tailscale an alternative
-  - Out of dev: reverse access as break glass to prod-test services like own HA or SK to debug, limited to those services, and opened only through a lease. No route of its own: proposed 2026-12-30, the SSH connection that forwards a lease's secrets from a prod machine carries the services too ([design](../active/vault-homes.md#route-to-production-services)), replacing a peer on the prod router's WireGuard
+  - Out of dev: nothing. Production is looked at from a production machine, never from dev ([decided 2026-12-30](../active/vault-homes.md#design))
 - Static site generator for hone page
   - Links to each provisioned service
 - Incus based infra
@@ -88,23 +88,20 @@ them on and off. Those switches are part of the boundary: whatever can work them
 uses may control them. An ordinary, non-admin Home Assistant user can.
 
 The analysis so far: every new use of the dev server has so far needed another router rule, made by hand. WireGuard
-should replace the rules for people's devices, but not the one for the production machine.
+should replace the rules for people's devices.
 
 | Connection | Today | Proposed |
 |---|---|---|
 | Laptops and phones to dev | the production VPN, then a router rule open to any port on dev | WireGuard to the dev host, with limits for each device |
-| Production machine to dev, SSH, for a [lease](../active/vault-homes.md#route-to-production-services) | one router rule: one machine, one port | keep it |
+| Production machine to dev, SSH | blocked: the rule opened for a lease route was removed 2026-12-30 | blocked |
 | Dev to the Forgejo server, for the dev vault | one router rule: one port, **started from dev** | remove it, by moving where the dev vault is kept |
 | Dev to anything else in production | blocked | blocked |
 
-That leaves the router with two rules and a port forward, none needing a change for a new service or preview: WireGuard's port to the dev host
-(from the LAN, and forwarded from the internet), and SSH from the one production machine.
+That leaves the router with one rule and a port forward, neither needing a change for a new service or preview: WireGuard's port to the dev host,
+from the LAN, and forwarded from the internet.
 
 - **The router still keeps the networks apart.** WireGuard decides who gets into dev. It doesn't stop dev reaching production, so the rule that blocks
   that stays, whatever else changes.
-- **Why not the production machine too.** SSH already encrypts the lease, and checks both ends. A tunnel would also give that machine an address on the
-  dev side, through which dev could try to connect back, and ports that Docker publishes there are easily left open to it by mistake. If a tunnel is ever
-  needed, it goes inside the vault service's own container, not on the machine.
 - **Why not through the control plane.** Dev would be out of reach whenever it was down, and it would have to route traffic, which it's designed not
   to. It can hold the list of devices, their public keys and limits, and apply them to each dev host.
 - **The dev vault** is the only reason dev starts connections into production. It holds nothing but dev secrets, so its repo can live on the dev side,
@@ -220,13 +217,12 @@ To prove before relying on it:
 
 Two vaults, kept apart:
 
-- **Prod vault** (`prod-*` fnox profiles and their key). It never leaves prod. When a dev-side job needs a
-  prod secret, a lease is opened on a prod machine and the secret is forwarded (`fnox forward`): it is in
-  the control plane's memory for the lease only, never stored there. The same as break-glass.
+- **Prod vault** (`prod-*` fnox profiles and their key). It never leaves prod, and nothing in it is lent to dev. A dev
+  agent that needs to know about production [sends a brief](../../policies/secrets.md#asking-about-production).
 - **Dev vault** (`dev-*` profiles: environment credentials, dev hosts' Incus certificates, dev WireGuard
   keys). The control plane can be its source, encrypted to its own key, never the prod key. Losing the
   control plane then exposes only what is already dev-trust.
-- **Test:** anything that gives routine power over prod stays prod-side, even under a lease. For example a
+- **Test:** anything that gives any access to prod stays prod-side. For example a
   write-capable router API key, a broad GitHub org token, or write access to prod logging.
 - **Backups** of the dev vault and the control plane's config are pulled by prod (prod starts the
   connection), so nothing in dev pushes into prod.

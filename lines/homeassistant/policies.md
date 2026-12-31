@@ -42,7 +42,8 @@ These are the ones that apply to Home Assistant products.
 - [Release][12]: Immutable, semantically versioned releases with notes in a standard format.
 - [Release workflows][13]: Workflow patterns shared by every immutable release: tag-driven, hash-pinned, least
   privilege, scanned-clean.
-- [Secrets][14]: No plaintext secrets; agents reach production only through a short lease a human opens.
+- [Secrets][14]: No plaintext secrets; agents reach production only from a production machine, through a short lease a
+  human opens.
 - [Security escalation][15]: Which security alerts reach the maintainer, and which are the platform's to fix.
 - [Translations][16]: Where an app's translations live, keeping languages in step, and spell checking without flagging
   other languages.
