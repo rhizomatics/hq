@@ -18,6 +18,6 @@ Three scripts here do the common part, for a plain Linux container or an app ima
 the GitHub login, dotfiles, tools and a commit signing key. What an app adds is in its own guide. Run them through
 [`provision.sh`](setup.md#2-packages-mise-dotfiles-and-tools), again after anything that replaces the root disk.
 
-- **Needs:** an [Incus](../incus/README.md) server, and a host name that resolves to it.
+- **Needs:** an [Incus](../incus/README.md) server (for an app image on Docker or Podman, [run the scripts by hand](setup.md#with-docker-or-podman)), and a host name that resolves to it.
 - **Data:** the checkouts and the home directory, in the container's root disk unless given volumes of their own.
 - **Next:** [setup](setup.md), [usage](usage.md), [remove](remove.md)

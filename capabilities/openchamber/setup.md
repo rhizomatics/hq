@@ -71,7 +71,8 @@ Over plain HTTP from another machine it works, but won't accept secrets, and the
 
 The image is made a [development host](../dev-host/README.md) like any other. It has no `sudo`, and leaves out `curl`, `zsh`, compilers and more.
 
-1. From the server, run [`provision.sh`](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools) with the user `openchamber`. Add
+1. From the server, run [`provision.sh`](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools) with the user `openchamber`
+   ([by hand](../dev-host/setup.md#with-docker-or-podman) on Docker or Podman). Add
    [the vault](../mise/setup.md#3-the-vault) if agents here need secrets, with a dev key of its own.
 2. Sign in to the model provider in **Settings**.
 3. Clone `hq`, the private repo beside it, and the product repos (`mise run checkout` in `hq`). Add each as a project.

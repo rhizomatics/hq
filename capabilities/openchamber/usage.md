@@ -34,7 +34,8 @@ OpenChamber's memory, Todos, Plans and saved workflows can't be seen by any othe
 4. Delete the container's own snapshots, since `incus rebuild` refuses while it has any. Snapshots of its volumes can stay.
 5. Incus: `incus stop <name>`, `incus rebuild ghcr:openchamber/openchamber:<version> <name>`, `incus start <name>`. Docker:
    remove the container, not its volumes, and run the new version with the same options.
-6. **Before anything else, `mise` included:** [`provision.sh`](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools). System packages and the dotfiles in the
+6. **Before anything else, `mise` included:** [`provision.sh`](../dev-host/setup.md#2-packages-mise-dotfiles-and-tools), or its steps
+   [by hand](../dev-host/setup.md#with-docker-or-podman) on Docker or Podman. System packages and the dotfiles in the
    home directory went with the old image, and mise would publish those files as deleted to every other host.
 7. Put back `.claude.json`, and run the [checks](setup.md#6-check-it). To go back, rebuild with the previous version.
 

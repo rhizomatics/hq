@@ -15,7 +15,8 @@ on OpenCode, and can run Claude through a Claude subscription.
 **Choose [code-server](../code-server/README.md) instead** for editing by hand.
 
 - **Needs:** somewhere to run a container (Incus, Docker or Podman); its container is then made a
-  [development host](../dev-host/README.md), with that guide's scripts.
+  [development host](../dev-host/README.md), with that guide's scripts:
+  one command on Incus, [by hand](../dev-host/setup.md#with-docker-or-podman) on Docker or Podman.
   HTTPS to reach it from other machines.
 - **Agents:** reads HQ's `AGENTS.md` and `.claude/skills/`, but not `.claude/agents/`. HQ generates `.opencode/` for it
   (`mise run opencode`).

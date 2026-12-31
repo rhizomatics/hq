@@ -60,6 +60,29 @@ after it leaves a host without its compilers**, and nothing says so until a buil
   Then run `provision.sh` again on each host.
 - To see what's missing, as the user: `mise bootstrap packages status`.
 - Add the [vault](../mise/setup.md#3-the-vault) only if agents there need secrets.
+- **No sudo isn't a wall.** The user can edit their own mise config, so whoever runs `provision.sh` installs whatever Debian packages it names.
+  Where agents work there, read the list first: `mise bootstrap packages status --missing`, as the user.
+- **`UNATTENDED=1`** skips the GitHub login and the signing key. A rebuild keeps both if `~/.config` and `~/.ssh` are on volumes. Without the login,
+  a new host can't fetch private dotfiles, so it stops there; without the key, it can't sign commits. Run it again in a terminal to finish.
+- A dotfile deleted on this host but not yet saved with `mise dot save` comes back at the next run.
+- `mise_version` in `user.sh` is only what a new host starts with: change it with both checksums. A host that has mise keeps its own version.
+- **These scripts are the source.** An app's own build script calls them from an `hq` checkout, and doesn't copy them.
+
+### With Docker or Podman
+
+`provision.sh` drives only `incus`. This does the same by hand, from `capabilities/dev-host`, with `podman` in place of `docker` if that's yours.
+**Not run yet**: it's `provision.sh` translated.
+
+```bash
+c=<container> user=<user> home=/home/<user>
+docker exec -u root $c sh -c 'rm -rf /opt/dev-host && mkdir -m 755 /opt/dev-host'
+for f in root.sh user.sh; do docker cp $f $c:/opt/dev-host/$f; done
+docker exec -u root $c sh -c 'chown root:root /opt/dev-host/* && chmod 755 /opt/dev-host/*'
+docker exec -u root $c /opt/dev-host/root.sh $user
+docker exec -it -u root $c runuser -u $user -- env -i HOME=$home USER=$user TERM=$TERM PATH=/usr/local/bin:/usr/bin:/bin \
+  DOTFILES=<owner>/<dotfiles repo> DOTFILES_ENV=<environments> /opt/dev-host/user.sh
+docker exec -u root $c /opt/dev-host/root.sh $user
+```
 
 ## 3. A headless browser, for an agent to drive
 

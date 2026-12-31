@@ -7,7 +7,10 @@ cd "$(dirname "$0")"
 c=${1:?usage: provision.sh [<remote>:]<container> <user>} user=${2:?which user?}
 incus=(incus); [ -z "${PROJECT:-}" ] || incus+=(--project "$PROJECT")
 
-for f in root.sh user.sh; do "${incus[@]}" file push "$f" "$c/opt/dev-host/$f" --create-dirs --mode 755 </dev/null; done
+# A push keeps the pusher's uid, often the same number as the container's user, who could then change what root runs. So root owns both
+# the directory and the files, and whatever was there before goes.
+"${incus[@]}" exec "$c" -- sh -c 'rm -rf /opt/dev-host && mkdir -m 755 /opt/dev-host' </dev/null
+for f in root.sh user.sh; do "${incus[@]}" file push "$f" "$c/opt/dev-host/$f" --uid 0 --gid 0 --mode 755 </dev/null; done
 home=$("${incus[@]}" exec "$c" -- getent passwd "$user" </dev/null | cut -d: -f6)
 [ -n "$home" ] || { echo "$c has no user $user" >&2; exit 1; }
 
