@@ -983,5 +983,55 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Tabs on the dashboard now show each appliance's name beside its icon."
+ },
+ "signalk-delta-squelch-plugin@v0.6.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Readings that return after a sensor gap are sent at once instead of waiting up to a minute, and a single bad GNSS fix is no longer confirmed by repeated sentences or accepted after the boat has sat still. Headings near north and wind angles near dead astern are squelched properly."
+ },
+ "signalk-bluetti-plugin@v2.3.0": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Battery capacity paths were reporting energy where SignalK server 2.38.0 expects charge, so a 1,024Wh unit showed as about 1,024Ah. Energy now has its own `nominalEnergy` and `remainingEnergy` paths; anything reading `capacity.nominal` as energy needs to switch."
+ },
+ "updates2mqtt@v1.23.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Node-wide hold and cooldown settings and signature checking can now be set by environment variable with no config file, and registries using Negotiate or NTLM authentication work. It also no longer stops and restarts repeatedly when a running container's image has been removed."
+ },
+ "supernotify@v2.22.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Phone numbers written with spaces, hyphens or brackets were silently ignored, so some recipients never got an SMS. They are now recognised and sent in the plain format services such as Amazon SNS need."
+ },
+ "signalk-ble-sensors-plugin@v1.2.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "SwitchBot Meter and Meter Plus are now recognised, and low-battery alerts clear as soon as you switch them off. Fixes battery readings over 100% and Govee H5075 sensors being missed or misread."
+ },
+ "signalk-teltonika-sms-plugin@v0.3.4": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "The plugin status now shows when the router can't be reached or refuses the login, instead of always saying it is relaying. The rate limit counts every text sent, so with several recipients check that the default of 10 an hour is still enough."
+ },
+ "signalk-cli@v3.0.3": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Failed requests give a short plain message with suggestions for fixing them. `stream deltas` no longer waits forever on keepalives, and invalid `--from` or `--to` values are reported instead of crashing or querying the wrong period."
+ },
+ "homeassistant-repl@v1.5.1": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds a Domain Catalogue of every core integration, including those arriving in the next release, and 'did you mean' hints for mistyped entities, paths, areas and SQL names."
+ },
+ "remote_logger@v2.14.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Redaction now covers sensitive values inside lists and tuples, so tokens in state attributes are no longer exported. OTLP protobuf output also sends negative numbers correctly and no longer drops a whole batch on one bad value."
+ },
+ "signalk-teltonika-sms-plugin@v0.3.3": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "The plugin was listening on a path nothing publishes, so it said it was relaying notifications but sent no SMS. It now sends them, with the notification's location in the text on SignalK server 2.38.0 and later."
  }
 }
