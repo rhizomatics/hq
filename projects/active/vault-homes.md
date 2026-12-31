@@ -75,7 +75,7 @@ The third is slower than direct access. In return there's no route, key, listene
 - [x] @human Add an access key for the OpenChamber container, for that repo only (2026-12-30)
 - [x] @pair Fill the shared file from the existing dev profiles, without `dev-incus` (2026-12-30)
 - [x] @pair Move the OpenChamber container to importing it, checking every secret (2026-12-30)
-- [ ] @pair Give the rebuilt code-server its own key and access to it, and no production profiles
+- [x] @pair Give the rebuilt code-server its own key and access to it, and no production profiles
 - [ ] @agent Tasks to add a dev secret and to add or remove a machine, so nobody edits the file by hand
 - [ ] @pair Back up Forgejo itself to the second production machine, and test a restore
 
@@ -121,3 +121,4 @@ The third is slower than direct access. In return there's no route, key, listene
   guide are in git history, in hq#133, and the route's design and tests in hq#130.
 - 2026-12-31: the production vaults are one master: 40 secrets, 37 from the primary and 3 that only the laptop had. The one value that differed was an
   address. Both machines import it, and a lease opens on each.
+- 2026-12-31: code-server is rebuilt from scripts, with its own key to the dev vault and nothing from production.
