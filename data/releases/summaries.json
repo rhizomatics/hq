@@ -1033,5 +1033,10 @@
   "include": true,
   "kind": "critical-fix",
   "summary": "The plugin was listening on a path nothing publishes, so it said it was relaying notifications but sent no SMS. It now sends them, with the notification's location in the text on SignalK server 2.38.0 and later."
+ },
+ "remote_logger@v2.15.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Syslog now sends the hostname, with an optional Hostname setting, and multi-line events and stack traces over UDP arrive as one record instead of one per line. Breaking: some Syslog fields change, so saved searches, dashboards and alerts may need updating."
  }
 }
