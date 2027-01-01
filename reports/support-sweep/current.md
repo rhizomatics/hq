@@ -18,4 +18,4 @@ Cleared since last run: [supernotify#416](https://github.com/rhizomatics/superno
 > Thanks for the suggestion. Checking it against the directory's listing rules (free, open source, relevant to boat tech); I'll add it to Education or say what's missing.
 
 ## Outside pull requests
-- [boat-tech-directory#101](https://github.com/rhizomatics/boat-tech-directory/pull/101) (CoastalHours, area signalk): sent to pm for product review; see the hq issue below.
+- [boat-tech-directory#101](https://github.com/rhizomatics/boat-tech-directory/pull/101) (CoastalHours, area signalk): product review: merge, once the maintainer has opened the site (unconfirmed from the sandbox); hq issue [hq-private#293](https://github.com/rhizomatics/hq-private/issues/293).
