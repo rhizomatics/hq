@@ -47,13 +47,45 @@ duplication to a paragraph and a feature list.
    - icon, `<name> - <strap line>` and shields;
    - the strap line as the first `##`;
    - a short summary and key features;
-   - one screenshot, by absolute URL;
+   - one captivating screenshot, by absolute URL ([Icons and screenshots](#icons-and-screenshots));
    - a prominent link to the site's Quick Start, then the docs home;
    - the related-products footer.
 
    Every link and image uses an absolute URL.
 3. Move the rest of README into `docs/` pages, and redirect any old README anchors that releases' changelogs link to.
 4. The site builds and its link check passes. README reads right on GitHub, and on npm or PyPI after the next release.
+
+## Icons and screenshots
+
+Every README has the product's icon and one captivating screenshot: the moment a user wants the product for, readable at
+phone width, rather than a settings page or a table of data. It may be there already, be elsewhere in the docs, or need
+retaking. As of 2027-01-01, a first judgement from the images in each repo, for the maintainer to overrule:
+
+| Product | Icon on README | Screenshot |
+|---|---|---|
+| signalk-einklabel-plugin | no, only a temporary `icon_tmp.png` | **Use**: the photo of the tide label on README now |
+| signalk-datalab-plugin | no, has `logo.svg` | **Use** `geospatial.png`, cropped to the chart, or `polar_diagram.png`; the gallery on README is mostly text |
+| hq-stats | yes | **Use**: the downloads chart; the wide one in `docs/images/` is better than the phone one on README |
+| homeassistant-repl | yes | **Use** `openchamber_bigpickle_query.png`, an agent answering from a live Home Assistant; none on README |
+| updates2mqtt | yes | **Retake** the phone's list of updates: the right picture, but 297 pixels wide with a tap mark on it |
+| appliance_autonotify | yes | **Retake** at full size: the dishwasher one is 640 pixels wide; the oven one is sharp, and stands in well |
+| remote_logger | yes | **Retake** Home Assistant events in OpenObserve, closer in: too small to read now |
+| signalk-einklabel-genai-plugin | no, only a temporary `icon_tmp.png` | **Retake** as a photo of a real label; the forecast image has a scroll button over it |
+| signalk-ble-sensors-plugin | no, has `icon.svg` | **Retake** on a dashboard or instrument panel, not the data browser |
+| signalk-bluetti-plugin | no, has `icon.svg` | **Retake** likewise, with the power bank in use |
+| boat-tech-directory | no, has `logo.jpg` | **Retake** a full section page; `blueprint.jpg` could be the banner |
+| pico-ble-proxy | no, has none | **Retake** as a photo of the Pico, or Home Assistant's Bluetooth map; the four on README are set-up steps |
+| supernotify | yes | **New**: one event arriving on several channels at once; those on README are a statistics card and a form |
+| camera_autonotify | yes | **New**: a camera notification on a phone, with its picture; the docs have only settings |
+| autoarm | yes | **New**: a phone notification of arming itself, or the alarm panel; `state_history.png` stands in |
+| anpr2mqtt | yes | **New**: a plate read with its picture in Home Assistant; `ha_entities.png` in its docs shows updates2mqtt's entities |
+| signalk-cli | no, has `logo.svg` | **New**: a terminal showing live boat data |
+| signalk-delta-squelch-plugin | no, has `icon.png` | **New**: a before and after chart of a noisy path |
+| signalk-teltonika-sms-plugin | no, has `icon.svg` | **New**: a boat alarm arriving as a text message |
+| pico-ais-reporter | no, has none | **New**: a photo of the Pico aboard, or the boat on an AIS map |
+
+Before one is published, check it for what shouldn't be public: faces, number plates, home and boat locations, network
+names and addresses.
 
 ## Plan
 
@@ -66,6 +98,11 @@ duplication to a paragraph and a feature list.
 - [x] @pair updates2mqtt ([#301](https://github.com/rhizomatics/updates2mqtt/pull/301), merged 2027-01-01): absolute links in README.md and its translations now, without waiting for a docs edit, since
   some don't work on GitHub either
 - [ ] @pair appliance_autonotify ([#169](https://github.com/rhizomatics/appliance_autonotify/pull/169), draft): a trial README, to settle the style before any other product's
+- [ ] @human Phone shots and photos that need a real home or boat: appliance_autonotify and camera_autonotify first, the rest
+  as each README comes up
+- [ ] @agent Screenshots a development Home Assistant or SignalK can show, and terminal ones, as each README comes up
+- [ ] @pair Icons for pico-ais-reporter and pico-ble-proxy, and final ones for the two eInk label plugins
+  ([branding-overhaul](../proposed/branding-overhaul.md))
 - [ ] @pair camera_autonotify next, once the trial's style is agreed
 - [ ] @pair signalk-datalab-plugin, alongside [starlight-shared-elements](../proposed/starlight-shared-elements.md)
 - [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
@@ -79,6 +116,7 @@ duplication to a paragraph and a feature list.
   Marketplace and the SignalK App Store, no longer doubling as the site's `index.md`.
 - 2027-01-01 — Started. Not a quick project: each README is its product's main advertising hoarding, and being concise is harder than
   being long-winded. Products other than those named in the Plan wait until their docs are next edited.
+- 2027-01-01 — Every README needs the product's icon and a captivating screenshot, which may be there already or need retaking.
 
 ## Log
 
