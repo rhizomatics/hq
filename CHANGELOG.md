@@ -19,6 +19,8 @@ title: What's New
 
 ## Policies
 
+- [Documentation](policies/docs.md#links): every link and image in README.md is an absolute URL, as app stores and package
+  registries show it too. It used to be `docs/...`.
 - [Development](policies/development.md#the-same-change-in-many-repos): the same change to many repos goes out three repos at a
   time, so it doesn't fill the org's 20 job slots.
 - [Release Workflows](policies/release_workflows.md): CI tests every supported version, and is the only place tests run. The

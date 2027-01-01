@@ -61,6 +61,18 @@ The first H2 heading will be a repeat of the strap line.
 
 README.md will focus on brief summary of what the app is and key features. The link to a separate 'Quick Start' page will be featured.
 
+#### Links
+
+Every link and image in README.md, translated ones included, is an absolute URL. The Home Assistant Marketplace, the SignalK App Store, npm and
+PyPI show README.md too, and there a relative link fails or opens the Markdown source on GitHub, where a page that
+the site fills in, such as a section's list of pages, is only a placeholder.
+
+- A page on the docs site is linked by its site URL, never as `docs/...`.
+- A file that isn't on a site is linked on GitHub, and an image by its site or `raw.githubusercontent.com` URL.
+- Links to a heading in README.md itself stay as `#heading`.
+
+Existing relative links are changed when the README is next edited.
+
 #### Footer
 
 This will be used to highlight related Rhizomatics products.
@@ -100,8 +112,8 @@ Major features may be broken out to the top of the version entry in a quoted blo
     This doesn't apply to new or minor products that have only the basic markdown files as above.
 
 Home page has the same content as the README.md, included into a `docs/index.md` that holds the page's front matter, as
-[Documentation Toolchain](./docs_toolchain.md#home-page-and-changelog) describes. README.md links to other pages as
-`docs/...`, from the repository root, so its links work on GitHub as well as on the site.
+[Documentation Toolchain](./docs_toolchain.md#home-page-and-changelog) describes. Its links are absolute ([Links](#links)), so they work wherever README.md is shown.
+[Standalone READMEs](../projects/proposed/standalone-readmes.md) proposes giving the two different content.
 
 - `help`
   - `troubleshooting`

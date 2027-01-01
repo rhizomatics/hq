@@ -50,11 +50,15 @@ that's due.
 
 The home page is `docs/index.md` and the changelog `docs/changelog.md`, each a wrapper holding the page's front matter
 around one snippet line, `--8<-- "README.md"` or `--8<-- "CHANGELOG.md"`. README.md and CHANGELOG.md have no front
-matter of their own, which GitHub would show as a table, and link to other pages as from the repository root,
-`docs/usage/index.md`, so the links work on GitHub too. `root_includes.py` puts the file in, with those links made
-relative to the page, before `pymdownx.snippets` would, so the site's own link check covers them. List both files under
+matter of their own, which GitHub would show as a table. `root_includes.py` puts the file in, before
+`pymdownx.snippets` would. List both files under
 `watch:` in `properdocs.yml`, so `serve` rebuilds when they change. No site uses `mkdocs-homepage-copier`: the page it
 makes is gitignored, so its *Edit this page* link goes nowhere, and its front matter has to live in the README.
+
+README.md's links are absolute URLs ([Documentation](./docs.md#links)). The site's link check doesn't cover those, so
+check them by hand when a page moves. CHANGELOG.md links to other pages as from the repository root,
+`docs/usage/index.md`, so the links work on GitHub too; `root_includes.py` makes them relative to the page, and the link
+check covers them.
 
 Moved pages keep their old addresses with an entry in the `redirects` plugin, since earlier releases' READMEs and
 changelogs link to them.
