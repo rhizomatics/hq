@@ -3,6 +3,7 @@ title: Standalone READMEs
 summary: README.md as a short shop window for GitHub, npm and app stores that points at the docs site, with the site's home page written for the site
 lead: tech-writer
 owner: jeyrb
+started: 2027-01-01
 labels: docs
 ---
 
@@ -24,7 +25,8 @@ Today README.md is also the site's home page (`policies/docs.md`, Site Structure
 Each wants different things:
 
 - Links: relative `docs/...` links work on GitHub and on the site (`root_includes.py` rewrites them), but not on npm
-  or in the App Store.
+  or in the App Store. In the Home Assistant Marketplace they open the raw Markdown on GitHub, where a section page can be no more than a
+  `{{ child_pills }}` placeholder. So README links are now absolute, whatever happens to the rest of this project.
 - Images: relative paths don't show off GitHub.
 - Length: the site home page wants depth, while a store listing wants a pitch and a picture. READMEs grow towards
   the site (datalab's is 192 lines) and read poorly in the stores.
@@ -55,12 +57,34 @@ duplication to a paragraph and a feature list.
 
 ## Plan
 
-- [ ] @human Approve the policy change
-- [ ] @pair `policies/docs.md`: rewrite Common Elements › README.md and Site Structure's home page rule, and settle
-  the README link rule on absolute site URLs (it currently says both `docs/...` and absolute)
+- [x] @human Approve the policy change (2027-01-01)
+- [x] @pair `policies/docs.md`, `policies/docs_toolchain.md`: README links are absolute URLs (2027-01-01)
+- [ ] @pair `policies/docs.md`: rewrite Common Elements › README.md and Site Structure's home page rule
 - [ ] @pair `policies/docs_toolchain.md`: Home Page and Changelog keeps the CHANGELOG wrapper; README included only
   until a product moves
 - [ ] @agent repo-health notes sites whose `docs/index.md` still includes README.md
-- [ ] @pair signalk-datalab-plugin first, alongside [starlight-shared-elements](starlight-shared-elements.md)
+- [ ] @pair updates2mqtt: absolute links in README.md and its translations now, without waiting for a docs edit, since
+  some don't work on GitHub either
+- [ ] @pair appliance_autonotify: a trial README, to settle the style before any other product's
+- [ ] @pair camera_autonotify next, once the trial's style is agreed
+- [ ] @pair signalk-datalab-plugin, alongside [starlight-shared-elements](../proposed/starlight-shared-elements.md)
 - [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
   once the policy is changed
+
+## Decisions
+
+- 2027-01-01 — README.md uses absolute links: the maintainer checked Marketplace listings of products following the
+  `docs/...` rule, and the links work but open raw Markdown on GitHub (hq-private#297).
+- 2027-01-01 — The maintainer wants the larger change as a project: a much shorter, punchier README written for GitHub, the
+  Marketplace and the SignalK App Store, no longer doubling as the site's `index.md`.
+- 2027-01-01 — Started. Not a quick project: each README is its product's main advertising hoarding, and being concise is harder than
+  being long-winded. Products other than those named in the Plan wait until their docs are next edited.
+
+## Log
+
+- 2027-01-01 — Link rule changed ahead of the rest. READMEs with relative links to change, on their default branches:
+  appliance_autonotify (11) and camera_autonotify (4, which don't resolve on GitHub either) are shown in the Marketplace, so
+  they don't wait for the next edit (see Plan); then updates2mqtt (10, and 9 in each translation), anpr2mqtt (8), hq-stats (8), pico-ble-proxy (5),
+  signalk-bluetti-plugin (2), signalk-datalab-plugin (2), and one each in signalk-ble-sensors-plugin,
+  signalk-einklabel-plugin, signalk-einklabel-genai-plugin and boat-tech-directory. signalk-datalab-plugin's README is
+  already down to 25 lines, though its site's home page still imports it.
