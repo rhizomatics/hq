@@ -1,8 +1,8 @@
 ---
-updated: 2026-12-31
+updated: 2027-01-01
 ---
-# Forum watch 2026-12-31
+# Forum watch 2027-01-01
 0 mentions needing action · 0 to reply
-Checked: HA Community (search.json for product names, latest.json), SignalK server discussions (WebFetch), Google Alerts (none new). Gaps: HA Architecture, What the Heck, r/homeassistant, HA Feature Requests not read; SignalK Discord not readable.
+Checked: HA Community (search.json for product names, latest.json), Google Alerts (none new). Gaps: HA Architecture, What the Heck, r/homeassistant, HA Feature Requests, SignalK server discussions not read this run; SignalK Discord not readable.
 
-Nothing new: only our own release posts on the Appliance AutoNotify and Updates2MQTT threads (no replies). "Notifications were Rate Limited" (1041714) is active and well answered; supernotify's dupe detection suppresses repeats but doesn't roll up counts, so weak fit, skipped.
+Nothing new: no mentions of our products since 2026-12-31 and no latest-topic threads matching our problem phrases.
