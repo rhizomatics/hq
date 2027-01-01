@@ -40,7 +40,7 @@ The product icon will be at the top left of the page - where the product has no 
 
 #### Title
 
-First level heading will be in format `<product name> - <strap line>`
+First level heading will be in format `<product name> - <strap line>`. The strap line isn't repeated as a heading below it.
 
 #### Shields
 
@@ -57,9 +57,18 @@ Product lines will have their own additional shields, such as platform quality m
 
 #### Body
 
-The first H2 heading will be a repeat of the strap line.
+README.md is the product's main advertisement, on GitHub and in the app stores and package registries that show it. On a product with a
+full site it's short, about 200 words: what the product does for the reader, one screenshot, a few key features, a featured link to the
+separate 'Quick Start' page, and links to the rest of the site. Detail belongs on the site. A basic site's README.md holds all
+its documentation, after the same opening.
 
-README.md will focus on brief summary of what the app is and key features. The link to a separate 'Quick Start' page will be featured.
+[Appliance AutoNotify's](https://github.com/rhizomatics/appliance_autonotify/blob/main/README.md) is the example to follow.
+
+#### Screenshot
+
+One captivating screenshot or photo, near the top: the moment a user wants the product for, not a settings page or a table of data. It's readable
+at phone width, has alt text saying what it shows, and gives away nothing private, such as faces, number plates, locations or
+network names.
 
 #### Links
 
@@ -114,9 +123,9 @@ Major features may be broken out to the top of the version entry in a quoted blo
 !!! note
     This doesn't apply to new or minor products that have only the basic markdown files as above.
 
-Home page has the same content as the README.md, included into a `docs/index.md` that holds the page's front matter, as
-[Documentation Toolchain](./docs_toolchain.md#home-page-and-changelog) describes. Its links are absolute ([Links](#links)), so they work wherever README.md is shown.
-[Standalone READMEs](../projects/active/standalone-readmes.md) is giving the two different content, product by product.
+The home page, `docs/index.md`, is written for the site, with its own content rather than README.md's. Products move to this, and to
+a short README.md, as their docs are next edited ([Standalone READMEs](../projects/active/standalone-readmes.md)); until then the home
+page includes README.md, as [Documentation Toolchain](./docs_toolchain.md#home-page-and-changelog) describes.
 
 - `help`
   - `troubleshooting`
@@ -131,7 +140,7 @@ Home page has the same content as the README.md, included into a `docs/index.md`
   - `policies`
   - `coverage`
 - `What's New`
-  - CHANGELOG.md content included, the same way as README.md
+  - CHANGELOG.md content included, as [Documentation Toolchain](./docs_toolchain.md#home-page-and-changelog) describes
 
 Where possible, `help` should also include specific guidance on using AI and agents to diagnose issues or produce config, and how agents themselves can use the product.
 

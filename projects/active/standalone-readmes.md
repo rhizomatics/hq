@@ -45,7 +45,6 @@ duplication to a paragraph and a feature list.
 1. Write `docs/index.md` as the home page, from the README's content, in place of the `--8<-- "README.md"` wrapper.
 2. Cut README.md down to the policy's elements:
    - icon, `<name> - <strap line>` and shields;
-   - the strap line as the first `##`;
    - a short summary and key features;
    - one captivating screenshot, by absolute URL ([Icons and screenshots](#icons-and-screenshots));
    - a prominent link to the site's Quick Start, then the docs home;
@@ -91,19 +90,19 @@ names and addresses.
 
 - [x] @human Approve the policy change (2027-01-01)
 - [x] @pair `policies/docs.md`, `policies/docs_toolchain.md`: README links are absolute URLs (2027-01-01)
-- [ ] @pair `policies/docs.md`: rewrite Common Elements › README.md and Site Structure's home page rule
-- [ ] @pair `policies/docs_toolchain.md`: Home Page and Changelog keeps the CHANGELOG wrapper; README included only
-  until a product moves
+- [x] @pair `policies/docs.md`: rewrite Common Elements › README.md and Site Structure's home page rule (2027-01-01)
+- [x] @pair `policies/docs_toolchain.md`: Home Page and Changelog keeps the CHANGELOG wrapper; README included only
+  until a product moves (2027-01-01)
 - [ ] @agent repo-health notes sites whose `docs/index.md` still includes README.md
 - [x] @pair updates2mqtt ([#301](https://github.com/rhizomatics/updates2mqtt/pull/301), merged 2027-01-01): absolute links in README.md and its translations now, without waiting for a docs edit, since
   some don't work on GitHub either
-- [ ] @pair appliance_autonotify ([#169](https://github.com/rhizomatics/appliance_autonotify/pull/169), draft): a trial README, to settle the style before any other product's
+- [ ] @pair appliance_autonotify ([#169](https://github.com/rhizomatics/appliance_autonotify/pull/169)): a trial README, to settle the style before any other product's
 - [ ] @human Phone shots and photos that need a real home or boat: appliance_autonotify and camera_autonotify first, the rest
   as each README comes up
 - [ ] @agent Screenshots a development Home Assistant or SignalK can show, and terminal ones, as each README comes up
 - [ ] @pair Icons for pico-ais-reporter and pico-ble-proxy, and final ones for the two eInk label plugins
   ([branding-overhaul](../proposed/branding-overhaul.md))
-- [ ] @pair camera_autonotify next, once the trial's style is agreed
+- [ ] @pair camera_autonotify next, now the trial's style is agreed
 - [ ] @pair signalk-datalab-plugin, alongside [starlight-shared-elements](../proposed/starlight-shared-elements.md)
 - [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
   once the policy is changed
@@ -117,6 +116,8 @@ names and addresses.
 - 2027-01-01 — Started. Not a quick project: each README is its product's main advertising hoarding, and being concise is harder than
   being long-winded. Products other than those named in the Plan wait until their docs are next edited.
 - 2027-01-01 — Every README needs the product's icon and a captivating screenshot, which may be there already or need retaking.
+- 2027-01-01 — The maintainer approved the trial README's style, with the strap line in the title only: repeated as the first heading, the two
+  were too close together.
 
 ## Log
 
