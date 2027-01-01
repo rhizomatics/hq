@@ -125,6 +125,7 @@ names and addresses.
 - 2027-01-01 — About 200 words for README.md on a product with a full site, and a screenshot readable at phone width: agreed by the maintainer.
 - 2027-01-01 — For boat-tech-directory this covers the SignalK plugin's README (`signalk-webapp/README.md`), not the one at the root: the
   directory is a [publication](../../policies/products.md#publications), whose README.md is the list itself (hq-private#298).
+  The plugin has no docs site, so its README keeps all its documentation: only the title, icon, screenshot, shields, footer and absolute links change.
 
 ## Log
 
