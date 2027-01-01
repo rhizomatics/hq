@@ -96,14 +96,15 @@ names and addresses.
 - [ ] @agent repo-health notes sites whose `docs/index.md` still includes README.md
 - [x] @pair updates2mqtt ([#301](https://github.com/rhizomatics/updates2mqtt/pull/301), merged 2027-01-01): absolute links in README.md and its translations now, without waiting for a docs edit, since
   some don't work on GitHub either
-- [ ] @pair appliance_autonotify ([#169](https://github.com/rhizomatics/appliance_autonotify/pull/169)): a trial README, to settle the style before any other product's
+- [x] @pair appliance_autonotify ([#169](https://github.com/rhizomatics/appliance_autonotify/pull/169), merged 2027-01-01): a trial README, to settle the style before any other product's
 - [ ] @human A complementary second strap line for each product; none written yet, and no README waits for one
 - [ ] @human Phone shots and photos that need a real home or boat: appliance_autonotify and camera_autonotify first, the rest
   as each README comes up
 - [ ] @agent Screenshots a development Home Assistant or SignalK can show, and terminal ones, as each README comes up
 - [ ] @pair Icons for pico-ais-reporter and pico-ble-proxy, and final ones for the two eInk label plugins
   ([branding-overhaul](../proposed/branding-overhaul.md))
-- [ ] @pair camera_autonotify next, now the trial's style is agreed
+- [ ] @pair camera_autonotify ([#123](https://github.com/rhizomatics/camera_autonotify/pull/123)), without a screenshot until there's one of a
+  real notification
 - [ ] @pair signalk-datalab-plugin, alongside [starlight-shared-elements](../proposed/starlight-shared-elements.md)
 - [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
   once the policy is changed
@@ -121,6 +122,7 @@ names and addresses.
   were too close together.
 - 2027-01-01 — A second strap line can be the first heading if it complements the title's. The maintainer adds them, as they think of something
   snappy for each product.
+- 2027-01-01 — About 200 words for README.md on a product with a full site, and a screenshot readable at phone width: agreed by the maintainer.
 
 ## Log
 
