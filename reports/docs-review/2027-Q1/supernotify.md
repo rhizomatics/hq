@@ -145,3 +145,5 @@ site. It's fixed in #482.
 
 PR: [supernotify#482](https://github.com/rhizomatics/supernotify/pull/482), assigned to the maintainer. Not built
 locally. The docs build's `htmlproofer` and anchor checks will check the new links.
+
+**Handed over:** decisions in [hq#294](https://github.com/rhizomatics/hq-private/issues/294); README link style in [hq#297](https://github.com/rhizomatics/hq-private/issues/297).

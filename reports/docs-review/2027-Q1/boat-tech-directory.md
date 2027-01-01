@@ -97,3 +97,5 @@ What still applies and isn't met:
 - **decision**: RFC 0001 (`docs/developer/rfcs/0001-newsletter_and_score_badges.md:5`) is still "Ready for Review",
   with no Closed or Implementation entries, though the work shipped in aefa108. Only the maintainer can mark it
   accepted.
+
+**Handed over:** decisions in [hq#298](https://github.com/rhizomatics/hq-private/issues/298); Node engines drift handed off to architect in [hq#299](https://github.com/rhizomatics/hq-private/issues/299).

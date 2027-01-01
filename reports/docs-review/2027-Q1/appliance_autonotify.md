@@ -47,3 +47,5 @@ Reviewed at `main` 7209c90 (v1.7.1) against `custom_components/appliance_autonot
 
 - F8: whether to fix the setup screen's discovery text in a code PR (it touches 9 translation files).
 - R2 and P1: whether to add an explicit nav order and retitle the README per policy. Both change the site's structure or look, so they need the maintainer's agreement.
+
+**Handed over:** decisions in [hq#295](https://github.com/rhizomatics/hq-private/issues/295).

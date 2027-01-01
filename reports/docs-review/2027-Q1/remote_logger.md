@@ -107,3 +107,5 @@ from an older README, and UI help text in the integration's strings.
   goes in the next code PR, not a docs PR.
 
 PR: [remote_logger#195](https://github.com/rhizomatics/remote_logger/pull/195), assigned to the maintainer.
+
+**Handed over:** decisions in [hq#296](https://github.com/rhizomatics/hq-private/issues/296); README link style in [hq#297](https://github.com/rhizomatics/hq-private/issues/297).
