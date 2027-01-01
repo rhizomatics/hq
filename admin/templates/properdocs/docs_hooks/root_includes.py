@@ -10,7 +10,8 @@ around a snippet line, so the root file has no front matter for GitHub to show a
 
     --8<-- "README.md"
 
-The root file links to other pages as from the repository root, `docs/usage/index.md`, so its links work on GitHub.
+README.md links to other pages by absolute URL, which this leaves alone (policies/docs.md, Links). CHANGELOG.md and other
+root files link to them as from the repository root, `docs/usage/index.md`, so their links work on GitHub.
 This hook puts the file in place of the snippet line before pymdownx.snippets sees it, with those links made relative
 to the page, so properdocs resolves and checks them like any other. A snippet line naming anything other than a
 Markdown file at the repository root is left to pymdownx.snippets.

@@ -69,9 +69,12 @@ the site fills in, such as a section's list of pages, is only a placeholder.
 
 - A page on the docs site is linked by its site URL, never as `docs/...`.
 - A file that isn't on a site is linked on GitHub, and an image by its site or `raw.githubusercontent.com` URL.
+- A translated README links to the page in its own language where there is one, otherwise to the English page. The site
+  can't choose between them for an absolute link, so change the link when that page is translated.
 - Links to a heading in README.md itself stay as `#heading`.
 
-Existing relative links are changed when the README is next edited.
+Existing relative links are changed when the README is next edited, or sooner where
+[Standalone READMEs](../projects/proposed/standalone-readmes.md) says so.
 
 #### Footer
 

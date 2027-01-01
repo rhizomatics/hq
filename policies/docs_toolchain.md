@@ -55,8 +55,8 @@ matter of their own, which GitHub would show as a table. `root_includes.py` puts
 `watch:` in `properdocs.yml`, so `serve` rebuilds when they change. No site uses `mkdocs-homepage-copier`: the page it
 makes is gitignored, so its *Edit this page* link goes nowhere, and its front matter has to live in the README.
 
-README.md's links are absolute URLs ([Documentation](./docs.md#links)). The site's link check doesn't cover those, so
-check them by hand when a page moves. CHANGELOG.md links to other pages as from the repository root,
+README.md's links are absolute URLs ([Documentation](./docs.md#links)). Neither the site's link check nor
+`translation_fallback.py` covers those, so check them by hand when a page moves or is translated. CHANGELOG.md links to other pages as from the repository root,
 `docs/usage/index.md`, so the links work on GitHub too; `root_includes.py` makes them relative to the page, and the link
 check covers them.
 

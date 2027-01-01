@@ -62,6 +62,8 @@ duplication to a paragraph and a feature list.
 - [ ] @pair `policies/docs_toolchain.md`: Home Page and Changelog keeps the CHANGELOG wrapper; README included only
   until a product moves
 - [ ] @agent repo-health notes sites whose `docs/index.md` still includes README.md
+- [ ] @pair appliance_autonotify and camera_autonotify: absolute README links, without waiting for their docs to be next
+  edited, since the Marketplace shows them
 - [ ] @pair signalk-datalab-plugin first, alongside [starlight-shared-elements](starlight-shared-elements.md)
 - [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
   once the policy is changed
@@ -77,7 +79,7 @@ duplication to a paragraph and a feature list.
 
 - 2027-01-01 — Link rule changed ahead of the rest. READMEs with relative links to change, on their default branches:
   appliance_autonotify (11) and camera_autonotify (4, which don't resolve on GitHub either) are shown in the Marketplace, so
-  they come first; then updates2mqtt (10, and 9 in each translation), anpr2mqtt (8), hq-stats (8), pico-ble-proxy (5),
+  they don't wait for the next edit (see Plan); then updates2mqtt (10, and 9 in each translation), anpr2mqtt (8), hq-stats (8), pico-ble-proxy (5),
   signalk-bluetti-plugin (2), signalk-datalab-plugin (2), and one each in signalk-ble-sensors-plugin,
   signalk-einklabel-plugin, signalk-einklabel-genai-plugin and boat-tech-directory. signalk-datalab-plugin's README is
   already down to 25 lines, though its site's home page still imports it.
