@@ -104,7 +104,7 @@ site that slips.
   every page moved since 2026-11-15, pills on every section, wrappers in place of the copier, `root_includes.py` and
   `watch:` everywhere. `child_pills.py` now keeps its own marker out of `llms-full.txt`, where anpr2mqtt's had been
   showing. supernotify's coverage report was written to an address its Developer section didn't link to. README links
-  were left as they are, since [standalone-readmes](../proposed/standalone-readmes.md) would make them absolute.
+  were left as they are, since [standalone-readmes](../active/standalone-readmes.md) would make them absolute.
   repo-health now reports sites that slip, as problems rather than notes.
 - 2026-12-27: all merged and deployed. Every moved page's old address works on the live sites, and every section shows its
   pills. supernotify's `/latest` gets both at its next release; until then two old addresses there, the roadmap's and a

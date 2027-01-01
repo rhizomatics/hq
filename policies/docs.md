@@ -74,7 +74,7 @@ the site fills in, such as a section's list of pages, is only a placeholder.
 - Links to a heading in README.md itself stay as `#heading`.
 
 Existing relative links are changed when the README is next edited, or sooner where
-[Standalone READMEs](../projects/proposed/standalone-readmes.md) says so.
+[Standalone READMEs](../projects/active/standalone-readmes.md) says so.
 
 #### Footer
 
@@ -116,7 +116,7 @@ Major features may be broken out to the top of the version entry in a quoted blo
 
 Home page has the same content as the README.md, included into a `docs/index.md` that holds the page's front matter, as
 [Documentation Toolchain](./docs_toolchain.md#home-page-and-changelog) describes. Its links are absolute ([Links](#links)), so they work wherever README.md is shown.
-[Standalone READMEs](../projects/proposed/standalone-readmes.md) proposes giving the two different content.
+[Standalone READMEs](../projects/active/standalone-readmes.md) is giving the two different content, product by product.
 
 - `help`
   - `troubleshooting`

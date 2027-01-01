@@ -3,6 +3,7 @@ title: Standalone READMEs
 summary: README.md as a short shop window for GitHub, npm and app stores that points at the docs site, with the site's home page written for the site
 lead: tech-writer
 owner: jeyrb
+started: 2027-01-01
 labels: docs
 ---
 
@@ -56,15 +57,17 @@ duplication to a paragraph and a feature list.
 
 ## Plan
 
-- [ ] @human Approve the policy change
+- [x] @human Approve the policy change (2027-01-01)
 - [x] @pair `policies/docs.md`, `policies/docs_toolchain.md`: README links are absolute URLs (2027-01-01)
 - [ ] @pair `policies/docs.md`: rewrite Common Elements › README.md and Site Structure's home page rule
 - [ ] @pair `policies/docs_toolchain.md`: Home Page and Changelog keeps the CHANGELOG wrapper; README included only
   until a product moves
 - [ ] @agent repo-health notes sites whose `docs/index.md` still includes README.md
-- [ ] @pair appliance_autonotify and camera_autonotify: absolute README links, without waiting for their docs to be next
-  edited, since the Marketplace shows them
-- [ ] @pair signalk-datalab-plugin first, alongside [starlight-shared-elements](starlight-shared-elements.md)
+- [ ] @pair updates2mqtt: absolute links in README.md and its translations now, without waiting for a docs edit, since
+  some don't work on GitHub either
+- [ ] @pair appliance_autonotify: a trial README, to settle the style before any other product's
+- [ ] @pair camera_autonotify next, once the trial's style is agreed
+- [ ] @pair signalk-datalab-plugin, alongside [starlight-shared-elements](../proposed/starlight-shared-elements.md)
 - [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
   once the policy is changed
 
@@ -74,6 +77,8 @@ duplication to a paragraph and a feature list.
   `docs/...` rule, and the links work but open raw Markdown on GitHub (hq-private#297).
 - 2027-01-01 — The maintainer wants the larger change as a project: a much shorter, punchier README written for GitHub, the
   Marketplace and the SignalK App Store, no longer doubling as the site's `index.md`.
+- 2027-01-01 — Started. Not a quick project: each README is its product's main advertising hoarding, and being concise is harder than
+  being long-winded. Products other than those named in the Plan wait until their docs are next edited.
 
 ## Log
 

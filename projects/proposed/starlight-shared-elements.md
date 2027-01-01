@@ -98,13 +98,13 @@ where there's a `properdocs.yml`). The page already has `title`, `icon` and `des
 ### README
 
 Out of scope here: README.md becomes a standalone introduction pointing at the docs site, in its own project,
-[standalone-readmes](standalone-readmes.md), for properdocs and Starlight sites alike. Until a product gets there,
+[standalone-readmes](../active/standalone-readmes.md), for properdocs and Starlight sites alike. Until a product gets there,
 its `docs/index.md` stays a wrapper around `--8<-- "README.md"`, and the loader keeps handling that include, as it
 must for CHANGELOG.md anyway.
 
 ## Decisions
 
-- 2026-12-17: README links and content are settled by [standalone-readmes](standalone-readmes.md), not here.
+- 2026-12-17: README links and content are settled by [standalone-readmes](../active/standalone-readmes.md), not here.
 - 2026-12-17: Shared code is copied in by sync-admin, as the properdocs files are, not published as an npm package.
   It stays in one folder (`site/rhizomatics/`), so it could become a package later without changing the sites.
 - 2026-12-17: boat-tech-directory is out of scope: it is the product itself, not a site about one.
