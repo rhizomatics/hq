@@ -14,6 +14,10 @@ Basic sites, for new or minor products, will have a single `README.md` and `CHAN
 
 All other sites will have a full searchable documentation website, while retaining the same files as basic site for use in a GitHub repo browsing context.
 
+This policy is for products, not [publications](./products.md#publications). For the Boat Tech Directory, it applies to the SignalK plugin
+that bundles it (`signalk-webapp/`, with its own README.md and CHANGELOG.md). It doesn't apply to the directory's site, or to the README.md at
+the root of its repo, which is the directory itself: an awesome list, in the format awesome-lint enforces.
+
 ## Full Sites
 
 ### Section Pages
@@ -23,9 +27,6 @@ so a reader sees what's in a section before opening anything. So every page in a
 `description` in its front matter. The description is one sentence on what the reader finds there, not the title
 again.
 
-Exception: the [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), whose sections are the directory itself, not docs about a
-product.
-
 ### External Links
 
 A link that leaves the site has an icon before it, so a reader knows before clicking that they're going elsewhere.
@@ -33,15 +34,9 @@ Links to the site itself have none, even when written as an absolute URL: README
 so its links work on GitHub too, and on the site they stay on it. A link around an image only, such as a shield,
 has none either.
 
-Exception: the [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), as almost every link in it leaves the site.
-
 ## Common Elements
 
 ### README.md
-
-Exception: the [Boat Tech Directory](https://github.com/rhizomatics/boat-tech-directory)'s README.md is the directory itself, an awesome list
-in the format awesome-lint enforces. So the rules below for its title, shields, body and footer don't apply. Those for its
-[icon](#product-icon), [screenshot](#screenshot) and [links](#links) do.
 
 #### Product Icon
 
@@ -133,8 +128,7 @@ Major features may be broken out to the top of the version entry in a quoted blo
 ## Site Structure
 
 !!! note
-    This doesn't apply to new or minor products that have only the basic markdown files as above, or to the
-    [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), whose site is the directory itself, mostly made from the sections of its README.md.
+    This doesn't apply to new or minor products that have only the basic markdown files as above.
 
 The home page, `docs/index.md`, is written for the site, with its own content rather than README.md's. Products move to this, and to
 a short README.md, as their docs are next edited ([Standalone READMEs](../projects/active/standalone-readmes.md)); until then the home

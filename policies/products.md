@@ -11,6 +11,12 @@ Products will follow all the other HQ policies except where an exception listed.
 
 Each product is part of a *Product Line*, including internal and catch-all lines where a specific line isn't worthwhile.
 
+## Publications
+
+A publication is something to read, rather than software to run. The [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk)
+is the only one so far, until a blog is added. Guidance for products doesn't apply to a publication, but does to a product that
+bundles it: for the directory, that's its SignalK plugin. A repo holding both follows the rules for product repos.
+
 ## Git Repositories
 
 Each product will be listed in HQ in `products.toml`, under its product line, with the repos it's built in.

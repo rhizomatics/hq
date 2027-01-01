@@ -72,7 +72,7 @@ retaking. As of 2027-01-01, a first judgement from the images in each repo, for 
 | signalk-einklabel-genai-plugin | no, only a temporary `icon_tmp.png` | **Retake** as a photo of a real label; the forecast image has a scroll button over it |
 | signalk-ble-sensors-plugin | no, has `icon.svg` | **Retake** on a dashboard or instrument panel, not the data browser |
 | signalk-bluetti-plugin | no, has `icon.svg` | **Retake** likewise, with the power bank in use |
-| boat-tech-directory | no, has `logo.jpg` | **Retake** a full section page; `blueprint.jpg` could be the banner |
+| boat-tech-directory, its SignalK plugin's README | no, has `logo.jpg` | **Retake** a full section page; `blueprint.jpg` could be the banner |
 | pico-ble-proxy | no, has none | **Retake** as a photo of the Pico, or Home Assistant's Bluetooth map; the four on README are set-up steps |
 | supernotify | yes | **New**: one event arriving on several channels at once; those on README are a statistics card and a form |
 | camera_autonotify | yes | **New**: a camera notification on a phone, with its picture; the docs have only settings |
@@ -123,6 +123,8 @@ names and addresses.
 - 2027-01-01 — A second strap line can be the first heading if it complements the title's. The maintainer adds them, as they think of something
   snappy for each product.
 - 2027-01-01 — About 200 words for README.md on a product with a full site, and a screenshot readable at phone width: agreed by the maintainer.
+- 2027-01-01 — For boat-tech-directory this covers the SignalK plugin's README (`signalk-webapp/README.md`), not the one at the root: the
+  directory is a [publication](../../policies/products.md#publications), not a product (hq-private#298).
 
 ## Log
 
