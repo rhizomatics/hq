@@ -63,9 +63,9 @@ duplication to a paragraph and a feature list.
 - [ ] @pair `policies/docs_toolchain.md`: Home Page and Changelog keeps the CHANGELOG wrapper; README included only
   until a product moves
 - [ ] @agent repo-health notes sites whose `docs/index.md` still includes README.md
-- [ ] @pair updates2mqtt: absolute links in README.md and its translations now, without waiting for a docs edit, since
+- [ ] @pair updates2mqtt ([#301](https://github.com/rhizomatics/updates2mqtt/pull/301)): absolute links in README.md and its translations now, without waiting for a docs edit, since
   some don't work on GitHub either
-- [ ] @pair appliance_autonotify: a trial README, to settle the style before any other product's
+- [ ] @pair appliance_autonotify ([#169](https://github.com/rhizomatics/appliance_autonotify/pull/169), draft): a trial README, to settle the style before any other product's
 - [ ] @pair camera_autonotify next, once the trial's style is agreed
 - [ ] @pair signalk-datalab-plugin, alongside [starlight-shared-elements](../proposed/starlight-shared-elements.md)
 - [ ] @pair Each properdocs and Starlight product site as its docs are next edited; move this project to `ongoing/`
