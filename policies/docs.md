@@ -23,6 +23,9 @@ so a reader sees what's in a section before opening anything. So every page in a
 `description` in its front matter. The description is one sentence on what the reader finds there, not the title
 again.
 
+Exception: the [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), whose sections are the directory itself, not docs about a
+product.
+
 ### External Links
 
 A link that leaves the site has an icon before it, so a reader knows before clicking that they're going elsewhere.
@@ -37,8 +40,8 @@ Exception: the [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org
 ### README.md
 
 Exception: the [Boat Tech Directory](https://github.com/rhizomatics/boat-tech-directory)'s README.md is the directory itself, an awesome list
-in the format awesome-lint enforces. So the rules below for its icon, title, shields, body, screenshot and footer don't apply. Those for
-[links](#links) do, and so does the rest of this policy unless it says otherwise.
+in the format awesome-lint enforces. So the rules below for its title, shields, body and footer don't apply. Those for its
+[icon](#product-icon), [screenshot](#screenshot) and [links](#links) do.
 
 #### Product Icon
 
@@ -131,7 +134,7 @@ Major features may be broken out to the top of the version entry in a quoted blo
 
 !!! note
     This doesn't apply to new or minor products that have only the basic markdown files as above, or to the
-    [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), whose site is made from the sections of its README.md.
+    [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), whose site is the directory itself, mostly made from the sections of its README.md.
 
 The home page, `docs/index.md`, is written for the site, with its own content rather than README.md's. Products move to this, and to
 a short README.md, as their docs are next edited ([Standalone READMEs](../projects/active/standalone-readmes.md)); until then the home
