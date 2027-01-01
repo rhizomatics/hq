@@ -40,7 +40,10 @@ The product icon will be at the top left of the page - where the product has no 
 
 #### Title
 
-First level heading will be in format `<product name> - <strap line>`. The strap line isn't repeated as a heading below it.
+First level heading will be in format `<product name> - <strap line>`.
+
+A second strap line may follow as the first H2 heading, where it complements the one in the title rather than repeating it. The maintainer
+writes these: leave it out until there is one.
 
 #### Shields
 
@@ -60,7 +63,7 @@ Product lines will have their own additional shields, such as platform quality m
 README.md is the product's main advertisement, on GitHub and in the app stores and package registries that show it. On a product with a
 full site it's short, about 200 words: what the product does for the reader, one screenshot, a few key features, a featured link to the
 separate 'Quick Start' page, and links to the rest of the site. Detail belongs on the site. A basic site's README.md holds all
-its documentation, after the same opening.
+its documentation, after the same title, summary and screenshot.
 
 [Appliance AutoNotify's](https://github.com/rhizomatics/appliance_autonotify/blob/main/README.md) is the example to follow.
 

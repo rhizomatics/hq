@@ -97,6 +97,7 @@ names and addresses.
 - [x] @pair updates2mqtt ([#301](https://github.com/rhizomatics/updates2mqtt/pull/301), merged 2027-01-01): absolute links in README.md and its translations now, without waiting for a docs edit, since
   some don't work on GitHub either
 - [ ] @pair appliance_autonotify ([#169](https://github.com/rhizomatics/appliance_autonotify/pull/169)): a trial README, to settle the style before any other product's
+- [ ] @human A complementary second strap line for each product; none written yet, and no README waits for one
 - [ ] @human Phone shots and photos that need a real home or boat: appliance_autonotify and camera_autonotify first, the rest
   as each README comes up
 - [ ] @agent Screenshots a development Home Assistant or SignalK can show, and terminal ones, as each README comes up
@@ -118,6 +119,8 @@ names and addresses.
 - 2027-01-01 — Every README needs the product's icon and a captivating screenshot, which may be there already or need retaking.
 - 2027-01-01 — The maintainer approved the trial README's style, with the strap line in the title only: repeated as the first heading, the two
   were too close together.
+- 2027-01-01 — A second strap line can be the first heading if it complements the title's. The maintainer adds them, as they think of something
+  snappy for each product.
 
 ## Log
 

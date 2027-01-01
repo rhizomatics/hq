@@ -53,7 +53,7 @@ the page's front matter around one snippet line, `--8<-- "CHANGELOG.md"`. CHANGE
 GitHub would show as a table. `root_includes.py` puts the file in, before `pymdownx.snippets` would. List it under
 `watch:` in `properdocs.yml`, so `serve` rebuilds when it changes.
 
-A product that hasn't moved to a [short README.md](./docs.md#site-structure) yet has a home page that wraps `--8<-- "README.md"` the same
+A product that hasn't moved to a [short README.md](./docs.md#body) yet has a home page that wraps `--8<-- "README.md"` the same
 way, with README.md under `watch:` too. No site uses `mkdocs-homepage-copier`: the page it
 makes is gitignored, so its *Edit this page* link goes nowhere, and its front matter has to live in the README.
 
