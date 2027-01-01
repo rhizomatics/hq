@@ -48,11 +48,13 @@ that's due.
 
 ### Home Page and Changelog
 
-The home page is `docs/index.md` and the changelog `docs/changelog.md`, each a wrapper holding the page's front matter
-around one snippet line, `--8<-- "README.md"` or `--8<-- "CHANGELOG.md"`. README.md and CHANGELOG.md have no front
-matter of their own, which GitHub would show as a table. `root_includes.py` puts the file in, before
-`pymdownx.snippets` would. List both files under
-`watch:` in `properdocs.yml`, so `serve` rebuilds when they change. No site uses `mkdocs-homepage-copier`: the page it
+The home page, `docs/index.md`, is an ordinary page with its own content. The changelog, `docs/changelog.md`, is a wrapper holding
+the page's front matter around one snippet line, `--8<-- "CHANGELOG.md"`. CHANGELOG.md has no front matter of its own, which
+GitHub would show as a table. `root_includes.py` puts the file in, before `pymdownx.snippets` would. List it under
+`watch:` in `properdocs.yml`, so `serve` rebuilds when it changes.
+
+A product that hasn't moved to a [short README.md](./docs.md#body) yet has a home page that wraps `--8<-- "README.md"` the same
+way, with README.md under `watch:` too. No site uses `mkdocs-homepage-copier`: the page it
 makes is gitignored, so its *Edit this page* link goes nowhere, and its front matter has to live in the README.
 
 README.md's links are absolute URLs ([Documentation](./docs.md#links)). Neither the site's link check nor
