@@ -11,6 +11,22 @@ Products will follow all the other HQ policies except where an exception listed.
 
 Each product is part of a *Product Line*, including internal and catch-all lines where a specific line isn't worthwhile.
 
+## Publications
+
+A publication is something to read, rather than software to run. The [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk)
+is the only one so far, until a blog is added. The directory follows the rules for products, its repo and website included, with these
+exceptions:
+
+- README.md is the directory itself: an awesome list, in the format awesome-lint enforces. So the
+  [README.md rules](./docs.md#readmemd) don't apply, apart from absolute links and the 'managed by hq' badge.
+- Its site has the directory's own sections, not those in [Site Structure](./docs.md#site-structure), and no child pills.
+- Links to other sites need no icon, as almost every link is one.
+- It's published on every merge, with no versions or CHANGELOG.md. It has What's New and an RSS feed instead.
+- Its licence is CC BY-SA 4.0, not Apache-2.0.
+
+A product that bundles a publication is a regular product, and follows every rule for one. The directory's SignalK plugin (`signalk-webapp/`)
+has one exception: its licence is CC BY-SA 4.0 too, as it's mostly the directory's content.
+
 ## Git Repositories
 
 Each product will be listed in HQ in `products.toml`, under its product line, with the repos it's built in.
@@ -29,7 +45,7 @@ Products marked `lifecycle = "experimental"` there aren't shown publicly, and no
 
 ## Licence
 
-All projects will be Apache-2.0 licensed, with a licence file at the root of the repo.
+All projects will be Apache-2.0 licensed, with a licence file at the root of the repo. The Boat Tech Directory and its plugin are [exceptions](#publications).
 
 ## Documentation
 

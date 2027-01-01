@@ -14,6 +14,10 @@ Basic sites, for new or minor products, will have a single `README.md` and `CHAN
 
 All other sites will have a full searchable documentation website, while retaining the same files as basic site for use in a GitHub repo browsing context.
 
+A [publication](./products.md#publications), such as the Boat Tech Directory, is an exception to some of these rules, listed there.
+The SignalK plugin that bundles the directory isn't: it's a basic site, whose own README.md and CHANGELOG.md, in `signalk-webapp/`, follow
+them all.
+
 ## Full Sites
 
 ### Section Pages
@@ -124,7 +128,7 @@ Major features may be broken out to the top of the version entry in a quoted blo
 ## Site Structure
 
 !!! note
-    This doesn't apply to new or minor products that have only the basic markdown files as above.
+    This doesn't apply to new or minor products that have only the basic markdown files as above, or to [publications](./products.md#publications).
 
 The home page, `docs/index.md`, is written for the site, with its own content rather than README.md's. Products move to this, and to
 a short README.md, as their docs are next edited ([Standalone READMEs](../projects/active/standalone-readmes.md)); until then the home
