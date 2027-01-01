@@ -124,7 +124,7 @@ names and addresses.
   snappy for each product.
 - 2027-01-01 — About 200 words for README.md on a product with a full site, and a screenshot readable at phone width: agreed by the maintainer.
 - 2027-01-01 — For boat-tech-directory this covers the SignalK plugin's README (`signalk-webapp/README.md`), not the one at the root: the
-  directory is a [publication](../../policies/products.md#publications), not a product (hq-private#298).
+  directory is a [publication](../../policies/products.md#publications), whose README.md is the list itself (hq-private#298).
 
 ## Log
 

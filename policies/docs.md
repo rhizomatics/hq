@@ -14,9 +14,8 @@ Basic sites, for new or minor products, will have a single `README.md` and `CHAN
 
 All other sites will have a full searchable documentation website, while retaining the same files as basic site for use in a GitHub repo browsing context.
 
-This policy is for products, not [publications](./products.md#publications). For the Boat Tech Directory, it applies to the SignalK plugin
-that bundles it (`signalk-webapp/`, with its own README.md and CHANGELOG.md). It doesn't apply to the directory's site, or to the README.md at
-the root of its repo, which is the directory itself: an awesome list, in the format awesome-lint enforces.
+A [publication](./products.md#publications), such as the Boat Tech Directory, is an exception to some of these rules, listed there.
+The SignalK plugin that bundles the directory isn't: its own README.md and CHANGELOG.md, in `signalk-webapp/`, follow them all.
 
 ## Full Sites
 

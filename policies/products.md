@@ -14,8 +14,17 @@ Each product is part of a *Product Line*, including internal and catch-all lines
 ## Publications
 
 A publication is something to read, rather than software to run. The [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk)
-is the only one so far, until a blog is added. Guidance for products doesn't apply to a publication, but does to a product that
-bundles it: for the directory, that's its SignalK plugin. A repo holding both follows the rules for product repos.
+is the only one so far, until a blog is added. It follows the rules for products, its repo and website included, with these exceptions:
+
+- README.md, for the directory, is the publication itself: an awesome list, in the format awesome-lint enforces. So the
+  [README.md rules](./docs.md#readmemd) don't apply, apart from absolute links and the 'managed by hq' badge.
+- Its site has the publication's own sections, not those in [Site Structure](./docs.md#site-structure), and no child pills.
+- Links to other sites need no icon, as almost every link is one.
+- It's published on every merge, with no versions or CHANGELOG.md. The directory has What's New and an RSS feed instead.
+- Its licence is CC BY-SA 4.0, not Apache-2.0.
+
+A product that bundles a publication is a regular product, and follows every rule for one. The directory's SignalK plugin (`signalk-webapp/`)
+has one exception: its licence is CC BY-SA 4.0 too, as it's mostly the directory's content.
 
 ## Git Repositories
 
@@ -35,7 +44,7 @@ Products marked `lifecycle = "experimental"` there aren't shown publicly, and no
 
 ## Licence
 
-All projects will be Apache-2.0 licensed, with a licence file at the root of the repo.
+All projects will be Apache-2.0 licensed, with a licence file at the root of the repo. [Publications](#publications) are the exception.
 
 ## Documentation
 
