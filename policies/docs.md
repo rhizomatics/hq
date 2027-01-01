@@ -30,9 +30,15 @@ Links to the site itself have none, even when written as an absolute URL: README
 so its links work on GitHub too, and on the site they stay on it. A link around an image only, such as a shield,
 has none either.
 
+Exception: the [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), as almost every link in it leaves the site.
+
 ## Common Elements
 
 ### README.md
+
+Exception: the [Boat Tech Directory](https://github.com/rhizomatics/boat-tech-directory)'s README.md is the directory itself, an awesome list
+in the format awesome-lint enforces. So the rules below for its icon, title, shields, body, screenshot and footer don't apply. Those for
+[links](#links) do, and so does the rest of this policy unless it says otherwise.
 
 #### Product Icon
 
@@ -124,7 +130,8 @@ Major features may be broken out to the top of the version entry in a quoted blo
 ## Site Structure
 
 !!! note
-    This doesn't apply to new or minor products that have only the basic markdown files as above.
+    This doesn't apply to new or minor products that have only the basic markdown files as above, or to the
+    [Boat Tech Directory](https://boat-tech-directory.rhizomatics.org.uk), whose site is made from the sections of its README.md.
 
 The home page, `docs/index.md`, is written for the site, with its own content rather than README.md's. Products move to this, and to
 a short README.md, as their docs are next edited ([Standalone READMEs](../projects/active/standalone-readmes.md)); until then the home
