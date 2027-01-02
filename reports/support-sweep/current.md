@@ -18,3 +18,4 @@ Cleared since last run: [supernotify#473](https://github.com/rhizomatics/superno
 > Thanks for the suggestion. Checking it against the directory's listing rules (free, open source, relevant to boat tech); I'll add it to Education or say what's missing.
 
 ## Outside pull requests
+- [appliance_autonotify#175](https://github.com/rhizomatics/appliance_autonotify/pull/175) (PrusaLink 3D printers, first-time contributor, area homeassistant): product review: change first (a failed print can be announced as finished; paper-printer plugs offered as 3D printers in some languages); hq issue [hq-private#300](https://github.com/rhizomatics/hq-private/issues/300).
