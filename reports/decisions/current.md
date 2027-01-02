@@ -1,5 +1,7 @@
 ---
-updated: 2027-01-01
+updated: 2027-01-02
 ---
-# Decision check 2027-01-01
-None new: no maintainer comment since the last check needs acting on ([hq-private#281](https://github.com/rhizomatics/hq-private/issues/281) still holds only a plan note). No handoffs 2 days or older are open.
+# Decision check 2027-01-02
+- [hq-private#294](https://github.com/rhizomatics/hq-private/issues/294) (supernotify docs review): "move links to the roadmap" done in [supernotify#485](https://github.com/rhizomatics/supernotify/pull/485) (PR for the maintainer to merge); translations to be aimed at the home page once it and the README are separate files, so no retranslation now. Issue closed.
+
+No handoffs 2 days or older are open.
