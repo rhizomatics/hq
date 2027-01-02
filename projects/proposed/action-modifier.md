@@ -232,7 +232,12 @@ its call was changed. Wrapping is explicit and uses only supported features. Rev
   one's data. Its default rules also have to work with nothing else installed. Keep its own rules
 - **Camera AutoNotify**: its rules stay where they are, as its
   [RFC0005](https://camera-autonotify.rhizomatics.org.uk/developer/rfcs/rfc0005_rules/) recommends. There's
-  no string classifier here
+  no string classifier here. When a camera notifies, by who's home, the alarm or the time, is for this integration, and one
+  of the tests of it: people set it from the camera, without being aware of the architecture. Its
+  [RFC0019](https://camera-autonotify.rhizomatics.org.uk/developer/rfcs/rfc0019_blueprint_parity/#filters) needs:
+  - another integration to be able to make, change and remove a scenario, or open its form already filled in
+  - a scenario for one camera, without a template. Supernotify has the camera in the notification's `source`
+  - a way to know that a scenario stopped a notification
 
 ## Plan
 
@@ -269,7 +274,9 @@ scenarios can't be retired without. Drafted as Supernotify's RFC0023, in
 - Showing which scenarios applied to a call, and what they changed
 - Supernotify's `enquire` actions covering the new scenarios, and Supernotify Cards able to show and switch them
 
-Judged on how many Supernotify scenarios it replaces, and whether someone who doesn't write YAML can make one.
+Judged on how many Supernotify scenarios it replaces, whether someone who doesn't write YAML can make one, and whether Camera
+AutoNotify users can say what a camera does by occupancy, alarm state, time and so on, without being aware of the underlying
+architecture.
 
 ### Later
 
@@ -307,6 +314,9 @@ Judged on how many Supernotify scenarios it replaces, and whether someone who do
   others. A dependency of retiring YAML scenarios
 - 2026-12-29 For Supernotify, a transport can be used more than once in a notification, and a ranking scheme decides between
   scenarios and the call, transports on or off included. Details in its RFC0022, [supernotify#466](https://github.com/rhizomatics/supernotify/pull/466)
+- 2027-01-02 One test of this is that Camera AutoNotify users can define what a camera does for occupancy, alarm state, time
+  and so on, without being aware of the underlying architecture. Recorded in its RFC0019,
+  [camera_autonotify#126](https://github.com/rhizomatics/camera_autonotify/pull/126)
 
 ### Open
 
@@ -346,6 +356,8 @@ Judged on how many Supernotify scenarios it replaces, and whether someone who do
   migration estimate has to be redone
 - 2026-12-28 Chimes as notify entities, default presets and limits on combining added, in [supernotify#463](https://github.com/rhizomatics/supernotify/pull/463).
   Estimate redone
+- 2027-01-02 Camera AutoNotify's filters, for people moving from the Frigate blueprint, wait for this. What they need is under
+  [Effect on our products](#effect-on-our-products)
 
 ## Appendices
 
