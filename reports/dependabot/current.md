@@ -1,5 +1,5 @@
 ---
-updated: 2027-01-01
+updated: 2027-01-02
 ---
-# Dependabot sweep 2027-01-01
-No open Dependabot PRs in any repo in `products.toml`.
+# Dependabot sweep 2027-01-02
+Merged 0 · closed 0 · waiting 1 (Other, left for `/pr-report`)
