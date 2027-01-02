@@ -1038,5 +1038,30 @@
   "include": true,
   "kind": "enhancement",
   "summary": "Syslog now sends the hostname, with an optional Hostname setting, and multi-line events and stack traces over UDP arrive as one record instead of one per line. Breaking: some Syslog fields change, so saved searches, dashboards and alerts may need updating."
+ },
+ "homeassistant-repl@v1.6.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Adds an `ha-repl mcp` server so agents can look up entities and actions without being able to run code, `ha-repl find` and `sql` from a shell, and a way to shield chosen entities from shells and agents. Loops over `hass` no longer lose what they add to a local list."
+ },
+ "homeassistant-repl@v1.6.1": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "The Live Server's Configure form can be saved again; it refused with \"Not all required fields are filled in\"."
+ },
+ "homeassistant-repl@v1.7.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "`ha-repl scratch` starts a throwaway Home Assistant with demo devices in one command, a timeout stops code that never waits, and `ha-repl find --type event` looks up the events Home Assistant fires."
+ },
+ "camera_autonotify@v1.5.0": {
+  "include": true,
+  "kind": "enhancement",
+  "summary": "Tells you when a camera isn't being recorded, and says what changed during a review with Frigate 0.19 or later. Keep clip now exports the recording, as Frigate's own retention no longer keeps the clip."
+ },
+ "autoarm@v2.5.2": {
+  "include": true,
+  "kind": "critical-fix",
+  "summary": "Creating an alarm panel in setup works again with Home Assistant 2027.1, which changed the Template alarm panel's setup form."
  }
 }
